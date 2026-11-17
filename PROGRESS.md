@@ -241,7 +241,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/taverley` | 2 | 111 | 0 | 0 | 2026-10-15 |
 | `areas/city/varrock` | 10 | 948 | 1 | 2 | 2026-11-09 |
 | `areas/city/varrock/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
-| `areas/city/yanille` | 0 | 0 | 0 | 0 | 2026-11-13 |
+| `areas/city/yanille` | 1 | 92 | 0 | 0 | 2026-11-13 |
 | `areas/city/yanille/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `areas/godwars` | 2 | 154 | 0 | 0 | 2026-08-19 |
 | `areas/misc/black-knights-fortress` | 1 | 45 | 0 | 0 | 2026-10-15 |
@@ -291,7 +291,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/vardorvis` | 7 | 1,287 | 0 | 0 | 2026-10-01 |
 | `bosses/whisperer` | 5 | 1,853 | 0 | 0 | 2026-09-30 |
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-09-30 |
-| `drops` | 253 | 14,244 | 1 | 0 | 2026-11-13 |
+| `drops` | 253 | 14,251 | 1 | 0 | 2026-11-13 |
 | `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-10-06 |
 | `events/random-events` | 1 | 367 | 1 | 0 | 2026-11-09 |
 | `events/random-events/pack` | 1 | 6 | 0 | 0 | 2026-11-02 |
@@ -327,6 +327,8 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `minigames/gauntlet` | 35 | 3,514 | 2 | 0 | 2026-10-09 |
 | `minigames/giants-foundry` | 17 | 4,125 | 5 | 2 | 2026-11-09 |
 | `minigames/giants-foundry/pack` | 2 | 345 | 0 | 0 | 2026-11-09 |
+| `other/boss-kills` | 1 | 51 | 0 | 0 | 2026-11-13 |
+| `other/boss-kills/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/bots` | 9 | 1,237 | 1 | 0 | 2026-11-10 |
 | `other/bots/pack` | 3 | 686 | 0 | 0 | 2026-11-10 |
 | `other/commands` | 5 | 1,580 | 0 | 0 | 2026-11-09 |
@@ -344,7 +346,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/pets/pack` | 7 | 1,292 | 0 | 0 | 2026-10-09 |
 | `other/plank-sack` | 4 | 164 | 0 | 0 | 2026-10-18 |
 | `other/player-design` | 1 | 146 | 0 | 0 | 2026-11-13 |
-| `other/poll-booth` | 2 | 310 | 0 | 0 | 2026-11-13 |
+| `other/poll-booth` | 3 | 561 | 0 | 0 | 2026-11-13 |
 | `other/poll-booth/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/sandstorm` | 2 | 364 | 0 | 0 | 2026-08-18 |
 | `other/sawmill` | 4 | 268 | 1 | 0 | 2026-10-13 |
@@ -355,9 +357,12 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/spawn/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `other/special-attacks` | 6 | 822 | 0 | 0 | 2026-11-11 |
 | `other/special-weapons` | 23 | 2,980 | 2 | 1 | 2026-11-11 |
+| `other/starter-kit` | 1 | 27 | 1 | 0 | 2026-11-13 |
+| `other/starter-kit/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/travel-coverage` | 9 | 922 | 2 | 0 | 2026-11-09 |
 | `other/windmill` | 2 | 133 | 0 | 0 | 2026-09-23 |
 | `other/windmill/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
+| `other/yell` | 1 | 56 | 0 | 0 | 2026-11-13 |
 | `quest` | 87 | 19,565 | 16 | 4 | 2026-11-11 |
 | `quest/pack` | 4 | 279 | 0 | 0 | 2026-11-11 |
 | `raids/toa` | 159 | 22,808 | 3 | 1 | 2026-11-10 |
