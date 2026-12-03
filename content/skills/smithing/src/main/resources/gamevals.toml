@@ -11,8 +11,20 @@ smithing_crystal_singing=65528
 smithing_dragon_forge=65527
 smithing_cannon_balls=65526
 smithing_bars=65525
+smithing_rock_shell_armour=63456
 
 [gamevals.dbrow]
+smithing_rock_shell_head_1=63457
+smithing_rock_shell_head_2=63458
+smithing_rock_shell_body_1=63459
+smithing_rock_shell_body_2=63460
+smithing_rock_shell_body_3=63461
+smithing_rock_shell_legs_1=63462
+smithing_rock_shell_legs_2=63463
+smithing_rock_shell_boots_1=63464
+smithing_rock_shell_boots_2=63465
+smithing_rock_shell_gloves_1=63466
+smithing_rock_shell_gloves_2=63467
 
 bow_of_faerdhinen_charged=65346
 blade_of_saeldor_charged=65345

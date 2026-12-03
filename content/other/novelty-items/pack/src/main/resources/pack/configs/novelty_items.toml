@@ -1,0 +1,47 @@
+# The nine lines a spunky toy says, picked at random by the toy's op2.
+[[enum]]
+isServerOnly = true
+id = "enum.novelty_toy_quotes"
+keyType = "INT"
+valueType = "STRING"
+
+[enum.values]
+0 = "You are easily the spunkiest warrior alive!"
+1 = "Not a single soul can challenge your spunk!"
+2 = "You are clearly the most spunktastic in all the land!"
+3 = "Your might is spunktacular!"
+4 = "It's spunkalicious!"
+5 = "You... are... spunky!"
+6 = "You are too spunktacular to measure!"
+7 = "You are the real M.V.P. dude!"
+8 = "More lazier then Spunky is Ivan :D"
+
+# A cape dye turns any cape (black or another colour) into the cape of its colour.
+[[enum]]
+isServerOnly = true
+id = "enum.novelty_cape_dye"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.reddye" = "obj.red_cape"
+"obj.yellowdye" = "obj.yellow_cape"
+"obj.bluedye" = "obj.blue_cape"
+"obj.orangedye" = "obj.orange_cape"
+"obj.greendye" = "obj.green_cape"
+"obj.purpledye" = "obj.purple_cape"
+
+# Noted partyhat to the unnoted colour it stands for; a rainbow partyhat is made from all six.
+[[enum]]
+isServerOnly = true
+id = "enum.novelty_partyhat_noted"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.cert_red_partyhat" = "obj.red_partyhat"
+"obj.cert_yellow_partyhat" = "obj.yellow_partyhat"
+"obj.cert_blue_partyhat" = "obj.blue_partyhat"
+"obj.cert_green_partyhat" = "obj.green_partyhat"
+"obj.cert_purple_partyhat" = "obj.purple_partyhat"
+"obj.cert_white_partyhat" = "obj.white_partyhat"
