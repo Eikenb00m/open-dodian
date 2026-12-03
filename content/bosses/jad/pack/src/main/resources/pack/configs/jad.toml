@@ -1,0 +1,20 @@
+[[npc]]
+id = "npc.dodian_tztok_jad"
+inherit = "npc.tzhaar_fightcave_swarm_boss"
+name = "TzTok-Jad"
+combatLevel = 702
+attackOverride = 480
+defenceOverride = 420
+strengthOverride = 550
+hitpointsOverride = 2400
+rangedOverride = 890
+magicOverride = 620
+respawnRate = 360
+examine = "Scariest boss in Dodian"
+
+[npc.params]
+"param.attack_anim"="seq.lordmagmus_attack"
+"param.defend_anim"="seq.lordmagmus_defend"
+"param.death_anim"="seq.lordmagmus_death"
+"param.npc_attack_type"="category.attacktype_crush"
+"param.killcount_varp" = "varp.total_jad_kills"

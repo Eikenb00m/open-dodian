@@ -28,6 +28,3 @@ coords = "0_38_53_30_39"
 npc = "npc.sheepunsheered"
 coords = "0_38_53_30_42"
 
-[[spawn]]
-npc = "npc.tzhaar_fightcave_swarm_boss"
-coords = "2_38_53_48_36"

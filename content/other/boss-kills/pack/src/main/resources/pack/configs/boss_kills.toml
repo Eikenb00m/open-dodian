@@ -324,6 +324,9 @@ valueType = "INT"
 [enum.values]
 "npc.troll_champion" = 1
 "npc.ungadulu_good" = 1
+"npc.dodian_tztok_jad" = 1
+"npc.dodian_venenatis" = 1
+"npc.dodian_kalphite_queen" = 1
 "npc.san_tojalon" = 1
 "npc.black_knight_titan" = 1
 "npc.mm_demon" = 1

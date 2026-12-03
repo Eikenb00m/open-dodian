@@ -1,0 +1,8 @@
+id = "Dodian TzTok-Jad Drops"
+npcs = ["npc.dodian_tztok_jad"]
+
+[[tertiary]]
+numerator = 1
+denominator = 200
+obj = "obj.jad_pet"
+count = 1
