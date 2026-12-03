@@ -1,0 +1,145 @@
+# Agent-taken
+
+Werkwijze: de hoofdchat plant, reviewt en voegt samen (builds, cache, server, commits). Het
+programmeren doen werk-agents op **Sonnet**, of **Haiku** als de taak klein en duidelijk genoeg is.
+Elke taak wordt eerst in de hoofdchat tekstueel uitgewerkt in een eigen bestand
+(`Txx-naam.md`, volgens [`_sjabloon.md`](_sjabloon.md)); pas dan gaat er een agent mee aan de slag.
+
+Regels voor agents:
+
+- Eén taak per agent, en nooit twee agents tegelijk op dezelfde bestanden.
+- Een agent bouwt de cache niet, start de server niet en commit niet: dat doet de hoofdchat.
+- Een agent logt nooit in op de client: testen in de client doet de hoofdchat (met de MCP), en
+  inloggen doet de gebruiker.
+- Volg `AGENTS.md` (gamevals voluit, data in de cache, geen overbodige comments, tests voor alles
+  wat items verplaatst).
+- Eigen id's: de hoofdchat geeft elke agent bij de start een eigen id-reeks per tabel, zodat agents
+  die tegelijk werken niet op hetzelfde id uitkomen (op 2 december botsten twee agents op enum 64501).
+- Code die gegenereerde cache-accessors gebruikt (`api/generated`, die pas na een cache-build
+  bestaan) hoort in de eigen content-module, nooit in een gedeelde `api/`-module: daar breekt hij
+  het compileren van de hele repo tot de volgende cache-build.
+
+Status: ⬜ open · ✏️ wordt uitgewerkt · 📄 uitgewerkt, klaar voor een agent · 🔧 agent bezig ·
+🧪 testen in de client · ✅ klaar · ⏸️ later · ❌ besloten niet te doen
+
+Open vragen voor de gebruiker staan in [`vragen.md`](vragen.md).
+
+Model: **H** = Haiku, **S** = Sonnet, **HC** = hoofdchat zelf (testen, keuzes, samenvoegen).
+
+## Volgorde voor agents
+
+Kan tegelijk (andere bestanden): T16, T44, T32, T22, T18, T20, T21. Let op: T32 en T44 passen
+allebei `ServerConfig` en `game.example.yml` aan, dus die twee niet tegelijk.
+
+Ronde 1 (gestart 2 december 2026): T16, T44, T22, T18. T22 klaar; T21 erbij gestart en klaar (testen in de client); T37 gestart. T18 klaar (wacht op cache-build); T20 gestart. T44 klaar (filtertest draait pas als smithing en fletching compileren); T32 gestart. T16 klaar (wacht op cache-build); T22-C gestart en klaar (wacht op build); T32 klaar (wacht op build); T37 klaar (wacht op cache-build); T17 gestart (ids: enum 64442-64449, dbtable 63468-63471, dbrow 50000-50059, varp 64434-64439, varbit 64431-64440).
+Na elkaar: eerst T37 (sleutels), dan T17 (slayer gebruikt de sleutelcheck).
+
+Controle 3 december 2026 (na cache-build): alle afgeleverde taken compileren en hun tests zijn groen:
+Fletching 12, Smithing/rock-shell 9, quests-filter 7, spelercommando's 12, sleutels 13, skillcapes 5 + 6
+integratie, slayer 37 + 3 integratie; gamevals-check schoon. De hoofdchat herstelde kleine fouten
+(imports naar de echte gegenereerde namen, zichtbaarheid en een test-dependency bij skillcapes,
+skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op akkoord om te committen.
+
+## A. Lopend werk afronden (testen en committen)
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T01 | Volledige testsuite groen (op de 2 quest-tests na, zie T44) | HC | ✅ |
+| T02 | Agility testen in de client | HC | ⬜ |
+| T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ⬜ |
+| T04 | Charter boats testen | HC | ⬜ |
+| T05 | Looting bag testen | HC | ⬜ |
+| T06 | Seers' Village en Ardougne-pack testen | HC | ⬜ |
+| T07 | Obstakels in de Yanille-dungeon testen | HC | ⬜ |
+| T08 | Dodian-altaar en thieving-kraampjes testen | HC | ⬜ |
+| T09 | Virtuele voorraad in de omnishop testen | HC | ⬜ |
+| T10 | Drop-meldingen en aangepaste Dodian-drops testen | HC | ⬜ |
+| T11 | Extra NPC-spawns nalopen | HC | ⬜ |
+| T12 | Inlogachtergrond: keuze maken voor de bovenste 18 pixels | HC | ⬜ |
+| T13 | Alles per feature committen en pushen | HC | ⬜ |
+
+## B. Basis
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T14 | [Deuren, ladders en ingangen in de Dodian-gebieden](T14-reizen-in-dodian-gebieden.md): 18 van 85 opgelost, 67 terecht overgeslagen ([resultaat](T14-resultaat.md)) | S | 🧪 |
+| T14-B | [Gilde-deuren die Dodian gebruikt](T14-B-gilde-deuren.md): Legends' Guild voor iedereen, Heroes'/Cooking met OSRS-eisen | S | 🧪 |
+| T15 | Muziek per regio | S | ⬜ |
+| T44 | [OSRS-quests uitzetten](T44-quests-uit.md) | S | 🧪 |
+
+## C. Skills
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T16 | [Fletching overnemen uit OpenRune PR 262](T16-fletching.md) | S | 🧪 |
+| T17 | [Slayer-masters en takenlijsten van Dodian](T17-slayer-dodian.md), met OSRS-points én de Dodian-streakbonus | S | 🧪 |
+| T18 | [Rock-shell armour smeden](T18-rockshell.md) | H | 🧪 |
+| T19 | Agility-ticketruil: zit al in de Brimhaven Agility Arena; meetesten bij T02 | HC | ✅ geen agent nodig |
+| T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S | 🧪 |
+| T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
+
+## D. Bosses
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T22 | [Boss-inventaris](T22-boss-inventaris.md) → [resultaat](T22-resultaat.md) | S | ✅ |
+| T22-A | [Head Mourner als echte boss](T22-A-head-mourner.md): eigen NPC `npc.head_mourner`, 4 tests groen | S | 🧪 |
+| T22-B | Dubbele boss-kopieën uit `boss_area.toml` halen, `mm_demon` in Lumbridge nakijken (wacht op keuze, zie vragen) | H | ⬜ |
+| T22-C | [Boss kill-meldingen gelijk aan Dodian](T22-C-meldingen.md): enum aangepast; compileren nog, en Prime meldt mogelijk nog via de OSRS-highscores-varp (dan uitzondering in `BossKillBroadcast`) | H | 🧪 |
+| T22-D | Sleutel-eisen en zelf-boosts van San Tojalon, Black Knight Titan en Jungle Demon (overlapt T37) | S | ⬜ |
+| T22-E | Speciale aanvallen van Abyssal Guardian, Ice Queen, Black Demon, Jungle Demon, Ungadulu, Dagannoth Prime, Nechryael, Mithril Dragon | S | ⬜ |
+| T22-F | Venenatis, Kalphite Queen en Kalphite King: spawn, stijl-eisen, slayer 88, drops | S | ⬜ |
+| T22-G | [Bandit Boss, Menaphite Thug Boss, Pollnivneach Bandit Boss en Dwayne](T22-G-minibosses.md) | S | 🧪 |
+| T22-H | TzTok-Jad (3127): spawn, gevecht, vier loot-rolls, drops | S | ⬜ |
+| T22-I | King Black Dragon: upstream-gevecht (OSRS) blijft, besloten 2 december 2026 | HC | ✅ |
+| T22-J | Slayer-levels afdwingen bij aanvallen (86 Prime, 88 Venenatis/KQ/KK) (overlapt T17/T37) | H | ⬜ |
+
+## E. Reizen
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T24 | De vijf "coming soon"-teleports invullen (tot dan melden ze "coming soon") | H | ⏸️ later |
+| T25 | Eigen sprites voor de teleports | S | ⬜ |
+| T26 | Boat-teleports werkend maken | S | ⬜ |
+| T27 | Reis-NPC's en -objecten van Dodian | S | ⬜ |
+
+## F. Activiteiten en sociaal
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T28 | Party Room met drop parties | S | ⏸️ later |
+| T29 | ~~Casino-gokkast~~ | — | ❌ niet doen |
+| T30 | ~~Duel- en uitdaagverzoeken~~ | — | ❌ niet doen |
+| T31 | [Omroeper voor het spelersaantal](T31-omroeper.md) | H | 🧪 |
+
+## G. Spelercommando's
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...) | H | 🧪 |
+| T33 | Samengevoegd met T32 | — | ✅ |
+
+## H. Items
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T34 | XP-lampen en eventpakketten | S | ⬜ |
+| T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | 🧪 |
+| T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
+| T37 | [Sleutels van Dodian](T37-sleutels.md): red/orange/yellow en crystal key, shiny key, sleutel-NPC's, trappen en doorgangen | S | 🧪 |
+
+## I. Interfaces en client
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T38 | Pronoun-dropdown in de character designer | S | ⬜ |
+| T39 | "Read more" als echte link | H | ⬜ |
+
+## J. Website en admin-portaal
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T40 | Polls beheren | S | ⬜ |
+| T41 | Nieuwsberichten | S | ⬜ |
+| T42 | Highscores-pagina | S | ⬜ |
+| T43 | Accountregistratie | S | ⬜ |

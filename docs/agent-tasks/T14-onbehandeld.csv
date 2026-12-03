@@ -1,0 +1,86 @@
+square_x,square_z,x,z,level,loc_id,internal_name,name,op,verb,map
+43,54,2764,3503,1,24,loc.merlinworkshop,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2764&y=3503
+40,150,2595,9657,0,37,loc.ctratgatea,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2595&y=9657
+40,150,2579,9656,0,39,loc.ctratgatec,Gate,1,Go-through,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2579&y=9656
+43,53,2763,3402,0,71,loc.lefayeunopenabledoorl,Large door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2763&y=3402
+43,53,2763,3401,0,72,loc.lefayeunopenabledoorr,Large door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2763&y=3401
+41,153,2662,9803,0,89,loc.ikov_mendedleverdoorl,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2662&y=9803
+41,153,2661,9803,0,90,loc.ikov_mendedleverdoorr,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2661&y=9803
+41,154,2648,9857,0,92,loc.ikov_trapleverdoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2648&y=9857
+41,154,2646,9870,0,93,loc.ikov_firewarriordoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2646&y=9870
+41,153,2662,9815,0,94,loc.ikov_dooroffearl,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2662&y=9815
+41,153,2661,9815,0,95,loc.ikov_dooroffearr,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2661&y=9815
+41,153,2650,9804,0,98,loc.ikov_darkstairsdown,Stairs,1,Climb-down,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2650&y=9804
+41,153,2665,9855,0,100,loc.ikov_trapdoor,Trapdoor,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2665&y=9855
+41,153,2665,9849,0,100,loc.ikov_trapdoor,Trapdoor,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2665&y=9849
+41,153,2682,9849,0,101,loc.ikov_trapladder,Ladder,1,Climb-up,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2682&y=9849
+49,53,3152,3403,0,532,loc.fai_varrock_resting_broken_door,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3152&y=3403
+42,54,2726,3494,1,1600,loc.lockedmetalgatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2726&y=3494
+42,54,2727,3494,1,1601,loc.lockedmetalgater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2727&y=3494
+51,52,3282,3382,0,2032,loc.guidordoor,Bedroom door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3282&y=3382
+39,51,2547,3325,1,2034,loc.mournerstewdoorup,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2547&y=3325
+39,52,2551,3328,0,2036,loc.mournerstewdoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2551&y=3328
+39,51,2551,3320,0,2036,loc.mournerstewdoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2551&y=3320
+39,52,2517,3356,0,2039,loc.lathastraining_gatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2517&y=3356
+39,52,2518,3356,0,2041,loc.lathastraining_gater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2518&y=3356
+39,51,2551,3326,1,2058,loc.mournerquaters_gatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2551&y=3326
+39,51,2551,3325,1,2060,loc.mournerquaters_gater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2551&y=3325
+39,55,2545,3570,0,2115,loc.barbariangatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2545&y=3570
+39,55,2545,3569,0,2116,loc.barbariangater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2545&y=3569
+40,148,2593,9490,0,2154,loc.lockedguildgatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2593&y=9490
+40,148,2592,9490,0,2155,loc.lockedguildgater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2592&y=9490
+44,46,2875,2952,0,2259,loc.zqshilogateclosedl,Metal gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2875&y=2952
+44,46,2875,2953,0,2260,loc.zqshilogateclosedr,Metal gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2875&y=2953
+44,46,2867,2953,0,2261,loc.zqwoodengateclosed_l,Wooden gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2867&y=2953
+44,46,2867,2952,0,2262,loc.zqwoodengateclosed_r,Wooden gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2867&y=2952
+42,52,2728,3349,0,2391,loc.legendsguildgatel,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2728&y=3349
+42,52,2729,3349,0,2392,loc.legendsguildgater,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2729&y=3349
+39,51,2529,3303,0,2543,loc.plaguemanholeclosed,Manhole,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2529&y=3303
+45,54,2902,3510,0,2624,loc.herodoor_l,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2902&y=3510
+45,54,2902,3511,0,2625,loc.herodoor_r,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2902&y=3511
+45,151,2931,9690,0,2631,loc.dungeonjail,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2931&y=9690
+45,151,2931,9694,0,2631,loc.dungeonjail,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2931&y=9694
+41,51,2634,3323,0,2705,loc.combodoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2634&y=3323
+41,51,2635,3321,0,2706,loc.tribaltotemdoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2635&y=3321
+40,147,2598,9468,0,2813,loc.enclavecave,Cave entrance,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2598&y=9468
+40,147,2589,9408,0,2814,loc.shamangate,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2589&y=9408
+40,147,2588,9408,0,2815,loc.shamangate2,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2588&y=9408
+45,54,2901,3465,0,2862,loc.witchbackdoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2901&y=3465
+45,54,2934,3463,0,2863,loc.witchsheddoor,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2934&y=3463
+42,52,2728,3373,0,2896,loc.legendsguilddoorl,Legends Guild door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2728&y=3373
+42,52,2729,3373,0,2897,loc.legendsguilddoorr,Legends Guild door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2729&y=3373
+37,154,2415,9907,0,5793,loc.mm_wallcrack_final_battle_room,Crack,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2415&y=9907
+50,146,3205,9379,2,6419,loc.4d_ladder2,Ladder,1,Climb-up,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=3205&y=9379
+51,43,3294,2778,0,6614,loc.icthalarins_temple_door,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3294&y=2778
+38,147,2440,9426,2,6871,loc.ogre_cavedoorr,Ogre stone door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2440&y=9426
+38,147,2441,9433,2,6871,loc.ogre_cavedoorr,Ogre stone door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2441&y=9433
+38,147,2441,9426,2,6872,loc.ogre_cavedoorl,Ogre stone door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2441&y=9426
+38,147,2442,9433,2,6872,loc.ogre_cavedoorl,Ogre stone door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2442&y=9433
+39,51,2542,3327,0,8783,loc.mourning_hideout_trap_door,Trapdoor,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2542&y=3327
+49,53,3144,3452,0,10045,loc.fai_varrock_cook_guild_door,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3144&y=3452
+38,68,2441,4381,0,12255,loc.chickenquest_chamber_exit,Rope,1,Climb-up,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2441&y=4381
+38,68,2459,4354,0,12260,loc.100_portal_chicken,Portal,1,Use,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2459&y=4354
+45,54,2891,3463,0,15477,loc.poh_taverly_portal,Portal,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2891&y=3463
+52,46,3338,3001,0,15479,loc.poh_pollnivneach_portal,Portal,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3338&y=3001
+41,56,2668,3629,0,15480,loc.poh_rellekka_portal,Portal,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2668&y=3629
+39,48,2542,3097,0,15482,loc.poh_yanille_portal,null,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2542&y=3097
+39,52,2522,3375,0,19171,loc.biohazardlooserailing,Loose Railing,1,Squeeze-through,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2522&y=3375
+39,55,2534,3572,0,20226,loc.barbassault_recruitment_entrance,Ladder,1,Climb-down,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2534&y=3572
+51,43,3265,2784,0,20341,loc.contact_barricade,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3265&y=2784
+40,153,2617,9827,0,21800,loc.shadow_maj_crack,Crack,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2617&y=9827
+39,74,2523,4777,0,23115,loc.macro_evil_bob_portal,Portal,1,Enter,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2523&y=4777
+50,53,3261,3446,0,24536,loc.vm_barrier_guard_gate,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3261&y=3446
+42,54,2751,3507,2,25594,loc.kr_cam_wave_doubledoorr,Large door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2751&y=3507
+42,54,2751,3508,2,25595,loc.kr_cam_wave_doubledoorl,Large door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=2&x=2751&y=3508
+42,54,2737,3469,0,26017,loc.kr_courthouse_stairs_top,Stairs,1,Climb-down,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2737&y=3469
+42,54,2715,3472,1,26118,loc.favour_seer_ladder,Ladder,1,Climb-up,https://mejrs.github.io/osrs?m=-1&z=3&p=1&x=2715&y=3472
+42,54,2715,3472,3,26119,loc.favour_roof_trapdoor,Trapdoor,1,Climb-down,https://mejrs.github.io/osrs?m=-1&z=3&p=3&x=2715&y=3472
+49,154,3174,9901,0,32534,loc.gb_moss_door_in,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3174&y=9901
+51,52,3304,3369,0,33155,loc.baw_fencegate_l,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3304&y=3369
+51,52,3304,3370,0,33156,loc.baw_fencegate_r,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3304&y=3370
+46,152,2957,9736,0,39609,loc.fai_death_crypt_exit,Stairs,1,Climb,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2957&y=9736
+40,153,2581,9852,0,43261,loc.lotg_goblin_staircase,Stairs,1,Climb-down,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=2581&y=9852
+51,43,3283,2809,0,44036,loc.sophanem_gate_left,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3283&y=2809
+51,43,3284,2809,0,44038,loc.sophanem_gate_right,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3284&y=2809
+51,43,3322,2761,0,44040,loc.sophanem_gate_small,Gate,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3322&y=2761
+50,53,3259,3400,0,50048,loc.vmq1_bandit_door,Door,1,Open,https://mejrs.github.io/osrs?m=-1&z=3&p=0&x=3259&y=3400
