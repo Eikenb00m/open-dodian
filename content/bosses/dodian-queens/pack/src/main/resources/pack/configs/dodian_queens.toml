@@ -1,0 +1,48 @@
+[[npc]]
+id = "npc.dodian_venenatis"
+inherit = "npc.venenatis_singles"
+name = "Venenatis"
+combatLevel = 464
+attackOverride = 160
+defenceOverride = 250
+strengthOverride = 170
+hitpointsOverride = 900
+rangedOverride = 1
+magicOverride = 666
+respawnRate = 100
+huntMode = 2
+huntRange = 12
+maxRange = 30
+attackRange = 10
+defaultMode = "Wander"
+examine = "A giant spider that spits earth."
+
+[npc.params]
+"param.attack_anim"="seq.npc_venenatis_magic_01"
+"param.death_anim"="seq.npc_venenatis_death_01"
+"param.npc_attack_type"="category.attacktype_magic"
+
+[[npc]]
+id = "npc.dodian_kalphite_queen"
+inherit = "npc.kalphite_queen"
+name = "Kalphite Queen"
+combatLevel = 333
+attackOverride = 180
+defenceOverride = 250
+strengthOverride = 290
+hitpointsOverride = 900
+rangedOverride = 240
+magicOverride = 1
+respawnRate = 100
+huntMode = 2
+huntRange = 12
+maxRange = 30
+attackRange = 1
+defaultMode = "Wander"
+examine = "The queen of the Kalphites."
+
+[npc.params]
+"param.attack_anim"="seq.kalphite_update_queen_jaws_attack"
+"param.defend_anim"="seq.kalphite_update_queen_defend"
+"param.death_anim"="seq.kalphite_update_queen_death"
+"param.npc_attack_type"="category.attacktype_slash"

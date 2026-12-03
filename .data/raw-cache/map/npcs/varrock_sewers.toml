@@ -319,3 +319,7 @@ coords = "0_51_154_2_37"
 [[spawn]]
 npc = "npc.zombie_unarmed_city6"
 coords = "0_50_154_41_58"
+
+[[spawn]]
+npc = "npc.dodian_venenatis"
+coords = "0_50_155_20_13"

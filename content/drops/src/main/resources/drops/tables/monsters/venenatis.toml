@@ -1,5 +1,5 @@
 id = "Venenatis Drops"
-npcs = ["npc.venenatis"]
+npcs = ["npc.venenatis", "npc.dodian_venenatis"]
 brimstone_key_roll = true
 
 [main]

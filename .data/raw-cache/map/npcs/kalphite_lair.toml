@@ -203,3 +203,7 @@ coords = "2_54_148_52_47"
 [[spawn]]
 npc = "npc.kalphite_worker"
 coords = "2_54_148_53_52"
+
+[[spawn]]
+npc = "npc.dodian_kalphite_queen"
+coords = "0_54_148_27_20"

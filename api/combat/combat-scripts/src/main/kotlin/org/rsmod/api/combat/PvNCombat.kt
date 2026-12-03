@@ -4,6 +4,7 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.combat.commons.CombatAttack
+import org.rsmod.api.combat.commons.npc.NpcAttackStyleHook
 import org.rsmod.api.combat.manager.PlayerAttackManager
 import org.rsmod.api.combat.manager.RangedAmmoManager
 import org.rsmod.api.combat.player.activateMagicSpecial
@@ -44,6 +45,7 @@ constructor(
     private val ammunition: RangedAmmoManager,
     private val spellsReg: SpellAttackRegistry,
     private val attackValidateHooks: Set<NpcAttackValidateHook>,
+    private val attackStyleHooks: Set<NpcAttackStyleHook>,
 ) {
     suspend fun attack(access: ProtectedAccess, target: Npc, attack: CombatAttack.PlayerAttack) {
         when (attack) {
@@ -55,7 +57,7 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attackMelee(npc: Npc, attack: CombatAttack.Melee) {
-        if (!canAttack(npc)) {
+        if (!canAttack(npc, attack)) {
             return
         }
 
@@ -105,7 +107,7 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attackRanged(npc: Npc, attack: CombatAttack.Ranged) {
-        if (!canAttack(npc)) {
+        if (!canAttack(npc, attack)) {
             return
         }
 
@@ -230,7 +232,7 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attackMagicSpell(npc: Npc, attack: CombatAttack.Spell) {
-        if (!canAttack(npc)) {
+        if (!canAttack(npc, attack)) {
             return
         }
 
@@ -254,7 +256,7 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attackMagicStaff(npc: Npc, attack: CombatAttack.Staff) {
-        if (!canAttack(npc)) {
+        if (!canAttack(npc, attack)) {
             return
         }
 
@@ -303,7 +305,7 @@ constructor(
         mes("Your staff fails to respond.")
     }
 
-    private fun ProtectedAccess.canAttack(npc: Npc): Boolean {
+    private fun ProtectedAccess.canAttack(npc: Npc, attack: CombatAttack.PlayerAttack): Boolean {
         for (hook in attackValidateHooks) {
             when (val result = hook.validate(player, npc)) {
                 is NpcAttackValidateResult.Deny -> {
@@ -313,6 +315,12 @@ constructor(
                 NpcAttackValidateResult.BypassSingleWayPvnRestriction,
                 NpcAttackValidateResult.Pass -> Unit
             }
+        }
+
+        for (hook in attackStyleHooks) {
+            val denial = hook.denial(npc, attack) ?: continue
+            mes(denial)
+            return false
         }
 
         if (!npc.isValidTarget()) {

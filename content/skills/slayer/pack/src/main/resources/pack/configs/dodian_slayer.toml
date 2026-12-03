@@ -16,8 +16,7 @@ valueType = "INT"
 1000 = 50
 
 # Slayer level Dodian explicitly demands to attack an npc. Dodian task levels in
-# dbtable.slayer_dodian_tasks only ever lower an osrs requirement. Dodian has no Kalphite King npc
-# here yet.
+# dbtable.slayer_dodian_tasks only ever lower an osrs requirement.
 [[enum]]
 isServerOnly = true
 id = "enum.dodian_slayer_attack_levels"
@@ -30,6 +29,8 @@ valueType = "INT"
 "npc.venenatis_singles" = 88
 "npc.swan_kalphite_1" = 88
 "npc.swan_kalphite_2" = 88
+"npc.dodian_venenatis" = 88
+"npc.dodian_kalphite_queen" = 88
 "npc.harmless_island_albino_bat" = 25
 "npc.harmless_island_jungle_horror_guard" = 45
 "npc.harmless_island_jungle_horror_warrior" = 45

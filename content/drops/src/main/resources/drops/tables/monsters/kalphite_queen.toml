@@ -1,5 +1,5 @@
 id = "Kalphite Queen Drops"
-npcs = ["npc.kalphite_queen", "npc.kalphite_flyingqueen", "npc.swan_kalphite_1", "npc.swan_kalphite_2"]
+npcs = ["npc.kalphite_queen", "npc.kalphite_flyingqueen", "npc.swan_kalphite_1", "npc.swan_kalphite_2", "npc.dodian_kalphite_queen"]
 brimstone_key_roll = true
 
 [main]
