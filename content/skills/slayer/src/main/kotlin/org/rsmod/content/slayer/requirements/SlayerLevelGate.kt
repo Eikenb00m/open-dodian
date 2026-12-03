@@ -7,9 +7,12 @@ import org.rsmod.api.config.SlayerTaskCredit
 import org.rsmod.api.config.refs.BaseParams
 import org.rsmod.api.death.NpcAttackValidateHook
 import org.rsmod.api.death.NpcAttackValidateResult
+import org.rsmod.api.enums.DodianSlayerEnums.dodian_slayer_attack_levels
 import org.rsmod.api.player.stat.slayerLvl
 import org.rsmod.api.table.slayer.SlayerTaskRow
 import org.rsmod.api.table.slayer.SlayerTaskSublistRow
+import org.rsmod.content.slayer.core.DodianTask
+import org.rsmod.content.slayer.core.DodianTaskRows
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 
@@ -28,11 +31,25 @@ internal object SlayerLevelGate {
         }
     }
 
+    private val dodianLevelByNpc: Map<Int, Int> by lazy {
+        dodian_slayer_attack_levels.backing.entries
+            .mapNotNull { (npc, level) -> level?.let { npc.id to it } }
+            .toMap()
+    }
+
+    private val dodianLevelByKey: Map<Int, Int> by lazy { dodianTaskLevels(DodianTaskRows.all) }
+
+    fun dodianTaskLevels(tasks: List<DodianTask>): Map<Int, Int> =
+        tasks.groupBy(DodianTask::taskId).mapValues { (_, rows) -> rows.minOf(DodianTask::minLevel) }
+
     fun required(npc: Npc): Int = required(npc.visType) ?: required(npc.type) ?: NO_REQUIREMENT
 
     fun required(type: NpcServerType): Int? {
-        type.paramOrNull(BaseParams.slayer_level)?.let { return it }
-        return SlayerTaskCredit.keys(type).mapNotNull(levelByKey::get).maxOrNull()
+        dodianLevelByNpc[type.id]?.let { return it }
+        val keys = SlayerTaskCredit.keys(type)
+        val osrs = type.paramOrNull(BaseParams.slayer_level) ?: keys.mapNotNull(levelByKey::get).maxOrNull()
+        val dodian = keys.mapNotNull(dodianLevelByKey::get).minOrNull()
+        return if (osrs != null && dodian != null) minOf(osrs, dodian) else osrs
     }
 
     fun verdict(slayerLevel: Int, required: Int): NpcAttackValidateResult =
