@@ -23,6 +23,7 @@ dependencies {
     implementation(projects.api.shops)
     implementation(projects.engine.game)
     implementation(projects.api.invtx)
+    implementation(projects.content.other.dodianKeys)
     implementation(projects.content.skills.utils)
 
     integrationImplementation(projects.api.generated)

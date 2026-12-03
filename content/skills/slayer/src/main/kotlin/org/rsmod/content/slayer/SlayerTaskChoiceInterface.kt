@@ -64,7 +64,7 @@ object SlayerTaskChoiceInterface {
         val offer = MortimerAssignment.acceptSlot(access, slot) ?: return
         access.ifClose()
         access.mes(
-            "Your new task is to kill ${offer.amount} ${offer.masterTask.task.nameUppercase}.",
+            "Your new task is to kill ${offer.amount} ${offer.masterTask.taskName}.",
         )
     }
 }

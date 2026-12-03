@@ -3,7 +3,6 @@ package org.rsmod.content.slayer.core
 import org.rsmod.api.config.SlayerTaskCredit
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
-import org.rsmod.api.table.slayer.SlayerMasterTaskRow
 import org.rsmod.api.table.slayer.SlayerMastersRow
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
@@ -42,7 +41,7 @@ object MortimerAssignment {
     private const val VAR_LAST_MOD_NEGATIVE = "varbit.slayer_last_mortimer_modifier_negative"
 
     data class Offer(
-        val masterTask: SlayerMasterTaskRow,
+        val masterTask: MasterTask,
         val amount: Int,
         val modifier: MortimerModifiers.RolledModifier?,
     )
@@ -87,7 +86,7 @@ object MortimerAssignment {
             for (slot in 0 until 3) {
                 val taskId = access.vars[chooseTaskVar(slot)]
                 if (taskId == 0) continue
-                val masterTask = masterTasks.find { it.task.id == taskId } ?: continue
+                val masterTask = masterTasks.find { it.taskId == taskId } ?: continue
                 val amount = access.vars[chooseAmountVar(slot)].coerceAtLeast(1)
                 add(
                     Offer(
@@ -152,7 +151,7 @@ object MortimerAssignment {
         return MortimerModifiers.RolledModifier(id = id, value = if (negative) -value else value)
     }
 
-    fun restorePreviousAssignment(access: ProtectedAccess, master: SlayerMastersRow, masterTask: SlayerMasterTaskRow) {
+    fun restorePreviousAssignment(access: ProtectedAccess, master: SlayerMastersRow, masterTask: MasterTask) {
         val amount = lastAmount(access.player)
         SlayerTaskManager.applyRegularAssignment(
             protected = access,
@@ -232,7 +231,7 @@ object MortimerAssignment {
     }
 
     private fun writeOfferSlot(access: ProtectedAccess, slot: Int, offer: Offer) {
-        VarPlayerIntMapSetter.set(access.player, chooseTaskVar(slot), offer.masterTask.task.id)
+        VarPlayerIntMapSetter.set(access.player, chooseTaskVar(slot), offer.masterTask.taskId)
         VarPlayerIntMapSetter.set(access.player, chooseAmountVar(slot), offer.amount)
         VarPlayerIntMapSetter.set(access.player, chooseBossVar(slot), 0)
         val modifier = offer.modifier

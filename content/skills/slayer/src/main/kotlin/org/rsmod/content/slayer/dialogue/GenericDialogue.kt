@@ -160,7 +160,7 @@ object GenericDialogue {
         val master = tasks.keys.find { master -> master.npcIds.any { it.id == masterNpcId } } ?: return false
         val taskId = access.vars["varp.slayer_target"]
         if (taskId == 0) return false
-        return tasks[master].orEmpty().none { it.task.id == taskId }
+        return tasks[master].orEmpty().none { it.taskId == taskId }
     }
 
     fun Dialogue.ineligibleForTask(): Boolean = SlayerTaskManager.isCurrentTaskIneligible(access)

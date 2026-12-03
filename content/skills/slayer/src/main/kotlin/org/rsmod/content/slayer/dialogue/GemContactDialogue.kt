@@ -42,15 +42,16 @@ object GemContactDialogue {
 
     private suspend fun Dialogue.taskProgress(remote: RemoteMaster, masterId: Int) {
         chatPlayer(neutral, "How am I doing so far?")
-        val task = SlayerTaskManager.getCurrentSlayerTask(access)
-        if (task == null) {
+        val taskName = SlayerTaskManager.currentTaskName(access)
+        if (taskName == null) {
             chatMaster(remote, neutral, "You don't currently have a Slayer assignment.")
             return
         }
+        val task = SlayerTaskManager.getCurrentSlayerTask(access)
         val count = access.vars["varp.slayer_count"]
         val points = SlayerRewardsPoints.getPoints(access.player)
         val message =
-            if (masterId == SlayerMasters.TASK_KONAR) {
+            if (masterId == SlayerMasters.TASK_KONAR && task != null) {
                 val monster = KonarSlayerDialogueHelpers.monsterName(task)
                 val areaName =
                     KonarSlayerDialogueHelpers.currentArea(access.player)
@@ -58,7 +59,7 @@ object GemContactDialogue {
                         ?: "the assigned location"
                 "You're currently assigned to bring balance to $monster in $areaName; you have $count more to go. Your reward point tally is $points."
             } else {
-                "You're currently assigned to kill ${task.nameUppercase}; you have $count more to go. Your reward point tally is $points."
+                "You're currently assigned to kill $taskName; you have $count more to go. Your reward point tally is $points."
             }
         chatMaster(remote, neutral, message)
     }

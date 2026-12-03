@@ -47,15 +47,16 @@ object SlayerContact {
     }
 
     fun ProtectedAccess.checkSlayerTask() {
-        val task = SlayerTaskManager.getCurrentSlayerTask(this)
-        if (task == null) {
+        val taskName = SlayerTaskManager.currentTaskName(this)
+        if (taskName == null) {
             mes("You don't have a Slayer task to check.")
             return
         }
 
         val count = vars["varp.slayer_count"]
         val master = SlayerTaskManager.getCurrentAssignedMaster(player)
-        if (master?.masterId == SlayerMasters.TASK_KONAR) {
+        val task = SlayerTaskManager.getCurrentSlayerTask(this)
+        if (master?.masterId == SlayerMasters.TASK_KONAR && task != null) {
             val monster = KonarSlayerDialogueHelpers.monsterName(task)
             val area = KonarSlayerDialogueHelpers.currentArea(player)
                 ?.let { KonarSlayerDialogueHelpers.areaShortName(it) }
@@ -65,7 +66,7 @@ object SlayerContact {
                 mes("You're assigned to bring balance to $monster; you have $count to go.")
             }
         } else {
-            mes("You're assigned to kill ${task.nameUppercase}; you have $count to go.")
+            mes("You're assigned to kill $taskName; you have $count to go.")
         }
 
         if (MortimerAssignment.isMortimer(master)) {

@@ -72,15 +72,15 @@ object SlayerAssignmentDialogue {
                 chatPlayer(neutral, "Yes please.")
                 when (SlayerTaskManager.assignPreviousTask(access, masterNpcId)) {
                     SlayerTaskManager.AssignPreviousResult.Success -> {
-                        val task = SlayerTaskManager.getCurrentSlayerTask(access)
-                        if (task != null) {
-                            onAssigned(task.nameUppercase, access.slayerCount())
+                        val taskName = SlayerTaskManager.currentTaskName(access)
+                        if (taskName != null) {
+                            onAssigned(taskName, access.slayerCount())
                         }
                     }
                     SlayerTaskManager.AssignPreviousResult.BlockedPrevious -> {
-                        val task = SlayerTaskManager.getCurrentSlayerTask(access)
-                        if (task != null) {
-                            onAssigned(task.nameUppercase, access.slayerCount())
+                        val taskName = SlayerTaskManager.currentTaskName(access)
+                        if (taskName != null) {
+                            onAssigned(taskName, access.slayerCount())
                         }
                     }
                     SlayerTaskManager.AssignPreviousResult.Failed -> assignRandomTask(masterNpcId, onAssigned)
@@ -136,7 +136,7 @@ object SlayerAssignmentDialogue {
                             fallback.masterTask,
                             fallback.amount,
                         )
-                        onAssigned(fallback.masterTask.task.nameUppercase, fallback.amount)
+                        onAssigned(fallback.masterTask.taskName, fallback.amount)
                     }
                     else -> {
                         chatNpc(neutral, SlayerTaskManager.assignmentUnavailableMessage(access, master))
@@ -151,7 +151,7 @@ object SlayerAssignmentDialogue {
                     roll.masterTask,
                     roll.amount,
                 )
-                onAssigned(roll.masterTask.task.nameUppercase, roll.amount)
+                onAssigned(roll.masterTask.taskName, roll.amount)
             }
         }
     }

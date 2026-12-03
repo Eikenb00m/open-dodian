@@ -2,7 +2,6 @@ package org.rsmod.content.slayer.core
 
 import kotlin.math.abs
 import kotlin.random.Random
-import org.rsmod.api.table.slayer.SlayerMasterTaskRow
 import org.rsmod.api.table.slayer.SlayerModifiersRow
 
 object MortimerModifiers {
@@ -24,7 +23,7 @@ object MortimerModifiers {
             get() = abs(value)
     }
 
-    fun parseRanges(masterTask: SlayerMasterTaskRow): List<ModifierRange> =
+    fun parseRanges(masterTask: MasterTask): List<ModifierRange> =
         masterTask.modifier.chunked(3).mapNotNull { chunk ->
             if (chunk.size != 3) return@mapNotNull null
             ModifierRange(id = chunk[0], min = chunk[1], max = chunk[2])
@@ -51,7 +50,7 @@ object MortimerModifiers {
         if (MODIFIER_THIRD_CHOICE in unlockedModifierIds(tasksCompleted)) 3 else 2
 
     fun rollModifier(
-        masterTask: SlayerMasterTaskRow,
+        masterTask: MasterTask,
         tasksCompleted: Int,
     ): RolledModifier? {
         val unlocked = unlockedModifierIds(tasksCompleted)

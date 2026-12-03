@@ -21,6 +21,7 @@ import org.rsmod.api.player.stat.statBase
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.table.Tuple3
 import org.rsmod.api.table.slayer.SlayerMasterTaskRow
+import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.api.table.slayer.SlayerMastersRow
 import org.rsmod.api.table.slayer.SlayerTaskRow
 import org.rsmod.api.table.slayer.SlayerUnlockRow
@@ -29,9 +30,13 @@ import org.rsmod.game.entity.Player
 
 object SlayerTaskManager {
 
-    val tasks: Map<SlayerMastersRow, List<SlayerMasterTaskRow>> = run {
-        val tasksByMaster = SlayerMasterTaskRow.all().groupBy(SlayerMasterTaskRow::masterId)
-        SlayerMastersRow.all().associateWith { tasksByMaster[it.masterId].orEmpty() }
+    val tasks: Map<SlayerMastersRow, List<MasterTask>> = run {
+        val upstream = SlayerMasterTaskRow.all().groupBy(SlayerMasterTaskRow::masterId)
+        val dodian = DodianTaskRows.all.groupBy(DodianTask::masterId)
+        SlayerMastersRow.all().associateWith { master ->
+            dodian[master.masterId]?.map(::DodianMasterTask)
+                ?: upstream[master.masterId].orEmpty().map(::UpstreamMasterTask)
+        }
     }
 
     val slayerTargets = SlayerTaskRow.all()
@@ -48,6 +53,21 @@ object SlayerTaskManager {
         }
         return slayerTargets.find { it.id == targetId }
     }
+
+    fun currentTaskName(access: ProtectedAccess): String? {
+        val taskId = access.vars["varp.slayer_target"]
+        if (taskId == 0) return null
+        val master = getCurrentAssignedMaster(access.player)
+        val dodian =
+            master
+                ?.let { tasks[it].orEmpty() }
+                ?.filterIsInstance<DodianMasterTask>()
+                ?.find { it.taskId == taskId }
+        return dodian?.taskName ?: getCurrentSlayerTask(access)?.nameUppercase
+    }
+
+    fun isDodianMaster(master: SlayerMastersRow): Boolean =
+        tasks[master].orEmpty().firstOrNull() is DodianMasterTask
 
     fun resetTask(access: ProtectedAccess) {
         clearAssignedTask(access.player)
@@ -119,13 +139,14 @@ object SlayerTaskManager {
         }
 
         if (newCount == 0) {
-            completeTask(player)
+            completeTask(player, npc)
         }
         return true
     }
 
-    private fun completeTask(player: Player) {
+    private fun completeTask(player: Player, npc: Npc) {
         val taskId = player.vars["varp.slayer_target"]
+        val tasksInThisAssignment = player.vars["varp.slayer_count_original"]
         val wasBossTask = SlayerBossTasks.isBossTask(taskId)
 
         val master = getCurrentAssignedMaster(player) ?: return clearAssignedTask(player)
@@ -151,7 +172,21 @@ object SlayerTaskManager {
 
         player.mes(message)
 
+        if (isDodianMaster(master)) {
+            awardDodianStreakBonus(player, npc, tasksInThisAssignment)
+        }
+
         clearAssignedTask(player)
+    }
+
+    private fun awardDodianStreakBonus(player: Player, npc: Npc, kills: Int) {
+        val streak = player.vars[STREAK_VARBIT]
+        val factor = DodianStreakBonus.factor(streak, DodianTaskRows.streakBonuses) ?: return
+        val xp = DodianStreakBonus.xp(factor, kills, npc.visType.hitpoints)
+        if (xp > 0) {
+            player.statAdvance("stat.slayer", xp)
+        }
+        player.mes(DodianStreakBonus.message(streak))
     }
 
     private fun completeStandardTask(player: Player, master: SlayerMastersRow): String {
@@ -306,7 +341,7 @@ object SlayerTaskManager {
             includeBossTasks = !skipBossTasks,
         ) ?: return null
 
-        if (SlayerBossTasks.isBossTask(chosen.task.id)) {
+        if (SlayerBossTasks.isBossTask(chosen.taskId)) {
             val boss = SlayerBossTasks.rollBoss(protected, master) ?: return null
             return AssignmentRoll.Boss(chosen, boss)
         }
@@ -334,7 +369,7 @@ object SlayerTaskManager {
                     bypassCombatCheck = bypassCombatCheck || SlayerCapePerk.hasSlayerCape(protected),
                     includeBossTasks = false,
                 ) ?: return@repeat
-            blocked += chosen.task.id
+            blocked += chosen.taskId
             results += AssignmentRoll.Regular(chosen, rollTaskAmount(protected, chosen))
         }
         return results
@@ -343,7 +378,7 @@ object SlayerTaskManager {
     fun applyRegularAssignment(
         protected: ProtectedAccess,
         master: SlayerMastersRow,
-        masterTask: SlayerMasterTaskRow,
+        masterTask: MasterTask,
         amount: Int,
     ) {
         applyAssignedTask(
@@ -382,7 +417,7 @@ object SlayerTaskManager {
         if (!SlayerBossTasks.hasLikeABoss(protected)) return false
 
         val masterTask =
-            tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.task.id) } ?: return false
+            tasks[master].orEmpty().find { SlayerBossTasks.isBossTask(it.taskId) } ?: return false
         val boss =
             SlayerBossTasks.eligibleBosses(protected, master).find { it.taskSubtableId == bossId }
                 ?: return false
@@ -433,7 +468,7 @@ object SlayerTaskManager {
             return AssignPreviousResult.BlockedPrevious
         }
 
-        val masterTask = tasks[master].orEmpty().find { it.task.id == lastTaskId } ?: return AssignPreviousResult.Failed
+        val masterTask = tasks[master].orEmpty().find { it.taskId == lastTaskId } ?: return AssignPreviousResult.Failed
 
         if (MortimerAssignment.isMortimer(master)) {
             MortimerAssignment.restorePreviousAssignment(protected, master, masterTask)
@@ -465,12 +500,13 @@ object SlayerTaskManager {
         if (taskId == 0) return false
 
         val master = getCurrentAssignedMaster(access.player) ?: return false
-        val masterTask = tasks[master].orEmpty().find { it.task.id == taskId } ?: return true
+        val masterTask = tasks[master].orEmpty().find { it.taskId == taskId } ?: return true
+        if (masterTask !is UpstreamMasterTask) return false
         val blocked = blockedTaskIds(access, master)
         val skipCombatCheck = isWildernessMaster(master)
         return !isEligibleTask(
             access = access,
-            masterTask = masterTask,
+            masterTask = masterTask.row,
             blockedTaskIds = blocked,
             combatLevel = access.player.combatLevel,
             skipCombatCheck = skipCombatCheck,
@@ -525,18 +561,28 @@ object SlayerTaskManager {
 
     private fun rollWeightedTask(
         master: SlayerMastersRow,
-        masterTasks: List<SlayerMasterTaskRow>,
+        masterTasks: List<MasterTask>,
         blockedTaskIds: Set<Int>,
         protected: ProtectedAccess,
         bypassCombatCheck: Boolean = false,
         includeBossTasks: Boolean = true,
-    ): SlayerMasterTaskRow? {
+    ): MasterTask? {
+        val dodian = masterTasks.filterIsInstance<DodianMasterTask>()
+        if (dodian.isNotEmpty()) {
+            val rolled =
+                DodianTaskList.roll(
+                    dodian.map(DodianMasterTask::entry),
+                    dodianCandidate(protected, blockedTaskIds),
+                    Random,
+                ) ?: return null
+            return dodian.first { it.entry === rolled }
+        }
         val combatLevel = protected.player.combatLevel
         val skipCombatCheck = isWildernessMaster(master) || bypassCombatCheck
-        val eligible = masterTasks.filter {
-            isEligibleTask(protected, it, blockedTaskIds, combatLevel, skipCombatCheck) &&
+        val eligible = masterTasks.filterIsInstance<UpstreamMasterTask>().filter {
+            isEligibleTask(protected, it.row, blockedTaskIds, combatLevel, skipCombatCheck) &&
                 (
-                    !SlayerBossTasks.isBossTask(it.task.id) ||
+                    !SlayerBossTasks.isBossTask(it.taskId) ||
                         (includeBossTasks && SlayerBossTasks.eligibleBosses(protected, master).isNotEmpty())
                 )
         }
@@ -581,15 +627,29 @@ object SlayerTaskManager {
         }
     }
 
-    private fun rollTaskAmount(access: ProtectedAccess, masterTask: SlayerMasterTaskRow): Int {
-        val (min, max) = resolveTaskAmounts(access, masterTask.task, masterTask.minAmount, masterTask.maxAmount)
+    private fun dodianCandidate(access: ProtectedAccess, blockedTaskIds: Set<Int>) =
+        DodianCandidate(
+            slayer = access.statBase("stat.slayer"),
+            combat = access.player.combatLevel,
+            magic = access.statBase("stat.magic"),
+            ranged = access.statBase("stat.ranged"),
+            lastTaskId = access.vars[VARP_LAST_TARGET],
+            blockedTaskIds = blockedTaskIds,
+            holds = access.player::holdsKey,
+        )
+
+    private fun rollTaskAmount(access: ProtectedAccess, masterTask: MasterTask): Int {
+        if (masterTask is DodianMasterTask) return DodianTaskList.rollAmount(masterTask.entry, Random)
+        val upstream = (masterTask as UpstreamMasterTask).row
+        val (min, max) =
+            resolveTaskAmounts(access, upstream.task, upstream.minAmount, upstream.maxAmount)
         return Random.nextInt(max - min + 1) + min
     }
 
     private fun applyAssignedTask(
         protected: ProtectedAccess,
         master: SlayerMastersRow,
-        task: SlayerMasterTaskRow,
+        task: MasterTask,
         amount: Int,
         konarAreaId: Int? = null,
         bossId: Int = 0,
@@ -598,7 +658,7 @@ object SlayerTaskManager {
         VarPlayerIntMapSetter.set(player, "varbit.slayer_master", master.masterId)
         VarPlayerIntMapSetter.set(player, "varp.slayer_count_original", amount)
         VarPlayerIntMapSetter.set(player, "varp.slayer_count", amount)
-        VarPlayerIntMapSetter.set(player, "varp.slayer_target", task.task.id)
+        VarPlayerIntMapSetter.set(player, "varp.slayer_target", task.taskId)
         VarPlayerIntMapSetter.set(player, SlayerBossTasks.BOSS_ID_VARBIT, bossId)
 
         val assignedKonarArea = if (master.masterId == KONAR_MASTER_ID) {
@@ -614,7 +674,7 @@ object SlayerTaskManager {
             0
         }
 
-        recordLastAssignment(player, master.masterId, task.task.id, assignedKonarArea, amount)
+        recordLastAssignment(player, master.masterId, task.taskId, assignedKonarArea, amount)
     }
 
     private fun recordLastAssignment(player: Player, masterId: Int, taskId: Int, konarAreaId: Int, count: Int) {

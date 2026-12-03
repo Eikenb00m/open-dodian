@@ -778,3 +778,65 @@ targets = ["npc.gryphon_boss"]
 [[slayer_target_monster]]
 level = 75
 targets = ["npc.gargboss_dawn_death", "npc.gargboss_dawn_phase1", "npc.gargboss_dawn_phase1_transition", "npc.gargboss_dawn_phase3"]
+
+# Dodian slayer tasks: mithril dragons (credited next to metal dragons) and the Dodian-only tasks, ids 200 and up.
+
+[[slayer_target_monster]]
+targetId = 93
+targets = ["npc.brut_mithril_dragon"]
+
+[[slayer_target_monster]]
+targetId = 200
+targets = ["npc.slayer_nechryael_spawn"]
+
+[[slayer_target_monster]]
+targetId = 201
+targets = ["npc.head_mourner"]
+
+[[slayer_target_monster]]
+targetId = 202
+targets = ["npc.ics_little_mummy_2"]
+
+[[slayer_target_monster]]
+targetId = 203
+targets = ["npc.druid"]
+
+[[slayer_target_monster]]
+targetId = 204
+targets = ["npc.brut_angry_spirit3"]
+
+[[slayer_target_monster]]
+targetId = 205
+targets = ["npc.troll_champion"]
+
+[[slayer_target_monster]]
+targetId = 206
+targets = ["npc.san_tojalon"]
+
+[[slayer_target_monster]]
+targetId = 207
+targets = ["npc.black_knight_titan"]
+
+[[slayer_target_monster]]
+targetId = 208
+targets = ["npc.mm_demon"]
+
+[[slayer_target_monster]]
+targetId = 209
+targets = ["npc.ungadulu_good"]
+
+[[slayer_target_monster]]
+targetId = 210
+targets = ["npc.ice_queen"]
+
+[[slayer_target_monster]]
+targetId = 211
+targets = ["npc.abyssal_pyramid"]
+
+[[slayer_target_monster]]
+targetId = 212
+targets = ["npc.king_dragon"]
+
+[[slayer_target_monster]]
+targetId = 213
+targets = ["npc.dagcave_magic_boss"]

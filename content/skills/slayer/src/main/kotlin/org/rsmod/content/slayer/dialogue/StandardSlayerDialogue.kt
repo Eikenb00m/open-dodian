@@ -202,14 +202,13 @@ object StandardSlayerDialogue {
             return
         }
 
-        val currentTask = SlayerTaskManager.getCurrentSlayerTask(access)
-        if (currentTask == null) {
+        val monster = SlayerTaskManager.currentTaskName(access)
+        if (monster == null) {
             assignNewTask(access.npcVisType(npc!!).internalName)
             return
         }
 
         val count = access.vars["varp.slayer_count"]
-        val monster = currentTask.nameUppercase
         if (ineligibleForTask()) {
             chatNpc(neutral, "You're still hunting $monster, with $count to go.")
             offerCancelTask()

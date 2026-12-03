@@ -1,0 +1,16 @@
+# Dodian streak bonus: the task streak (a multiple of the key) to the bonus factor. The bonus
+# slayer xp is factor / 11 * kills in the task * hitpoints of the monster; Dodian paid 11 times
+# the hitpoints per kill, so dividing by 11 keeps the bonus in the same proportion to the task.
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_slayer_streak_bonus"
+keyType = "INT"
+valueType = "INT"
+
+[enum.values]
+10 = 2
+50 = 6
+100 = 11
+250 = 20
+500 = 30
+1000 = 50

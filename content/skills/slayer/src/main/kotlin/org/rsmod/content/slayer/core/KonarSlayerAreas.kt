@@ -4,7 +4,6 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.table.slayer.SlayerAreaRow
-import org.rsmod.api.table.slayer.SlayerMasterTaskRow
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 
@@ -12,7 +11,7 @@ object KonarSlayerAreas {
 
     fun resolveTaskArea(
         player: Player,
-        masterTask: SlayerMasterTaskRow,
+        masterTask: MasterTask,
         preferredAreaId: Int?
     ): Int? {
         val eligible = eligibleAreas(player, masterTask)
@@ -28,13 +27,13 @@ object KonarSlayerAreas {
 
     fun eligibleAreas(
         player: Player,
-        masterTask: SlayerMasterTaskRow
+        masterTask: MasterTask
     ): List<SlayerAreaRow> {
         if (masterTask.areas.isEmpty()) {
             return emptyList()
         }
 
-        val allowWilderness = SlayerBossTasks.isBossTask(masterTask.task.id)
+        val allowWilderness = SlayerBossTasks.isBossTask(masterTask.taskId)
 
         return masterTask.areas.filter { area ->
             meetsAreaQuestRequirement(area, player) &&
