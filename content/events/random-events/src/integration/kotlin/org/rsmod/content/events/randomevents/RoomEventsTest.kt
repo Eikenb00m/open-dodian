@@ -1,0 +1,139 @@
+package org.rsmod.content.events.randomevents
+
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
+import jakarta.inject.Inject
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.parallel.Execution
+import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.repo.obj.ObjRepository
+import org.rsmod.api.testing.GameTestState
+import org.rsmod.api.testing.scope.GameTestScope
+import org.rsmod.game.entity.player.SessionStateEvent
+import org.rsmod.game.inv.InvObj
+import org.rsmod.map.CoordGrid
+
+@Execution(ExecutionMode.SAME_THREAD)
+class RoomEventsTest {
+    @Test
+    fun GameTestState.`every beekeeper outfit piece arrives exactly once, then only coins`() =
+        runRoomTest { deps ->
+            repeat(OUTFIT.size) { deps.beekeeper.award(player) }
+
+            for (piece in OUTFIT) {
+                assertEquals(1, player.inv.count(piece))
+            }
+            assertEquals(0, player.inv.count("obj.coins"))
+
+            deps.beekeeper.award(player)
+
+            for (piece in OUTFIT) {
+                assertEquals(1, player.inv.count(piece))
+            }
+            assertTrue(player.inv.count("obj.coins") in 30..90)
+        }
+
+    @Test
+    fun GameTestState.`a piece in the inventory, the bank or worn is not given again`() =
+        runRoomTest { deps ->
+            player.inv[0] = InvObj(OUTFIT[0], 1)
+            player.invMap.getOrPut("inv.bank")[0] = InvObj(OUTFIT[1], 1)
+            player.worn[0] = InvObj(OUTFIT[2], 1)
+
+            repeat(2) { deps.beekeeper.award(player) }
+
+            assertEquals(1, player.inv.count(OUTFIT[0]))
+            assertEquals(0, player.inv.count(OUTFIT[1]))
+            assertEquals(0, player.inv.count(OUTFIT[2]))
+            assertEquals(1, player.inv.count(OUTFIT[3]))
+            assertEquals(1, player.inv.count(OUTFIT[4]))
+            assertEquals(0, player.inv.count("obj.coins"))
+        }
+
+    @Test
+    fun GameTestState.`a full inventory drops the outfit piece under the player`() =
+        runRoomTest { deps ->
+            player.fillInv()
+            val filled = player.inv.objs.toList()
+
+            deps.beekeeper.award(player)
+
+            assertEquals(filled, player.inv.objs.toList())
+            val ids = OUTFIT.map { it.asRSCM(RSCMType.OBJ) }
+            assertEquals(1, deps.objs.findAll(player.coords).count { it.type in ids })
+        }
+
+    @Test
+    fun GameTestState.`leaving a room twice ends it once and puts the player back`() =
+        runRoomTest { deps ->
+            val room = deps.rooms.enter(player, "test", -1, -1, START.translate(4, 4), 100)
+
+            assertTrue(room != null)
+            assertTrue(player.coords != START)
+            assertTrue(deps.rooms.leave(player))
+            assertFalse(deps.rooms.leave(player))
+            assertEquals(START, player.coords)
+        }
+
+    @Test
+    fun GameTestState.`logging out in a room brings the player back to the old tile`() =
+        runRoomTest { deps ->
+            deps.rooms.enter(player, "test", -1, -1, START.translate(4, 4), 100)
+
+            eventBus.publish(SessionStateEvent.Logout(player))
+            eventBus.publish(SessionStateEvent.Login(player))
+
+            assertEquals(START, player.coords)
+            assertTrue(deps.rooms.room(player) == null)
+        }
+
+    @Test
+    fun GameTestState.`maze reward potential falls one percent per five ticks and scales the amount`() =
+        runRoomTest {
+            assertEquals(100, MazeRandomEvent.potential(0))
+            assertEquals(90, MazeRandomEvent.potential(50))
+            assertEquals(0, MazeRandomEvent.potential(500))
+            assertEquals(100_000, MazeRandomEvent.amount(100_000, ROOM_MAX_TOTAL_LEVEL, 100))
+            assertEquals(50_000, MazeRandomEvent.amount(100_000, ROOM_MAX_TOTAL_LEVEL, 50))
+            assertEquals(1, MazeRandomEvent.amount(250, 23, 1))
+        }
+
+    private fun GameTestState.runRoomTest(body: GameTestScope.(Deps) -> Unit) =
+        runInjectedGameTest(
+            Deps::class,
+            null,
+            RandomEvents::class,
+            BeekeeperRandomEvent::class,
+            EventRoomsScript::class,
+        ) { deps ->
+            player.placeAt(START)
+            for (x in -1..1) {
+                for (z in -1..1) {
+                    allocZoneCollision(START.translate(x * 8, z * 8))
+                }
+            }
+            player.clearAllInvs()
+            player.observerUUID = 1L
+            body(deps)
+        }
+
+    class Deps
+    @Inject
+    constructor(
+        val beekeeper: BeekeeperRandomEvent,
+        val rooms: EventRooms,
+        val objs: ObjRepository,
+    )
+
+    private companion object {
+        val OUTFIT =
+            listOf(
+                "obj.beekeeper_hat",
+                "obj.beekeeper_top",
+                "obj.beekeeper_legs",
+                "obj.beekeeper_gloves",
+                "obj.beekeeper_boots",
+            )
+        val START = CoordGrid(0, 50, 50, 20, 20)
+    }
+}

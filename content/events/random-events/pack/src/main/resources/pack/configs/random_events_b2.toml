@@ -1,0 +1,147 @@
+[[varp]]
+id = "varp.random_event_room_origin"
+scope = "Perm"
+transmit = "Never"
+
+[[npc]]
+id = "npc.quiz_master"
+inherit = "npc.pinball_invitation"
+name = "Quiz Master"
+examine = "He hosts a quiz show and wants a contestant."
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_quiz_items"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.macro_quiz_food1" = 1
+"obj.macro_quiz_food2" = 1
+"obj.macro_quiz_weapon1" = 2
+"obj.macro_quiz_weapon2" = 2
+"obj.macro_quiz_armour1" = 3
+"obj.macro_quiz_armour2" = 3
+"obj.macro_quiz_tool1" = 4
+"obj.macro_quiz_tool2" = 4
+"obj.macro_quiz_jewel1" = 5
+"obj.macro_quiz_jewel2" = 5
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_quiz_categories"
+keyType = "INT"
+valueType = "STRING"
+
+[enum.values]
+1 = "food"
+2 = "weapons"
+3 = "armour"
+4 = "tools"
+5 = "jewellery"
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_beehive_parts"
+keyType = "INT"
+valueType = "STRING"
+
+[enum.values]
+0 = "The legs"
+1 = "The lower middle section"
+2 = "The upper middle section"
+3 = "The lid"
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_pillory_shapes"
+keyType = "INT"
+valueType = "STRING"
+
+[enum.values]
+1 = "Square"
+2 = "Circle"
+3 = "Triangle"
+4 = "Diamond"
+5 = "Star"
+6 = "Cross"
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_pillory_cages"
+keyType = "INT"
+valueType = "COORDGRID"
+
+[enum.values]
+1 = 42699809
+2 = 43961761
+3 = 52890959
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_beekeeper_outfit"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.beekeeper_hat" = 1
+"obj.beekeeper_top" = 1
+"obj.beekeeper_legs" = 1
+"obj.beekeeper_gloves" = 1
+"obj.beekeeper_boots" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_maze_rewards"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.coins" = 100000
+"obj.feather" = 2500
+"obj.bronze_arrow" = 2500
+"obj.naturerune" = 600
+"obj.chaosrune" = 600
+"obj.coal" = 600
+"obj.mithril_ore" = 250
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_room_gifts"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.coins" = 8
+"obj.uncut_sapphire" = 3
+"obj.uncut_emerald" = 2
+"obj.uncut_ruby" = 2
+"obj.uncut_diamond" = 1
+"obj.cosmic_talisman" = 1
+"obj.keyhalf1" = 1
+"obj.keyhalf2" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_prison_pete_rewards"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.unidentified_toadflax" = 6
+"obj.unidentified_snapdragon" = 4
+"obj.uncut_ruby" = 4
+"obj.uncut_diamond" = 3
+"obj.chaosrune" = 22
+"obj.lawrune" = 8
+"obj.ugthanki_kebab" = 2
+"obj.mithril_arrowheads" = 6
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_mystery_box"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.baguette" = 1

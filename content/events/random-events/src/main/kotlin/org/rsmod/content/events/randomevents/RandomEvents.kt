@@ -146,6 +146,7 @@ constructor(
         player.randomEventDueMinute = nowMinutes() + eventDelay()
         player.softTimer(SCHEDULE_TIMER, CHECK_INTERVAL)
         if (player in active || player.transmog != null || !eventsAllowed(player.coords)) return
+        if (player.coords.x > STATIC_MAP_MAX_X) return
         val event = random.pickOrNull(registry.values.filter { it.canStart(player) }) ?: return
         spawn(player, event)
     }
@@ -346,6 +347,7 @@ constructor(
     companion object {
         const val UNDERWATER_AREA = "area.random_event_underwater"
         const val NO_EVENTS_AREA = "area.random_event_none"
+        private const val STATIC_MAP_MAX_X = 6399
         const val BANK_EVENTS_AREA = "area.random_event_bank"
         const val BANK_BOOTH = "content.bank_booth"
         const val BANK_CHEST = "content.bank_chest"
