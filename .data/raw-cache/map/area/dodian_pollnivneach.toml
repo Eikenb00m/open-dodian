@@ -1,0 +1,12 @@
+[[area]]
+name = "Pollnivneach"
+area_id = "area.dodian_pollnivneach"
+levels = [0]
+
+[[area.polygons]]
+vertices = [
+    [3325, 2935],
+    [3395, 2935],
+    [3395, 3015],
+    [3325, 3015],
+]

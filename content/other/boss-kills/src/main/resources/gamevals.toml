@@ -7,6 +7,18 @@ dodian_black_knight_titan_kills = 64430
 dodian_jungle_demon_kills = 64431
 dodian_ice_queen_kills = 64432
 dodian_black_demon_kills = 64433
+dodian_dwayne_kills = 64449
 
 [gamevals.enum]
 dodian_bosses = 64501
+dodian_miniboss_areas = 64450
+
+[gamevals.npc]
+dodian_bandit_boss = 64915
+dodian_menaphite_thug_boss = 64916
+dodian_pollnivneach_bandit_boss = 64917
+dodian_dwayne = 64918
+
+[gamevals.area]
+dodian_bandit_camp = 30200
+dodian_pollnivneach = 30201

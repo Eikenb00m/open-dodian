@@ -43,7 +43,7 @@ coords = "0_42_52_37_41"
 ## West Ardougne
 
 [[spawn]]
-npc = "npc.recruiter"
+npc = "npc.head_mourner"
 coords = "0_39_51_56_14"
 
 [[spawn]]
@@ -309,3 +309,7 @@ coords = "0_39_51_48_14"
 [[spawn]]
 npc = "npc.slayer_pyrefiend_1"
 coords = "0_39_51_49_17"
+
+[[spawn]]
+npc = "npc.cromperty_pre_diary"
+coords = "0_41_51_59_62"

@@ -1,0 +1,13 @@
+## Kharidian Desert: Dodian's mini-bosses
+
+[[spawn]]
+npc = "npc.dodian_bandit_boss"
+coords = "0_49_46_41_43"
+
+[[spawn]]
+npc = "npc.dodian_menaphite_thug_boss"
+coords = "0_52_46_22_5"
+
+[[spawn]]
+npc = "npc.dodian_pollnivneach_bandit_boss"
+coords = "0_52_46_37_48"

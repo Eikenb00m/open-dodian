@@ -1,5 +1,5 @@
 id = "Head Mourners Dodian Drops"
-npcs = ["npc.recruiter"]
+npcs = ["npc.head_mourner"]
 
 [[guaranteed]]
 obj = "obj.bones"

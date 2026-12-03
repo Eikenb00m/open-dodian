@@ -1,0 +1,17 @@
+[[npc]]
+id = "npc.head_mourner"
+inherit = "npc.mourner_hideout_guard_vis"
+name = "Head Mourner"
+combatLevel = 108
+attackOverride = 132
+defenceOverride = 122
+strengthOverride = 230
+hitpointsOverride = 280
+respawnRate = 90
+examine = "The head of the Mourners, and not pleased to see you."
+
+[npc.params]
+"param.attack_anim"="seq.human_staff_pummel"
+"param.defend_anim"="seq.human_staff_block"
+"param.death_anim"="seq.human_death"
+"param.npc_attack_type"="category.attacktype_crush"

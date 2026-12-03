@@ -1,0 +1,95 @@
+# Dodian's mini-bosses and Dwayne. The mini-bosses announce their kill to the players standing in
+# the area enum.dodian_miniboss_areas maps them to; Dwayne is a real boss (enum.dodian_bosses).
+
+[[npc]]
+id = "npc.dodian_bandit_boss"
+inherit = "npc.fourdiamonds_sword_bandit_1"
+name = "Bandit Boss"
+combatLevel = 118
+attackOverride = 82
+defenceOverride = 85
+strengthOverride = 110
+hitpointsOverride = 138
+rangedOverride = 69
+magicOverride = 69
+respawnRate = 155
+examine = "The boss of the desert bandits."
+
+[npc.params]
+"param.attack_anim"="seq.human_unarmedpunch"
+"param.defend_anim"="seq.human_unarmed_def"
+"param.death_anim"="seq.human_death"
+"param.npc_attack_type"="category.attacktype_crush"
+
+[[npc]]
+id = "npc.dodian_menaphite_thug_boss"
+inherit = "npc.feud_menap_toughguy"
+name = "Menaphite Thug Boss"
+combatLevel = 109
+attackOverride = 75
+defenceOverride = 75
+strengthOverride = 110
+hitpointsOverride = 122
+rangedOverride = 1
+magicOverride = 1
+respawnRate = 155
+examine = "The toughest of the Menaphite thugs."
+
+[npc.params]
+"param.attack_anim"="seq.human_unarmedpunch"
+"param.defend_anim"="seq.human_unarmed_def"
+"param.death_anim"="seq.human_death"
+"param.npc_attack_type"="category.attacktype_crush"
+
+[[npc]]
+id = "npc.dodian_pollnivneach_bandit_boss"
+inherit = "npc.feud_bandit_toughguy"
+name = "Pollnivneach Bandit Boss"
+combatLevel = 109
+attackOverride = 75
+defenceOverride = 75
+strengthOverride = 110
+hitpointsOverride = 122
+rangedOverride = 1
+magicOverride = 1
+respawnRate = 155
+examine = "The boss of the bandits of Pollnivneach."
+
+[npc.params]
+"param.attack_anim"="seq.human_unarmedpunch"
+"param.defend_anim"="seq.human_unarmed_def"
+"param.death_anim"="seq.human_death"
+"param.npc_attack_type"="category.attacktype_crush"
+
+[[npc]]
+id = "npc.dodian_dwayne"
+inherit = "npc.giant_rockcrab"
+name = "Dwayne"
+combatLevel = 207
+attackOverride = 120
+defenceOverride = 150
+strengthOverride = 140
+hitpointsOverride = 340
+rangedOverride = 1
+magicOverride = 1
+respawnRate = 180
+examine = "A rock crab of unusual size and temper."
+
+[npc.params]
+"param.attack_anim"="seq.horror_crab_attack"
+"param.defend_anim"="seq.horror_crab_defend"
+"param.death_anim"="seq.horror_crab_hide"
+"param.npc_attack_type"="category.attacktype_crush"
+"param.dropped_remains" = -1
+"param.killcount_varp" = "varp.dodian_dwayne_kills"
+
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_miniboss_areas"
+keyType = "NPC"
+valueType = "AREA"
+
+[enum.values]
+"npc.dodian_bandit_boss" = "area.dodian_bandit_camp"
+"npc.dodian_menaphite_thug_boss" = "area.dodian_pollnivneach"
+"npc.dodian_pollnivneach_bandit_boss" = "area.dodian_pollnivneach"

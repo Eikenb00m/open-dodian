@@ -1,0 +1,12 @@
+[[area]]
+name = "Bandit Camp"
+area_id = "area.dodian_bandit_camp"
+levels = [0]
+
+[[area.polygons]]
+vertices = [
+    [3150, 2960],
+    [3200, 2960],
+    [3200, 3010],
+    [3150, 3010],
+]
