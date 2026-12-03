@@ -1,0 +1,104 @@
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_skillcape_prices"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.skillcape_attack" = 1500000
+"obj.skillcape_defence" = 1500000
+"obj.skillcape_strength" = 1500000
+"obj.skillcape_hitpoints" = 1500000
+"obj.skillcape_ranging" = 1500000
+"obj.skillcape_prayer" = 1500000
+"obj.skillcape_magic" = 1500000
+"obj.skillcape_cooking" = 1500000
+"obj.skillcape_woodcutting" = 1500000
+"obj.skillcape_fletching" = 1500000
+"obj.skillcape_fishing" = 1500000
+"obj.skillcape_firemaking" = 1500000
+"obj.skillcape_crafting" = 1500000
+"obj.skillcape_smithing" = 1500000
+"obj.skillcape_mining" = 1500000
+"obj.skillcape_herblore" = 1500000
+"obj.skillcape_agility" = 1500000
+"obj.skillcape_thieving" = 1500000
+"obj.skillcape_slayer" = 1500000
+"obj.skillcape_runecrafting" = 1500000
+
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_skillcape_trimmed_xp"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.skillcape_attack_trimmed" = 50000000
+"obj.skillcape_defence_trimmed" = 50000000
+"obj.skillcape_strength_trimmed" = 50000000
+"obj.skillcape_hitpoints_trimmed" = 50000000
+"obj.skillcape_ranging_trimmed" = 50000000
+"obj.skillcape_prayer_trimmed" = 50000000
+"obj.skillcape_magic_trimmed" = 50000000
+"obj.skillcape_cooking_trimmed" = 50000000
+"obj.skillcape_woodcutting_trimmed" = 50000000
+"obj.skillcape_fletching_trimmed" = 50000000
+"obj.skillcape_fishing_trimmed" = 50000000
+"obj.skillcape_firemaking_trimmed" = 50000000
+"obj.skillcape_crafting_trimmed" = 50000000
+"obj.skillcape_smithing_trimmed" = 50000000
+"obj.skillcape_mining_trimmed" = 50000000
+"obj.skillcape_herblore_trimmed" = 50000000
+"obj.skillcape_agility_trimmed" = 50000000
+"obj.skillcape_thieving_trimmed" = 50000000
+"obj.skillcape_slayer_trimmed" = 50000000
+"obj.skillcape_runecrafting_trimmed" = 50000000
+
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_skillcape_hoods"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.skillcape_attack" = "obj.skillcape_attack_hood"
+"obj.skillcape_attack_trimmed" = "obj.skillcape_attack_hood"
+"obj.skillcape_defence" = "obj.skillcape_defence_hood"
+"obj.skillcape_defence_trimmed" = "obj.skillcape_defence_hood"
+"obj.skillcape_strength" = "obj.skillcape_strength_hood"
+"obj.skillcape_strength_trimmed" = "obj.skillcape_strength_hood"
+"obj.skillcape_hitpoints" = "obj.skillcape_hitpoints_hood"
+"obj.skillcape_hitpoints_trimmed" = "obj.skillcape_hitpoints_hood"
+"obj.skillcape_ranging" = "obj.skillcape_ranging_hood"
+"obj.skillcape_ranging_trimmed" = "obj.skillcape_ranging_hood"
+"obj.skillcape_prayer" = "obj.skillcape_prayer_hood"
+"obj.skillcape_prayer_trimmed" = "obj.skillcape_prayer_hood"
+"obj.skillcape_magic" = "obj.skillcape_magic_hood"
+"obj.skillcape_magic_trimmed" = "obj.skillcape_magic_hood"
+"obj.skillcape_cooking" = "obj.skillcape_cooking_hood"
+"obj.skillcape_cooking_trimmed" = "obj.skillcape_cooking_hood"
+"obj.skillcape_woodcutting" = "obj.skillcape_woodcutting_hood"
+"obj.skillcape_woodcutting_trimmed" = "obj.skillcape_woodcutting_hood"
+"obj.skillcape_fletching" = "obj.skillcape_fletching_hood"
+"obj.skillcape_fletching_trimmed" = "obj.skillcape_fletching_hood"
+"obj.skillcape_fishing" = "obj.skillcape_fishing_hood"
+"obj.skillcape_fishing_trimmed" = "obj.skillcape_fishing_hood"
+"obj.skillcape_firemaking" = "obj.skillcape_firemaking_hood"
+"obj.skillcape_firemaking_trimmed" = "obj.skillcape_firemaking_hood"
+"obj.skillcape_crafting" = "obj.skillcape_crafting_hood"
+"obj.skillcape_crafting_trimmed" = "obj.skillcape_crafting_hood"
+"obj.skillcape_smithing" = "obj.skillcape_smithing_hood"
+"obj.skillcape_smithing_trimmed" = "obj.skillcape_smithing_hood"
+"obj.skillcape_mining" = "obj.skillcape_mining_hood"
+"obj.skillcape_mining_trimmed" = "obj.skillcape_mining_hood"
+"obj.skillcape_herblore" = "obj.skillcape_herblore_hood"
+"obj.skillcape_herblore_trimmed" = "obj.skillcape_herblore_hood"
+"obj.skillcape_agility" = "obj.skillcape_agility_hood"
+"obj.skillcape_agility_trimmed" = "obj.skillcape_agility_hood"
+"obj.skillcape_thieving" = "obj.skillcape_thieving_hood"
+"obj.skillcape_thieving_trimmed" = "obj.skillcape_thieving_hood"
+"obj.skillcape_slayer" = "obj.skillcape_slayer_hood"
+"obj.skillcape_slayer_trimmed" = "obj.skillcape_slayer_hood"
+"obj.skillcape_runecrafting" = "obj.skillcape_runecrafting_hood"
+"obj.skillcape_runecrafting_trimmed" = "obj.skillcape_runecrafting_hood"
+"obj.skillcape_max" = "obj.skillcape_max_hood"

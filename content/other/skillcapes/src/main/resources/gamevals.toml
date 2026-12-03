@@ -1,0 +1,10 @@
+[gamevals.enum]
+dodian_skillcape_prices = 64520
+dodian_skillcape_trimmed_xp = 64521
+dodian_skillcape_hoods = 64522
+
+[gamevals.inv]
+dodian_cape_shop = 64520
+
+[gamevals.currency]
+dodian_cape_gp = 64520

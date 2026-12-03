@@ -1,0 +1,5 @@
+[[npc]]
+id = "npc.myths_guild_cape_seller"
+inherit = "npc.myths_guild_cape_seller"
+moveRestrict = "NoMove"
+wanderRange = 0

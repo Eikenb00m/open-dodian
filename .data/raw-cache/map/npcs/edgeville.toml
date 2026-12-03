@@ -51,3 +51,11 @@ coords = "0_48_54_22_14"
 [[spawn]]
 npc = "npc.partyroom_pete"
 coords = "0_48_54_18_36"
+
+[[spawn]]
+npc = "npc.myths_guild_cape_seller"
+coords = "0_48_54_8_53"
+
+[[spawn]]
+npc = "npc.pmod_town_crier_varrock"
+coords = "0_48_54_14_50"
