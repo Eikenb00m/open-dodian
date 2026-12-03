@@ -32,6 +32,12 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | Item 13203 ("Spunky"-zinnen) | Weglaten; het masker blijft een gewoon OSRS-item | T35-B |
 | Rainbow partyhat | De gebruikte partyhat verdwijnt (geen dupe), zoals de agent het bouwde | Niets te doen |
 | Legends' Guild-gebouwdeur | Open voor iedereen | Niets te doen |
+| Dragon Dungeon | Smoke Dungeon: draken in 12946 en 13202, 12690 en de route erheen leeg, KBD achter de poort (5 dragon bones, noted of los, in de inventaris) | T24-A |
+| Kalphite King | Volledig geschrapt | T22-F |
+| Reizen | Alleen de standaard teleports; teleport-sprites, boat-teleports en reis-NPC's later | T25-T27 ⏸️ |
+| Anti-bot-rust | Geen "You take a rest"-melding bij gathering-skills | Nooit overnemen |
+| XP-lampen | Geen Dodian-lampen of eventpakketten; lampen via de Genie, plus meer random events, ook met eigen kamer en hun outfits | T34, T34-B |
+| Genegeerd random event | Speler teleporteert naar een willekeurige tegel op het plein van Yanille (later misschien een jail) | T34 |
 
 ## Ter info (geen vraag)
 

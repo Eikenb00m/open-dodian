@@ -88,22 +88,23 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T22-A | [Head Mourner als echte boss](T22-A-head-mourner.md): eigen NPC `npc.head_mourner`, 4 tests groen | S | 🧪 |
 | T22-B | Boss-arena (`boss_area.toml`) en de Jungle Demon in Lumbridge (`lumbridge.toml`) weggehaald door de hoofdchat | HC | 🧪 |
 | T22-C | [Boss kill-meldingen gelijk aan Dodian](T22-C-meldingen.md): enum aangepast; compileren nog, en Prime meldt mogelijk nog via de OSRS-highscores-varp (dan uitzondering in `BossKillBroadcast`) | H | 🧪 |
-| T22-D | Sleutel-eisen en zelf-boosts van San Tojalon, Black Knight Titan en Jungle Demon (overlapt T37) | S | ⬜ |
-| T22-E | Speciale aanvallen van Abyssal Guardian, Ice Queen, Black Demon, Jungle Demon, Ungadulu, Dagannoth Prime, Nechryael, Mithril Dragon | S | ⬜ |
-| T22-F | Venenatis, Kalphite Queen en Kalphite King: spawn, stijl-eisen, slayer 88, drops | S | ⬜ |
+| T22-D | [San Tojalon, Black Knight Titan en Jungle Demon](T22-D-key-bosses.md): sleutels, zelf-boosts, magie met genezing | S | 🧪 |
+| T22-E | [Speciale aanvallen](T22-E-boss-aanvallen.md) van Abyssal Guardian, Ice Queen, Black Demon, Ungadulu, Dagannoth Prime, Nechryael, Mithril Dragon | S | 🧪 |
+| T22-F | [Venenatis en Kalphite Queen](T22-F-venenatis-kq-kk.md): spawn, stijl-eisen, slayer 88, drops (Kalphite King geschrapt, 3 december) | S | 🧪 |
 | T22-G | [Bandit Boss, Menaphite Thug Boss, Pollnivneach Bandit Boss en Dwayne](T22-G-minibosses.md) | S | 🧪 |
-| T22-H | TzTok-Jad (3127): spawn, gevecht, vier loot-rolls, drops | S | ⬜ |
+| T22-H | [TzTok-Jad](T22-H-jad.md): spawn, gevecht, vier loot-rolls, drops | S | 🧪 |
 | T22-I | King Black Dragon: upstream-gevecht (OSRS) blijft, besloten 2 december 2026 | HC | ✅ |
-| T22-J | Slayer-levels afdwingen bij aanvallen (86 Prime, 88 Venenatis/KQ/KK) (overlapt T17/T37) | H | ⬜ |
+| T22-J | Slayer-levels afdwingen bij aanvallen: gedaan in T17-B | — | ✅ |
 
 ## E. Reizen
 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T24 | De vijf "coming soon"-teleports invullen (tot dan melden ze "coming soon") | H | ⏸️ later |
-| T25 | Eigen sprites voor de teleports | S | ⬜ |
-| T26 | Boat-teleports werkend maken | S | ⬜ |
-| T27 | Reis-NPC's en -objecten van Dodian | S | ⬜ |
+| T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | 🧪 |
+| T25 | Eigen sprites voor de teleports | S | ⏸️ later |
+| T26 | Boat-teleports werkend maken | S | ⏸️ later |
+| T27 | Reis-NPC's en -objecten van Dodian | S | ⏸️ later |
 
 ## F. Activiteiten en sociaal
 
@@ -125,7 +126,8 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T34 | XP-lampen en eventpakketten | S | ⬜ |
+| T34 | [Meer random events](T34-random-events.md); XP-lampen alleen via de Genie (besloten 3 december) | S | 🧪 |
+| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille | S | 📄 |
 | T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | 🧪 |
 | T35-B | Spunky-actie op item 13203 en de zinnen-enum weggehaald door de hoofdchat (freshCache) | HC | 🧪 |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
@@ -136,7 +138,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T38 | Pronoun-dropdown in de character designer | S | ⬜ |
+| T38 | [Pronoun-dropdown en de character designer afmaken](T38-pronoun-dropdown.md) | S | 🧪 |
 | T39 | "Read more" naar het adres uit het admin-paneel, samen met de Central Server | H | ⏸️ later |
 
 ## J. Website en admin-portaal
