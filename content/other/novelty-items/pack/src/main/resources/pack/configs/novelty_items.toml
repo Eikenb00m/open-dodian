@@ -1,21 +1,3 @@
-# The nine lines a spunky toy says, picked at random by the toy's op2.
-[[enum]]
-isServerOnly = true
-id = "enum.novelty_toy_quotes"
-keyType = "INT"
-valueType = "STRING"
-
-[enum.values]
-0 = "You are easily the spunkiest warrior alive!"
-1 = "Not a single soul can challenge your spunk!"
-2 = "You are clearly the most spunktastic in all the land!"
-3 = "Your might is spunktacular!"
-4 = "It's spunkalicious!"
-5 = "You... are... spunky!"
-6 = "You are too spunktacular to measure!"
-7 = "You are the real M.V.P. dude!"
-8 = "More lazier then Spunky is Ivan :D"
-
 # A cape dye turns any cape (black or another colour) into the cape of its colour.
 [[enum]]
 isServerOnly = true

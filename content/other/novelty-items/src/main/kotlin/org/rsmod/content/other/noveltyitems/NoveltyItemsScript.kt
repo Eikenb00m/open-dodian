@@ -1,6 +1,5 @@
 package org.rsmod.content.other.noveltyitems
 
-import org.rsmod.api.enums.NoveltyEnums.novelty_toy_quotes
 import org.rsmod.api.player.events.interact.HeldUEvents
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.script.onOpHeld2
@@ -10,7 +9,6 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 class NoveltyItemsScript : PluginScript() {
     override fun ScriptContext.startup() {
-        onOpHeld2(SPUNKY_TOY) { spunkyQuote() }
         onOpHeld2(RUBBER_CHICKEN) { anim(CHICKEN_DANCE) }
 
         registerCombo(PartyhatCombos.CRACKER, PartyhatCombos.RAINBOW)
@@ -39,13 +37,7 @@ class NoveltyItemsScript : PluginScript() {
         }
     }
 
-    private fun ProtectedAccess.spunkyQuote() {
-        val quotes = novelty_toy_quotes
-        mes(checkNotNull(quotes[random.of(maxExclusive = quotes.backing.size)]))
-    }
-
     private companion object {
-        const val SPUNKY_TOY = "obj.summer2015_mask"
         const val RUBBER_CHICKEN = "obj.rubber_chicken"
         const val CHICKEN_DANCE = "seq.human_chicken_dance"
     }
