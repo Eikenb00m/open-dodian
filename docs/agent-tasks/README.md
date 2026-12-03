@@ -55,8 +55,8 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T09 | Virtuele voorraad in de omnishop testen | HC | ⬜ |
 | T10 | Drop-meldingen en aangepaste Dodian-drops testen | HC | ⬜ |
 | T11 | Extra NPC-spawns nalopen | HC | ⬜ |
-| T12 | Inlogachtergrond: keuze maken voor de bovenste 18 pixels | HC | ⬜ |
-| T13 | Alles per feature committen en pushen | HC | ⬜ |
+| T12 | Inlogachtergrond: zwarte strook over de bovenste 18 pixels (besloten 3 december) | H | ⬜ |
+| T13 | Alles per feature committen en pushen | HC | ✅ |
 
 ## B. Basis
 
@@ -76,6 +76,8 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T18 | [Rock-shell armour smeden](T18-rockshell.md) | H | 🧪 |
 | T19 | Agility-ticketruil: zit al in de Brimhaven Agility Arena; meetesten bij T02 | HC | ✅ geen agent nodig |
 | T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S | 🧪 |
+| T20-B | Capes op de Dodian-plekken: skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | ⬜ |
+| T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), overlapt T22-J | S | ⬜ |
 | T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
 
 ## D. Bosses
@@ -84,7 +86,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T22 | [Boss-inventaris](T22-boss-inventaris.md) → [resultaat](T22-resultaat.md) | S | ✅ |
 | T22-A | [Head Mourner als echte boss](T22-A-head-mourner.md): eigen NPC `npc.head_mourner`, 4 tests groen | S | 🧪 |
-| T22-B | Dubbele boss-kopieën uit `boss_area.toml` halen, `mm_demon` in Lumbridge nakijken (wacht op keuze, zie vragen) | H | ⬜ |
+| T22-B | Boss-arena (`boss_area.toml`) en de Jungle Demon (`mm_demon`) in Lumbridge weghalen (besloten 3 december) | H | ⬜ |
 | T22-C | [Boss kill-meldingen gelijk aan Dodian](T22-C-meldingen.md): enum aangepast; compileren nog, en Prime meldt mogelijk nog via de OSRS-highscores-varp (dan uitzondering in `BossKillBroadcast`) | H | 🧪 |
 | T22-D | Sleutel-eisen en zelf-boosts van San Tojalon, Black Knight Titan en Jungle Demon (overlapt T37) | S | ⬜ |
 | T22-E | Speciale aanvallen van Abyssal Guardian, Ice Queen, Black Demon, Jungle Demon, Ungadulu, Dagannoth Prime, Nechryael, Mithril Dragon | S | ⬜ |
@@ -125,15 +127,17 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T34 | XP-lampen en eventpakketten | S | ⬜ |
 | T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | 🧪 |
+| T35-B | Spunky-actie op item 13203 en de zinnen-enum weghalen (freshCache) | H | ⬜ |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
 | T37 | [Sleutels van Dodian](T37-sleutels.md): red/orange/yellow en crystal key, shiny key, sleutel-NPC's, trappen en doorgangen | S | 🧪 |
+| T37-B | Strange floor naar 70 Agility; crystal key-deur op 2907, 9698 dicht; shiny key craften uit de vier sleutels (met tests) | S | ⬜ |
 
 ## I. Interfaces en client
 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T38 | Pronoun-dropdown in de character designer | S | ⬜ |
-| T39 | "Read more" als echte link | H | ⬜ |
+| T39 | "Read more" naar het adres uit het admin-paneel, samen met de Central Server | H | ⏸️ later |
 
 ## J. Website en admin-portaal
 

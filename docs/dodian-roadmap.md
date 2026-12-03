@@ -33,41 +33,25 @@ Stand van 2 december 2026.
 - **`::yell`** voor elke speler.
 - **Boss kill-meldingen** met de bosses van Dodian.
 
-## 2. Gebouwd maar nog niet gecommit (lokale wijzigingen op `main`)
+## 2. Gecommit, nog te testen in de client
 
-Gebouwd in losse sessies in dezelfde checkout. Op 2 december samen gebouwd: de verse cache en
-alle code compileren. De volledige testsuite draait nog; daarna volgt de test in de client.
+Op 3 december per feature gecommit en naar `main` gepusht (alle tests groen). Wat nog in de client
+getest moet worden, staat met 🧪 in [`agent-tasks/README.md`](agent-tasks/README.md): agility,
+welkomstscherm, charter boats, looting bag, Seers' Village, Yanille-dungeon, altaar en kraampjes,
+omnishop, drops, NPC-spawns, en het werk van de agents (Fletching, rock-shell, slayer, sleutels,
+skillcapes, essence mine, bosses, deuren, speelgoed, commando's, omroeper, quests uit).
 
-| Wat | Waar | Stand |
-|---|---|---|
-| Agility (uit OpenRune PR 483): alle OSRS-courses, ook Gnome, Barbarian, Werewolf en Wilderness | `content/skills/agility/` | Los getest in de game |
-| Welkomstscherm: banner en nieuws uit het admin-portaal | `content/other/welcome-news/`, `GameframeScript.kt`, `Player.kt`, `CharacterAccountApplier.kt` | Los getest; "Read more" geeft nog een chatbericht |
-| Achtergrond en logo van het inlogscherm uit het admin-portaal | login-pack, `uber-osrs-portal` | Wacht op een keuze (zie 3) |
-| Charter boats | `content/other/charter-boats/` | Onbekend |
-| Looting bag | `content/other/looting-bag/` | Onbekend |
-| Seers' Village, Ardougne-pack | `content/areas/city/seers-village/`, `ardougne/pack/` | Onbekend |
-| Obstakels in de Yanille-dungeon | `content/areas/city/yanille/.../YanilleDungeonObstacles.kt` | Onbekend |
-| Dodian-altaar (prayer), thieving-kraampjes | `content/skills/prayer/`, `content/skills/thieving/` | Onbekend |
-| Virtuele voorraad in de omnishop | `content/interfaces/omnishop/` | Onbekend |
-| Drop-meldingen en 25 aangepaste Dodian-drops | `api/drop-table-plugin/`, `content/drops/` | Onbekend |
-| Extra NPC-spawns: Canifis, Sophanem, Catherby, Yanille, Shilo Village | `.data/raw-cache/map/npcs/` | Onbekend |
+Let op bij eigen id's: de verse cache gaat tot loc 63475, terwijl
+`.data/gamevals-binary/max-ids.toml` nog 63338 zegt. Kies eigen id's ruim boven wat de cache echt
+heeft.
 
-Opgelost bij het samen bouwen op 2 december:
+## 3. Besloten op 3 december
 
-- **Botsende loc-id's:** de verse cache gaat tot loc 63475. De eigen deuren in Yanille
-  (63400-63403) zijn verplaatst naar 64900-64903. Let op: `.data/gamevals-binary/max-ids.toml`
-  zegt nog 63338 en loopt achter; kies eigen id's ruim boven wat de cache echt heeft.
-- **Twee verouderde tests:** `RunAutoEnableTest` (`PlayerRunUpdateProcessor` wil nu een config)
-  en `FoundryLifecycleTest` (`PlayerDeath` krijgt nu een `PlayerRespawnPoint`).
-
-## 3. Wacht op een keuze
-
-- **Inlogachtergrond, bovenste 18 pixels:** die strook tekent de client zelf. Kies: terugdraaien
-  (gewoon de bovenkant van het plaatje, gespiegeld), een zwarte strook, of de huidige overvloeiing
-  houden.
-- **"Read more" op het welkomstscherm:** het adres van de nieuwspagina op de website.
-- **Wereldkaart:** de volledige OSRS-kaart met Dodian-spawns houden (nu), of alleen de kaarten van
-  Dodian zoals de eerdere poging deed (`DodianMapClear`).
+Alle besluiten en de taak die ze uitvoert: [`agent-tasks/vragen.md`](agent-tasks/vragen.md). Kort:
+zwarte strook boven het inlogscherm (T12), volledige OSRS-kaart, boss-arena en de Jungle Demon in
+Lumbridge weg (T22-B), capes op de Dodian-plekken met Mac in de Legends' Guild (T20-B), slayer-eis
+volgens Dodian (T17-B), sleutel-aanpassingen en een shiny key uit de vier sleutels (T37-B), geen
+Spunky-item (T35-B). Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 ## 4. Nog te doen voor een Dodian-kloon
 
