@@ -59,15 +59,16 @@ option1 = "Close"
 "param.next_loc_stage" = "loc.xbows_castle_door"
 "param.closesound" = "synth.nicedoor_close"
 
-# The door to the Yanille dungeon stairs, locked unless the player carries the red key.
+# The door at the foot of the Yanille dungeon stairs, locked unless the player carries the red key.
 
 [[object]]
 id = "loc.yanille_dungeon_door"
-inherit = "loc.poshdoor"
+inherit = "loc.toollock5"
 
 [[object]]
 id = "loc.yanille_dungeon_door_open"
-inherit = "loc.poshdooropen"
+inherit = "loc.toollock5"
+option1 = "Close"
 
 # The red key that opens the dungeon door stays with whoever earned it.
 
@@ -75,3 +76,10 @@ inherit = "loc.poshdooropen"
 id = "obj.redkey"
 inherit = "obj.redkey"
 tradeable = false
+
+# The stairs down into the Yanille agility dungeon at 2569,3122: the map's staircase is swapped for
+# this copy of it, which only lets players through who carry the yellow key.
+
+[[object]]
+id = "loc.yanille_yellow_key_stairs"
+inherit = "loc.stairs_cellar"

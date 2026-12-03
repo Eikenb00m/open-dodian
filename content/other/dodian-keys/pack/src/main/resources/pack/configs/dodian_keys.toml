@@ -1,0 +1,35 @@
+# The key an npc in the Key dungeon can only be attacked with: npc to obj.
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_key_npcs"
+keyType = "NPC"
+valueType = "OBJ"
+
+[enum.values]
+"npc.san_tojalon" = "obj.redkey"
+"npc.firegiant_big" = "obj.redkey"
+"npc.black_knight_titan" = "obj.orangekey"
+"npc.ics_little_mummy_2" = "obj.orangekey"
+"npc.mm_demon" = "obj.yellowkey"
+"npc.ghoul" = "obj.yellowkey"
+
+# Every Dodian key is untradeable (the red key's own entry is in yanille_locs.toml).
+[[item]]
+id = "obj.orangekey"
+inherit = "obj.orangekey"
+tradeable = false
+
+[[item]]
+id = "obj.yellowkey"
+inherit = "obj.yellowkey"
+tradeable = false
+
+[[item]]
+id = "obj.ikov_shinykey"
+inherit = "obj.ikov_shinykey"
+tradeable = false
+
+[[item]]
+id = "obj.crystal_key"
+inherit = "obj.crystal_key"
+tradeable = false

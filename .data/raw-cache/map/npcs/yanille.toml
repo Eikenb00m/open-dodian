@@ -11,14 +11,19 @@ coords = "0_40_48_34_32"
 [[spawn]]
 npc = "npc.banker1"
 coords = "0_40_48_55_19"
+facing = "West"
 
 [[spawn]]
 npc = "npc.banker1"
 coords = "0_40_48_55_20"
+facing = "West"
+wander = 0
 
 [[spawn]]
 npc = "npc.banker1"
 coords = "0_40_48_55_22"
+facing = "West"
+wander = 0
 
 [[spawn]]
 npc = "npc.cow"
@@ -53,10 +58,6 @@ npc = "npc.generalshopkeeper1"
 coords = "0_40_48_35_32"
 
 [[spawn]]
-npc = "npc.generalshopkeeper1"
-coords = "0_40_48_51_17"
-
-[[spawn]]
 npc = "npc.giantrat"
 coords = "0_40_48_50_31"
 
@@ -85,7 +86,7 @@ npc = "npc.guard1"
 coords = "0_40_48_43_30"
 
 [[spawn]]
-npc = "npc.head_wizard"
+npc = "npc.guild_wizard"
 coords = "0_40_48_30_14"
 
 [[spawn]]

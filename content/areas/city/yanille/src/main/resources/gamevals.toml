@@ -1,5 +1,6 @@
 [gamevals.loc]
-magicguild_door_l_open = 63400
-magicguild_door_r_open = 63401
-yanille_dungeon_door = 63402
-yanille_dungeon_door_open = 63403
+magicguild_door_l_open = 64900
+magicguild_door_r_open = 64901
+yanille_dungeon_door = 64902
+yanille_dungeon_door_open = 64903
+yanille_yellow_key_stairs = 64904
