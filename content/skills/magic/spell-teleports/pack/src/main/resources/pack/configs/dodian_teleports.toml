@@ -1,4 +1,5 @@
-# Dodian teleports: free of runes, level and quest requirements, and no cast xp.
+# Dodian teleports: free of runes, level and quest requirements, and no cast xp. Destinations
+# live in SpellTeleportScript, so teleport tablets keep their own OSRS destinations.
 
 [[item]]
 id = "obj.48_home_teleport"
@@ -13,7 +14,6 @@ inherit = "obj.48_home_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=42699806
 
 [[item]]
 id = "obj.25_varrock_teleport"
@@ -28,7 +28,6 @@ inherit = "obj.25_varrock_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=44666269
 
 [[item]]
 id = "obj.31_lumbridge_teleport"
@@ -43,7 +42,6 @@ inherit = "obj.31_lumbridge_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=45944169
 
 [[item]]
 id = "obj.37_falador_teleport"
@@ -58,7 +56,6 @@ inherit = "obj.37_falador_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=47435126
 
 [[item]]
 id = "obj.67_house_teleport"
@@ -73,7 +70,6 @@ inherit = "obj.67_house_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=44715283
 
 [[item]]
 id = "obj.45_camelot_teleport"
@@ -88,7 +84,6 @@ inherit = "obj.45_camelot_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=42782015
 
 [[item]]
 id = "obj.51_ardougne_teleport"
@@ -103,7 +98,6 @@ inherit = "obj.51_ardougne_teleport"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
-"param.spell_telecoord"=43617513
 
 # Not yet available on Dodian.
 

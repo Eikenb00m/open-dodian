@@ -58,7 +58,7 @@ class TabletTeleportScriptTest {
         }
 
     @Test
-    fun GameTestState.`a quest-locked tablet stays in the inventory`() =
+    fun GameTestState.`the ardougne tablet needs no quest, like its dodian spell`() =
         runInjectedGameTest(TabletTeleportScript::class, MagicSpellModule(), TabletTeleportScript::class) {
             script ->
             val previous = QuestRequirements.activePolicy()
@@ -74,8 +74,8 @@ class TabletTeleportScriptTest {
                 with(script) { player.withProtectedAccess { breakTablet(tablet, slot = 0) } }
                 advance(ticks = 5)
 
-                assertEquals(1, player.inv.count(ARDOUGNE))
-                assertEquals(start, player.coords)
+                assertEquals(0, player.inv.count(ARDOUGNE))
+                assertTrue(player.coords != start, "${player.coords}")
                 assertEquals(0, player.vars["varbit.busy"])
             } finally {
                 QuestRequirements.install(previous)

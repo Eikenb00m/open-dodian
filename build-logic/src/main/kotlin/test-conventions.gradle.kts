@@ -19,6 +19,9 @@ tasks.withType<Test>().configureEach {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
     jvmArgs("-XX:+EnableDynamicAgentLoading")
+    // Game text formats numbers like OSRS does ("1,500"), whatever the host's locale is.
+    systemProperty("user.language", "en")
+    systemProperty("user.country", "US")
     systemProperty("junit.jupiter.extensions.autodetection.enabled", false)
     systemProperty("junit.jupiter.execution.parallel.enabled", true)
     systemProperty("junit.jupiter.execution.parallel.mode.default", "concurrent")

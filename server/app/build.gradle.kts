@@ -14,6 +14,9 @@ application {
     applicationDefaultJvmArgs =
         listOf(
             "-XX:AutoBoxCacheMax=65535",
+            // Game text formats numbers like OSRS does ("1,500"), whatever the host's locale is.
+            "-Duser.language=en",
+            "-Duser.country=US",
             "-Xms512m",
             "-Xmx4g",
             "-XX:MinHeapFreeRatio=5",
