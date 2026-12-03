@@ -1,0 +1,12 @@
+[gamevals.varp]
+dodian_charter_unlocks = 63231
+
+[gamevals.dbtable]
+charter_destinations = 63232
+
+[gamevals.dbrow]
+charter_catherby = 63233
+charter_brimhaven = 63234
+charter_canifis = 63235
+charter_shilo = 63236
+charter_sophanem = 63237

@@ -1,0 +1,71 @@
+# The metal gate on the road from Seers' Village to Camelot opens like any double gate.
+
+[[object]]
+id = "loc.kr_camelot_metalgateclosedl"
+inherit = "loc.kr_camelot_metalgateclosedl"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_camelot_metalgateopenl"
+
+[[object]]
+id = "loc.kr_camelot_metalgateopenl"
+inherit = "loc.kr_camelot_metalgateopenl"
+contentGroup = "content.opened_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_camelot_metalgateclosedl"
+
+[[object]]
+id = "loc.kr_camelot_metalgateclosedr"
+inherit = "loc.kr_camelot_metalgateclosedr"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_camelot_metalgateopenr"
+
+[[object]]
+id = "loc.kr_camelot_metalgateopenr"
+inherit = "loc.kr_camelot_metalgateopenr"
+contentGroup = "content.opened_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_camelot_metalgateclosedr"
+
+# The large double doors in the village stand open on the map and close like any double door.
+
+[[object]]
+id = "loc.kr_doubledoor_l"
+inherit = "loc.kr_doubledoor_l"
+contentGroup = "content.closed_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_opendoubledoor_l"
+"param.opensound" = "synth.nicedoor_open"
+
+[[object]]
+id = "loc.kr_opendoubledoor_l"
+inherit = "loc.kr_opendoubledoor_l"
+contentGroup = "content.opened_left_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_doubledoor_l"
+"param.closesound" = "synth.nicedoor_close"
+
+[[object]]
+id = "loc.kr_doubledoor_r"
+inherit = "loc.kr_doubledoor_r"
+contentGroup = "content.closed_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_opendoubledoor_r"
+"param.opensound" = "synth.nicedoor_open"
+
+[[object]]
+id = "loc.kr_opendoubledoor_r"
+inherit = "loc.kr_opendoubledoor_r"
+contentGroup = "content.opened_right_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.kr_doubledoor_r"
+"param.closesound" = "synth.nicedoor_close"

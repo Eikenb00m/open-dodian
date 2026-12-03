@@ -38,6 +38,7 @@ public class CharacterAccountApplier @Inject constructor() :
         player.createdAt = c.createdAt
         player.runEnergy = c.runEnergy
         player.xpRate = c.xpRate
+        player.previousLogin = c.lastLogin
         player.lastLogin = LocalDateTime.now()
         player.vars.backing.putAll(c.varps)
         if (c.attrs.isNotEmpty()) {

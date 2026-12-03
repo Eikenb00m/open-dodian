@@ -21,11 +21,6 @@ class DwarvenMineLocScript
 constructor(private val locRepo: LocRepository, private val worldRepo: WorldRepository) : PluginScript() {
     override fun ScriptContext.startup() {
         onOpLoc1("loc.stairs_falador") { useStairs(FALADOR_HOUSE) }
-        onOpLoc1("loc.stairs_cellar") {
-            if (it.loc.coords == FALADOR_CELLAR_STAIRS) {
-                useStairs(MINE_STAIRS_LANDING)
-            }
-        }
 
         onOpLoc1("loc.dwarf_mines_sc_wall_crack") { squeezeThroughCrevice(it.loc) }
 
@@ -139,8 +134,6 @@ constructor(private val locRepo: LocRepository, private val worldRepo: WorldRepo
 
     private companion object {
         val FALADOR_HOUSE = CoordGrid(3061, 3377, 0)
-        val MINE_STAIRS_LANDING = CoordGrid(3058, 9776, 0)
-        val FALADOR_CELLAR_STAIRS = CoordGrid(3058, 3376, 0)
 
         val CREVICE_EAST = CoordGrid(3034, 9806, 0)
         val CREVICE_WEST = CoordGrid(3029, 9806, 0)

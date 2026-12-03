@@ -3,6 +3,11 @@ id = "npc.goblin_red_soldier_2"
 inherit = "npc.goblin_red_soldier_2"
 timer = 8
 
+[npc.params]
+"param.attack_anim"="seq.slice_surface_goblin_squat_unarmed_attack"
+"param.defend_anim"="seq.slice_surface_goblin_defend"
+"param.death_anim"="seq.slice_surface_goblin_death"
+
 [[npc]]
 id = "npc.goblin_red_soldier_3"
 inherit = "npc.goblin_red_soldier_3"

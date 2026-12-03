@@ -1405,6 +1405,9 @@ wanderRange = 4
 respawnRate = 16
 
 [npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=50
 "param.killcount_varp"="varp.total_kbd_kills"
@@ -3017,6 +3020,8 @@ inherit = "npc.skeletal_wyvern4"
 id = "npc.slayer_abberant_spectre_1"
 inherit = "npc.slayer_abberant_spectre_1"
 [npc.params]
+"param.attack_anim"="seq.specter_attack"
+"param.death_anim"="seq.specter_death"
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=50
 "param.killcount_varp"="varp.kc_aberrant_spectre"
@@ -3071,6 +3076,8 @@ inherit = "npc.slayer_aberrantspectre_2_strongholdcave"
 id = "npc.slayer_abyssal"
 inherit = "npc.slayer_abyssal"
 [npc.params]
+"param.attack_anim"="seq.abyssal_attack"
+"param.death_anim"="seq.abyssal_death"
 "param.demon"=1
 "param.killcount_varp"="varp.kc_abyssal_demon"
 "param.killcount_notify"=false
@@ -3119,6 +3126,9 @@ inherit = "npc.slayer_basilisk"
 id = "npc.slayer_bloodveld"
 inherit = "npc.slayer_bloodveld"
 [npc.params]
+"param.attack_anim"="seq.bloodveld_attack"
+"param.defend_anim"="seq.bloodveld_defend"
+"param.death_anim"="seq.bloodveld_death"
 "param.demon"=1
 "param.killcount_varp"="varp.kc_bloodveld"
 "param.killcount_notify"=false
@@ -3210,6 +3220,9 @@ inherit = "npc.slayer_crawling_hand_1"
 id = "npc.slayer_crawling_hand_2"
 inherit = "npc.slayer_crawling_hand_2"
 [npc.params]
+"param.attack_anim"="seq.crawlinghand_attack"
+"param.defend_anim"="seq.crawlinghand_defend"
+"param.death_anim"="seq.crawlinghand_death"
 "param.killcount_varp"="varp.kc_crawling_hand"
 "param.killcount_notify"=false
 
@@ -3282,6 +3295,8 @@ inherit = "npc.slayer_dustdevil"
 id = "npc.slayer_gargoyle_1"
 inherit = "npc.slayer_gargoyle_1"
 [npc.params]
+"param.attack_anim"="seq.gargoyle_attack"
+"param.death_anim"="seq.gargoyle_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=40
 "param.killcount_varp"="varp.kc_gargoyle"
@@ -3327,6 +3342,9 @@ inherit = "npc.slayer_harpiebugswarm"
 id = "npc.slayer_infernal_mage_1"
 inherit = "npc.slayer_infernal_mage_1"
 [npc.params]
+"param.attack_anim"="seq.human_castwave"
+"param.defend_anim"="seq.barrows_quarterstaff_defend"
+"param.death_anim"="seq.human_death"
 "param.killcount_varp"="varp.kc_infernal_mage"
 "param.killcount_notify"=false
 
@@ -3362,6 +3380,9 @@ inherit = "npc.slayer_infernal_mage_5"
 id = "npc.slayer_jelly_1"
 inherit = "npc.slayer_jelly_1"
 [npc.params]
+"param.attack_anim"="seq.jelly_attack"
+"param.defend_anim"="seq.jelly_defend"
+"param.death_anim"="seq.jelly_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=35
 "param.killcount_varp"="varp.kc_jelly"
@@ -3574,6 +3595,8 @@ inherit = "npc.slayer_mutated_zygomite_adult"
 id = "npc.slayer_nechryael"
 inherit = "npc.slayer_nechryael"
 [npc.params]
+"param.attack_anim"="seq.demons_attack"
+"param.death_anim"="seq.demons_death"
 "param.demon"=1
 "param.killcount_varp"="varp.kc_nechryael"
 "param.killcount_notify"=false
@@ -3610,6 +3633,9 @@ inherit = "npc.slayer_pyrebeast_2"
 id = "npc.slayer_pyrefiend_1"
 inherit = "npc.slayer_pyrefiend_1"
 [npc.params]
+"param.attack_anim"="seq.pyrefiend_attack"
+"param.defend_anim"="seq.pyrefiend_defend"
+"param.death_anim"="seq.pyrefiend_death"
 "param.demon"=1
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=100
@@ -5661,6 +5687,9 @@ inherit = "npc.zombie_unarmed_city5"
 id = "npc.zombie_unarmed_city6"
 inherit = "npc.zombie_unarmed_city6"
 [npc.params]
+"param.attack_anim"="seq.zombie_update_attack_normal"
+"param.defend_anim"="seq.zombie_update_defend_normal"
+"param.death_anim"="seq.zombie_update_death_normal"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=50
 
@@ -5731,6 +5760,9 @@ inherit = "npc.zombie2_rural2"
 id = "npc.zombie2_rural3"
 inherit = "npc.zombie2_rural3"
 [npc.params]
+"param.attack_anim"="seq.zombie_update_attack_normal"
+"param.defend_anim"="seq.zombie_update_defend_normal"
+"param.death_anim"="seq.zombie_update_death_normal"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=50
 
@@ -5745,6 +5777,9 @@ inherit = "npc.zombie2_rural4"
 id = "npc.zombie_armed"
 inherit = "npc.zombie_armed"
 [npc.params]
+"param.attack_anim"="seq.zombie_update_attack_weapon"
+"param.defend_anim"="seq.zombie_update_defend_weapon"
+"param.death_anim"="seq.zombie_update_death_weapon"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=50
 
@@ -5941,6 +5976,9 @@ inherit = "npc.skeleton_unagressive3"
 id = "npc.skeleton_armed"
 inherit = "npc.skeleton_armed"
 [npc.params]
+"param.attack_anim"="seq.skeleton_update_attack_weapon"
+"param.defend_anim"="seq.skeleton_update_defend"
+"param.death_anim"="seq.skeleton_update_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=35
 
@@ -5997,6 +6035,9 @@ inherit = "npc.skeletonmage"
 id = "npc.ghost"
 inherit = "npc.ghost"
 [npc.params]
+"param.attack_anim"="seq.ghost_update_tendrill_attack"
+"param.defend_anim"="seq.ghost_update_tendrill_defend"
+"param.death_anim"="seq.ghost_update_tendrill_death"
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=50
 
@@ -6116,6 +6157,9 @@ inherit = "npc.horror_rockcrab_small"
 id = "npc.hellhound"
 inherit = "npc.hellhound"
 [npc.params]
+"param.attack_anim"="seq.dog_update_hellhound_godwars_attack"
+"param.defend_anim"="seq.dog_update_godwars_defend"
+"param.death_anim"="seq.dog_update_hellhound_godwars_death"
 "param.demon"=1
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=50
@@ -6132,6 +6176,9 @@ inherit = "npc.hellhound_strongholdcave"
 id = "npc.wolf"
 inherit = "npc.wolf"
 [npc.params]
+"param.attack_anim"="seq.dog_update_wolf_attack"
+"param.defend_anim"="seq.dog_update_wolf_defend"
+"param.death_anim"="seq.dog_update_wolf_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=25
 
@@ -6288,6 +6335,9 @@ inherit = "npc.babyreddragon3"
 id = "npc.red_dragon"
 inherit = "npc.red_dragon"
 [npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=50
 
@@ -6323,6 +6373,9 @@ inherit = "npc.red_dragon5"
 id = "npc.black_dragon"
 inherit = "npc.black_dragon"
 [npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=50
 
@@ -6379,6 +6432,9 @@ inherit = "npc.black_dragon_strongholdcave_3"
 id = "npc.green_dragon"
 inherit = "npc.green_dragon"
 [npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=50
 
@@ -7339,6 +7395,9 @@ inherit = "npc.ghast_vis"
 id = "npc.kalphite_worker"
 inherit = "npc.kalphite_worker"
 [npc.params]
+"param.attack_anim"="seq.kalphite_update_jaws_attack"
+"param.defend_anim"="seq.kalphite_update_defend"
+"param.death_anim"="seq.kalphite_update_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=40
 
@@ -7353,6 +7412,9 @@ inherit = "npc.kalphite_worker_strongholdcave"
 id = "npc.kalphite_soldier"
 inherit = "npc.kalphite_soldier"
 [npc.params]
+"param.attack_anim"="seq.kalphite_update_claw_attack"
+"param.defend_anim"="seq.kalphite_update_defend"
+"param.death_anim"="seq.kalphite_update_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=40
 
@@ -7367,6 +7429,9 @@ inherit = "npc.kalphite_soldier_strongholdcave"
 id = "npc.kalphite_lord"
 inherit = "npc.kalphite_lord"
 [npc.params]
+"param.attack_anim"="seq.kalphite_update_claw_lord_attack"
+"param.defend_anim"="seq.kalphite_update_defend"
+"param.death_anim"="seq.kalphite_update_lord_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=40
 
@@ -7395,6 +7460,9 @@ inherit = "npc.kalphite_lord_chamber"
 id = "npc.kalphite_queen"
 inherit = "npc.kalphite_queen"
 [npc.params]
+"param.attack_anim"="seq.kalphite_update_queen_jaws_attack"
+"param.defend_anim"="seq.kalphite_update_queen_defend"
+"param.death_anim"="seq.kalphite_update_queen_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=40
 
@@ -7752,6 +7820,9 @@ inherit = "npc.elemental_water"
 id = "npc.grandtree_blackdemon"
 inherit = "npc.grandtree_blackdemon"
 [npc.params]
+"param.attack_anim"="seq.demon_attack"
+"param.defend_anim"="seq.demon_block"
+"param.death_anim"="seq.demon_death"
 "param.demon"=1
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
@@ -7760,6 +7831,9 @@ inherit = "npc.grandtree_blackdemon"
 id = "npc.mm_demon"
 inherit = "npc.mm_demon"
 [npc.params]
+"param.attack_anim"="seq.demon_attack"
+"param.defend_anim"="seq.demon_block"
+"param.death_anim"="seq.demon_death"
 "param.demon"=1
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=25
@@ -8049,6 +8123,9 @@ inherit = "npc.fris_troll_bodyguard"
 id = "npc.lesser_demon"
 inherit = "npc.lesser_demon"
 [npc.params]
+"param.attack_anim"="seq.demon_attack"
+"param.defend_anim"="seq.demon_block"
+"param.death_anim"="seq.demon_death"
 "param.demon"=1
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
@@ -8089,6 +8166,9 @@ inherit = "npc.lesser_demon5"
 id = "npc.greater_demon"
 inherit = "npc.greater_demon"
 [npc.params]
+"param.attack_anim"="seq.demon_attack_greater"
+"param.defend_anim"="seq.demon_block"
+"param.death_anim"="seq.demon_death_greater"
 "param.demon"=1
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
@@ -8211,6 +8291,9 @@ defaultMode = "Wander"
 id = "npc.firegiant_big"
 inherit = "npc.firegiant_big"
 [npc.params]
+"param.attack_anim"="seq.giant_update_fire_attack"
+"param.defend_anim"="seq.giant_update_fire_defend"
+"param.death_anim"="seq.giant_update_fire_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=100
 
@@ -8281,6 +8364,9 @@ inherit = "npc.firegiant_strongholdcave_4"
 id = "npc.icegiant"
 inherit = "npc.icegiant"
 [npc.params]
+"param.attack_anim"="seq.giant_update_ice_attack"
+"param.defend_anim"="seq.giant_update_ice_defend"
+"param.death_anim"="seq.giant_update_ice_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=100
 
@@ -8365,6 +8451,9 @@ inherit = "npc.ogre2"
 id = "npc.giant"
 inherit = "npc.giant"
 [npc.params]
+"param.attack_anim"="seq.giant_update_basic_attack"
+"param.defend_anim"="seq.giant_update_basic_defend"
+"param.death_anim"="seq.giant_update_basic_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=25
 
@@ -8561,6 +8650,8 @@ inherit = "npc.tzhaar_xil6"
 id = "npc.tzhaar_ket1"
 inherit = "npc.tzhaar_ket1"
 [npc.params]
+"param.attack_anim"="seq.thzaar_armed_attack"
+"param.death_anim"="seq.thzaar_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
 
@@ -8680,6 +8771,9 @@ inherit = "npc.dagcave_ranged_boss"
 id = "npc.dagcave_magic_boss"
 inherit = "npc.dagcave_magic_boss"
 [npc.params]
+"param.attack_anim"="seq.dagannoth_meganoth_attack_mage"
+"param.defend_anim"="seq.dagannoth_meganoth_defend"
+"param.death_anim"="seq.dagannoth_meganoth_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=35
 
@@ -9009,6 +9103,9 @@ inherit = "npc.sos_death_ghost2_c"
 id = "npc.sos_death_ghost2_d"
 inherit = "npc.sos_death_ghost2_d"
 [npc.params]
+"param.attack_anim"="seq.ghost_update_normal_attack"
+"param.defend_anim"="seq.ghost_update_normal_defend"
+"param.death_anim"="seq.ghost_update_normal_death"
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=50
 
@@ -9023,6 +9120,9 @@ inherit = "npc.mudskipper_ogre"
 id = "npc.mmsnailround_swamp"
 inherit = "npc.mmsnailround_swamp"
 [npc.params]
+"param.attack_anim"="seq.snail_attack"
+"param.defend_anim"="seq.snail_defend"
+"param.death_anim"="seq.snail_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=25
 
@@ -9030,6 +9130,9 @@ inherit = "npc.mmsnailround_swamp"
 id = "npc.mmsnailround_red+black"
 inherit = "npc.mmsnailround_red+black"
 [npc.params]
+"param.attack_anim"="seq.snail_attack"
+"param.defend_anim"="seq.snail_defend"
+"param.death_anim"="seq.snail_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=30
 
@@ -9037,6 +9140,9 @@ inherit = "npc.mmsnailround_red+black"
 id = "npc.mmsnailround_yellow"
 inherit = "npc.mmsnailround_yellow"
 [npc.params]
+"param.attack_anim"="seq.snail_attack"
+"param.defend_anim"="seq.snail_defend"
+"param.death_anim"="seq.snail_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=25
 
@@ -9044,6 +9150,9 @@ inherit = "npc.mmsnailround_yellow"
 id = "npc.mmsnailround_blue"
 inherit = "npc.mmsnailround_blue"
 [npc.params]
+"param.attack_anim"="seq.snail_attack"
+"param.defend_anim"="seq.snail_defend"
+"param.death_anim"="seq.snail_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=25
 
@@ -9165,6 +9274,9 @@ inherit = "npc.brut_green_dragon"
 id = "npc.brut_mithril_dragon"
 inherit = "npc.brut_mithril_dragon"
 [npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=50
 
@@ -9214,6 +9326,9 @@ inherit = "npc.jungle_spider"
 id = "npc.deadly_red_spider"
 inherit = "npc.deadly_red_spider"
 [npc.params]
+"param.attack_anim"="seq.spider_update_attack"
+"param.defend_anim"="seq.spider_update_defend"
+"param.death_anim"="seq.spider_update_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=40
 
@@ -9340,6 +9455,9 @@ inherit = "npc.tzhaar_fightcave_swarm_5b"
 id = "npc.tzhaar_fightcave_swarm_boss"
 inherit = "npc.tzhaar_fightcave_swarm_boss"
 [npc.params]
+"param.attack_anim"="seq.lordmagmus_attack"
+"param.defend_anim"="seq.lordmagmus_defend"
+"param.death_anim"="seq.lordmagmus_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
 
@@ -9488,6 +9606,9 @@ inherit = "npc.misc_rabbit2"
 id = "npc.lunar_mossgiant"
 inherit = "npc.lunar_mossgiant"
 [npc.params]
+"param.attack_anim"="seq.giant_update_moss_attack"
+"param.defend_anim"="seq.giant_update_moss_defend"
+"param.death_anim"="seq.giant_update_moss_death"
 "param.elemental_weakness_type"=3
 "param.elemental_weakness_percent"=50
 
@@ -9545,6 +9666,9 @@ inherit = "npc.nezikchened"
 id = "npc.san_tojalon"
 inherit = "npc.san_tojalon"
 [npc.params]
+"param.attack_anim"="seq.skeleton_update_attack_weapon"
+"param.defend_anim"="seq.skeleton_update_defend"
+"param.death_anim"="seq.skeleton_update_death"
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=10
 
@@ -9735,6 +9859,9 @@ inherit = "npc.troll_spectator7"
 id = "npc.troll_champion"
 inherit = "npc.troll_champion"
 [npc.params]
+"param.attack_anim"="seq.troll_attack"
+"param.defend_anim"="seq.troll_block"
+"param.death_anim"="seq.troll_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=40
 
@@ -9931,6 +10058,9 @@ inherit = "npc.swan_skeleton_training"
 id = "npc.ogre_chieftan"
 inherit = "npc.ogre_chieftan"
 [npc.params]
+"param.attack_anim"="seq.ogre_attack"
+"param.defend_anim"="seq.ogre_block"
+"param.death_anim"="seq.ogre_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=20
 
@@ -10122,6 +10252,9 @@ inherit = "npc.chronozon"
 id = "npc.skeleton_hellhound"
 inherit = "npc.skeleton_hellhound"
 [npc.params]
+"param.attack_anim"="seq.dog_update_skeleton_hellhound_attack"
+"param.defend_anim"="seq.dog_update_skeleton_hellhound_defend"
+"param.death_anim"="seq.dog_update_wolf_death_quick"
 "param.demon"=1
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=35
@@ -10370,6 +10503,9 @@ inherit = "npc.brut_angry_spirit2"
 id = "npc.brut_angry_spirit3"
 inherit = "npc.brut_angry_spirit3"
 [npc.params]
+"param.attack_anim"="seq.brut_angry_spirit_attack"
+"param.defend_anim"="seq.brut_angry_spirit_defend"
+"param.death_anim"="seq.brut_angry_spirit_death"
 "param.elemental_weakness_type"=0
 "param.elemental_weakness_percent"=25
 
@@ -12192,6 +12328,9 @@ inherit = "npc.inferno_mager_finalwave"
 id = "npc.inferno_jad_finalwave"
 inherit = "npc.inferno_jad_finalwave"
 [npc.params]
+"param.attack_anim"="seq.jaltokjad_attack_melee"
+"param.defend_anim"="seq.jaltokjad_defend"
+"param.death_anim"="seq.jaltokjad_death"
 "param.elemental_weakness_type"=1
 "param.elemental_weakness_percent"=40
 
@@ -12482,6 +12621,9 @@ inherit = "npc.gargboss_dusk_phase4"
 id = "npc.nzone_hosidiusquest_snake_normal"
 inherit = "npc.nzone_hosidiusquest_snake_normal"
 [npc.params]
+"param.attack_anim"="seq.royal_sea_snake_attack"
+"param.defend_anim"="seq.royal_sea_snake_defend"
+"param.death_anim"="seq.royal_sea_snake_death"
 "param.elemental_weakness_type"=2
 "param.elemental_weakness_percent"=40
 
@@ -17167,3 +17309,181 @@ wanderRange = 0
 id = "npc.poh_sawmill_opp"
 inherit = "npc.poh_sawmill_opp"
 wanderRange = 0
+
+[[npc]]
+id = "npc.abyssal_pyramid"
+inherit = "npc.abyssal_pyramid"
+
+[npc.params]
+"param.attack_anim"="seq.abyssal_pyramid_attack"
+"param.defend_anim"="seq.abyssal_pyramid_defend"
+"param.death_anim"="seq.abyssal_pyramid_death"
+
+[[npc]]
+id = "npc.battlefield_terrorbird_mountedspear"
+inherit = "npc.battlefield_terrorbird_mountedspear"
+
+[npc.params]
+"param.attack_anim"="seq.mounted_terrorbird_attack"
+"param.defend_anim"="seq.mounted_terrorbird_defend"
+"param.death_anim"="seq.mounted_terrorbird_death"
+
+[[npc]]
+id = "npc.black_knight_titan"
+inherit = "npc.black_knight_titan"
+
+[npc.params]
+"param.attack_anim"="seq.giant_attack"
+"param.defend_anim"="seq.giant_block"
+"param.death_anim"="seq.giant_death"
+
+[[npc]]
+id = "npc.blue_dragon"
+inherit = "npc.blue_dragon"
+
+[npc.params]
+"param.attack_anim"="seq.dragon_attack"
+"param.defend_anim"="seq.dragon_block"
+"param.death_anim"="seq.dragon_death"
+
+[[npc]]
+id = "npc.dwarf_chaos"
+inherit = "npc.dwarf_chaos"
+
+[npc.params]
+"param.attack_anim"="seq.dwarf_attack"
+"param.defend_anim"="seq.dwarf_block"
+"param.death_anim"="seq.dwarf_death"
+
+[[npc]]
+id = "npc.evil_chicken"
+inherit = "npc.evil_chicken"
+
+[npc.params]
+"param.attack_anim"="seq.roosterattack"
+"param.death_anim"="seq.roosterdeath"
+
+[[npc]]
+id = "npc.goblin"
+inherit = "npc.goblin"
+
+[npc.params]
+"param.attack_anim"="seq.slice_surface_goblin_squat_unarmed_attack"
+"param.defend_anim"="seq.slice_surface_goblin_defend"
+"param.death_anim"="seq.slice_surface_goblin_death"
+
+[[npc]]
+id = "npc.goblin_red_soldier_2"
+inherit = "npc.goblin_red_soldier_2"
+
+[npc.params]
+"param.attack_anim"="seq.slice_surface_goblin_squat_unarmed_attack"
+"param.defend_anim"="seq.slice_surface_goblin_defend"
+"param.death_anim"="seq.slice_surface_goblin_death"
+
+[[npc]]
+id = "npc.hundred_ilm_snake"
+inherit = "npc.hundred_ilm_snake"
+
+[npc.params]
+"param.attack_anim"="seq.royal_sea_snake_attack"
+"param.defend_anim"="seq.royal_sea_snake_defend"
+"param.death_anim"="seq.royal_sea_snake_death"
+
+[[npc]]
+id = "npc.ics_little_mummy_2"
+inherit = "npc.ics_little_mummy_2"
+
+[npc.params]
+"param.attack_anim"="seq.mummy_update_sword_attack"
+"param.defend_anim"="seq.mummy_update_defend"
+"param.death_anim"="seq.mummy_update_death"
+
+[[npc]]
+id = "npc.mm2_demon_glough_nomove"
+inherit = "npc.mm2_demon_glough_nomove"
+
+[npc.params]
+"param.attack_anim"="seq.giant_update_basic_attack"
+"param.defend_anim"="seq.giant_update_basic_defend"
+"param.death_anim"="seq.giant_update_basic_death"
+
+[[npc]]
+id = "npc.nzone_hosidiusquest_snake_hard"
+inherit = "npc.nzone_hosidiusquest_snake_hard"
+
+[npc.params]
+"param.attack_anim"="seq.royal_sea_snake_attack"
+"param.defend_anim"="seq.royal_sea_snake_defend"
+"param.death_anim"="seq.royal_sea_snake_death"
+
+[[npc]]
+id = "npc.ogre_shaman"
+inherit = "npc.ogre_shaman"
+
+[npc.params]
+"param.attack_anim"="seq.ogre_attack"
+"param.defend_anim"="seq.ogre_block"
+"param.death_anim"="seq.ogre_death"
+
+[[npc]]
+id = "npc.sang_myq3_female_juvinate"
+inherit = "npc.sang_myq3_female_juvinate"
+
+[npc.params]
+"param.attack_anim"="seq.myq3_vampire_grounded_attack"
+"param.defend_anim"="seq.myq3_vampire_grounded_defend_female"
+"param.death_anim"="seq.myq3_vampire_grounded_death"
+
+[[npc]]
+id = "npc.sang_myq3_male_juvenile"
+inherit = "npc.sang_myq3_male_juvenile"
+
+[npc.params]
+"param.attack_anim"="seq.myq3_vampire_grounded_attack"
+"param.defend_anim"="seq.myq3_vampire_grounded_defend_male"
+"param.death_anim"="seq.myq3_vampire_grounded_death"
+
+[[npc]]
+id = "npc.sang_myq3_male_juvinate"
+inherit = "npc.sang_myq3_male_juvinate"
+
+[npc.params]
+"param.attack_anim"="seq.myq3_vampire_grounded_attack"
+"param.defend_anim"="seq.myq3_vampire_grounded_defend_male"
+"param.death_anim"="seq.myq3_vampire_grounded_death"
+
+[[npc]]
+id = "npc.slayer_nechryael_spawn"
+inherit = "npc.slayer_nechryael_spawn"
+
+[npc.params]
+"param.attack_anim"="seq.demon_spawn_attack"
+"param.death_anim"="seq.demon_spawn_death"
+
+[[npc]]
+id = "npc.terrorbird"
+inherit = "npc.terrorbird"
+
+[npc.params]
+"param.attack_anim"="seq.pog_terror_bird_attack"
+"param.defend_anim"="seq.pog_terror_bird_defend"
+"param.death_anim"="seq.pog_terror_bird_death"
+
+[[npc]]
+id = "npc.zogre_2"
+inherit = "npc.zogre_2"
+
+[npc.params]
+"param.attack_anim"="seq.ogre_attack"
+"param.defend_anim"="seq.ogre_block"
+"param.death_anim"="seq.ogre_death"
+
+[[npc]]
+id = "npc.zogre_slash_bash"
+inherit = "npc.zogre_slash_bash"
+
+[npc.params]
+"param.attack_anim"="seq.ogre_attack"
+"param.defend_anim"="seq.ogre_block"
+"param.death_anim"="seq.ogre_death"

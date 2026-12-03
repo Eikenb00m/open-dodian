@@ -51,3 +51,7 @@ coords = "0_44_46_11_34"
 [[spawn]]
 npc = "npc.hero"
 coords = "0_44_46_12_38"
+
+[[spawn]]
+npc = "npc.customs_officer"
+coords = "0_44_46_48_27"

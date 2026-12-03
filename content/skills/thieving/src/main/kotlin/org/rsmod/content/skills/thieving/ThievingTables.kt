@@ -31,6 +31,8 @@ internal class Stall(
 
 internal class CoinPouch(val obj: String, val coins: Int)
 
+internal class Cage(val loc: String, val level: Int, val xp: Double, val loot: Loot)
+
 internal class Pickpocket(
     val npcs: List<String>,
     val level: Int,
@@ -80,7 +82,59 @@ internal object ThievingTables {
             )
         )
 
+    private val furStallLoot =
+        LootTable(
+            listOf(
+                5 to Loot("obj.dragonhide_blue"),
+                5 to Loot("obj.dragonhide_green"),
+                5 to Loot("obj.cow_hide"),
+                5 to Loot("obj.ball_of_wool"),
+                80 to Loot("obj.coins", 150, 350),
+            )
+        )
+
+    private val silverStallLoot =
+        LootTable(
+            listOf(
+                5 to Loot("obj.bronze_bar"),
+                5 to Loot("obj.iron_bar"),
+                5 to Loot("obj.steel_bar"),
+                5 to Loot("obj.gold_bar"),
+                5 to Loot("obj.mithril_bar"),
+                75 to Loot("obj.coins", 300, 600),
+            )
+        )
+
+    private val spiceStallLoot =
+        LootTable(
+            listOf(
+                5 to Loot("obj.unidentified_cadantine"),
+                5 to Loot("obj.unidentified_kwuarm"),
+                10 to Loot("obj.unidentified_irit"),
+                15 to Loot("obj.unidentified_ranarr"),
+                20 to Loot("obj.unidentified_tarromin"),
+                45 to Loot("obj.unidentified_guam"),
+            )
+        )
+
+    private val gemStallLoot =
+        LootTable(
+            listOf(
+                2 to Loot("obj.uncut_diamond"),
+                3 to Loot("obj.uncut_ruby"),
+                3 to Loot("obj.uncut_emerald"),
+                7 to Loot("obj.uncut_sapphire"),
+                85 to Loot("obj.coins", 500, 850),
+            )
+        )
+
     private val draynorGuards = listOf("npc.farming_market_guard")
+
+    private const val ARDOUGNE_EMPTY_STALL = "loc.market"
+
+    /** Dodian's cages: the pillory cages, unlocked for coins from level 1. */
+    val cages: List<Cage> =
+        listOf(Cage(loc = "loc.pillory_railing", level = 1, xp = 15.0, Loot("obj.coins", 20, 50)))
 
     val stalls: List<Stall> =
         listOf(
@@ -105,6 +159,61 @@ internal object ThievingTables {
                 guards = draynorGuards,
                 attemptMessage = "You attempt to steal something from the wine merchant's stall.",
                 loot = wineStallLoot,
+            ),
+            Stall(
+                loc = "loc.cakethiefstall",
+                emptyLoc = ARDOUGNE_EMPTY_STALL,
+                level = 10,
+                xp = 100.0,
+                restockTicks = 20,
+                owners = emptyList(),
+                guards = emptyList(),
+                attemptMessage = "You attempt to steal from the baker's stall.",
+                loot = LootTable(listOf(1 to Loot("obj.bread"))),
+            ),
+            Stall(
+                loc = "loc.furthiefstall",
+                emptyLoc = ARDOUGNE_EMPTY_STALL,
+                level = 40,
+                xp = 180.0,
+                restockTicks = 42,
+                owners = emptyList(),
+                guards = emptyList(),
+                attemptMessage = "You attempt to steal from the fur stall.",
+                loot = furStallLoot,
+            ),
+            Stall(
+                loc = "loc.silverthiefstall",
+                emptyLoc = ARDOUGNE_EMPTY_STALL,
+                level = 65,
+                xp = 250.0,
+                restockTicks = 42,
+                owners = emptyList(),
+                guards = emptyList(),
+                attemptMessage = "You attempt to steal from the silver stall.",
+                loot = silverStallLoot,
+            ),
+            Stall(
+                loc = "loc.spicethiefstall",
+                emptyLoc = ARDOUGNE_EMPTY_STALL,
+                level = 80,
+                xp = 480.0,
+                restockTicks = 58,
+                owners = emptyList(),
+                guards = emptyList(),
+                attemptMessage = "You attempt to steal from the spice stall.",
+                loot = spiceStallLoot,
+            ),
+            Stall(
+                loc = "loc.gemthiefstall",
+                emptyLoc = ARDOUGNE_EMPTY_STALL,
+                level = 90,
+                xp = 580.0,
+                restockTicks = 63,
+                owners = emptyList(),
+                guards = emptyList(),
+                attemptMessage = "You attempt to steal from the gem stall.",
+                loot = gemStallLoot,
             ),
         )
 

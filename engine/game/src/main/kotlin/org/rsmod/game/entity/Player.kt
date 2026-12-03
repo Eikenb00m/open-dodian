@@ -247,6 +247,7 @@ public class Player(
     public lateinit var worn: Inventory
 
     public var lastLogin: LocalDateTime = LocalDateTime.now()
+    public var previousLogin: LocalDateTime? = null
 
     /*
      * There are various ways a player can be removed from the game:

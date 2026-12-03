@@ -37,6 +37,11 @@ id = "npc.lesser_demon"
 inherit = "npc.lesser_demon"
 wanderRange = 2
 
+[npc.params]
+"param.attack_anim"="seq.demon_attack"
+"param.defend_anim"="seq.demon_block"
+"param.death_anim"="seq.demon_death"
+
 [[npc]]
 id = "npc.aluft_gnome_mage"
 inherit = "npc.aluft_gnome_mage"

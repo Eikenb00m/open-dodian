@@ -4,19 +4,29 @@ import dev.openrune.ServerCacheManager
 import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
+import dev.openrune.types.aconverted.interf.IfSubType
 import jakarta.inject.Inject
+import java.time.Duration
+import java.time.LocalDateTime
 import org.rsmod.api.player.cinematic.Cinematic
 import org.rsmod.api.player.output.ClientScripts
 import org.rsmod.api.player.output.runClientScript
 import org.rsmod.api.player.ui.ifOpenOverlay
+import org.rsmod.api.player.ui.ifOpenSub
 import org.rsmod.api.player.ui.ifOpenTop
 import org.rsmod.api.player.ui.ifSetEvents
+import org.rsmod.api.player.ui.ifSetHide
+import org.rsmod.api.player.ui.ifSetText
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
+import org.rsmod.api.player.vars.intVarp
 import org.rsmod.api.player.vars.resyncVar
 import org.rsmod.api.script.advanced.onIfMoveSub
 import org.rsmod.api.script.advanced.onIfMoveTop
+import org.rsmod.api.script.onIfClose
+import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onPlayerInit
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.script.onPlayerSoftQueueWithArgs
 import org.rsmod.content.interfaces.gameframe.Gameframe
 import org.rsmod.content.interfaces.gameframe.GameframeLoader
@@ -41,17 +51,24 @@ internal constructor(
     private val eventBus: EventBus,
     private val loader: GameframeLoader,
     private val worldQueues: WorldQueueList,
+    private val config: ServerConfig,
 ) : PluginScript() {
 
     private lateinit var moveEvents: List<MoveEvent>
     private lateinit var stoneOps: Map<String, Int>
     private lateinit var default: Gameframe
+    private lateinit var fullscreen: Gameframe
     private var Player.orbsMinimized by boolVarBit("varbit.minimap_toggle")
+    private val Player.newAccount by boolVarBit("varbit.new_player_account")
+    private var Player.welcomeLastLogin by intVarp("varp.if1")
 
     override fun ScriptContext.startup() {
         loadAll()
 
         onPlayerInit { player.openLoginGameframe() }
+        onIfModalButton("component.welcome_screen:play") { ifClose() }
+        onIfModalButton("component.welcome_screen:esckey") { ifClose() }
+        onIfClose(WELCOME_SCREEN) { player.closeWelcomeScreen() }
 
         for ((topLevel, gameframe) in gameframes) {
             if (!gameframe.isGameplay) continue
@@ -74,19 +91,51 @@ internal constructor(
 
     private fun Player.openLoginGameframe() {
         val gameframe = gameframes[gameframeTopLevel]
-        if (gameframe != null && gameframe.isGameplay && gameframe.resizable == ui.frameResizable) {
-            ifOpenTop(gameframe.topLevel)
-            openGameframe(gameframe, eventBus)
+        val target =
+            if (gameframe != null && gameframe.isGameplay && gameframe.resizable == ui.frameResizable) {
+                gameframe
+            } else {
+                val fallback = selectFallback(ui.frameResizable, stoneArrangements) ?: default
+                ui.frameResizable = fallback.resizable
+                gameframeTopLevel = fallback.topLevel.asRSCM(RSCMType.INTERFACE)
+                stoneArrangements = fallback.stoneArrangement
+                fallback
+            }
+        if (newAccount) {
+            ifOpenTop(target.topLevel)
+            openGameframe(target, eventBus)
             sendAllStoneEvents()
             return
         }
-        val fallback = selectFallback(ui.frameResizable, stoneArrangements) ?: default
-        ui.frameResizable = fallback.resizable
-        gameframeTopLevel = fallback.topLevel.asRSCM(RSCMType.INTERFACE)
-        stoneArrangements = fallback.stoneArrangement
-        ifOpenTop(fallback.topLevel)
-        openGameframe(fallback, eventBus)
-        sendAllStoneEvents()
+        ifOpenTop(fullscreen.topLevel)
+        openGameframe(fullscreen, eventBus)
+        openWelcomeScreen()
+    }
+
+    private fun Player.openWelcomeScreen() {
+        welcomeLastLogin = lastLoginVarValue()
+        ifOpenSub(WELCOME_SCREEN, WELCOME_SCREEN_TARGET, IfSubType.Modal, eventBus)
+        ifSetText(WELCOME_TITLE_TEXT, "Welcome to ${config.name}")
+        ifSetHide("component.welcome_screen:membership_area", true)
+        ifSetHide("component.welcome_screen:messages_area", true)
+    }
+
+    private fun Player.lastLoginVarValue(): Int {
+        val previous = previousLogin ?: return 0
+        val minutes = Duration.between(previous, LocalDateTime.now()).toMinutes().coerceAtLeast(0)
+        if (minutes < MINUTES_PER_DAY) {
+            return minutes.toInt()
+        }
+        val days = (minutes / MINUTES_PER_DAY).toInt()
+        return -(days + 1)
+    }
+
+    private fun Player.closeWelcomeScreen() {
+        if (ui.topLevel.id != fullscreen.topLevel.asRSCM(RSCMType.INTERFACE)) {
+            return
+        }
+        val dest = gameframes[gameframeTopLevel]?.takeIf { it.isGameplay } ?: default
+        changeGameframe(resolveGameframeMove(from = fullscreen, dest = dest))
     }
 
     public fun Player.queueGameframeMove(gameframe: Gameframe) {
@@ -188,6 +237,7 @@ internal constructor(
         moveEvents = loader.loadMoveEvents().mapMoveEvents()
         stoneOps = loader.loadStoneOps()
         default = selectDefault(gameframes.values)
+        fullscreen = gameframes.values.single { !it.isGameplay }
     }
 
     private fun Map<String, String>.mapMoveEvents(): List<MoveEvent> {
@@ -200,3 +250,8 @@ internal constructor(
 
     private data class MoveEvent(val target: String, val event: String)
 }
+
+private const val WELCOME_SCREEN = "interface.welcome_screen"
+private const val WELCOME_SCREEN_TARGET = "component.toplevel_display:displaymodal"
+private const val WELCOME_TITLE_TEXT = "component.welcome_screen:com_60"
+private const val MINUTES_PER_DAY = 24 * 60L

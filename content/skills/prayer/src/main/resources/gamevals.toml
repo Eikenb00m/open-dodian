@@ -11,6 +11,7 @@ prayer_make_sunfire_wine = 46
 prayer_demonic_ruins_regen = 47
 prayer_break_down_bone = 44
 prayer_altar_sacrifice = 43
+prayer_dodian_altar_offer = 48
 prayer_bury = 42
 
 [gamevals.varbit]

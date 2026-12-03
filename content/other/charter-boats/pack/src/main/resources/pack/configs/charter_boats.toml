@@ -1,0 +1,6 @@
+# One bit per charter route a ship ticket has unlocked (see dbtable.charter_destinations).
+
+[[varp]]
+id = "varp.dodian_charter_unlocks"
+scope = "Perm"
+transmit = "Never"

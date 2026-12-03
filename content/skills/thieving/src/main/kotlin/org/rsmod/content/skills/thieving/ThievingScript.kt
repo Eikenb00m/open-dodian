@@ -16,6 +16,7 @@ import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.repo.npc.NpcRepository
 import org.rsmod.api.script.onOpHeld1
 import org.rsmod.api.script.onOpHeld2
+import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc2
 import org.rsmod.api.script.onOpNpc3
 import org.rsmod.game.entity.Npc
@@ -36,6 +37,9 @@ constructor(
     private val restockingUntil = HashMap<CoordGrid, Int>()
 
     override fun ScriptContext.startup() {
+        for (cage in ThievingTables.cages) {
+            onOpLoc1(cage.loc) { unlockCage(it.loc, cage) }
+        }
         for (stall in ThievingTables.stalls) {
             onOpLoc2(stall.loc) { stealFromStall(it.loc, stall) }
         }
@@ -80,6 +84,30 @@ constructor(
         mes("You steal ${describe(loot.obj, count)}.")
         statAdvance(THIEVING, stall.xp)
         restock(loc, stall)
+    }
+
+    private suspend fun ProtectedAccess.unlockCage(loc: BoundLocInfo, cage: Cage) {
+        if (player.isFrozen) return
+        arriveDelay()
+        faceLoc(loc)
+        if (stat(THIEVING) < cage.level) {
+            mes("You need to be level ${cage.level} to steal from this cage.")
+            return
+        }
+        if (inv.isFull() && inv.count(cage.loot.obj) == 0) {
+            mes(NO_SPACE)
+            return
+        }
+        mes("You attempt to steal from the cage...", ChatType.Spam)
+        anim(PICKPOCKET_SEQ)
+        delay(1)
+        val count = random.of(cage.loot.min, cage.loot.max)
+        if (invAdd(inv, cage.loot.obj, count).failure) {
+            mes(NO_SPACE)
+            return
+        }
+        mes("You steal ${describe(cage.loot.obj, count)}.", ChatType.Spam)
+        statAdvance(THIEVING, cage.xp)
     }
 
     private fun ProtectedAccess.findSpotter(stall: Stall): Npc? {
@@ -211,7 +239,7 @@ constructor(
     private fun describe(obj: String, count: Int): String {
         val name = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ))?.name ?: obj
         val lower = name.replaceFirstChar { it.lowercase() }
-        if (count > 1) return "$count ${lower}s"
+        if (count > 1) return if (lower.endsWith("s")) "$count $lower" else "$count ${lower}s"
         val article = if (lower.first() in "aeiou") "an" else "a"
         return "$article $lower"
     }

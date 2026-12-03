@@ -1,0 +1,7 @@
+[clientscript,welcome_banner_init](component $art, component $url, int $hasnews)
+if_setgraphic("welcome_banner", $art);
+if_sethide(false, $art);
+if ($hasnews = 1) {
+    if_setop(1, "Read more", $url);
+    if_sethide(false, $url);
+}
