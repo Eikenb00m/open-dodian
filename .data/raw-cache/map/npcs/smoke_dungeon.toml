@@ -139,3 +139,101 @@ coords = "0_50_146_43_13"
 [[spawn]]
 npc = "npc.red_dragon"
 coords = "0_50_146_43_23"
+
+## Smoke Dungeon, map square 13202 (in front of the King Black Dragon gate)
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_37_49"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_37_42"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_31_35"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_31_28"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_38_26"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_37_19"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_23_49"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_20_35"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_6_56"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_11_49"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_6_42"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_12_35"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_7_20"
+
+[[spawn]]
+npc = "npc.red_dragon"
+coords = "0_51_146_12_9"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_35_56"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_35_12"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_35_5"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_20_56"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_21_42"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_26_25"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_23_18"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_5_35"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_15_27"
+
+[[spawn]]
+npc = "npc.black_dragon"
+coords = "0_51_146_5_13"

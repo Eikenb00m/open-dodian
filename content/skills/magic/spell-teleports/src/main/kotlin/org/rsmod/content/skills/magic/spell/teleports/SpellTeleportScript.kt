@@ -255,7 +255,7 @@ constructor(
         DragonDungeon(
             // Cache name is wrong, but its spell params match Kourend Castle Teleport.
             "obj.cert_deadman_level99_lamp",
-            comingSoon = true,
+            CoordGrid(3206, 9379, 0),
         ),
         CivitasIllaFortis(
             // Cache name is wrong, but its spell params match Civitas illa Fortis Teleport.

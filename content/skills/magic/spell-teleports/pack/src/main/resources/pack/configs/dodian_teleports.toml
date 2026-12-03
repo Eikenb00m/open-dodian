@@ -99,14 +99,12 @@ inherit = "obj.51_ardougne_teleport"
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
 
-# Not yet available on Dodian.
-
 [[item]]
 id = "obj.cert_deadman_level99_lamp"
 inherit = "obj.cert_deadman_level99_lamp"
 [item.params]
 "param.spell_name"="Dragon Dungeon Teleport"
-"param.spell_desc"="Coming soon"
+"param.spell_desc"="Teleports you to the Dragon Dungeon"
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1
@@ -114,6 +112,8 @@ inherit = "obj.cert_deadman_level99_lamp"
 "param.spell_runetype_2"=-1
 "param.spell_runetype_3"=-1
 "param.spell_runetype_4"=-1
+
+# Not yet available on Dodian.
 
 [[item]]
 id = "obj.placeholder_blighted_sack_snare"
