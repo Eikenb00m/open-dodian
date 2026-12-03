@@ -23,6 +23,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 private val Player.newAccount: Boolean by boolVarBit("varbit.new_player_account")
 private var Player.designBodyType: Int by intVarBit("varbit.player_design_bodytype")
+private var Player.pronounSetting: Int by intVarBit("varbit.settings_transmit_pronouns")
 
 /**
  * The full character designer from Tutorial Island, free to use. It opens on a new account's first
@@ -31,10 +32,18 @@ private var Player.designBodyType: Int by intVarBit("varbit.player_design_bodyty
  */
 class PlayerDesignScript : PluginScript() {
     override fun ScriptContext.startup() {
-        onPlayerLogin { if (player.newAccount) player.strongQueue(OPEN_QUEUE, 1) }
+        onPlayerLogin {
+            if (player.pronounSetting == 0) {
+                player.pronounSetting = player.appearance.pronoun.coerceIn(PRONOUNS)
+            } else {
+                player.appearance.pronoun = player.pronounSetting.coerceIn(PRONOUNS)
+            }
+            if (player.newAccount) player.strongQueue(OPEN_QUEUE, 1)
+        }
         onPlayerQueue(OPEN_QUEUE) { ifOpenMainModal(INTERFACE) }
         onIfOpen(INTERFACE) {
             player.designBodyType = player.appearance.bodyType
+            player.pronounSetting = player.appearance.pronoun
             player.ifSetEvents(PRONOUN_BUTTONS, PRONOUN_SLOTS, IfEvent.Op1)
         }
 
@@ -54,8 +63,9 @@ class PlayerDesignScript : PluginScript() {
         }
         onIfModalButton(PRONOUN_BUTTONS) {
             val pronoun = it.comsub - 1
-            if (pronoun in Appearance.PRONOUN_HE..Appearance.PRONOUN_THEY) {
+            if (pronoun in PRONOUNS) {
                 player.appearance.pronoun = pronoun
+                player.pronounSetting = pronoun
             }
         }
         onIfModalButton("component.player_design:confirm") { ifClose() }
@@ -103,6 +113,7 @@ class PlayerDesignScript : PluginScript() {
         const val OPEN_QUEUE = "queue.player_design_open"
         const val PRONOUN_BUTTONS = "component.player_design:pronouns_buttons"
         val PRONOUN_SLOTS = 0..8
+        val PRONOUNS = Appearance.PRONOUN_HE..Appearance.PRONOUN_THEY
 
         /** Left and right arrows per identity kit slot: head, jaw, torso, arms, hands, legs, feet. */
         val KIT_BUTTONS =
