@@ -8,6 +8,7 @@ name = "Berserk barbarian spirit Dodian Drops"
 [[main.entries]]
 weight = 170
 obj = "obj.viking_helmet_slash"
+broadcast = true
 count = 1
 
 [[main.entries]]
@@ -18,6 +19,7 @@ count = 30
 [[main.entries]]
 weight = 400
 obj = "obj.rune_armoured_boots"
+broadcast = true
 count = 1
 
 [[main.entries]]

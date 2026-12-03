@@ -12,21 +12,25 @@ name = "TzHaar-Ket Dodian Drops"
 [[main.entries]]
 weight = 400
 obj = "obj.tzhaar_maul"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 50
 obj = "obj.tzhaar_cape_obsidian"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 10
 obj = "obj.uncut_onyx"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 100
 obj = "obj.tzhaar_spikeshield"
+broadcast = true
 count = 1
 
 [[main.entries]]

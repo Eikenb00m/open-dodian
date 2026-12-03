@@ -42,6 +42,8 @@ public data class TomlWeightedEntry(
     val clueScrollBox: Boolean = false,
     val quest: String? = null,
     val questMode: String? = null,
+    /** Tells every player online when this drop is rolled. */
+    val broadcast: Boolean = false,
 )
 
 public data class TomlGuaranteedEntry(
@@ -54,6 +56,8 @@ public data class TomlGuaranteedEntry(
     val clueScrollBox: Boolean = false,
     val quest: String? = null,
     val questMode: String? = null,
+    /** Tells every player online when this drop is rolled. */
+    val broadcast: Boolean = false,
 )
 
 public data class TomlChanceEntry(
@@ -72,6 +76,8 @@ public data class TomlChanceEntry(
     val requireWilderness: Boolean = false,
     val quest: String? = null,
     val questMode: String? = null,
+    /** Tells every player online when this drop is rolled. */
+    val broadcast: Boolean = false,
 )
 
 public data class TomlDropHooks(

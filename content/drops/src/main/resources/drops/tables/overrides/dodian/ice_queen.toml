@@ -16,11 +16,13 @@ name = "Ice Queen Dodian Drops"
 [[main.entries]]
 weight = 300
 obj = "obj.roving_crystal_bow_new"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.roving_crystal_shield_new"
+broadcast = true
 count = 1
 
 [[main.entries]]

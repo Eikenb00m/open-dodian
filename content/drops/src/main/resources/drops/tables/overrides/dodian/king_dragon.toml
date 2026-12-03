@@ -12,21 +12,25 @@ name = "King black dragon Dodian Drops"
 [[main.entries]]
 weight = 400
 obj = "obj.ring_of_charos"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 400
 obj = "obj.dragonfire_shield_uncharged"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 400
 obj = "obj.brut_dragon_full_helm"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 400
 obj = "obj.dragon_boots"
+broadcast = true
 count = 1
 
 [[main.entries]]

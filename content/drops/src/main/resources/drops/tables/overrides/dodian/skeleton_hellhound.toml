@@ -12,11 +12,13 @@ name = "Skeleton Hellhound Dodian Drops"
 [[main.entries]]
 weight = 10
 obj = "obj.dagganoth_mage_legs"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 10
 obj = "obj.dagganoth_mage_body"
+broadcast = true
 count = 1
 
 [[main.entries]]

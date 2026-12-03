@@ -12,31 +12,37 @@ name = "Jungle Demon Dodian Drops"
 [[main.entries]]
 weight = 150
 obj = "obj.magictraining_wand_master"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.magictraining_infinitytop"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.magictraining_infinityhat"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.magictraining_infinityboots"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.magictraining_infinitygloves"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.magictraining_infinitybottom"
+broadcast = true
 count = 1
 
 [[main.entries]]

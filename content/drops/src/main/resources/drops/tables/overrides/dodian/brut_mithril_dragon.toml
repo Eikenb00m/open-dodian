@@ -12,6 +12,7 @@ name = "Mithril Dragon Dodian Drops"
 [[main.entries]]
 weight = 100
 obj = "obj.hundred_gauntlets_level_9"
+broadcast = true
 count = 1
 
 [[main.entries]]
@@ -27,6 +28,7 @@ count = 5
 [[main.entries]]
 weight = 50
 obj = "obj.brut_dragon_full_helm"
+broadcast = true
 count = 1
 
 [[main.entries]]

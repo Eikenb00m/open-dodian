@@ -42,6 +42,7 @@ count = "15..27"
 [[main.entries]]
 weight = 300
 obj = "obj.staff_of_zaros"
+broadcast = true
 count = 1
 
 [[main.entries]]

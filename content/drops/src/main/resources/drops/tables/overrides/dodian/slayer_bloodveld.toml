@@ -12,6 +12,7 @@ name = "Bloodveld Dodian Drops"
 [[main.entries]]
 weight = 400
 obj = "obj.adamant_armoured_boots"
+broadcast = true
 count = 1
 
 [[main.entries]]

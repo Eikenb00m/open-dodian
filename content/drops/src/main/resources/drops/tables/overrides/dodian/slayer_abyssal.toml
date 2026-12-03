@@ -12,6 +12,7 @@ name = "Abyssal demon Dodian Drops"
 [[main.entries]]
 weight = 75
 obj = "obj.abyssal_whip"
+broadcast = true
 count = 1
 
 [[main.entries]]

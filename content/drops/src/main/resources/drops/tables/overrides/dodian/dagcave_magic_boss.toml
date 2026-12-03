@@ -12,21 +12,25 @@ name = "Dagannoth Prime Dodian Drops"
 [[main.entries]]
 weight = 300
 obj = "obj.daganoth_cave_magic_shortbow"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 200
 obj = "obj.dagganoth_ranged_helm"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 200
 obj = "obj.dagganoth_ranged_body"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 200
 obj = "obj.dagganoth_ranged_legs"
+broadcast = true
 count = 1
 
 [[main.entries]]
@@ -42,11 +46,13 @@ count = 1
 [[main.entries]]
 weight = 200
 obj = "obj.dagganoth_range_feet"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 200
 obj = "obj.dagganoth_range_gloves"
+broadcast = true
 count = 1
 
 [[main.entries]]

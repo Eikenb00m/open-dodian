@@ -12,6 +12,7 @@ name = "Greater demon Dodian Drops"
 [[main.entries]]
 weight = 75
 obj = "obj.viking_helmet_magic"
+broadcast = true
 count = 1
 
 [[main.entries]]

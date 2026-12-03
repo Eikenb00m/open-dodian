@@ -16,36 +16,43 @@ name = "San Tojalon Dodian Drops"
 [[main.entries]]
 weight = 300
 obj = "obj.cape_of_legends"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_platelegs"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_chainbody"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.dragon_scimitar"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_sq_shield"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_battleaxe"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_longsword"
+broadcast = true
 count = 1
 
 [[main.entries]]
@@ -56,6 +63,7 @@ count = 1
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_plateskirt"
+broadcast = true
 count = 1
 
 [[main.entries]]

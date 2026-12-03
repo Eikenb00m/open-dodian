@@ -16,6 +16,7 @@ import org.rsmod.api.droptable.toml.DropTableTomlParser
 import org.rsmod.api.droptable.toml.DropTableTomlResolver
 import org.rsmod.api.droptable.toml.DropTableTomlTextFixer
 import org.rsmod.api.droptable.toml.TomlDropTableDef
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scan.PluginClasspathScan
@@ -23,7 +24,10 @@ import org.rsmod.plugin.scan.PluginClasspathScan
 @Singleton
 public class DropTableRegistry
 @Inject
-constructor(tomlResolver: DropTableTomlResolver) {
+constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
+    /** Npc drops come only from [OVERRIDE_DIR]; content modules still load their own tables. */
+    private val overridesOnly = config.gameplay.dropTables.overridesOnly
+
     private val tablesByNpc: MutableMap<String, MutableList<RSDropTable<Player, DropRollItem>>> = hashMapOf()
     private val tablesByLoc: MutableMap<String, RSDropTable<Player, DropRollItem>> = hashMapOf()
     private val tomlTablesByNpc: MutableMap<String, MutableSet<String>> = hashMapOf()
@@ -104,8 +108,10 @@ constructor(tomlResolver: DropTableTomlResolver) {
             register(table, DropTableSource.Toml)
             overriddenNpcs += table.npcs
         }
-        regular.forEach { (table, _) -> register(table, DropTableSource.Toml) }
-        return tomlResources.size
+        if (!overridesOnly) {
+            regular.forEach { (table, _) -> register(table, DropTableSource.Toml) }
+        }
+        return if (overridesOnly) overrides.size else tomlResources.size
     }
 
     /**
@@ -116,9 +122,12 @@ constructor(tomlResolver: DropTableTomlResolver) {
      */
     private fun loadAnnotatedTables(scan: ScanResult): Int {
         val candidates = scan.getClassesWithFieldAnnotation(RegisterDropTable::class.java.name)
-        val loaded = candidates.parallelStream().map { classInfo -> classInfo.loadClass() }.toList()
+        val kept =
+            if (overridesOnly) candidates.filterNot { it.name.startsWith(DROPS_PACKAGE) }
+            else candidates
+        val loaded = kept.parallelStream().map { classInfo -> classInfo.loadClass() }.toList()
         loaded.forEach { clazz -> registerAnnotatedFields(clazz) }
-        return candidates.size
+        return kept.size
     }
 
     private fun registerAnnotatedFields(clazz: Class<*>) {
@@ -220,5 +229,8 @@ constructor(tomlResolver: DropTableTomlResolver) {
 
     private companion object {
         private const val OVERRIDE_DIR = "drops/tables/overrides/"
+
+        /** The general npc drop tables; other content modules keep their own reward tables. */
+        private const val DROPS_PACKAGE = "org.rsmod.content.drops."
     }
 }

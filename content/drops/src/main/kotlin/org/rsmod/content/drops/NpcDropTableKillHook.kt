@@ -11,6 +11,7 @@ import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.config.constants
+import org.rsmod.api.config.refs.BaseParams
 import org.rsmod.api.death.NpcDeathDropContext
 import org.rsmod.api.death.NpcDeathDropHook
 import org.rsmod.api.death.NpcDeathKillContext
@@ -21,12 +22,14 @@ import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.KillRollContext
 import org.rsmod.api.droptable.rollCount
 import org.rsmod.api.player.output.ClientScripts
+import org.rsmod.api.player.output.mes
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.repo.obj.ObjRepository.Companion.DEFAULT_REVEAL_DELAY
 import org.rsmod.content.interfaces.collectionlog.CollectionLog
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
+import org.rsmod.game.entity.PlayerList
 import org.rsmod.map.CoordGrid
 
 @Singleton
@@ -39,6 +42,7 @@ constructor(
     private val random: GameRandom,
     private val deathDropHooks: Set<NpcDeathDropHook>,
     private val receiveHooks: Set<NpcDropReceiveHook>,
+    private val players: PlayerList,
 ) : NpcDeathKillHook {
 
     override fun onKill(context: NpcDeathKillContext) {
@@ -109,6 +113,9 @@ constructor(
             val spawned = objRepo.add(obj, coords, duration, receiver, count, revealDelay(obj))
             ClientScripts.lootTrackerAddLoot(receiver, npc.id, eventId, spawned.type, spawned.count)
         }
+        if (drop.broadcast) {
+            announceRareDrop(receiver, npc, obj, count)
+        }
         for (bonus in drop.bonusDrops) {
             spawnDrop(bonus, coords, duration, receiver, npc, eventId)
         }
@@ -129,9 +136,27 @@ constructor(
         return deathDropHooks.any { it.tryConsume(context) }
     }
 
+    /** "Name has received 2 x Item from Boss (kill: 12)", the kill count only for npcs with one. */
+    private fun announceRareDrop(receiver: Player, npc: Npc, obj: String, count: Int) {
+        val name = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ))?.name ?: return
+        val item = if (count > 1) "$count x $name" else name
+        val varp = npc.paramOrNull(BaseParams.killcount_varp)
+        val kill = if (varp != null) " (kill: ${receiver.vars[varp]})" else ""
+        val line =
+            "<col=$RARE_DROP_COLOUR>${receiver.displayName} has received $item from " +
+                "${npc.visType.name}$kill</col>"
+        for (player in players) {
+            player.mes(line)
+        }
+    }
+
     /** Untradeable drops stay visible only to the player they dropped for. */
     private fun revealDelay(obj: String): Int {
         val type = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ))
         return if (type != null && !type.tradeable) Int.MAX_VALUE else DEFAULT_REVEAL_DELAY
+    }
+
+    private companion object {
+        const val RARE_DROP_COLOUR = "ef1020"
     }
 }

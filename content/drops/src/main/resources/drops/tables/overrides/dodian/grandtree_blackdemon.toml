@@ -31,21 +31,25 @@ count = "12..20"
 [[main.entries]]
 weight = 350
 obj = "obj.viking_helmet_magic"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.saradominbook_complete"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 350
 obj = "obj.zamorakbook_complete"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 350
 obj = "obj.guthixbook_complete"
+broadcast = true
 count = 1
 
 [[main.entries]]

@@ -49,7 +49,14 @@ public object DropTableTomlParser {
         }
         return rsPlayerGuaranteedTable {
             for (entry in entries) {
-                val item = buildItem(entry.obj, parseCount(entry), entry.toHooks(), resolver)
+                val item =
+                    buildItem(
+                        entry.obj,
+                        parseCount(entry),
+                        entry.toHooks(),
+                        resolver,
+                        entry.broadcast,
+                    )
                 if (item.requiresRollableWrapper()) {
                     add(dropRollable(item))
                 } else {
@@ -100,7 +107,14 @@ public object DropTableTomlParser {
                 entry.weight weight resolver.sharedTable(entry.shared)
             }
             entry.obj != null -> {
-                val item = buildItem(entry.obj, parseCount(entry), entry.toHooks(), resolver)
+                val item =
+                    buildItem(
+                        entry.obj,
+                        parseCount(entry),
+                        entry.toHooks(),
+                        resolver,
+                        entry.broadcast,
+                    )
                 if (item.requiresRollableWrapper()) {
                     entry.weight weight dropRollable(item)
                 } else {
@@ -173,7 +187,14 @@ public object DropTableTomlParser {
         resolver: DropTableTomlResolver,
         useRolls: Boolean,
     ) {
-        val item = buildItem(entry.obj, parseCount(entry), entry.toHooks(), resolver)
+        val item =
+            buildItem(
+                entry.obj,
+                parseCount(entry),
+                entry.toHooks(),
+                resolver,
+                entry.broadcast,
+            )
         val style = if (useRolls) ChanceRollStyle.Rolls else ChanceRollStyle.Chance
         // Always go through addRateFirstItem so clue scrolls get rate-boost wiring.
         boostedIf(entry.boosted) {
@@ -202,11 +223,12 @@ public object DropTableTomlParser {
         count: ParsedCount,
         hooks: TomlDropHooks,
         resolver: DropTableTomlResolver,
+        broadcast: Boolean,
     ): DropRollItem {
         val config = PendingDropItemConfig(obj, count.range)
         config.countChoices = count.choices
         resolver.applyHooks(config, hooks)
-        return config.toItem()
+        return config.toItem().copy(broadcast = broadcast)
     }
 
     private data class ParsedCount(

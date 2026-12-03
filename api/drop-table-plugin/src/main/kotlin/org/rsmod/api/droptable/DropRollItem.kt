@@ -14,6 +14,8 @@ public data class DropRollItem(
     public val transformObj: (Player) -> String? = { null },
     public val bonusDrops: List<DropRollItem> = emptyList(),
     public val isNothing: Boolean = false,
+    /** A rare drop, announced to every player online. */
+    public val broadcast: Boolean = false,
 ) {
     public constructor(
         obj: String,

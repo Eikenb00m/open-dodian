@@ -17,16 +17,19 @@ count = 1
 [[main.entries]]
 weight = 250
 obj = "obj.dagganoth_mage_body"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 250
 obj = "obj.dagganoth_mage_legs"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 150
 obj = "obj.abyssal_whip"
+broadcast = true
 count = 1
 
 [[main.entries]]

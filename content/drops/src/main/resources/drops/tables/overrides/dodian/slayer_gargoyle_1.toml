@@ -17,11 +17,13 @@ count = 1
 [[main.entries]]
 weight = 400
 obj = "obj.granite_maul"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 400
 obj = "obj.viking_helmet_crush"
+broadcast = true
 count = 1
 
 [[main.entries]]

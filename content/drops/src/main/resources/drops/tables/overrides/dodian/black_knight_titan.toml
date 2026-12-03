@@ -12,26 +12,31 @@ name = "Black Knight Titan Dodian Drops"
 [[main.entries]]
 weight = 500
 obj = "obj.uncut_dragonstone"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 300
 obj = "obj.dragon_2h_sword"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 450
 obj = "obj.tzhaar_cape_obsidian"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 650
 obj = "obj.yellowkey"
+broadcast = true
 count = 1
 
 [[main.entries]]
 weight = 100
 obj = "obj.uncut_onyx"
+broadcast = true
 count = 1
 
 [[main.entries]]
