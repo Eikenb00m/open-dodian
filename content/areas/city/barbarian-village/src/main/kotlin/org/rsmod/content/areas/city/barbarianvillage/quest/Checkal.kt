@@ -1,4 +1,4 @@
-package org.rsmod.content.areas.city.barbarianvillage.npcs
+package org.rsmod.content.areas.city.barbarianvillage.quest
 
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.script.onOpNpc1

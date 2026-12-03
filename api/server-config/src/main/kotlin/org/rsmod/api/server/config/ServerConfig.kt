@@ -51,6 +51,8 @@ public data class GameplayConfig(
     val questRequirements: QuestRequirementsYaml = QuestRequirementsYaml(),
     @JsonProperty("drop-rates")
     val dropRates: DropRatesYaml = DropRatesYaml(),
+    @JsonProperty("drop-tables")
+    val dropTables: DropTablesYaml = DropTablesYaml(),
     @JsonProperty("level-up-popups")
     val levelUpPopups: Boolean = false,
     @JsonProperty("idle-logout")
@@ -73,6 +75,12 @@ public data class GravestonesYaml(
 @JsonIgnoreProperties(ignoreUnknown = true)
 public data class DropRatesYaml(
     val multiplier: Double = 1.0,
+)
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public data class DropTablesYaml(
+    /** Load only the npc drop tables under `drops/tables/overrides/`, such as Dodian's. */
+    @JsonProperty("overrides-only") val overridesOnly: Boolean = false,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -103,11 +111,31 @@ public data class ServerConfig(
     val world: Int,
     /** Every mode this world serves, first one being its default. Empty means `main` only. */
     @JsonProperty("world-types") val worldTypes: List<String> = emptyList(),
+    /**
+     * Plugin scripts whose class sits in one of these packages, or a sub-package, are not started.
+     * Used to switch off whole content areas, such as the OSRS quests, without removing the code.
+     */
+    @JsonProperty("disabled-script-packages")
+    val disabledScriptPackages: List<String> = emptyList(),
     val gameplay: GameplayConfig = GameplayConfig(),
     val database: GameDatabaseYaml? = null,
     val central: OpenRuneCentralGameConfig? = null,
     @JsonProperty("login-timing-logs") val loginTimingLogs: Boolean = false,
     @JsonProperty("social-pm-trace-logs") val socialPmTraceLogs: Boolean = false,
+    val links: LinksYaml = LinksYaml(),
+)
+
+/** Web pages the player commands open. A null or blank entry means the page is not set up yet. */
+@JsonIgnoreProperties(ignoreUnknown = true)
+public data class LinksYaml(
+    val rules: String? = null,
+    val highscores: String? = null,
+    val droplist: String? = null,
+    val news: String? = null,
+    val bug: String? = null,
+    val report: String? = null,
+    val suggest: String? = null,
+    val request: String? = null,
 )
 
 /** Masks a secret for `toString()`; an empty value stays visible so "unset" is still obvious. */

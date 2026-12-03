@@ -204,16 +204,23 @@ class GameServer(private val skipTypeVerificationOverride: Boolean? = null) :
                 ExternalPluginLoader.loadScriptsAtBoot(injector)
         val scriptContext = injector.getInstance(ScriptContext::class.java)
         val served = WorldType.supportedFrom(serverConfig.worldTypes)
+        val disabledPackages = DisabledScriptPackages(serverConfig.disabledScriptPackages)
 
         // Applies to plugins reloaded at runtime too, not just this boot pass.
         ExternalPluginLoader.scriptContextResolver = { script, context ->
-            resolveScriptContext(script, context, served)
+            resolveScriptContext(script, context, served, disabledPackages)
         }
 
         val timings = mutableListOf<Pair<String, Duration>>()
         var skipped = 0
+        var skippedDisabled = 0
         for (script in scripts) {
-            val context = resolveScriptContext(script, scriptContext, served)
+            if (disabledPackages.disables(script::class.java)) {
+                skippedDisabled++
+                logger.debug { "Skipped ${script::class.java.name}: package disabled in config" }
+                continue
+            }
+            val context = resolveScriptContext(script, scriptContext, served, disabledPackages)
             if (context == null) {
                 skipped++
                 logger.debug {
@@ -227,6 +234,9 @@ class GameServer(private val skipTypeVerificationOverride: Boolean? = null) :
         }
         if (skipped > 0) {
             logger.info { "Skipped $skipped plugin script(s) scoped to other world types." }
+        }
+        if (skippedDisabled > 0) {
+            logger.info { "Skipped $skippedDisabled plugin script(s) in disabled packages." }
         }
         logger.info {
             val slowest =
@@ -244,7 +254,7 @@ class GameServer(private val skipTypeVerificationOverride: Boolean? = null) :
         logger.info { "Spawning map entities..." }
         injector.getInstance(EntityDelayedProcess::class.java).flush()
         injector.getInstance(PluginScriptBootGate::class.java).markReady()
-        val started = scripts.size - skipped
+        val started = scripts.size - skipped - skippedDisabled
         logger.info { "Loaded $started script${if (started == 1) "" else "s"}." }
         PluginClasspathScan.release()
     }
@@ -287,7 +297,11 @@ class GameServer(private val skipTypeVerificationOverride: Boolean? = null) :
         script: PluginScript,
         context: ScriptContext,
         served: Collection<WorldType>,
+        disabledPackages: DisabledScriptPackages,
     ): ScriptContext? {
+        if (disabledPackages.disables(script::class.java)) {
+            return null
+        }
         if (!WorldTypeGate.servedBy(served, script.worldTypes)) {
             return null
         }

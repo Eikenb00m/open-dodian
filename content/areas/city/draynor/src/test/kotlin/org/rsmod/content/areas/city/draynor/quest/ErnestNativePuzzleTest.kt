@@ -1,4 +1,4 @@
-package org.rsmod.content.areas.city.draynor
+package org.rsmod.content.areas.city.draynor.quest
 
 import dev.openrune.ServerCacheManager
 import dev.openrune.cache.MAPS
@@ -18,12 +18,16 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
-import org.rsmod.content.areas.city.draynor.ErnestLeverPuzzle.Doors
-import org.rsmod.content.areas.city.draynor.ErnestLeverPuzzle.LeverState
+import org.rsmod.content.areas.city.draynor.acrossTile
+import org.rsmod.content.areas.city.draynor.behindTile
+import org.rsmod.content.areas.city.draynor.crossingRoute
+import org.rsmod.content.areas.city.draynor.quest.ErnestLeverPuzzle.Doors
+import org.rsmod.content.areas.city.draynor.quest.ErnestLeverPuzzle.LeverState
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.game.loc.LocEntity
 import org.rsmod.map.CoordGrid
@@ -32,6 +36,7 @@ import org.rsmod.routefinder.StepValidator
 import org.rsmod.routefinder.collision.CollisionFlagMap
 import org.rsmod.routefinder.loc.LocLayerConstants
 
+@Disabled("OSRS quests are switched off on Dodian, see docs/agent-tasks/T44-quests-uit.md")
 @Execution(ExecutionMode.SAME_THREAD)
 @ResourceLock("ServerCacheManager")
 class ErnestNativePuzzleTest {

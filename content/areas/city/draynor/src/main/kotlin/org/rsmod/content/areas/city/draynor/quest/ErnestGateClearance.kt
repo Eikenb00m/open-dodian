@@ -1,4 +1,4 @@
-package org.rsmod.content.areas.city.draynor
+package org.rsmod.content.areas.city.draynor.quest
 
 import com.github.michaelbull.logging.InlineLogger
 import dev.openrune.rscm.RSCM.asRSCM

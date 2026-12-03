@@ -1,4 +1,4 @@
-package org.rsmod.content.areas.city.draynor
+package org.rsmod.content.areas.city.draynor.quest
 
 import jakarta.inject.Inject
 import org.rsmod.api.attr.AttributeKey
@@ -7,6 +7,11 @@ import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLocU
+import org.rsmod.content.areas.city.draynor.acrossTile
+import org.rsmod.content.areas.city.draynor.crossDoorway
+import org.rsmod.content.areas.city.draynor.crossingOpenTicks
+import org.rsmod.content.areas.city.draynor.crossingRoute
+import org.rsmod.content.areas.city.draynor.crossingTiles
 import org.rsmod.content.quest.manager.Quest
 import org.rsmod.game.entity.Player
 import org.rsmod.game.hit.HitType

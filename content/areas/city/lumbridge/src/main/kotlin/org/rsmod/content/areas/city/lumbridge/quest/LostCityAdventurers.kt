@@ -1,4 +1,4 @@
-package org.rsmod.content.areas.city.lumbridge.npcs
+package org.rsmod.content.areas.city.lumbridge.quest
 
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.script.onOpNpc1

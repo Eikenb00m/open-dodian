@@ -22,11 +22,41 @@ world: 255
 # shattered_relics_league, trailblazer_reloaded_league, raging_echoes_league, gridmaster.
 world-types: ["main"]
 
+# Plugin scripts whose class sits in one of these packages, or a sub-package, are not started. Their
+# code stays in the build; remove the entry to bring them back. Omit the key to start everything.
+# Dodian has no OSRS quests, so its game.yml switches them off. Quest checks such as
+# QuestRequirements keep working through gameplay.quest-requirements below.
+#
+#   disabled-script-packages:
+#     - org.rsmod.content.quest.area
+#     - org.rsmod.content.areas.city.draynor.quest
+#     - org.rsmod.content.areas.city.barbarianvillage.quest
+#     - org.rsmod.content.areas.city.lumbridge.quest
+#     - org.rsmod.content.areas.city.taverley.quest
+disabled-script-packages: []
+
+# Pages opened by the player commands: ::rules, ::droplist (and ::drops), ::news, ::highscores,
+# ::bug, ::report, ::suggest and ::request. Each one is optional; a page left out or blank answers
+# "This page is not available yet." in game. ::highscores adds ?player1=name&player2=name to its URL.
+#links:
+#  rules: "https://example.com/rules"
+#  highscores: "https://example.com/highscores"
+#  droplist: "https://example.com/droplist"
+#  news: "https://example.com/news"
+#  bug: "https://example.com/bug"
+#  report: "https://example.com/report"
+#  suggest: "https://example.com/suggest"
+#  request: "https://example.com/request"
+
 gameplay:
   drop-rates:
     # Server-wide multiplier for drops flagged `boosted` (2.0 turns 1/512 into 1/256). Stacks with
     # each player's own multiplier (varp.drop_rate_multiplier, percent; 0 = unset).
     multiplier: 1.0
+  drop-tables:
+    # true loads only the npc drop tables under drops/tables/overrides/ (Dodian's); every other
+    # npc then drops nothing from a table. Chests and minigames keep their own reward tables.
+    overrides-only: false
   # Where new accounts start the "Level-up pop-up notifications" setting. false starts it at
   # "Disabled": no level-up interface, but the message, fireworks and jingle still play. true starts
   # it at "Show level only", as on live. Players can change it in the settings either way.

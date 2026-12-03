@@ -1,9 +1,9 @@
-package org.rsmod.content.areas.city.draynor
+package org.rsmod.content.areas.city.draynor.quest
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import org.rsmod.content.areas.city.draynor.ErnestLeverPuzzle.Doors
-import org.rsmod.content.areas.city.draynor.ErnestLeverPuzzle.LeverState
+import org.rsmod.content.areas.city.draynor.quest.ErnestLeverPuzzle.Doors
+import org.rsmod.content.areas.city.draynor.quest.ErnestLeverPuzzle.LeverState
 
 class ErnestLeverPuzzleTest {
     @Test
