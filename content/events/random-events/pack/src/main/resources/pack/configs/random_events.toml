@@ -2,3 +2,88 @@
 id = "varp.random_event_due"
 scope = "Perm"
 transmit = "Never"
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_exile_tiles"
+keyType = "INT"
+valueType = "COORDGRID"
+
+[enum.values]
+1 = 42667027
+2 = 42667029
+3 = 42667031
+4 = 42699795
+5 = 42699797
+6 = 42699799
+7 = 42732563
+8 = 42732565
+9 = 42732567
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_sandwich_foods"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.baguette" = 1
+"obj.triangle_sandwich" = 1
+"obj.square_sandwich" = 1
+"obj.chocolate_bar" = 1
+"obj.kebab" = 1
+"obj.roll" = 1
+"obj.meat_pie" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_dwarf_rewards"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.beer" = 1
+"obj.kebab" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_rick_rewards"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.coins" = 8
+"obj.kebab" = 2
+"obj.spinach_roll" = 2
+"obj.uncut_sapphire" = 3
+"obj.uncut_emerald" = 2
+"obj.uncut_ruby" = 2
+"obj.uncut_diamond" = 1
+"obj.cosmic_talisman" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_jekyll_potions"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.4dose2restore" = 1
+"obj.4dose2energy" = 1
+"obj.4dose2defense" = 1
+"obj.4dose2attack" = 1
+"obj.4doseantipoison" = 1
+"obj.2dose1strength" = 1
+
+[[enum]]
+isServerOnly = true
+id = "enum.random_event_old_man_gifts"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.lobster" = 3
+"obj.swordfish" = 3
+"obj.uncut_sapphire" = 2
+"obj.uncut_emerald" = 2
+"obj.cosmic_talisman" = 1
