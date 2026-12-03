@@ -130,7 +130,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T35-B | Spunky-actie op item 13203 en de zinnen-enum weghalen (freshCache) | H | ⬜ |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
 | T37 | [Sleutels van Dodian](T37-sleutels.md): red/orange/yellow en crystal key, shiny key, sleutel-NPC's, trappen en doorgangen | S | 🧪 |
-| T37-B | Strange floor naar 70 Agility; crystal key-deur op 2907, 9698 dicht; shiny key craften uit de vier sleutels (met tests) | S | ⬜ |
+| T37-B | Strange floor naar 70 Agility; crystal key-deur op 2907, 9698 dicht; shiny key craften uit de vier sleutels bij 90 Crafting (met tests) | S | ⬜ |
 
 ## I. Interfaces en client
 

@@ -13,9 +13,6 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 2. **Gebieden van de mini-bosses (T22-G):** de agent tekende "Bandit camp" en "Pollnivneach" als
    geschatte rechthoeken. In de game nakijken of ze kloppen; alleen spelers daarbinnen krijgen de
    melding.
-3. **Crafting-level voor de shiny key (T37-B):** de vier sleutels worden samen gecraft tot een
-   shiny key. Welk Crafting-level (of geen)? Tot je het zegt: geen level-eis.
-
 ## Besloten (3 december 2026)
 
 | Vraag | Besluit | Uitvoering |
@@ -28,7 +25,7 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | Jungle Demon in Lumbridge | Weghalen (importfout) | T22-B |
 | Crystal key-deur op 2907, 9698 (slayer 120) | Deur dicht laten, zoals in de praktijk op Dodian | T37-B |
 | Strange floor in Taverley Dungeon | 70 Agility plus de crystal key, zoals Dodian | T37-B |
-| Shiny key | Red, orange, yellow en crystal key samen craften tot één shiny key (alle vier weg) | T37-B |
+| Shiny key | Red, orange, yellow en crystal key samen craften tot één shiny key (alle vier weg), met 90 Crafting | T37-B |
 | Capes | Edgeville (Dori, 3080, 3509): teamcapes. Legends' Guild: één verkoper voor skillcapes met hood (2725, 3369) en Mac (2735, 3370) | T20-B |
 | Mac | Neerzetten zoals Dodian: max cape en max hood voor 13,37M bij max total level | T20-B |
 | Slayer-level om aan te vallen | De aanvalseis volgt de Dodian-taaklevels, zodat elke taak doenbaar is | T17-B |
