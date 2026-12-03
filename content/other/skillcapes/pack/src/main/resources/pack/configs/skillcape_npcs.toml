@@ -1,5 +1,19 @@
 [[npc]]
-id = "npc.myths_guild_cape_seller"
-inherit = "npc.myths_guild_cape_seller"
+id = "npc.ranging_guild_armour_salesman"
+inherit = "npc.ranging_guild_armour_salesman"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.mac"
+inherit = "npc.mac"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.dori"
+inherit = "npc.wilderness_capeseller_1"
+name = "Dori"
+examine = "She sells team capes."
 moveRestrict = "NoMove"
 wanderRange = 0

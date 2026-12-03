@@ -53,7 +53,7 @@ npc = "npc.partyroom_pete"
 coords = "0_48_54_18_36"
 
 [[spawn]]
-npc = "npc.myths_guild_cape_seller"
+npc = "npc.dori"
 coords = "0_48_54_8_53"
 
 [[spawn]]

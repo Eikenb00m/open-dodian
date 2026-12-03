@@ -1,0 +1,60 @@
+package org.rsmod.content.other.skillcapes
+
+import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
+import dev.openrune.types.ItemServerType
+import org.rsmod.api.player.dialogue.Dialogue
+import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.script.onOpNpc1
+import org.rsmod.api.script.onOpNpcU
+import org.rsmod.game.entity.Npc
+import org.rsmod.plugin.scripts.PluginScript
+import org.rsmod.plugin.scripts.ScriptContext
+
+/** Mac in the Legends' Guild: sells the max cape and max hood to players with the max total level. */
+class MacScript : PluginScript() {
+    override fun ScriptContext.startup() {
+        onOpNpc1(MAC) { startDialogue(it.npc) { talk(it.npc) } }
+        onOpNpcU(MAC) { giveMaxHood(it.npc, it.objType) }
+    }
+
+    private suspend fun Dialogue.talk(npc: Npc) {
+        if (!player.hasMaxTotal()) {
+            chatNpc(neutral, "You are quite weak!")
+            return
+        }
+        chatNpc(happy, "I see that you have trained up all your skills. I am utmost impressed!")
+        chatNpc(
+            neutral,
+            "Would you like to purchase this cape on my back? It will cost you 13.37 million coins.",
+        )
+        if (!choice2("Yes", true, "No", false)) {
+            chatPlayer(neutral, "No thanks.")
+            return
+        }
+        when (val sale = access.buyMaxCape()) {
+            MaxCapeSale.Bought -> access.mes("Here you go. Max cape just for you.")
+            is MaxCapeSale.NoSpace -> access.mes(noSpaceMessage(sale.slotsNeeded))
+            is MaxCapeSale.MissingCoins -> access.mes("You are missing ${"%,d".format(sale.missing)} coins!")
+        }
+    }
+
+    private suspend fun ProtectedAccess.giveMaxHood(npc: Npc, obj: ItemServerType) {
+        if (obj.id != MAX_CAPE.asRSCM(RSCMType.OBJ)) {
+            mes("Nothing interesting happens.")
+            return
+        }
+        val hood = checkNotNull(ServerCacheManager.getItem(MAX_HOOD.asRSCM(RSCMType.OBJ)))
+        if (player.receiveHood(hood)) {
+            startDialogue(npc) { chatNpc(happy, "Here, have a skillcape hood from me.") }
+        }
+    }
+
+    private fun noSpaceMessage(slots: Int) =
+        if (slots == 1) "You need at least one free inventory slot." else "You need at least two free inventory slots."
+
+    private companion object {
+        const val MAC = "npc.mac"
+    }
+}

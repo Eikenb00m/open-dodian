@@ -1,5 +1,7 @@
 package org.rsmod.content.other.skillcapes
 
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import jakarta.inject.Inject
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_hoods
@@ -22,7 +24,8 @@ import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
 /**
- * Dodian's Cape Shop, plus the skillcape hood handed out when a cape is used on the salesman.
+ * Dodian's Cape Shop at the Legends' Guild salesman (plus the hood handed out when a cape is used on
+ * him) and the team cape shop run by Dori in Edgeville.
  * Wearing requirements live in the equip op, see [SkillcapeRequirements].
  */
 class SkillcapesScript
@@ -38,7 +41,9 @@ constructor(
         EquipRestrictions.register(SkillcapeRequirements::failure)
         onOpNpc1(CAPE_SELLER) { player.openCapeShop() }
         onOpNpc3(CAPE_SELLER) { player.openCapeShop() }
-        onOpNpcU(HOOD_GIVER) { giveHood(it.npc, it.objType) }
+        onOpNpcU(CAPE_SELLER) { giveHood(it.npc, it.objType) }
+        onOpNpc1(TEAM_CAPE_SELLER) { player.openTeamCapeShop() }
+        onOpNpc3(TEAM_CAPE_SELLER) { player.openTeamCapeShop() }
     }
 
     private val hoods by lazy {
@@ -71,9 +76,20 @@ constructor(
         )
     }
 
+    private fun Player.openTeamCapeShop() {
+        shops.open(
+            player = this,
+            title = "Team Cape Shop",
+            shopInv = TEAM_SHOP_INV,
+            buyPercentage = 100.0,
+            sellPercentage = 100.0,
+            changePercentage = 0.0,
+        )
+    }
+
     private suspend fun ProtectedAccess.giveHood(npc: Npc, obj: ItemServerType) {
         val hood = hoods[obj.id]
-        if (hood == null) {
+        if (hood == null || obj.id == maxCapeId) {
             mes("Nothing interesting happens.")
             return
         }
@@ -82,9 +98,12 @@ constructor(
         }
     }
 
+    private val maxCapeId by lazy { MAX_CAPE.asRSCM(RSCMType.OBJ) }
+
     private companion object {
-        const val CAPE_SELLER = "npc.myths_guild_cape_seller"
-        const val HOOD_GIVER = "npc.ranging_guild_armour_salesman"
+        const val CAPE_SELLER = "npc.ranging_guild_armour_salesman"
+        const val TEAM_CAPE_SELLER = "npc.dori"
+        const val TEAM_SHOP_INV = "inv.dodian_team_cape_shop"
         const val SHOP_INV = "inv.dodian_cape_shop"
         const val CURRENCY = "currency.dodian_cape_gp"
         const val SELL_BACK_PERCENTAGE = 1_000_000.0 / 1_500_000.0 * 100.0

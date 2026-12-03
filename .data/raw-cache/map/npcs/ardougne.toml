@@ -40,6 +40,10 @@ coords = "0_41_51_43_42"
 npc = "npc.ranging_guild_armour_salesman"
 coords = "0_42_52_37_41"
 
+[[spawn]]
+npc = "npc.mac"
+coords = "0_42_52_47_42"
+
 ## West Ardougne
 
 [[spawn]]

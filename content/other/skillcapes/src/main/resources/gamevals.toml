@@ -5,6 +5,10 @@ dodian_skillcape_hoods = 64522
 
 [gamevals.inv]
 dodian_cape_shop = 64520
+dodian_team_cape_shop = 64561
 
 [gamevals.currency]
 dodian_cape_gp = 64520
+
+[gamevals.npc]
+dori = 64925

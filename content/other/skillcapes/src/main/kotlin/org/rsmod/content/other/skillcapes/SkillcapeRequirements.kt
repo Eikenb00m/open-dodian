@@ -1,6 +1,7 @@
 package org.rsmod.content.other.skillcapes
 
 import dev.openrune.rscm.RSCM
+import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import org.rsmod.api.config.refs.BaseParams
@@ -23,7 +24,14 @@ internal object SkillcapeRequirements {
             .toMap()
     }
 
+    private val maxPieceIds: Set<Int> by lazy {
+        setOf(MAX_CAPE, MAX_HOOD).mapTo(mutableSetOf()) { it.asRSCM(RSCMType.OBJ) }
+    }
+
     fun failure(player: Player, type: ItemServerType): String? {
+        if (type.id in maxPieceIds) {
+            return maxFailureMessage(player.totalLevel(), type.name)
+        }
         val isHood = type.id in hoodIds
         if (!isHood && type.id !in skillcapeIds) {
             return null
@@ -38,6 +46,13 @@ internal object SkillcapeRequirements {
             requiredLevel = type.paramOrNull(BaseParams.statreq1_level) ?: DEFAULT_LEVEL,
             requiredXp = trimmedXp[type.id],
         )
+    }
+
+    fun maxFailureMessage(totalLevel: Int, itemName: String): String? {
+        if (totalLevel >= MAX_TOTAL_LEVEL) {
+            return null
+        }
+        return "You need a total level of $MAX_TOTAL_LEVEL to equip the ${itemName.lowercase()}."
     }
 
     fun failureMessage(
