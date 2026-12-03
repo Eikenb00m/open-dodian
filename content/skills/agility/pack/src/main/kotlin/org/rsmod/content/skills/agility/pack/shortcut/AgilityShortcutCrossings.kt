@@ -756,7 +756,7 @@ internal fun DBTableBuilder.shortcutCrossings() {
     }
 
     row("dbrow.agility_shortcut_taverley_strange_floor") {
-        shortcut(level = 80, xp = 125, "loc.taverly_dungeon_floor_spikes_sc")
+        shortcut(level = 70, xp = 125, "loc.taverly_dungeon_floor_spikes_sc")
         requirement(REQUIREMENT_OWNED, "obj.crystal_key")
         ways(
             listOf(

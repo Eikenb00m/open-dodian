@@ -162,6 +162,58 @@ class ShinyKeysTest {
     }
 
     @Test
+    fun `crafting the shiny key swaps exactly the four keys for one shiny key`() {
+        val f = Fixture()
+        f.player.inv[0] = obj(DodianKeys.RED)
+        f.player.inv[5] = obj(DodianKeys.ORANGE)
+        f.player.inv[9] = obj(DodianKeys.YELLOW)
+        f.player.inv[20] = obj(DodianKeys.CRYSTAL)
+        assertTrue(ShinyKeys.craftShiny(f.player))
+        for (key in listOf(DodianKeys.RED, DodianKeys.ORANGE, DodianKeys.YELLOW, DodianKeys.CRYSTAL)) {
+            assertEquals(0, f.total(key))
+        }
+        assertEquals(1, f.total(DodianKeys.SHINY))
+        assertEquals(1, f.player.inv.objs.count { it != null })
+    }
+
+    @Test
+    fun `crafting the shiny key works in a full inventory`() {
+        val f = Fixture()
+        f.fill(f.player.inv)
+        f.player.inv[0] = obj(DodianKeys.RED)
+        f.player.inv[1] = obj(DodianKeys.ORANGE)
+        f.player.inv[2] = obj(DodianKeys.YELLOW)
+        f.player.inv[3] = obj(DodianKeys.CRYSTAL)
+        assertTrue(ShinyKeys.craftShiny(f.player))
+        assertEquals(1, f.total(DodianKeys.SHINY))
+        assertEquals(24, f.player.inv.count("obj.bronze_dagger"))
+    }
+
+    @Test
+    fun `crafting the shiny key with one key missing changes nothing`() {
+        for (missing in listOf(DodianKeys.RED, DodianKeys.ORANGE, DodianKeys.YELLOW, DodianKeys.CRYSTAL)) {
+            val f = Fixture()
+            val keys = listOf(DodianKeys.RED, DodianKeys.ORANGE, DodianKeys.YELLOW, DodianKeys.CRYSTAL)
+            keys.filter { it != missing }.forEachIndexed { i, key -> f.player.inv[i] = obj(key) }
+            val before = f.snapshot()
+            assertFalse(ShinyKeys.craftShiny(f.player))
+            assertEquals(before, f.snapshot())
+        }
+    }
+
+    @Test
+    fun `a key in the bank does not count for crafting the shiny key`() {
+        val f = Fixture()
+        f.player.inv[0] = obj(DodianKeys.RED)
+        f.player.inv[1] = obj(DodianKeys.ORANGE)
+        f.player.inv[2] = obj(DodianKeys.YELLOW)
+        f.bank[0] = obj(DodianKeys.CRYSTAL)
+        val before = f.snapshot()
+        assertFalse(ShinyKeys.craftShiny(f.player))
+        assertEquals(before, f.snapshot())
+    }
+
+    @Test
     fun `keys count from the bank as well as the inventory`() {
         val f = Fixture()
         assertFalse(f.player.holdsKey(DodianKeys.YELLOW))

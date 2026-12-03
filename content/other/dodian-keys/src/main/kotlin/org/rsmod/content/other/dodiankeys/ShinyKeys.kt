@@ -67,4 +67,21 @@ object ShinyKeys {
             }
         return result.success
     }
+
+    private val shinyIngredients =
+        listOf(DodianKeys.RED, DodianKeys.ORANGE, DodianKeys.YELLOW, DodianKeys.CRYSTAL)
+
+    val craftTargets: Set<String> = shinyIngredients.toSet()
+
+    fun craftShiny(player: Player): Boolean {
+        val result =
+            player.invTransaction(player.inv) {
+                val inv = select(player.inv)
+                for (key in shinyIngredients) {
+                    delete(inv, key.asRSCM(RSCMType.OBJ), count = 1)
+                }
+                add(inv, DodianKeys.SHINY.asRSCM(RSCMType.OBJ), count = 1)
+            }
+        return result.success
+    }
 }

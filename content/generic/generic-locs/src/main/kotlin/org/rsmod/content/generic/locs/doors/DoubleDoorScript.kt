@@ -22,7 +22,7 @@ class DoubleDoorScript @Inject constructor(private val locRepo: LocRepository) :
         onOpContentLoc1("content.opened_right_door") { closeRightDoor(it.loc, it.type) }
     }
 
-    private fun ProtectedAccess.openLeftDoor(left: BoundLocInfo, type: ObjectServerType) {
+    fun ProtectedAccess.openLeftDoor(left: BoundLocInfo, type: ObjectServerType) {
         val sound = type.param(params.opensound)
         soundSynth(sound)
 
@@ -49,7 +49,7 @@ class DoubleDoorScript @Inject constructor(private val locRepo: LocRepository) :
         }
     }
 
-    private fun ProtectedAccess.openRightDoor(right: BoundLocInfo, type: ObjectServerType) {
+    fun ProtectedAccess.openRightDoor(right: BoundLocInfo, type: ObjectServerType) {
         val sound = type.param(params.opensound)
         soundSynth(sound)
 

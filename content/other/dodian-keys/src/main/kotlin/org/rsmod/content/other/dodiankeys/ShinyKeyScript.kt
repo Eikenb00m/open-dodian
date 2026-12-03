@@ -12,6 +12,12 @@ class ShinyKeyScript : PluginScript() {
             onOpHeldU(DodianKeys.SHINY, target) { useShinyKey(target) }
         }
         onOpHeldU(DodianKeys.CYAN_CRYSTAL, DodianKeys.GREY_CRYSTAL) { joinCrystals() }
+        val keys = ShinyKeys.craftTargets.toList()
+        for ((index, first) in keys.withIndex()) {
+            for (second in keys.drop(index + 1)) {
+                onOpHeldU(first, second) { craftShinyKey() }
+            }
+        }
     }
 
     private fun ProtectedAccess.useShinyKey(target: String) {
@@ -43,7 +49,20 @@ class ShinyKeyScript : PluginScript() {
         }
     }
 
+    private fun ProtectedAccess.craftShinyKey() {
+        if (player.craftingLvl < SHINY_KEY_CRAFTING) {
+            mes("You need $SHINY_KEY_CRAFTING crafting to make the shiny key")
+            return
+        }
+        if (ShinyKeys.craftShiny(player)) {
+            mes("You have crafted the shiny key!  It shines bright!")
+        } else {
+            mes("You need a red, orange, yellow and crystal key to make the shiny key")
+        }
+    }
+
     private companion object {
         const val CRYSTAL_KEY_CRAFTING = 60
+        const val SHINY_KEY_CRAFTING = 90
     }
 }
