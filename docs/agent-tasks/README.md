@@ -127,7 +127,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T34 | [Meer random events](T34-random-events.md); XP-lampen alleen via de Genie (besloten 3 december) | S | 🧪 |
-| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille | S | 📄 |
+| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille | S | 🧪 |
 | T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | 🧪 |
 | T35-B | Spunky-actie op item 13203 en de zinnen-enum weggehaald door de hoofdchat (freshCache) | HC | 🧪 |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
