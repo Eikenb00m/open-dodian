@@ -1,0 +1,11 @@
+# The Heroes' Guild doors: the cache has no open model for them, so they get one of their own.
+
+[[object]]
+id = "loc.herodoor_open_l"
+inherit = "loc.herodoor_l"
+option1 = "Close"
+
+[[object]]
+id = "loc.herodoor_open_r"
+inherit = "loc.herodoor_r"
+option1 = "Close"

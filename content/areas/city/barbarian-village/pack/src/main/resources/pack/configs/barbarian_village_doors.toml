@@ -1,0 +1,35 @@
+# The Barbarian Outpost gates: the cache has no open model for them, so they get one of their own.
+
+[[object]]
+id = "loc.barbariangatel"
+inherit = "loc.barbariangatel"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.barbariangatel_open"
+
+[[object]]
+id = "loc.barbariangatel_open"
+inherit = "loc.barbariangatel"
+contentGroup = "content.opened_left_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.barbariangatel"
+
+[[object]]
+id = "loc.barbariangater"
+inherit = "loc.barbariangater"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.barbariangater_open"
+
+[[object]]
+id = "loc.barbariangater_open"
+inherit = "loc.barbariangater"
+contentGroup = "content.opened_right_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.barbariangater"

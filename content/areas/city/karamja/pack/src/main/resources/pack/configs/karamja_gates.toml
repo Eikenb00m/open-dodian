@@ -1,0 +1,69 @@
+# The Shilo Village gates: the cache has no open model for them, so they get one of their own.
+
+[[object]]
+id = "loc.zqshilogateclosedl"
+inherit = "loc.zqshilogateclosedl"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqshilogateopenl"
+
+[[object]]
+id = "loc.zqshilogateopenl"
+inherit = "loc.zqshilogateclosedl"
+contentGroup = "content.opened_left_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqshilogateclosedl"
+
+[[object]]
+id = "loc.zqshilogateclosedr"
+inherit = "loc.zqshilogateclosedr"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqshilogateopenr"
+
+[[object]]
+id = "loc.zqshilogateopenr"
+inherit = "loc.zqshilogateclosedr"
+contentGroup = "content.opened_right_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqshilogateclosedr"
+
+[[object]]
+id = "loc.zqwoodengateclosed_l"
+inherit = "loc.zqwoodengateclosed_l"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqwoodengateopen_l"
+
+[[object]]
+id = "loc.zqwoodengateopen_l"
+inherit = "loc.zqwoodengateclosed_l"
+contentGroup = "content.opened_left_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqwoodengateclosed_l"
+
+[[object]]
+id = "loc.zqwoodengateclosed_r"
+inherit = "loc.zqwoodengateclosed_r"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqwoodengateopen_r"
+
+[[object]]
+id = "loc.zqwoodengateopen_r"
+inherit = "loc.zqwoodengateclosed_r"
+contentGroup = "content.opened_right_picketgate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.zqwoodengateclosed_r"

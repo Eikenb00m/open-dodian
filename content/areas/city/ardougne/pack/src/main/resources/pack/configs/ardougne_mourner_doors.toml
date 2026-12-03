@@ -1,0 +1,108 @@
+# Mourner HQ doors and gates and the Lathas training ground gates: the cache's open models carry no
+# Close option, so it is added here.
+
+[[object]]
+id = "loc.mournerstewdoorup"
+inherit = "loc.mournerstewdoorup"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerstewdoorupopen"
+
+[[object]]
+id = "loc.mournerstewdoorupopen"
+inherit = "loc.mournerstewdoorupopen"
+contentGroup = "content.opened_single_door"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerstewdoorup"
+
+[[object]]
+id = "loc.mournerstewdoor"
+inherit = "loc.mournerstewdoor"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerstewdooropen"
+
+[[object]]
+id = "loc.mournerstewdooropen"
+inherit = "loc.mournerstewdooropen"
+contentGroup = "content.opened_single_door"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerstewdoor"
+
+[[object]]
+id = "loc.lathastraining_gatel"
+inherit = "loc.lathastraining_gatel"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.lathastraining_gatelopen"
+
+[[object]]
+id = "loc.lathastraining_gatelopen"
+inherit = "loc.lathastraining_gatelopen"
+contentGroup = "content.opened_left_picketgate"
+name = "Gate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.lathastraining_gatel"
+
+[[object]]
+id = "loc.lathastraining_gater"
+inherit = "loc.lathastraining_gater"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.lathastraining_gateropen"
+
+[[object]]
+id = "loc.lathastraining_gateropen"
+inherit = "loc.lathastraining_gateropen"
+contentGroup = "content.opened_right_picketgate"
+name = "Gate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.lathastraining_gater"
+
+[[object]]
+id = "loc.mournerquaters_gatel"
+inherit = "loc.mournerquaters_gatel"
+contentGroup = "content.closed_left_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerquaters_gatelopen"
+
+[[object]]
+id = "loc.mournerquaters_gatelopen"
+inherit = "loc.mournerquaters_gatelopen"
+contentGroup = "content.opened_left_picketgate"
+name = "Gate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerquaters_gatel"
+
+[[object]]
+id = "loc.mournerquaters_gater"
+inherit = "loc.mournerquaters_gater"
+contentGroup = "content.closed_right_picketgate"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerquaters_gateropen"
+
+[[object]]
+id = "loc.mournerquaters_gateropen"
+inherit = "loc.mournerquaters_gateropen"
+contentGroup = "content.opened_right_picketgate"
+name = "Gate"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.mournerquaters_gater"

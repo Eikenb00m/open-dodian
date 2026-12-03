@@ -1,0 +1,33 @@
+# East Ardougne doors the map leaves without a handler: they open like any other door.
+
+[[object]]
+id = "loc.elenadoor2"
+inherit = "loc.elenadoor2"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.elenadoor2open"
+
+[[object]]
+id = "loc.elenadoor2open"
+inherit = "loc.elenadoor2open"
+contentGroup = "content.opened_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.elenadoor2"
+
+[[object]]
+id = "loc.peng_ardougne_enclosure_door"
+inherit = "loc.peng_ardougne_enclosure_door"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.peng_ardougne_enclosure_door_open"
+
+[[object]]
+id = "loc.peng_ardougne_enclosure_door_open"
+inherit = "loc.peng_ardougne_enclosure_door_open"
+contentGroup = "content.opened_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.peng_ardougne_enclosure_door"

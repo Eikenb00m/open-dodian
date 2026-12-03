@@ -1,0 +1,21 @@
+# The Legends' Guild gate and doors: the cache has no open model for them, so they get one of their own.
+
+[[object]]
+id = "loc.legendsguildgateopen_l"
+inherit = "loc.legendsguildgatel"
+option1 = "Close"
+
+[[object]]
+id = "loc.legendsguildgateopen_r"
+inherit = "loc.legendsguildgater"
+option1 = "Close"
+
+[[object]]
+id = "loc.legendsguilddooropen_l"
+inherit = "loc.legendsguilddoorl"
+option1 = "Close"
+
+[[object]]
+id = "loc.legendsguilddooropen_r"
+inherit = "loc.legendsguilddoorr"
+option1 = "Close"

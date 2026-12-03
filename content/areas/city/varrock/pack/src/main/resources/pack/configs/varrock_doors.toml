@@ -1,0 +1,53 @@
+# Varrock doors the map leaves without a handler. The cache has no open model for the museum gate
+# and the broken door in the west, so they get one of their own.
+
+[[object]]
+id = "loc.guidordoor"
+inherit = "loc.guidordoor"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.guidordooropen"
+
+[[object]]
+id = "loc.guidordooropen"
+inherit = "loc.guidordooropen"
+contentGroup = "content.opened_single_door"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.guidordoor"
+
+[[object]]
+id = "loc.vm_barrier_guard_gate"
+inherit = "loc.vm_barrier_guard_gate"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.vm_barrier_guard_gate_open"
+
+[[object]]
+id = "loc.vm_barrier_guard_gate_open"
+inherit = "loc.vm_barrier_guard_gate"
+contentGroup = "content.opened_single_door"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.vm_barrier_guard_gate"
+
+[[object]]
+id = "loc.fai_varrock_resting_broken_door"
+inherit = "loc.fai_varrock_resting_broken_door"
+contentGroup = "content.closed_single_door"
+
+[object.params]
+"param.next_loc_stage" = "loc.fai_varrock_resting_broken_door_open"
+
+[[object]]
+id = "loc.fai_varrock_resting_broken_door_open"
+inherit = "loc.fai_varrock_resting_broken_door"
+contentGroup = "content.opened_single_door"
+option1 = "Close"
+
+[object.params]
+"param.next_loc_stage" = "loc.fai_varrock_resting_broken_door"

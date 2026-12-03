@@ -7,52 +7,58 @@ import org.rsmod.api.player.stat.cookingLvl
 import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.content.generic.locs.doors.DoorTranslations
+import org.rsmod.content.generic.locs.passage.WallDoorPass
 import org.rsmod.game.loc.BoundLocInfo
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-class CookingGuildDoor @Inject constructor(
-    private val locRepo: LocRepository,
-) : PluginScript() {
+class CookingGuildDoor
+@Inject
+constructor(private val locRepo: LocRepository, private val doors: WallDoorPass) : PluginScript() {
 
     override fun ScriptContext.startup() {
-        onOpLoc1("loc.chefdoor") {
-            when {
-                !player.hasGuildEntryOutfit() && player.cookingLvl >= 32 ->
-                    denyEntry {
-                        chatNpcSpecific(
-                            title = "Head chef",
-                            type = "npc.cook",
-                            mesanim = neutral,
-                            text = "You can't come in here unless you're wearing a chef's hat, or something like that.",
-                        )
-                    }
+        onOpLoc1("loc.chefdoor") { guarded { walkThroughDoor(it.vis) } }
+        onOpLoc1("loc.fai_varrock_cook_guild_door") {
+            guarded { doors.pass(this, it.loc, "loc.fai_varrock_cook_guild_door_inactive") }
+        }
+    }
 
-                !player.hasGuildEntryOutfit() && player.cookingLvl < 32 ->
-                    denyEntry {
-                        chatNpcSpecific(
-                            title = "Head chef",
-                            type = "npc.cook",
-                            mesanim = neutral,
-                            text =
-                                "Sorry. Only the finest chefs are allowed in here. Get your cooking level up to 32 " +
-                                    "and come back wearing a chef's hat.",
-                        )
-                    }
+    private suspend fun ProtectedAccess.guarded(enter: suspend () -> Unit) {
+        when {
+            !player.hasGuildEntryOutfit() && player.cookingLvl >= 32 ->
+                denyEntry {
+                    chatNpcSpecific(
+                        title = "Head chef",
+                        type = "npc.cook",
+                        mesanim = neutral,
+                        text = "You can't come in here unless you're wearing a chef's hat, or something like that.",
+                    )
+                }
 
-                player.hasGuildEntryOutfit() && player.cookingLvl < 32 ->
-                    denyEntry {
-                        chatNpcSpecific(
-                            title = "Head chef",
-                            type = "npc.cook",
-                            mesanim = neutral,
-                            text =
-                                "Sorry. Only the finest chefs are allowed in here. Get your cooking level up to 32.",
-                        )
-                    }
+            !player.hasGuildEntryOutfit() && player.cookingLvl < 32 ->
+                denyEntry {
+                    chatNpcSpecific(
+                        title = "Head chef",
+                        type = "npc.cook",
+                        mesanim = neutral,
+                        text =
+                            "Sorry. Only the finest chefs are allowed in here. Get your cooking level up to 32 " +
+                                "and come back wearing a chef's hat.",
+                    )
+                }
 
-                else -> walkThroughDoor(it.vis)
-            }
+            player.hasGuildEntryOutfit() && player.cookingLvl < 32 ->
+                denyEntry {
+                    chatNpcSpecific(
+                        title = "Head chef",
+                        type = "npc.cook",
+                        mesanim = neutral,
+                        text =
+                            "Sorry. Only the finest chefs are allowed in here. Get your cooking level up to 32.",
+                    )
+                }
+
+            else -> enter()
         }
     }
 

@@ -1,0 +1,17 @@
+# The ladder in the Seers' Village house climbs two levels, to the trapdoor on the roof and back.
+
+[[object]]
+id = "loc.favour_seer_ladder"
+inherit = "loc.favour_seer_ladder"
+contentGroup = "content.ladder_up"
+
+[object.params]
+"param.translate_level" = 2
+
+[[object]]
+id = "loc.favour_roof_trapdoor"
+inherit = "loc.favour_roof_trapdoor"
+contentGroup = "content.ladder_down"
+
+[object.params]
+"param.translate_level" = -2

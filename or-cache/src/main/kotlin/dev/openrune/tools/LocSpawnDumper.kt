@@ -6,6 +6,7 @@ import dev.openrune.filesystem.Cache
 import dev.openrune.map.loc.MapLocDefinition
 import dev.openrune.map.loc.MapLocListDecoder
 import dev.openrune.map.util.InlineByteBuf
+import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ObjectServerType
@@ -21,6 +22,18 @@ public object LocSpawnDumper {
     public fun dump(cache: Cache, serverCache: Cache, rev: Int, wanted: List<String>) {
         val types = HashMap<Int, ObjectServerType>()
         ObjectDecoder(rev).load(serverCache, types)
+
+        val nameQuery = wanted.singleOrNull()?.takeIf { it.startsWith("name:") }?.removePrefix("name:")
+        if (nameQuery != null) {
+            println("id	symbol	name	ops")
+            for ((id, type) in types.entries.sortedBy { it.key }) {
+                val symbol = runCatching { RSCM.getReverseMapping(RSCMType.LOC, id) }.getOrDefault("-")
+                if (!symbol.contains(nameQuery, ignoreCase = true)) continue
+                val ops = (0 until 5).mapNotNull { type.actions.getOpOrNull(it) }.joinToString("|")
+                println("$id	$symbol	${type.name}	$ops")
+            }
+            return
+        }
 
         val box = wanted.singleOrNull()?.let(::parseBox)
         val ids =
