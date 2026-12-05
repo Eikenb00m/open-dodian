@@ -158,6 +158,7 @@
         "Prayer flicking",
         "How to prayer flick",
         "1-tick prayer flicking",
+        "Off-ticking",
         "Equipment that affects Prayer",
         "Special attacks",
         "Passive/set effects",
@@ -169,7 +170,7 @@
         "Quests",
         "Quests requiring Prayer",
         "Quests rewarding Prayer experience",
-        "Diaries Requiring Prayer",
+        "Diaries requiring Prayer",
         "Skill choice",
         "Other Prayer experience rewards",
         "Level up messages",
@@ -504,6 +505,7 @@
         "Wilderness Agility Course",
         "Colossal Wyrm Agility Course",
         "Werewolf Agility Course",
+        "Prison of Ræun",
         "Prifddinas Agility Course",
         "Rooftop Agility courses",
         "Other courses",
@@ -1203,7 +1205,7 @@
       "image": "https://oldschool.runescape.wiki/images/thumb/Scurrius.png/48px-Scurrius.png?e66a5"
     },
     "Moons of Peril": {
-      "image": "https://oldschool.runescape.wiki/images/thumb/Eclipse_Moon.png/48px-Eclipse_Moon.png?c3e72"
+      "image": "https://oldschool.runescape.wiki/images/thumb/Neypotzli.png/48px-Neypotzli.png?36269"
     },
     "Sol Heredit": {
       "image": "https://oldschool.runescape.wiki/images/thumb/Sol_Heredit.png/48px-Sol_Heredit.png?91250"
@@ -1485,7 +1487,7 @@
       "image": "https://oldschool.runescape.wiki/images/thumb/Ocellus.png/48px-Ocellus.png?6fd2f"
     },
     "Xarth": {
-      "image": "https://oldschool.runescape.wiki/images/thumb/Xarth.png/48px-Xarth.png?bc5b7"
+      "image": "https://oldschool.runescape.wiki/images/thumb/Xarth.png/48px-Xarth.png?053eb"
     },
     "Games Zone": {
       "image": "https://oldschool.runescape.wiki/images/thumb/Games_Zone.png/48px-Games_Zone.png?edf24"
@@ -1731,5 +1733,5 @@
       "Volcanic Mine"
     ]
   },
-  "fetched": "2026-11-17"
+  "fetched": "2026-12-05"
 }
