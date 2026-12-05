@@ -4,6 +4,12 @@ OSRS-compatible game server (revision 240.2), Kotlin, modular fork of RSMod/Alte
 Gameplay ships as auto-loaded plugins in `content/` — core engine code rarely needs
 touching.
 
+This fork is **open-dodian**: a clone of the Dodian (Ub3r) server with OSRS XP rates. Before
+working on game content, read `docs/agent-tasks/OVERDRACHT.md` (project goal, roles, known
+pitfalls, current state), then `docs/agent-tasks/README.md` and `docs/agent-tasks/vragen.md`
+(decisions made by the user, which override task specs). The user speaks Dutch; code, comments
+and commit messages stay English.
+
 ## Build & run
 
 - Java 21 toolchain (tools modules target JVM 17). Kotlin, Gradle.

@@ -1,5 +1,7 @@
 # Agent-taken
 
+Nieuw hier? Begin bij [`OVERDRACHT.md`](OVERDRACHT.md): doel, rollen, valkuilen en de huidige stand.
+
 Werkwijze: de hoofdchat plant, reviewt en voegt samen (builds, cache, server, commits). Het
 programmeren doen werk-agents op **Sonnet**, of **Haiku** als de taak klein en duidelijk genoeg is.
 Elke taak wordt eerst in de hoofdchat tekstueel uitgewerkt in een eigen bestand
