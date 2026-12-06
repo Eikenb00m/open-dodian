@@ -1,7 +1,5 @@
 package org.rsmod.content.other.skillcapes
 
-import dev.openrune.rscm.RSCM.asRSCM
-import dev.openrune.rscm.RSCMType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -20,12 +18,26 @@ class MaxCapePurchaseTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 7)
 
-        val sale = sell()
+        val sale = sell(SkillCape.MAX)
 
-        assertEquals(MaxCapeSale.Bought, sale)
+        assertEquals(CapeSale.Bought, sale)
         assertEquals(7, player.inv.count(COINS))
         assertEquals(1, player.inv.count(MAX_CAPE))
         assertEquals(1, player.inv.count(MAX_HOOD))
+        assertEquals(0, player.inv.count(RAINBOW_CAPE))
+    }
+
+    @Test
+    fun GameTestState.`buying the max cape twice takes two prices and gives two capes`() = runGameTest {
+        player.clearInv()
+        player.inv[0] = obj(COINS, MAX_CAPE_PRICE * 2)
+
+        assertEquals(CapeSale.Bought, sell(SkillCape.MAX))
+        assertEquals(CapeSale.Bought, sell(SkillCape.MAX))
+
+        assertEquals(0, player.inv.count(COINS))
+        assertEquals(2, player.inv.count(MAX_CAPE))
+        assertEquals(2, player.inv.count(MAX_HOOD))
     }
 
     @Test
@@ -33,9 +45,9 @@ class MaxCapePurchaseTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE - 1_000)
 
-        val sale = sell()
+        val sale = sell(SkillCape.MAX)
 
-        assertEquals(MaxCapeSale.MissingCoins(1_000), sale)
+        assertEquals(CapeSale.MissingCoins(1_000), sale)
         assertEquals(MAX_CAPE_PRICE - 1_000, player.inv.count(COINS))
         assertEquals(0, player.inv.count(MAX_CAPE))
         assertEquals(0, player.inv.count(MAX_HOOD))
@@ -45,7 +57,7 @@ class MaxCapePurchaseTest {
     fun GameTestState.`no coins at all is missing the full price`() = runGameTest {
         player.clearInv()
 
-        assertEquals(MaxCapeSale.MissingCoins(MAX_CAPE_PRICE), sell())
+        assertEquals(CapeSale.MissingCoins(MAX_CAPE_PRICE), sell(SkillCape.MAX))
         assertEquals(0, player.inv.occupiedSpace())
     }
 
@@ -55,9 +67,9 @@ class MaxCapePurchaseTest {
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 1)
         fillAllBut(freeSlots = 1)
 
-        val sale = sell()
+        val sale = sell(SkillCape.MAX)
 
-        assertEquals(MaxCapeSale.NoSpace(2), sale)
+        assertEquals(CapeSale.NoSpace(2), sale)
         assertEquals(MAX_CAPE_PRICE + 1, player.inv.count(COINS))
         assertEquals(0, player.inv.count(MAX_CAPE))
         assertEquals(0, player.inv.count(MAX_HOOD))
@@ -69,9 +81,9 @@ class MaxCapePurchaseTest {
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE)
         fillAllBut(freeSlots = 1)
 
-        val sale = sell()
+        val sale = sell(SkillCape.MAX)
 
-        assertEquals(MaxCapeSale.Bought, sale)
+        assertEquals(CapeSale.Bought, sale)
         assertEquals(0, player.inv.count(COINS))
         assertEquals(1, player.inv.count(MAX_CAPE))
         assertEquals(1, player.inv.count(MAX_HOOD))
@@ -83,9 +95,9 @@ class MaxCapePurchaseTest {
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE)
         fillAllBut(freeSlots = 0)
 
-        val sale = sell()
+        val sale = sell(SkillCape.MAX)
 
-        assertEquals(MaxCapeSale.NoSpace(1), sale)
+        assertEquals(CapeSale.NoSpace(1), sale)
         assertEquals(MAX_CAPE_PRICE, player.inv.count(COINS))
         assertEquals(0, player.inv.count(MAX_CAPE))
         assertEquals(0, player.inv.count(MAX_HOOD))
@@ -96,30 +108,147 @@ class MaxCapePurchaseTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE + MAX_CAPE_PRICE / 2)
 
-        assertEquals(MaxCapeSale.Bought, sell())
-        val second = sell()
+        assertEquals(CapeSale.Bought, sell(SkillCape.MAX))
+        val second = sell(SkillCape.MAX)
 
-        assertTrue(second is MaxCapeSale.MissingCoins)
+        assertTrue(second is CapeSale.MissingCoins)
         assertEquals(MAX_CAPE_PRICE / 2, player.inv.count(COINS))
         assertEquals(1, player.inv.count(MAX_CAPE))
         assertEquals(1, player.inv.count(MAX_HOOD))
     }
 
     @Test
-    fun GameTestState.`total level counts the base levels of the 21 skills`() = runGameTest {
+    fun GameTestState.`rainbow cape takes the price and gives only the cape`() = runGameTest {
+        player.clearInv()
+        player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 7)
+
+        val sale = sell(SkillCape.RAINBOW)
+
+        assertEquals(CapeSale.Bought, sale)
+        assertEquals(7, player.inv.count(COINS))
+        assertEquals(1, player.inv.count(RAINBOW_CAPE))
+        assertEquals(0, player.inv.count(MAX_CAPE))
+        assertEquals(0, player.inv.count(MAX_HOOD))
+    }
+
+    @Test
+    fun GameTestState.`rainbow cape with exactly the price and a full pack succeeds`() = runGameTest {
+        player.clearInv()
+        player.inv[0] = obj(COINS, MAX_CAPE_PRICE)
+        fillAllBut(freeSlots = 0)
+
+        val sale = sell(SkillCape.RAINBOW)
+
+        assertEquals(CapeSale.Bought, sale)
+        assertEquals(0, player.inv.count(COINS))
+        assertEquals(1, player.inv.count(RAINBOW_CAPE))
+    }
+
+    @Test
+    fun GameTestState.`rainbow cape with coins to spare and a full pack keeps everything`() = runGameTest {
+        player.clearInv()
+        player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 1)
+        fillAllBut(freeSlots = 0)
+
+        val sale = sell(SkillCape.RAINBOW)
+
+        assertEquals(CapeSale.NoSpace(1), sale)
+        assertEquals(MAX_CAPE_PRICE + 1, player.inv.count(COINS))
+        assertEquals(0, player.inv.count(RAINBOW_CAPE))
+    }
+
+    @Test
+    fun GameTestState.`rainbow cape with too few coins reports the missing amount and moves nothing`() =
+        runGameTest {
+            player.clearInv()
+            player.inv[0] = obj(COINS, MAX_CAPE_PRICE - 1_000)
+
+            val sale = sell(SkillCape.RAINBOW)
+
+            assertEquals(CapeSale.MissingCoins(1_000), sale)
+            assertEquals(MAX_CAPE_PRICE - 1_000, player.inv.count(COINS))
+            assertEquals(0, player.inv.count(RAINBOW_CAPE))
+        }
+
+    @Test
+    fun GameTestState.`buying the rainbow cape twice takes two prices and gives two capes`() = runGameTest {
+        player.clearInv()
+        player.inv[0] = obj(COINS, MAX_CAPE_PRICE * 2)
+
+        assertEquals(CapeSale.Bought, sell(SkillCape.RAINBOW))
+        assertEquals(CapeSale.Bought, sell(SkillCape.RAINBOW))
+
+        assertEquals(0, player.inv.count(COINS))
+        assertEquals(2, player.inv.count(RAINBOW_CAPE))
+    }
+
+    @Test
+    fun GameTestState.`total level counts the base levels of the 20 skills and not farming`() = runGameTest {
         assertFalse(player.hasMaxTotal())
-        for (stat in ALL_STATS) {
+        for (stat in MAX_CAPE_STATS) {
             player.statMap.setBaseLevel(stat, 99)
         }
         assertTrue(player.hasMaxTotal())
-        player.statMap.setBaseLevel(ALL_STATS.first(), 98)
+        player.statMap.setBaseLevel("stat.farming", 1)
+        assertTrue(player.hasMaxTotal())
+        player.statMap.setBaseLevel(MAX_CAPE_STATS.first(), 98)
         assertEquals(MAX_TOTAL_LEVEL - 1, player.totalLevel())
         assertFalse(player.hasMaxTotal())
     }
 
-    private fun GameTestScope.sell(): MaxCapeSale {
-        var sale: MaxCapeSale? = null
-        player.withProtectedAccess { sale = buyMaxCape() }
+    @Test
+    fun GameTestState.`rainbow requirements are met with 99 non-combat and combat locked`() = runGameTest {
+        setRainbowLevels()
+
+        assertTrue(player.qualifiesForRainbowCape())
+        assertFalse(player.hasMaxTotal())
+    }
+
+    @Test
+    fun GameTestState.`rainbow requirements fail when one combat skill is above level one`() = runGameTest {
+        setRainbowLevels()
+        player.statMap.setBaseLevel("stat.prayer", 2)
+
+        assertFalse(player.qualifiesForRainbowCape())
+    }
+
+    @Test
+    fun GameTestState.`rainbow requirements fail when hitpoints is not exactly ten`() = runGameTest {
+        setRainbowLevels()
+        player.statMap.setBaseLevel("stat.hitpoints", 11)
+
+        assertFalse(player.qualifiesForRainbowCape())
+    }
+
+    @Test
+    fun GameTestState.`rainbow requirements fail when one non-combat skill is below 99`() = runGameTest {
+        setRainbowLevels()
+        player.statMap.setBaseLevel("stat.runecrafting", 98)
+
+        assertFalse(player.qualifiesForRainbowCape())
+    }
+
+    @Test
+    fun GameTestState.`rainbow requirements ignore slayer`() = runGameTest {
+        setRainbowLevels()
+        player.statMap.setBaseLevel("stat.slayer", 50)
+
+        assertTrue(player.qualifiesForRainbowCape())
+    }
+
+    private fun GameTestScope.setRainbowLevels() {
+        for (stat in NON_COMBAT_STATS) {
+            player.statMap.setBaseLevel(stat, 99)
+        }
+        for (stat in LOCKED_COMBAT_STATS) {
+            player.statMap.setBaseLevel(stat, 1)
+        }
+        player.statMap.setBaseLevel("stat.hitpoints", 10)
+    }
+
+    private fun GameTestScope.sell(cape: SkillCape): CapeSale {
+        var sale: CapeSale? = null
+        player.withProtectedAccess { sale = buyCape(cape) }
         return checkNotNull(sale)
     }
 
@@ -134,13 +263,23 @@ class MaxCapePurchaseTest {
     private companion object {
         const val COINS = "obj.coins"
         const val FILLER = "obj.beer"
-        val ALL_STATS =
+        val LOCKED_COMBAT_STATS =
+            listOf(
+                "stat.attack", "stat.strength", "stat.defence", "stat.ranged", "stat.prayer",
+                "stat.magic",
+            )
+        val NON_COMBAT_STATS =
+            listOf(
+                "stat.cooking", "stat.woodcutting", "stat.fletching", "stat.fishing",
+                "stat.firemaking", "stat.crafting", "stat.smithing", "stat.mining",
+                "stat.herblore", "stat.agility", "stat.thieving", "stat.runecrafting",
+            )
+        val MAX_CAPE_STATS =
             listOf(
                 "stat.attack", "stat.defence", "stat.strength", "stat.hitpoints", "stat.ranged",
                 "stat.prayer", "stat.magic", "stat.cooking", "stat.woodcutting", "stat.fletching",
                 "stat.fishing", "stat.firemaking", "stat.crafting", "stat.smithing", "stat.mining",
-                "stat.herblore", "stat.agility", "stat.thieving", "stat.slayer", "stat.farming",
-                "stat.runecrafting",
+                "stat.herblore", "stat.agility", "stat.thieving", "stat.slayer", "stat.runecrafting",
             )
     }
 }
