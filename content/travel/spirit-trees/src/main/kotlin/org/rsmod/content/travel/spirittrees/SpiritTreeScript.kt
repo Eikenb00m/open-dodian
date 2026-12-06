@@ -29,7 +29,16 @@ class SpiritTreeScript @Inject constructor(private val caster: ItemTeleportCaste
         }
     }
 
+    private fun ProtectedAccess.resting(): Boolean {
+        if (SPIRIT_TREES_ENABLED) {
+            return false
+        }
+        mes("The spirit tree is resting. Perhaps it will help travellers another day.")
+        return true
+    }
+
     private suspend fun ProtectedAccess.talk(ancient: Boolean) {
+        if (resting()) return
         if (!QuestRequirements.hasCompleted(player, TREE_GNOME_VILLAGE)) {
             mes("The tree doesn't feel like talking.")
             return
@@ -67,6 +76,7 @@ class SpiritTreeScript @Inject constructor(private val caster: ItemTeleportCaste
     }
 
     private suspend fun ProtectedAccess.travelMenu() {
+        if (resting()) return
         if (!canDepart()) {
             return
         }
@@ -78,6 +88,7 @@ class SpiritTreeScript @Inject constructor(private val caster: ItemTeleportCaste
     }
 
     private suspend fun ProtectedAccess.lastDestination() {
+        if (resting()) return
         if (!canDepart()) {
             return
         }
@@ -162,6 +173,7 @@ class SpiritTreeScript @Inject constructor(private val caster: ItemTeleportCaste
     }
 
     private companion object {
+        private const val SPIRIT_TREES_ENABLED = false
         private const val MENU_TITLE = "Spirit Tree Locations"
         private const val CANCEL = "Cancel"
         private const val GREY = "5f5f5f"
