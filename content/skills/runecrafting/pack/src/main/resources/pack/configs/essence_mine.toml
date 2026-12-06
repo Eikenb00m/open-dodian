@@ -14,3 +14,16 @@ valueType = "COORDGRID"
 "npc.head_wizard" = 50881892
 "npc.guild_wizard" = 42454030
 "npc.cromperty_pre_diary" = 43928829
+
+# Dodian has no Rune Mysteries, so the wizards always show the menu they have once it is done.
+[[npc]]
+id = "npc.aubury"
+inherit = "npc.aubury_3op"
+
+[[npc]]
+id = "npc.head_wizard"
+inherit = "npc.head_wizard_2op"
+
+[[npc]]
+id = "npc.guild_wizard"
+inherit = "npc.guild_wizard_2op"
