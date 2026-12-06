@@ -119,8 +119,8 @@ inherit = "obj.cert_deadman_level99_lamp"
 id = "obj.placeholder_blighted_sack_snare"
 inherit = "obj.placeholder_blighted_sack_snare"
 [item.params]
-"param.spell_name"="Civitas illa Fortis Teleport"
-"param.spell_desc"="Coming soon"
+"param.spell_name"="Unknown Teleport"
+"param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1
@@ -133,8 +133,8 @@ inherit = "obj.placeholder_blighted_sack_snare"
 id = "obj.58_watchtower_teleport"
 inherit = "obj.58_watchtower_teleport"
 [item.params]
-"param.spell_name"="Gnome Stronghold Teleport"
-"param.spell_desc"="Coming soon"
+"param.spell_name"="Gnome Tree Stronghold Teleport"
+"param.spell_desc"="Teleport to the Gnome Tree Stronghold."
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1
@@ -147,8 +147,8 @@ inherit = "obj.58_watchtower_teleport"
 id = "obj.61_trollheim_teleport"
 inherit = "obj.61_trollheim_teleport"
 [item.params]
-"param.spell_name"="Pandemonium Teleport"
-"param.spell_desc"="Coming soon"
+"param.spell_name"="Unknown Teleport"
+"param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1
@@ -161,8 +161,8 @@ inherit = "obj.61_trollheim_teleport"
 id = "obj.64_ape_atoll_teleport"
 inherit = "obj.64_ape_atoll_teleport"
 [item.params]
-"param.spell_name"="Woodcutting Guild Teleport"
-"param.spell_desc"="Coming soon"
+"param.spell_name"="Unknown Teleport"
+"param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1

@@ -20,9 +20,7 @@ import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.realm.Realm
 import org.rsmod.api.script.onIfOverlayButton
 import org.rsmod.api.script.onPlayerQueueWithArgs
-import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.spells.MagicSpellRegistry
-import org.rsmod.api.utils.time.epochMinute
 import org.rsmod.content.quest.manager.QuestRequirements
 import org.rsmod.map.CoordGrid
 import org.rsmod.plugin.scripts.PluginScript
@@ -35,7 +33,6 @@ constructor(
     private val runes: MagicRuneManager,
     private val teleportValidator: PlayerTeleportValidator,
     private val areaChecker: AreaChecker,
-    private val config: ServerConfig,
     private val realm: Realm,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
@@ -66,7 +63,7 @@ constructor(
         }
 
         if (teleport.comingSoon) {
-            mes("This teleport is coming soon!")
+            mes("This teleport is not available yet.")
             return
         }
 
@@ -131,14 +128,6 @@ constructor(
             mes("You can't use that teleport at the moment.")
             return
         }
-        val cooldown = config.gameplay.homeTeleportCooldown
-        val minutesLeft = cooldown - (epochMinute() - vars[HomeTeleportTimer])
-        if (minutesLeft > 0) {
-            // UNVERIFIED: singular "minute" when one is left (guess)
-            val unit = if (minutesLeft == 1) "minute" else "minutes"
-            mes("You need to wait another $minutesLeft $unit to cast this spell.")
-            return
-        }
         player.clearMapFlag()
         resetAnim()
         resetSpotanim()
@@ -169,9 +158,6 @@ constructor(
         delay(HomeTeleportLandingTick - stage.tick)
         player.clearWalkTrigger()
         val allowed = canTeleport()
-        if (allowed) {
-            vars[HomeTeleportTimer] = epochMinute()
-        }
         vars[Busy] = 0
         if (allowed) {
             telejump(landingSquare(CoordGrid(task.destination), task.teleport.landingRadius))
@@ -244,7 +230,6 @@ constructor(
             "obj.48_home_teleport",
             CoordGrid(3221, 3218, 0),
             landingRadius = 1,
-            homeTeleport = true,
         ),
         SeersVillage("obj.25_varrock_teleport", CoordGrid(2726, 3485, 0)),
         Catherby("obj.31_lumbridge_teleport", CoordGrid(2804, 3433, 0)),
@@ -262,7 +247,10 @@ constructor(
             "obj.placeholder_blighted_sack_snare",
             comingSoon = true,
         ),
-        GnomeStronghold("obj.58_watchtower_teleport", comingSoon = true),
+        GnomeStronghold(
+            "obj.58_watchtower_teleport",
+            CoordGrid(2461, 3444, 0),
+        ),
         Pandemonium("obj.61_trollheim_teleport", comingSoon = true),
         WoodcuttingGuild("obj.64_ape_atoll_teleport", comingSoon = true),
         TeleportBoatToMe(
@@ -418,7 +406,6 @@ constructor(
         private const val TeleportActionDelay = 5
 
         private const val HomeTeleportQueue = "queue.home_teleport"
-        private const val HomeTeleportTimer = "varp.aide_tele_timer"
         private const val HomeTeleportLandingTick = 24
 
         // A weak queue added before or during queue processing is decremented on that same tick.
