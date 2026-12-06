@@ -5,18 +5,14 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 
 ## Open
 
-1. **Final Boss en Ogre Chieftain (T22), geparkeerd:** op Dodian is de "Final Boss" (NPC 47) gewoon
-   een rat met 2 hp: 10 stuks in de Varrock Sewers. Bij ons staan daar OSRS-zombies, omdat de
-   import op naam koppelde. De Ogre Chieftains zijn gewone ogres in de Ogre Enclave, zonder
-   Dodian-stats of drops. Bij 3326, 3333 staat een JalTok-Jad met alle stats op 0. **Laten zien in
-   de client**, dan beslissen.
-2. **Gebieden van de mini-bosses (T22-G):** de agent tekende "Bandit camp" en "Pollnivneach" als
-   geschatte rechthoeken. In de game nakijken of ze kloppen; alleen spelers daarbinnen krijgen de
-   melding.
-## Besloten (3 december 2026)
+(geen)
+
+## Besloten
 
 | Vraag | Besluit | Uitvoering |
 |---|---|---|
+| Final Boss en Ogre Chieftain (T22), geparkeerd | Niet doen. Varrock Sewers blijven zoals ze zijn (bestaande OSRS-spawns: giant rats, spinnen, skeletten, zombies, ghosts); er komen geen 10 ratten met 2 hp bij. Ogre Chieftains staan al in de Ogre Enclave (id 4362, 9 spawns) als gewone ogres zonder Dodian-stats of drops — oude unfinished content, niets eraan doen. JalTok-Jad bij 3326,3333 ook laten zoals het is. | Geen |
+| Gebieden van de mini-bosses (T22-G) | De minibossen (Bandit Boss, Menaphite Thug Boss, Pollnivneach Bandit Boss, Dwayne) blijven staan, maar worden getrokken naar de andere bosses en hun mechanics: gebiedsmeldingen, drops, kill-meldingen via `enum.dodian_bosses` / `dodian_miniboss_areas`, zoals T22-D en T22-E. | T22-G |
 | Inlogachtergrond, bovenste 18 pixels | Zwarte strook | T12 |
 | "Read more" op het welkomstscherm | Gaat naar het adres uit het admin-paneel; geparkeerd tot het samenvoegen met de Central Server | T39 ⏸️ |
 | Wereldkaart | Volledige OSRS-kaart met Dodian-spawns (zoals nu) | Niets te doen |
