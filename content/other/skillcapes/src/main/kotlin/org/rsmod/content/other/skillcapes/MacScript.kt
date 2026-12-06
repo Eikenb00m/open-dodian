@@ -13,7 +13,7 @@ import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-/** Mac in the Legends' Guild: sells the max cape or the rainbow cape to players who qualify for it. */
+/** Mac in the Legends' Guild: sells the max cape or the skiller max cape to players who qualify for it. */
 class MacScript : PluginScript() {
     override fun ScriptContext.startup() {
         onOpNpc1(MAC) { startDialogue(it.npc) { talk(it.npc) } }
@@ -34,11 +34,11 @@ class MacScript : PluginScript() {
                     "Would you like to purchase this cape on my back? It will cost you 13.37 million coins.",
                 )
             }
-            SkillCape.RAINBOW -> {
+            SkillCape.SKILLER -> {
                 chatNpc(happy, "I see you have mastered every skill without ever lifting a weapon...")
                 chatNpc(
                     neutral,
-                    "Would you like to purchase a rainbow cape? It will cost you 13.37 million coins.",
+                    "Would you like to purchase a skiller max cape? It will cost you 13.37 million coins.",
                 )
             }
         }
@@ -67,7 +67,7 @@ class MacScript : PluginScript() {
     private fun offeredCape(player: Player): SkillCape? =
         when {
             player.hasMaxTotal() -> SkillCape.MAX
-            player.qualifiesForRainbowCape() -> SkillCape.RAINBOW
+            player.qualifiesForSkillerCape() -> SkillCape.SKILLER
             else -> null
         }
 

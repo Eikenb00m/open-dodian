@@ -12,11 +12,11 @@ import org.rsmod.game.entity.Player
 
 const val MAX_CAPE = "obj.skillcape_max"
 const val MAX_HOOD = "obj.skillcape_max_hood"
-const val RAINBOW_CAPE = "obj.pride24_cape"
+const val SKILLER_CAPE = "obj.pride24_cape"
 const val MAX_CAPE_PRICE = 13_370_000
 private const val COINS = "obj.coins"
 private const val MAX_LEVEL = 99
-private const val RAINBOW_HITPOINTS_LEVEL = 10
+private const val SKILLER_HITPOINTS_LEVEL = 10
 private const val LOCKED_LEVEL = 1
 
 private val COMBAT_STATS =
@@ -48,8 +48,8 @@ private val SKILLING_STATS =
 
 private val MAX_CAPE_STATS = COMBAT_STATS + SKILLING_STATS + "stat.slayer"
 
-private val RAINBOW_LOCKED_LEVELS: Map<String, Int> =
-    COMBAT_STATS.associateWith { LOCKED_LEVEL } + ("stat.hitpoints" to RAINBOW_HITPOINTS_LEVEL)
+private val SKILLER_LOCKED_LEVELS: Map<String, Int> =
+    COMBAT_STATS.associateWith { LOCKED_LEVEL } + ("stat.hitpoints" to SKILLER_HITPOINTS_LEVEL)
 
 val MAX_TOTAL_LEVEL: Int = MAX_CAPE_STATS.size * MAX_LEVEL
 
@@ -57,15 +57,15 @@ fun Player.totalLevel(): Int = MAX_CAPE_STATS.sumOf { statBase(it) }
 
 fun Player.hasMaxTotal(): Boolean = totalLevel() >= MAX_TOTAL_LEVEL
 
-fun Player.qualifiesForRainbowCape(): Boolean {
+fun Player.qualifiesForSkillerCape(): Boolean {
     val skillingMaxed = SKILLING_STATS.all { statBase(it) >= MAX_LEVEL }
-    val combatLocked = RAINBOW_LOCKED_LEVELS.all { (stat, level) -> statBase(stat) == level }
+    val combatLocked = SKILLER_LOCKED_LEVELS.all { (stat, level) -> statBase(stat) == level }
     return skillingMaxed && combatLocked
 }
 
 enum class SkillCape(val label: String, val pieces: List<String>) {
     MAX("Max cape", listOf(MAX_CAPE, MAX_HOOD)),
-    RAINBOW("Rainbow cape", listOf(RAINBOW_CAPE)),
+    SKILLER("Skiller max cape", listOf(SKILLER_CAPE)),
 }
 
 sealed interface CapeSale {

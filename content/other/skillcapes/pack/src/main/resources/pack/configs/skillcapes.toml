@@ -102,3 +102,12 @@ valueType = "OBJ"
 "obj.skillcape_runecrafting" = "obj.skillcape_runecrafting_hood"
 "obj.skillcape_runecrafting_trimmed" = "obj.skillcape_runecrafting_hood"
 "obj.skillcape_max" = "obj.skillcape_max_hood"
+
+[[item]]
+id = "obj.pride24_cape"
+inherit = "obj.pride24_cape"
+name = "Skiller max cape"
+tradeable = false
+examine = "The cape of a skiller who mastered every craft without lifting a weapon."
+[item.params]
+"param.destroy_note_desc"="You can buy a new one from Mac in the Legends' Guild."

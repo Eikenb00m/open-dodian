@@ -24,7 +24,7 @@ class MaxCapePurchaseTest {
         assertEquals(7, player.inv.count(COINS))
         assertEquals(1, player.inv.count(MAX_CAPE))
         assertEquals(1, player.inv.count(MAX_HOOD))
-        assertEquals(0, player.inv.count(RAINBOW_CAPE))
+        assertEquals(0, player.inv.count(SKILLER_CAPE))
     }
 
     @Test
@@ -118,68 +118,68 @@ class MaxCapePurchaseTest {
     }
 
     @Test
-    fun GameTestState.`rainbow cape takes the price and gives only the cape`() = runGameTest {
+    fun GameTestState.`skiller max cape takes the price and gives only the cape`() = runGameTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 7)
 
-        val sale = sell(SkillCape.RAINBOW)
+        val sale = sell(SkillCape.SKILLER)
 
         assertEquals(CapeSale.Bought, sale)
         assertEquals(7, player.inv.count(COINS))
-        assertEquals(1, player.inv.count(RAINBOW_CAPE))
+        assertEquals(1, player.inv.count(SKILLER_CAPE))
         assertEquals(0, player.inv.count(MAX_CAPE))
         assertEquals(0, player.inv.count(MAX_HOOD))
     }
 
     @Test
-    fun GameTestState.`rainbow cape with exactly the price and a full pack succeeds`() = runGameTest {
+    fun GameTestState.`skiller max cape with exactly the price and a full pack succeeds`() = runGameTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE)
         fillAllBut(freeSlots = 0)
 
-        val sale = sell(SkillCape.RAINBOW)
+        val sale = sell(SkillCape.SKILLER)
 
         assertEquals(CapeSale.Bought, sale)
         assertEquals(0, player.inv.count(COINS))
-        assertEquals(1, player.inv.count(RAINBOW_CAPE))
+        assertEquals(1, player.inv.count(SKILLER_CAPE))
     }
 
     @Test
-    fun GameTestState.`rainbow cape with coins to spare and a full pack keeps everything`() = runGameTest {
+    fun GameTestState.`skiller max cape with coins to spare and a full pack keeps everything`() = runGameTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE + 1)
         fillAllBut(freeSlots = 0)
 
-        val sale = sell(SkillCape.RAINBOW)
+        val sale = sell(SkillCape.SKILLER)
 
         assertEquals(CapeSale.NoSpace(1), sale)
         assertEquals(MAX_CAPE_PRICE + 1, player.inv.count(COINS))
-        assertEquals(0, player.inv.count(RAINBOW_CAPE))
+        assertEquals(0, player.inv.count(SKILLER_CAPE))
     }
 
     @Test
-    fun GameTestState.`rainbow cape with too few coins reports the missing amount and moves nothing`() =
+    fun GameTestState.`skiller max cape with too few coins reports the missing amount and moves nothing`() =
         runGameTest {
             player.clearInv()
             player.inv[0] = obj(COINS, MAX_CAPE_PRICE - 1_000)
 
-            val sale = sell(SkillCape.RAINBOW)
+            val sale = sell(SkillCape.SKILLER)
 
             assertEquals(CapeSale.MissingCoins(1_000), sale)
             assertEquals(MAX_CAPE_PRICE - 1_000, player.inv.count(COINS))
-            assertEquals(0, player.inv.count(RAINBOW_CAPE))
+            assertEquals(0, player.inv.count(SKILLER_CAPE))
         }
 
     @Test
-    fun GameTestState.`buying the rainbow cape twice takes two prices and gives two capes`() = runGameTest {
+    fun GameTestState.`buying the skiller max cape twice takes two prices and gives two capes`() = runGameTest {
         player.clearInv()
         player.inv[0] = obj(COINS, MAX_CAPE_PRICE * 2)
 
-        assertEquals(CapeSale.Bought, sell(SkillCape.RAINBOW))
-        assertEquals(CapeSale.Bought, sell(SkillCape.RAINBOW))
+        assertEquals(CapeSale.Bought, sell(SkillCape.SKILLER))
+        assertEquals(CapeSale.Bought, sell(SkillCape.SKILLER))
 
         assertEquals(0, player.inv.count(COINS))
-        assertEquals(2, player.inv.count(RAINBOW_CAPE))
+        assertEquals(2, player.inv.count(SKILLER_CAPE))
     }
 
     @Test
@@ -197,46 +197,46 @@ class MaxCapePurchaseTest {
     }
 
     @Test
-    fun GameTestState.`rainbow requirements are met with 99 non-combat and combat locked`() = runGameTest {
-        setRainbowLevels()
+    fun GameTestState.`skiller requirements are met with 99 non-combat and combat locked`() = runGameTest {
+        setSkillerLevels()
 
-        assertTrue(player.qualifiesForRainbowCape())
+        assertTrue(player.qualifiesForSkillerCape())
         assertFalse(player.hasMaxTotal())
     }
 
     @Test
-    fun GameTestState.`rainbow requirements fail when one combat skill is above level one`() = runGameTest {
-        setRainbowLevels()
+    fun GameTestState.`skiller requirements fail when one combat skill is above level one`() = runGameTest {
+        setSkillerLevels()
         player.statMap.setBaseLevel("stat.prayer", 2)
 
-        assertFalse(player.qualifiesForRainbowCape())
+        assertFalse(player.qualifiesForSkillerCape())
     }
 
     @Test
-    fun GameTestState.`rainbow requirements fail when hitpoints is not exactly ten`() = runGameTest {
-        setRainbowLevels()
+    fun GameTestState.`skiller requirements fail when hitpoints is not exactly ten`() = runGameTest {
+        setSkillerLevels()
         player.statMap.setBaseLevel("stat.hitpoints", 11)
 
-        assertFalse(player.qualifiesForRainbowCape())
+        assertFalse(player.qualifiesForSkillerCape())
     }
 
     @Test
-    fun GameTestState.`rainbow requirements fail when one non-combat skill is below 99`() = runGameTest {
-        setRainbowLevels()
+    fun GameTestState.`skiller requirements fail when one non-combat skill is below 99`() = runGameTest {
+        setSkillerLevels()
         player.statMap.setBaseLevel("stat.runecrafting", 98)
 
-        assertFalse(player.qualifiesForRainbowCape())
+        assertFalse(player.qualifiesForSkillerCape())
     }
 
     @Test
-    fun GameTestState.`rainbow requirements ignore slayer`() = runGameTest {
-        setRainbowLevels()
+    fun GameTestState.`skiller requirements ignore slayer`() = runGameTest {
+        setSkillerLevels()
         player.statMap.setBaseLevel("stat.slayer", 50)
 
-        assertTrue(player.qualifiesForRainbowCape())
+        assertTrue(player.qualifiesForSkillerCape())
     }
 
-    private fun GameTestScope.setRainbowLevels() {
+    private fun GameTestScope.setSkillerLevels() {
         for (stat in NON_COMBAT_STATS) {
             player.statMap.setBaseLevel(stat, 99)
         }

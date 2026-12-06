@@ -79,7 +79,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T19 | Agility-ticketruil: zit al in de Brimhaven Agility Arena; meetesten bij T02 | HC | ✅ geen agent nodig |
 | T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S | 🧪 |
 | T20-B | [Capes op de Dodian-plekken](T20-B-capes-op-dodian-plekken.md): skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | 🧪 |
-| T20-C | [Max cape en rainbow cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), rainbow cape voor pure skillers | H | 🧪 |
+| T20-C | [Max cape en skiller max cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), skiller max cape (`obj.pride24_cape`, hernoemd) voor pure skillers | H | 🧪 |
 | T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), [spec](T17-B-slayer-aanvalseis.md), neemt T22-J mee | S | 🧪 |
 | T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
 
