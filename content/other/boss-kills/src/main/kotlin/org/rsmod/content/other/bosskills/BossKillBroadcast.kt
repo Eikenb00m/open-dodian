@@ -44,7 +44,7 @@ public class BossKillBroadcast @Inject constructor(private val players: PlayerLi
             "${context.npc.visType.name} has been slain by ${hero.displayName} " +
                 "(Combat ${hero.appearance.combatLevel})"
         for (player in players) {
-            player.mes(line, ChatType.Broadcast)
+            player.mes(line, ChatType.GameMessage)
         }
     }
 
@@ -76,7 +76,7 @@ constructor(private val players: PlayerList, private val areas: AreaChecker) : N
         val line =
             MiniBossKills.areaKillLine(context.npc.visType.name, hero.displayName, hero.appearance.combatLevel)
         for (player in recipients(players, area)) {
-            player.mes(line, ChatType.Broadcast)
+            player.mes(line, ChatType.GameMessage)
         }
     }
 
