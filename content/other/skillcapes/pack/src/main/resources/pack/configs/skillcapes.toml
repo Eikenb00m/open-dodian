@@ -115,6 +115,8 @@ examine = "The cape of a skiller who mastered every craft without lifting a weap
 [[item]]
 id = "obj.skillcape_max"
 inherit = "obj.skillcape_max"
+contentGroup = "content.max_cape"
+transformlink = "obj.skillcape_max_worn"
 ioption1 = "Wear"
 ioption2 = "Hidden"
 ioption3 = "Hidden"
@@ -131,6 +133,9 @@ ioption4 = "Hidden"
 [[item]]
 id = "obj.skillcape_max_worn"
 inherit = "obj.skillcape_max_worn"
+contentGroup = "content.max_cape"
+transformlink = "obj.skillcape_max"
+transformtemplate = "obj.template_for_transform"
 ioption1 = "Wear"
 ioption2 = "Hidden"
 ioption3 = "Hidden"
