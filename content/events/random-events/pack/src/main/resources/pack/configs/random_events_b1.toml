@@ -80,7 +80,7 @@ valueType = "STRING"
 isServerOnly = true
 id = "enum.random_event_mime_emote_anims"
 keyType = "INT"
-valueType = "STRING"
+valueType = "INT"
 
 [enum.values]
 1 = "seq.emote_think"
@@ -110,7 +110,7 @@ valueType = "STRING"
 isServerOnly = true
 id = "enum.random_event_drill_exercise_anims"
 keyType = "INT"
-valueType = "STRING"
+valueType = "INT"
 
 [enum.values]
 1 = "seq.emote_run_on_spot"
@@ -123,7 +123,7 @@ valueType = "STRING"
 isServerOnly = true
 id = "enum.random_event_drill_exercise_posts"
 keyType = "INT"
-valueType = "STRING"
+valueType = "INT"
 
 [enum.values]
 1 = "loc.barrack_mat_post_runspot"

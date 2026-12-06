@@ -1,6 +1,7 @@
 package org.rsmod.content.events.randomevents
 
 import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.enums.enum
@@ -41,8 +42,12 @@ constructor(
     private class Drill(var signs: List<Int>, var target: Int, var streak: Int = 0)
 
     private val names by lazy { enum<Int, String>(NAMES_ENUM).backing }
-    private val anims by lazy { enum<Int, String>(ANIMS_ENUM).backing }
-    private val posts by lazy { enum<Int, String>(POSTS_ENUM).backing }
+    private val anims by lazy {
+        enum<Int, Int>(ANIMS_ENUM).backing.mapNotNull { (key, seq) ->
+            seq?.let { key to RSCM.getReverseMapping(RSCMType.SEQ, it) }
+        }.toMap()
+    }
+    private val posts by lazy { enum<Int, Int>(POSTS_ENUM).backing }
 
     override fun greeting(name: String): String = "Hey, you there, $name! Eyes front!"
 
@@ -85,7 +90,7 @@ constructor(
     }
 
     private fun postValue(post: String, exercise: Int): Int {
-        val loc = posts[exercise]?.asRSCM(RSCMType.LOC) ?: return 0
+        val loc = posts[exercise] ?: return 0
         val multi = ServerCacheManager.getObject(post.asRSCM(RSCMType.LOC))?.multiLoc ?: return 0
         return multi.indexOfFirst { (it and LOC_ID_MASK) == loc }.coerceAtLeast(0)
     }

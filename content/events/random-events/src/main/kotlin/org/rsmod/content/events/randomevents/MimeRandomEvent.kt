@@ -1,5 +1,7 @@
 package org.rsmod.content.events.randomevents
 
+import dev.openrune.rscm.RSCM
+import dev.openrune.rscm.RSCMType
 import dev.openrune.types.enums.enum
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
@@ -22,7 +24,11 @@ constructor(
     private class Performance(var correct: Int = 0)
 
     private val names by lazy { enum<Int, String>(NAMES_ENUM).backing }
-    private val anims by lazy { enum<Int, String>(ANIMS_ENUM).backing }
+    private val anims by lazy {
+        enum<Int, Int>(ANIMS_ENUM).backing.mapNotNull { (key, seq) ->
+            seq?.let { key to RSCM.getReverseMapping(RSCMType.SEQ, it) }
+        }.toMap()
+    }
 
     override fun greeting(name: String): String = "Greetings, $name."
 
