@@ -1,0 +1,6 @@
+[[npc]]
+id = "npc.legends_guild_guard1"
+inherit = "npc.legends_guild_guard1"
+moveRestrict = "NoMove"
+wanderRange = 0
+respawnDir = "South"
