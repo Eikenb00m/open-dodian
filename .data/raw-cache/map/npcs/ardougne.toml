@@ -5,6 +5,14 @@ npc = "npc.banker1"
 coords = "0_42_52_39_50"
 
 [[spawn]]
+npc = "npc.legends_guild_guard1"
+coords = "0_42_52_39_21"
+
+[[spawn]]
+npc = "npc.legends_guild_guard1"
+coords = "0_42_52_42_21"
+
+[[spawn]]
 npc = "npc.knight_of_ardougne"
 coords = "0_41_51_34_42"
 
