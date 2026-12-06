@@ -25,6 +25,54 @@ valueType = "INT"
 "obj.skillcape_thieving" = 1500000
 "obj.skillcape_slayer" = 1500000
 "obj.skillcape_runecrafting" = 1500000
+"obj.skillcape_attack_trimmed" = 1500000
+"obj.skillcape_defence_trimmed" = 1500000
+"obj.skillcape_strength_trimmed" = 1500000
+"obj.skillcape_hitpoints_trimmed" = 1500000
+"obj.skillcape_ranging_trimmed" = 1500000
+"obj.skillcape_prayer_trimmed" = 1500000
+"obj.skillcape_magic_trimmed" = 1500000
+"obj.skillcape_cooking_trimmed" = 1500000
+"obj.skillcape_woodcutting_trimmed" = 1500000
+"obj.skillcape_fletching_trimmed" = 1500000
+"obj.skillcape_fishing_trimmed" = 1500000
+"obj.skillcape_firemaking_trimmed" = 1500000
+"obj.skillcape_crafting_trimmed" = 1500000
+"obj.skillcape_smithing_trimmed" = 1500000
+"obj.skillcape_mining_trimmed" = 1500000
+"obj.skillcape_herblore_trimmed" = 1500000
+"obj.skillcape_agility_trimmed" = 1500000
+"obj.skillcape_thieving_trimmed" = 1500000
+"obj.skillcape_slayer_trimmed" = 1500000
+"obj.skillcape_runecrafting_trimmed" = 1500000
+
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_skillcape_trims"
+keyType = "OBJ"
+valueType = "OBJ"
+
+[enum.values]
+"obj.skillcape_attack" = "obj.skillcape_attack_trimmed"
+"obj.skillcape_defence" = "obj.skillcape_defence_trimmed"
+"obj.skillcape_strength" = "obj.skillcape_strength_trimmed"
+"obj.skillcape_hitpoints" = "obj.skillcape_hitpoints_trimmed"
+"obj.skillcape_ranging" = "obj.skillcape_ranging_trimmed"
+"obj.skillcape_prayer" = "obj.skillcape_prayer_trimmed"
+"obj.skillcape_magic" = "obj.skillcape_magic_trimmed"
+"obj.skillcape_cooking" = "obj.skillcape_cooking_trimmed"
+"obj.skillcape_woodcutting" = "obj.skillcape_woodcutting_trimmed"
+"obj.skillcape_fletching" = "obj.skillcape_fletching_trimmed"
+"obj.skillcape_fishing" = "obj.skillcape_fishing_trimmed"
+"obj.skillcape_firemaking" = "obj.skillcape_firemaking_trimmed"
+"obj.skillcape_crafting" = "obj.skillcape_crafting_trimmed"
+"obj.skillcape_smithing" = "obj.skillcape_smithing_trimmed"
+"obj.skillcape_mining" = "obj.skillcape_mining_trimmed"
+"obj.skillcape_herblore" = "obj.skillcape_herblore_trimmed"
+"obj.skillcape_agility" = "obj.skillcape_agility_trimmed"
+"obj.skillcape_thieving" = "obj.skillcape_thieving_trimmed"
+"obj.skillcape_slayer" = "obj.skillcape_slayer_trimmed"
+"obj.skillcape_runecrafting" = "obj.skillcape_runecrafting_trimmed"
 
 [[enum]]
 isServerOnly = true

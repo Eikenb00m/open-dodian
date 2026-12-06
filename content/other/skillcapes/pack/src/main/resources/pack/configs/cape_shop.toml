@@ -1,9 +1,8 @@
 [[inventory]]
-isServerOnly = true
 id = "inv.dodian_cape_shop"
 name = "Cape Shop"
 
-scope = "Shared"
+scope = "Temp"
 stack = "Always"
 
 sellMultiplier = 1000
@@ -14,106 +13,6 @@ size = 20
 
 protect = false
 runWeight = false
-restock = true
+restock = false
 allStock = false
 placeholders = false
-
-[[inventory.stock]]
-obj = "obj.skillcape_attack"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_defence"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_strength"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_hitpoints"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_ranging"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_prayer"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_magic"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_cooking"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_woodcutting"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_fletching"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_fishing"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_firemaking"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_crafting"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_smithing"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_mining"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_herblore"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_agility"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_thieving"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_slayer"
-count = 1
-restockCycles = 1
-
-[[inventory.stock]]
-obj = "obj.skillcape_runecrafting"
-count = 1
-restockCycles = 1

@@ -7,7 +7,9 @@ import jakarta.inject.Inject
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_hoods
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_prices
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_trimmed_xp
+import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_trims
 import org.rsmod.api.market.MarketPrices
+import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.worn.EquipRestrictions
 import org.rsmod.api.script.onOpNpc1
@@ -50,9 +52,21 @@ constructor(
         dodian_skillcape_hoods.backing.entries.associate { it.key.id to it.value }
     }
 
+    private val trimmedXp by lazy {
+        dodian_skillcape_trimmed_xp.backing.entries.associate { it.key.id to it.value }
+    }
+
+    private val capeStock by lazy {
+        val trimmed = dodian_skillcape_trims.backing.entries.associate { it.key.id to it.value }
+        SkillcapeShopStock(
+            capes = dodian_skillcape_trims.backing.keys.toList(),
+            trimmedOf = { cape -> trimmed[cape.id] },
+            trimmedXp = { type -> trimmedXp[type.id] },
+        )
+    }
+
     private fun registerShopOperations() {
         val prices = dodian_skillcape_prices.backing.entries.associate { it.key.id to it.value }
-        val trimmedXp = dodian_skillcape_trimmed_xp.backing.entries.associate { it.key.id to it.value }
         val standard =
             StandardCurrencyShopOperations(
                 currency = InvObjShopCurrency("obj.coins", "coin"),
@@ -65,6 +79,10 @@ constructor(
     }
 
     private fun Player.openCapeShop() {
+        if (capeStock.restock(this, invMap.getOrPut(SHOP_INV)) == 0) {
+            mes(NO_CAPES)
+            return
+        }
         shops.open(
             player = this,
             title = "Cape Shop",
@@ -105,6 +123,7 @@ constructor(
         const val TEAM_CAPE_SELLER = "npc.dori"
         const val TEAM_SHOP_INV = "inv.dodian_team_cape_shop"
         const val SHOP_INV = "inv.dodian_cape_shop"
+        const val NO_CAPES = "You need level 99 in a skill before you can buy its cape."
         const val CURRENCY = "currency.dodian_cape_gp"
         const val SELL_BACK_PERCENTAGE = 1_000_000.0 / 1_500_000.0 * 100.0
     }
