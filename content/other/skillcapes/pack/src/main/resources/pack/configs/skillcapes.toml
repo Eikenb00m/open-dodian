@@ -111,3 +111,35 @@ tradeable = false
 examine = "The cape of a skiller who mastered every craft without lifting a weapon."
 [item.params]
 "param.destroy_note_desc"="You can buy a new one from Mac in the Legends' Guild."
+
+[[item]]
+id = "obj.skillcape_max"
+inherit = "obj.skillcape_max"
+ioption1 = "Wear"
+ioption2 = "Hidden"
+ioption3 = "Hidden"
+ioption4 = "Hidden"
+[item.params]
+"param.wear_op1"=""
+"param.wear_op2"=""
+"param.wear_op3"=""
+"param.wear_op4"=""
+"param.wear_op5"=""
+"param.wear_op6"=""
+"param.wear_op7"=""
+
+[[item]]
+id = "obj.skillcape_max_worn"
+inherit = "obj.skillcape_max_worn"
+ioption1 = "Wear"
+ioption2 = "Hidden"
+ioption3 = "Hidden"
+ioption4 = "Hidden"
+[item.params]
+"param.wear_op1"=""
+"param.wear_op2"=""
+"param.wear_op3"=""
+"param.wear_op4"=""
+"param.wear_op5"=""
+"param.wear_op6"=""
+"param.wear_op7"=""
