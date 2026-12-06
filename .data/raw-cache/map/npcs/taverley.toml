@@ -105,5 +105,5 @@ npc = "npc.ungadulu_good"
 coords = "0_45_53_9_32"
 
 [[spawn]]
-npc = "npc.wgs_slayer_master_2_mazchna"
+npc = "npc.slayer_master_2_mazchna"
 coords = "0_45_53_5_58"
