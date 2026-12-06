@@ -4,3 +4,13 @@ magicguild_door_r_open = 64901
 yanille_dungeon_door = 64902
 yanille_dungeon_door_open = 64903
 yanille_yellow_key_stairs = 64904
+
+[gamevals.npc]
+yanille_shopkeeper = 64960
+yanille_horvik = 64961
+yanille_bow_salesman = 64962
+
+[gamevals.inv]
+dodian_general_store = 64960
+dodian_weapon_armour_shop = 64961
+dodian_range_store = 64962

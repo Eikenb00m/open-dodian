@@ -54,7 +54,7 @@ npc = "npc.farmer1"
 coords = "0_40_48_43_34"
 
 [[spawn]]
-npc = "npc.generalshopkeeper1"
+npc = "npc.yanille_shopkeeper"
 coords = "0_40_48_35_32"
 
 [[spawn]]
@@ -106,7 +106,7 @@ npc = "npc.hero"
 coords = "0_39_48_46_18"
 
 [[spawn]]
-npc = "npc.horvik_the_armourer"
+npc = "npc.yanille_horvik"
 coords = "0_40_48_55_11"
 
 [[spawn]]
@@ -138,7 +138,7 @@ npc = "npc.master_farmer_1"
 coords = "0_40_48_6_30"
 
 [[spawn]]
-npc = "npc.ranging_guild_bow_salesman"
+npc = "npc.yanille_bow_salesman"
 coords = "0_40_48_29_11"
 
 [[spawn]]

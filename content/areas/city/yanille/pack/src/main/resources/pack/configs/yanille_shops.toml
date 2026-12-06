@@ -1,0 +1,342 @@
+# Dodian's Yanille shopkeepers, copies of the OSRS npcs so the other cities keep their own shops.
+
+[[npc]]
+id = "npc.yanille_shopkeeper"
+inherit = "npc.generalshopkeeper1"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.yanille_horvik"
+inherit = "npc.horvik_the_armourer"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[npc]]
+id = "npc.yanille_bow_salesman"
+inherit = "npc.ranging_guild_bow_salesman"
+name = "Bow and Arrow salesman"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[inventory]]
+id = "inv.dodian_general_store"
+name = "General Store"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = true
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.tinderbox"
+count = 2
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.hammer"
+count = 5
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.knife"
+count = 5
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_axe"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_pickaxe"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.chisel"
+count = 5
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.slayer_gem"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.shears"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bucket_empty"
+count = 1337
+restockCycles = 10
+
+[[inventory]]
+id = "inv.dodian_weapon_armour_shop"
+name = "Weapon and Armour"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.bronze_full_helm"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_full_helm"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_full_helm"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_full_helm"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_platebody"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_platebody"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_platebody"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_platebody"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_platelegs"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_platelegs"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_platelegs"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_platelegs"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_plateskirt"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_plateskirt"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_plateskirt"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_plateskirt"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_kiteshield"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_kiteshield"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_kiteshield"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_kiteshield"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_scimitar"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_scimitar"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_scimitar"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_scimitar"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_battleaxe"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_battleaxe"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_battleaxe"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_battleaxe"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_2h_sword"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_2h_sword"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_2h_sword"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.black_2h_sword"
+count = 100
+restockCycles = 10
+
+[[inventory]]
+id = "inv.dodian_range_store"
+name = "Range Store"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.longbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.shortbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.oak_shortbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.oak_longbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.willow_longbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.willow_shortbow"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.leather_vambraces"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.dragon_vambraces"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.leather_chaps"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.dragonhide_chaps"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.leather_armour"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.dragonhide_body"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.bronze_arrow"
+count = 10000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.iron_arrow"
+count = 5000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.steel_arrow"
+count = 2000
+restockCycles = 10
