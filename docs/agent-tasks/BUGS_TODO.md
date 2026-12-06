@@ -13,7 +13,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 |---|--------------|--------|
 | B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. | 🧪 |
 | B2 | Home teleport animation moet hetzelfde zijn als alle andere teleports. De standaard home teleport gebruikt nu het gewone teleportpad. | 🧪 |
-| B3 | Shops moeten hetzelfde worden als op Dodian. | ⬜ |
+| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille (general store, Horvik, bow salesman) en de cape shop zijn gedaan; de rest nog niet. | 🧪 |
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | 🧪 |
 | B5 | Wizard Desentor spawn in de Magic Guild heeft geen teleport-functie. Wizard Distentor (Yanille) heeft zijn Teleport al sinds T21; opencode maakte een nieuwe "Desentor" in Varrock: weghalen? | ❓ |
 | B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. | ⬜ |
@@ -22,7 +22,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B9 | Mazchna is de verkeerde NPC en geeft geen slayer-tasks. Spawn op `npc.slayer_master_2_mazchna`, de NPC die de slayer-dialoog kent. | 🧪 |
 | B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. | ⬜ |
 | B11 | Geef de Armour Salesman een dialoog. | ⬜ |
-| B12 | Skillcape shop is helemaal leeg, ook als alle skills op 99 staan. | ⬜ |
+| B12 | Skillcape shop is helemaal leeg, ook als alle skills op 99 staan. Opgelost: toont nu alleen je 99-capes, trimmed vanaf 50M xp. | 🧪 |
 | B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. | 🧪 |
 | B14 | Legends Guards bij de Legends Gate missen. `npc.legends_guild_guard1` op 2727,3349 en 2730,3349, zoals Dodian. | 🧪 |
 | B15 | Verwijder de banker in de Legends' Guild (boven is een bank). | ⬜ |
