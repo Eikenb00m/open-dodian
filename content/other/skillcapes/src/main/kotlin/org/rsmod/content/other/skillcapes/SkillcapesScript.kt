@@ -9,6 +9,7 @@ import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_prices
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_trimmed_xp
 import org.rsmod.api.enums.DodianSkillcapeEnums.dodian_skillcape_trims
 import org.rsmod.api.market.MarketPrices
+import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.worn.EquipRestrictions
@@ -41,7 +42,7 @@ constructor(
     override fun ScriptContext.startup() {
         registerShopOperations()
         EquipRestrictions.register(SkillcapeRequirements::failure)
-        onOpNpc1(CAPE_SELLER) { player.openCapeShop() }
+        onOpNpc1(CAPE_SELLER) { startDialogue(it.npc) { capeSellerDialogue() } }
         onOpNpc3(CAPE_SELLER) { player.openCapeShop() }
         onOpNpcU(CAPE_SELLER) { giveHood(it.npc, it.objType) }
         onOpNpc1(TEAM_CAPE_SELLER) { player.openTeamCapeShop() }
@@ -103,6 +104,55 @@ constructor(
             sellPercentage = 100.0,
             changePercentage = 0.0,
         )
+    }
+
+    private suspend fun Dialogue.capeSellerDialogue() {
+        chatNpc(happy, "Welcome! I sell capes of accomplishment to those who have truly mastered a skill.")
+        val mastered = capeStock.capesFor(player).size
+        if (mastered == 0) {
+            chatNpc(neutral, "Come back once you have reached level 99 in a skill. I will have a cape ready for you.")
+            return
+        }
+        val skills = if (mastered == 1) "a skill" else "$mastered skills"
+        chatNpc(happy, "I can see you have mastered $skills. Impressive!")
+        when (
+            choice4(
+                "Show me your capes.",
+                CapeTopic.Shop,
+                "Can I have a hood for my cape?",
+                CapeTopic.Hood,
+                "What is a trimmed cape?",
+                CapeTopic.Trimmed,
+                "No thanks.",
+                CapeTopic.Leave,
+            )
+        ) {
+            CapeTopic.Shop -> {
+                chatPlayer(quiz, "Could you show me your capes?")
+                chatNpc(happy, "Of course! Each one costs 1.5 million coins.")
+                player.openCapeShop()
+            }
+            CapeTopic.Hood -> {
+                chatPlayer(quiz, "Can I have a hood for my cape?")
+                chatNpc(happy, "Certainly! Just hand me your cape and I will give you a matching hood.")
+            }
+            CapeTopic.Trimmed -> {
+                chatPlayer(quiz, "What is a trimmed cape?")
+                chatNpc(
+                    neutral,
+                    "Once you have 50 million experience in a skill, I sell you the trimmed " +
+                        "version of its cape instead.",
+                )
+            }
+            CapeTopic.Leave -> chatPlayer(neutral, "No thanks.")
+        }
+    }
+
+    private enum class CapeTopic {
+        Shop,
+        Hood,
+        Trimmed,
+        Leave,
     }
 
     private suspend fun ProtectedAccess.giveHood(npc: Npc, obj: ItemServerType) {
