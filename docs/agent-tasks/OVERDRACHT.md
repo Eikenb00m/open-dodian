@@ -48,7 +48,8 @@ Er zijn twee rollen. Het maakt niet uit welk model of welke aanbieder ze vervult
 - Deelt specs uit aan uitvoerders, met per uitvoerder een eigen id-reeks (zie 4.2).
 - Reviewt het resultaat, bouwt de cache, draait de tests, commit en pusht per feature naar `main`.
   Daarvoor heeft de gebruiker toestemming gegeven.
-- Test in de client via de MCP van OpenRune-Developer-Tools (zie `AGENTS.md`). **De gebruiker logt
+- Test in de client via de MCP van OpenRune-Developer-Tools: zie
+  [`docs/client-mcp.md`](../client-mcp.md) voor alle tools, ook zonder MCP-ondersteuning (gewone HTTP). **De gebruiker logt
   zelf in**; voer nooit wachtwoorden of inloggegevens in.
 
 **Uitvoerder** (één spec per uitvoerder; goedkoper model mag):

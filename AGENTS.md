@@ -369,7 +369,8 @@ pause/follow controls. It keeps the last 100 calls, backed by `GET /log?after=<i
 on the same port.
 
 When verifying server content in-game, prefer these tools over asking the user to
-test manually. The plugin self-updates from GitHub releases on client startup.
+test manually. The full tool reference, raw-HTTP use for agents without MCP support,
+recipes and pitfalls are in `docs/client-mcp.md`. The plugin self-updates from GitHub releases on client startup.
 
 ### Install / connect (one-time)
 
