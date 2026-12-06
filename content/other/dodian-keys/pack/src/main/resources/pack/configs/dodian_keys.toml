@@ -13,23 +13,28 @@ valueType = "OBJ"
 "npc.mm_demon" = "obj.yellowkey"
 "npc.ghoul" = "obj.yellowkey"
 
-# Every Dodian key is untradeable (the red key's own entry is in yanille_locs.toml).
+# Every Dodian key is untradeable and can only be destroyed, never dropped (the red key's own
+# entry is in yanille_locs.toml).
 [[item]]
 id = "obj.orangekey"
 inherit = "obj.orangekey"
 tradeable = false
+ioption5 = "Destroy"
 
 [[item]]
 id = "obj.yellowkey"
 inherit = "obj.yellowkey"
 tradeable = false
+ioption5 = "Destroy"
 
 [[item]]
 id = "obj.ikov_shinykey"
 inherit = "obj.ikov_shinykey"
 tradeable = false
+ioption5 = "Destroy"
 
 [[item]]
 id = "obj.crystal_key"
 inherit = "obj.crystal_key"
 tradeable = false
+ioption5 = "Destroy"

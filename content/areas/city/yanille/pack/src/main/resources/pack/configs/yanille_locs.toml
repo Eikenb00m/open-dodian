@@ -76,6 +76,7 @@ option1 = "Close"
 id = "obj.redkey"
 inherit = "obj.redkey"
 tradeable = false
+ioption5 = "Destroy"
 
 # The stairs down into the Yanille agility dungeon at 2569,3122: the map's staircase is swapped for
 # this copy of it, which only lets players through who carry the yellow key.
