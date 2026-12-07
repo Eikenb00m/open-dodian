@@ -13,5 +13,5 @@ npc = "npc.dodian_pollnivneach_bandit_boss"
 coords = "0_52_46_37_48"
 
 [[spawn]]
-npc = "npc.nardah_herbalist"
+npc = "npc.elid_herbalist"
 coords = "0_53_45_32_28"

@@ -1,10 +1,15 @@
 # Dodian's herblore store, sold by Zahur in Nardah.
 
 [[npc]]
-id = "npc.nardah_herbalist"
+id = "npc.elid_herbalist"
 inherit = "npc.elid_herbalist"
 moveRestrict = "NoMove"
 wanderRange = 0
+option1 = "Talk-to"
+option2 = "Trade"
+option3 = "Hidden"
+option4 = "Hidden"
+option5 = "Hidden"
 
 [[inventory]]
 id = "inv.dodian_herblore_store"

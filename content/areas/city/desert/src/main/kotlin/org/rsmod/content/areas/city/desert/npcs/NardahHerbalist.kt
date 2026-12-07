@@ -36,7 +36,7 @@ class NardahHerbalist @Inject constructor(private val shops: Shops) : PluginScri
     }
 
     private companion object {
-        const val HERBALIST = "npc.nardah_herbalist"
+        const val HERBALIST = "npc.elid_herbalist"
         const val SELL_PERCENTAGE = 100.0
         const val BUY_PERCENTAGE = 60.0
         const val CHANGE_PERCENTAGE = 3.0
