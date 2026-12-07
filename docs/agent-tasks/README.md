@@ -47,16 +47,16 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T01 | Volledige testsuite groen (op de 2 quest-tests na, zie T44) | HC | ✅ |
-| T02 | Agility testen in de client | HC | ⬜ |
-| T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ⬜ |
+| T02 | Agility testen in de client. Gnome-log en Seers/Ardougne rooftop werken en geven XP | HC | ✅ |
+| T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ✅ |
 | T04 | Charter boats testen | HC | ❌ |
-| T05 | Looting bag testen | HC | ⬜ |
-| T06 | Seers' Village en Ardougne-pack testen | HC | ⬜ |
-| T07 | Obstakels in de Yanille-dungeon testen | HC | ⬜ |
-| T08 | Dodian-altaar en thieving-kraampjes testen | HC | ⬜ |
-| T09 | Virtuele voorraad in de omnishop testen | HC | ⬜ |
-| T10 | Drop-meldingen en aangepaste Dodian-drops testen | HC | ⬜ |
-| T11 | Extra NPC-spawns nalopen | HC | ⬜ |
+| T05 | Looting bag testen. Valt in de Wilderness, Open/Close werkt; Deposit en Check doen niets ("Nothing interesting happens"), alleen de wilderness-dispenser vult de tas | HC | ❓ |
+| T06 | Seers' Village en Ardougne-pack testen. Seers-ladder en dakluik, Ardougne-deuren en -poorten, beide rooftops | HC | ✅ |
+| T07 | Obstakels in de Yanille-dungeon testen. Getest bij B24 | HC | ✅ |
+| T08 | Dodian-altaar en thieving-kraampjes testen. Botten op het altaar in Seers: één per 3 ticks, multiplier 2 + (Firemaking+1)%; kraampjes bij B10 | HC | ✅ |
+| T09 | Virtuele voorraad in de omnishop testen. Geen omnishop-NPC in de Dodian-gebieden (Pirate Jackie, Wormtongue en de Forestry-winkel staan niet gespawnd) | HC | ❌ |
+| T10 | Drop-meldingen en aangepaste Dodian-drops testen. Dodian-drops bij KQ, Jad en de key-bosses gezien; een broadcast-drop zelf niet gezien (kans ~2%) | HC | ✅ |
+| T11 | Extra NPC-spawns nalopen. Customs officers staan er (Canifis gecontroleerd), maar horen bij de charter boats (T04 ❌) | HC | ✅ |
 | T12 | [Zwarte strook boven het inlogscherm](T12-zwarte-strook-inlogscherm.md) | H | ✅ |
 | T13 | Alles per feature committen en pushen | HC | ✅ |
 
@@ -64,21 +64,21 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T14 | [Deuren, ladders en ingangen in de Dodian-gebieden](T14-reizen-in-dodian-gebieden.md): 18 van 85 opgelost, 67 terecht overgeslagen ([resultaat](T14-resultaat.md)) | S | 🧪 |
-| T14-B | [Gilde-deuren die Dodian gebruikt](T14-B-gilde-deuren.md): Legends' Guild voor iedereen, Heroes'/Cooking met OSRS-eisen | S | 🧪 |
+| T14 | [Deuren, ladders en ingangen in de Dodian-gebieden](T14-reizen-in-dodian-gebieden.md): 18 van 85 opgelost, 67 terecht overgeslagen ([resultaat](T14-resultaat.md)) | S | ✅ |
+| T14-B | [Gilde-deuren die Dodian gebruikt](T14-B-gilde-deuren.md): Legends' Guild voor iedereen, Heroes'/Cooking met OSRS-eisen | S | ✅ |
 | T15 | Muziek per regio | S | ⬜ |
-| T44 | [OSRS-quests uitzetten](T44-quests-uit.md) | S | 🧪 |
+| T44 | [OSRS-quests uitzetten](T44-quests-uit.md) | S | ✅ |
 
 ## C. Skills
 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T16 | [Fletching overnemen uit OpenRune PR 262](T16-fletching.md) | S | 🧪 |
-| T17 | [Slayer-masters en takenlijsten van Dodian](T17-slayer-dodian.md), met OSRS-points én de Dodian-streakbonus | S | 🧪 |
+| T17 | [Slayer-masters en takenlijsten van Dodian](T17-slayer-dodian.md), met OSRS-points én de Dodian-streakbonus. Getest: de 10e taak bij Mazchna gaf 30 punten en de streakbonus. | S | ✅ |
 | T18 | [Rock-shell armour smeden](T18-rockshell.md) | H | ⏸️ later |
 | T19 | Agility-ticketruil: zit al in de Brimhaven Agility Arena; meetesten bij T02 | HC | ✅ geen agent nodig |
 | T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S| ✅ |
-| T20-B | [Capes op de Dodian-plekken](T20-B-capes-op-dodian-plekken.md): skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | 🧪 |
+| T20-B | [Capes op de Dodian-plekken](T20-B-capes-op-dodian-plekken.md): skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | ✅ |
 | T20-C | [Max cape en skiller max cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), skiller max cape (`obj.pride24_cape`, hernoemd) voor pure skillers | H| ✅ |
 | T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), [spec](T17-B-slayer-aanvalseis.md), neemt T22-J mee | S | 🧪 |
 | T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
@@ -104,7 +104,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T24 | De vijf "coming soon"-teleports invullen (tot dan melden ze "coming soon") | H | ⏸️ later |
-| T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | 🧪 |
+| T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | ✅ |
 | T25 | Eigen sprites voor de teleports | S | ⏸️ later |
 | T26 | Boat-teleports werkend maken | S | ⏸️ later |
 | T27 | Reis-NPC's en -objecten van Dodian | S | ⏸️ later |
@@ -116,7 +116,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T28 | Party Room met drop parties | S | ⏸️ later |
 | T29 | ~~Casino-gokkast~~ | — | ❌ niet doen |
 | T30 | ~~Duel- en uitdaagverzoeken~~ | — | ❌ niet doen |
-| T31 | [Omroeper voor het spelersaantal](T31-omroeper.md) | H | 🧪 |
+| T31 | [Omroeper voor het spelersaantal](T31-omroeper.md) | H | ✅ |
 
 ## G. Spelercommando's
 
@@ -129,9 +129,9 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T34 | [Meer random events](T34-random-events.md); XP-lampen alleen via de Genie (besloten 3 december) | S | 🧪 |
-| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille | S | 🧪 |
-| T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | 🧪 |
+| T34 | [Meer random events](T34-random-events.md); XP-lampen alleen via de Genie (besloten 3 december) | S | ✅ |
+| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille. Open bug (B30): uitloggen in een event-kamer geeft bij de volgende login een leeg scherm; nog een keer inloggen lost het op. | S | ✅ |
+| T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | ✅ |
 | T35-B | Spunky-actie op item 13203 en de zinnen-enum weggehaald door de hoofdchat (freshCache) | HC | 🧪 |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |
 | T37 | [Sleutels van Dodian](T37-sleutels.md): red/orange/yellow en crystal key, shiny key, sleutel-NPC's, trappen en doorgangen | S | 🧪 |
@@ -141,7 +141,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T38 | [Pronoun-dropdown en de character designer afmaken](T38-pronoun-dropdown.md) | S | 🧪 |
+| T38 | [Pronoun-dropdown en de character designer afmaken](T38-pronoun-dropdown.md) | S | ✅ |
 | T39 | "Read more" naar het adres uit het admin-paneel, samen met de Central Server | H | ⏸️ later |
 
 ## J. Website en admin-portaal
