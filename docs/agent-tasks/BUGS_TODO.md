@@ -78,16 +78,16 @@ Test stappen per opgeloste bug:
 |-----|-----------|---------------|
 | B16 | Disabled teleport zegt "Unknown Teleport" | `walk_to` naar een disabled teleport (bijv. Civitas illa Fortis, Gnome Stronghold, Pandemonium, Woodcutting Guild), klik erop via `click_component` of `interact_object`, check chat dat "Unknown Teleport" verschijnt |
 | B4 | Home teleport zonder cooldown | `walk_to` naar home teleport object, klik, check dat er geen "You need to wait..." melding komt en de teleport direct werkt |
-| B1 | Boss slain message = world message Getest: de Ice Queen-kill gaf "Ice Queen has been slain by ... (Combat 126)"; de melding gaat naar alle online spelers. | ✅ |
+| B1 | Boss slain message = world message | Dood een boss, check via `get_chat_history` dat iedereen de melding ziet (niet alleen de speler) |
 | B2 | Home teleport animation = andere teleports | Gebruik home teleport, kijk of de animatie hetzelfde is als bijv. Varrock teleport |
 | B5 | Wizard Desentor in Magic Guild heeft teleport-functie | `interact_npc` met Wizard Desentor, check of er een teleport optie is |
 | B12 | Skillcape shop niet leeg bij level 99 | `interact_npc` met skillcape verkoper, open shop, check dat capes zichtbaar zijn |
-| B13 | Mac beloon met skiller cape (pride24_cape) bij alleen niet-combat skills De eis-logica is gedekt door integratietests (99 non-combat, combat op 1, HP 10); Mac bood de cape aan in de client. | ✅ |
+| B13 | Mac beloon met skiller cape (pride24_cape) bij alleen niet-combat skills | Zorg dat alleen niet-combat skills 99 zijn, spreek Mac, check of je skiller cape krijgt |
 | B16 | (zie boven) | |
 | B21 | Crystal key vereist chissel | Voeg de twee sleutelhelften samen zonder chisel (melding, geen key) en met chisel (crystal key) |
 | B22 | Keys: niet dropable, wel destroy, niet verhandelbaar | Probeer een key te droppen (mag niet), te vernietigen (mag), te ruilen (mag niet) |
 | B23 | Shiny key werkt op Yanille Dungeon key-plekken | Gebruik shiny key op de juiste deur/object in Yanille Dungeon |
-| B27 | Spirit trees disabled Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
+| B27 | Spirit trees disabled | Probeer een spirit tree te gebruiken, check dat deze disabled is |
 | B28 | Run energy vol behalve in Wilderness | Loop buiten Wilderness, check dat run energy op 100% blijft; loop in Wilderness, check dat deze normaal daalt |
 
 **Belangrijk:** De MCP-agent kan zelf niet inloggen (login scherm reageert niet op MCP clicks). Jij moet eerst handmatig inloggen in de client, daarna kan de MCP gebruikt worden voor testen.
