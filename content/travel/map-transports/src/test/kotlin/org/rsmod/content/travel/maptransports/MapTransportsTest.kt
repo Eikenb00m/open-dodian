@@ -1,6 +1,7 @@
 package org.rsmod.content.travel.maptransports
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.rsmod.map.CoordGrid
@@ -65,6 +66,16 @@ class MapTransportsTest {
                 MapTransport(CoordGrid(3205, 3200, 0), CoordGrid(2, 2, 0), "Climb-down", "loc.ladder", emptyList(), 1),
             )
         assertEquals(CoordGrid(2, 2, 0), MapTransports.pick(rows, CoordGrid(3200, 3200, 0))!!.destination)
+    }
+
+    @Test
+    fun `a matching loc far from every row's start is not a transport`() {
+        val rows =
+            listOf(
+                MapTransport(CoordGrid(3029, 3852, 0), CoordGrid(3031, 3852, 0), "Slash", "loc.bigweb_slashable", emptyList(), 4),
+            )
+        assertNull(MapTransports.pick(rows, CoordGrid(2570, 3121, 0)))
+        assertEquals(CoordGrid(3031, 3852, 0), MapTransports.pick(rows, CoordGrid(3028, 3852, 0))!!.destination)
     }
 
     @Test

@@ -1,5 +1,6 @@
 package org.rsmod.content.travel.maptransports
 
+import kotlin.math.abs
 import org.rsmod.map.CoordGrid
 
 data class MapTransport(
@@ -48,10 +49,15 @@ object MapTransports {
     }
 
     /** Picks the row closest to [standing], preferring the player's floor. */
-    fun pick(rows: List<MapTransport>, standing: CoordGrid): MapTransport? =
-        rows.filter { it.origin.level == standing.level }
+    fun pick(rows: List<MapTransport>, standing: CoordGrid): MapTransport? {
+        val near = rows.filter { withinReach(it.origin, standing) }
+        return near.filter { it.origin.level == standing.level }
             .minByOrNull { distance(it.origin, standing) }
-            ?: rows.minByOrNull { distance(it.origin, standing) }
+            ?: near.minByOrNull { distance(it.origin, standing) }
+    }
+
+    private fun withinReach(origin: CoordGrid, standing: CoordGrid): Boolean =
+        abs(origin.x - standing.x) <= MAX_REACH && abs(origin.z - standing.z) <= MAX_REACH
 
     private fun coords(cell: String?): CoordGrid? {
         val parts = cell?.trim()?.split(' ')?.mapNotNull { it.toIntOrNull() } ?: return null
@@ -69,4 +75,6 @@ object MapTransports {
 
     private fun distance(a: CoordGrid, b: CoordGrid): Int =
         (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z) + if (a.level == b.level) 0 else 1_000_000
+
+    private const val MAX_REACH = 16
 }
