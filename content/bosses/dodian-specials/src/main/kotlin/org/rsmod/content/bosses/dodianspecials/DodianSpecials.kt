@@ -21,6 +21,7 @@ data class Strike(
     val spotanim: String,
     val percentOfMelee: Int = 100,
     val snareTicks: Int = 0,
+    val impactHeight: Int = 100,
 )
 
 data class Boost(
@@ -64,6 +65,7 @@ object DodianSpecials {
             anim = "seq.zaros_vertical_casting",
             spotanim = "spotanim.ice_barrage_impact",
             percentOfMelee = 220,
+            impactHeight = 0,
         )
 
     private val BLACK_DEMON_STRIKE =

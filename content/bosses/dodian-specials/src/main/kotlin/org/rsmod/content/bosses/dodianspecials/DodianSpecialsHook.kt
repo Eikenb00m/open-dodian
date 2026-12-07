@@ -58,7 +58,7 @@ constructor(
             StrikeStyle.Dragonfire -> dragonfire(npc, target, strike)
             StrikeStyle.Magic,
             StrikeStyle.Ranged -> {
-                target.spotanim(strike.spotanim, height = IMPACT_HEIGHT)
+                target.spotanim(strike.spotanim, height = strike.impactHeight)
                 val ceiling = DodianSpecials.strikeCeiling(npc.meleeMaxHit(target), strike)
                 val hitType =
                     if (strike.style == StrikeStyle.Magic) HitType.Magic else HitType.Ranged
@@ -119,8 +119,4 @@ constructor(
             BoostStat.Ranged -> baseRangedLvl
             BoostStat.Magic -> baseMagicLvl
         }
-
-    private companion object {
-        const val IMPACT_HEIGHT = 100
-    }
 }

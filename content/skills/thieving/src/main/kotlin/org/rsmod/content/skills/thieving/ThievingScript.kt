@@ -18,6 +18,9 @@ import org.rsmod.api.script.onOpHeld1
 import org.rsmod.api.script.onOpHeld2
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc2
+import org.rsmod.api.script.onOpLoc3
+import org.rsmod.api.script.onOpLoc4
+import org.rsmod.api.script.onOpLoc5
 import org.rsmod.api.script.onOpNpc3
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.hit.HitType
@@ -41,7 +44,12 @@ constructor(
             onOpLoc1(cage.loc) { unlockCage(it.loc, cage) }
         }
         for (stall in ThievingTables.stalls) {
-            onOpLoc2(stall.loc) { stealFromStall(it.loc, stall) }
+            val type = ServerCacheManager.getObject(stall.loc.asRSCM(RSCMType.LOC)) ?: continue
+            for (op in 1..MAX_OPS) {
+                val label = type.actions.getOpOrNull(op - 1) ?: continue
+                if (!label.startsWith("Steal", ignoreCase = true)) continue
+                bindStall(op, stall)
+            }
         }
         for (target in ThievingTables.pickpockets) {
             for (npc in target.npcs) {
@@ -50,6 +58,16 @@ constructor(
             val pouch = target.pouch ?: continue
             onOpHeld1(pouch.obj) { openPouches(pouch, all = true) }
             onOpHeld2(pouch.obj) { openPouches(pouch, all = false) }
+        }
+    }
+
+    private fun ScriptContext.bindStall(op: Int, stall: Stall) {
+        when (op) {
+            1 -> onOpLoc1(stall.loc) { stealFromStall(it.loc, stall) }
+            2 -> onOpLoc2(stall.loc) { stealFromStall(it.loc, stall) }
+            3 -> onOpLoc3(stall.loc) { stealFromStall(it.loc, stall) }
+            4 -> onOpLoc4(stall.loc) { stealFromStall(it.loc, stall) }
+            else -> onOpLoc5(stall.loc) { stealFromStall(it.loc, stall) }
         }
     }
 
@@ -247,6 +265,7 @@ constructor(
     private companion object {
         const val THIEVING = "stat.thieving"
         const val SPOT_RANGE = 5
+        const val MAX_OPS = 5
         const val SHADOW_VEIL_ACTIVE = "varbit.arceuus_shadow_veil_active"
         const val SHADOW_VEIL_CHANCE = 15
         const val CAUGHT_SHOUT = "Hey! Get your hands off there!"
