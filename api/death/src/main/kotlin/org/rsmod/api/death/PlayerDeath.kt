@@ -105,6 +105,12 @@ constructor(
         val context = buildContext(player, deathCoords, killer)
         val handling = handlingResolver.resolve(context)
 
+        if (handling.keepEverything) {
+            player.attr.remove(DEATH_KILLER_ATTR)
+            player.attr.remove(DEATH_CAUSE_ATTR)
+            return
+        }
+
         val emptied = storageHooks.flatMap { it.empty(player, context.isPvpDeath) }
         val result = drops.withLost(drops.selectDrops(player, context, handling), emptied)
         drops.applyDrops(player, result, handling, deathCoords)

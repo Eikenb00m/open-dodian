@@ -87,6 +87,12 @@ gameplay:
     drain-denominator: 1
     # Run energy never drains while true.
     infinite: false
+    # Run energy stays full everywhere except the Wilderness, where it drains and restores as in
+    # OSRS. Only matters while `infinite` is false.
+    full-outside-wilderness: true
+  # What a player loses on death. "dodian": nothing outside the Wilderness (inventory and worn
+  # items are kept); in the Wilderness the OSRS rules apply. "osrs": the OSRS rules everywhere.
+  death-mode: "dodian"
 
 central:
   same-instance: true

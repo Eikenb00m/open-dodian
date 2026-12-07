@@ -40,6 +40,8 @@ public data class PlayerDeathHandling(
     val grave: DeathGrave? = null,
     /** Food, potions and phoenix necklaces that would be lost are deleted instead. */
     val deleteSupplies: Boolean = false,
+    /** Nothing is taken: inventory, worn items and storages are left untouched. */
+    val keepEverything: Boolean = false,
 )
 
 public enum class UntradeableHandling {

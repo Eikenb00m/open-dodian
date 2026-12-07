@@ -20,6 +20,7 @@ import org.rsmod.game.type.getOrNull
 public class PlayerRunUpdateProcessor @Inject constructor(config: ServerConfig) {
     private val drainDenominator = config.gameplay.runEnergy.drainDenominator.coerceAtLeast(1)
     private val infiniteRun = config.gameplay.runEnergy.infinite
+    private val fullOutsideWilderness = config.gameplay.runEnergy.fullOutsideWilderness
 
     public fun process(player: Player) {
         player.updateRunWeight()
@@ -35,7 +36,9 @@ public class PlayerRunUpdateProcessor @Inject constructor(config: ServerConfig) 
     private fun Player.updateRunEnergy() {
         val startRunEnergy = runEnergy
 
-        if (pendingStepCount > 1) {
+        if (fullOutsideWilderness && !isInsideWilderness()) {
+            runEnergy = constants.run_max_energy
+        } else if (pendingStepCount > 1) {
             if (!infiniteRun) {
                 decreaseRunEnergy()
             }
@@ -67,6 +70,10 @@ public class PlayerRunUpdateProcessor @Inject constructor(config: ServerConfig) 
             }
             setActiveMoveSpeed(MoveSpeed.Walk)
         }
+    }
+
+    private fun Player.isInsideWilderness(): Boolean {
+        return vars["varbit.inside_wilderness"] == 1
     }
 
     private fun Player.hasImprovedStaminaEffect(): Boolean {

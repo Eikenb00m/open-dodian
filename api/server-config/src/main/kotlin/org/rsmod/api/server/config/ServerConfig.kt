@@ -65,7 +65,11 @@ public data class GameplayConfig(
     @JsonProperty("bots-enabled")
     val botsEnabled: Boolean = true,
     @JsonProperty("run-energy") val runEnergy: RunEnergyYaml = RunEnergyYaml(),
+    @JsonProperty("death-mode") val deathMode: String = DEATH_MODE_DODIAN,
 )
+
+public const val DEATH_MODE_DODIAN: String = "dodian"
+public const val DEATH_MODE_OSRS: String = "osrs"
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public data class GravestonesYaml(
@@ -87,6 +91,7 @@ public data class DropTablesYaml(
 public data class RunEnergyYaml(
     @JsonProperty("drain-denominator") val drainDenominator: Int = 1,
     val infinite: Boolean = false,
+    @JsonProperty("full-outside-wilderness") val fullOutsideWilderness: Boolean = true,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
