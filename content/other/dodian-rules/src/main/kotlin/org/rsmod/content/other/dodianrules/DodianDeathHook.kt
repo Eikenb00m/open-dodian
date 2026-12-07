@@ -5,17 +5,18 @@ import org.rsmod.api.death.PlayerDeathContext
 import org.rsmod.api.death.PlayerDeathHandling
 import org.rsmod.api.death.PlayerDeathHook
 import org.rsmod.api.death.UntradeableHandling
-import org.rsmod.api.server.config.DEATH_MODE_OSRS
 import org.rsmod.api.server.config.ServerConfig
 
 public class DodianDeathHook @Inject constructor(config: ServerConfig) : PlayerDeathHook {
-    private val enabled = !config.gameplay.deathMode.equals(DEATH_MODE_OSRS, ignoreCase = true)
+    private val keepOutsideWilderness = config.gameplay.death.keepItemsOutsideWilderness
+    private val keepInWilderness = config.gameplay.death.keepItemsInWilderness
 
     override val priority: Int
         get() = PRIORITY
 
     override fun handleDeath(context: PlayerDeathContext): PlayerDeathHandling? {
-        if (!enabled || context.inWilderness || context.isUIM) return null
+        val keep = if (context.inWilderness) keepInWilderness else keepOutsideWilderness
+        if (!keep || context.isUIM) return null
         return PlayerDeathHandling(
             keepCount = 0,
             dropReceiver = null,

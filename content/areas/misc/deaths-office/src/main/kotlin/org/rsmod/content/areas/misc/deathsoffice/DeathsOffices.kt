@@ -62,10 +62,22 @@ constructor(
         offices.remove(player)?.let(regionRepo::unprotect)
     }
 
-    /** Lets the copy go but keeps [officeCoord], so the next login builds a new one. */
+    /**
+     * Lets the copy go but keeps [officeCoord], so the next login builds a new one. A player who
+     * left the copy some other way than the portal (a teleport) logs back in where they are.
+     */
     fun logout(player: Player) {
-        offices.remove(player)?.let(regionRepo::unprotect)
+        val region = offices[player] ?: return
+        if (!player.coords.isWithin(region)) {
+            exit(player)
+            return
+        }
+        offices.remove(player)
+        regionRepo.unprotect(region)
     }
+
+    private fun CoordGrid.isWithin(region: Region): Boolean =
+        x in region.southWest.x..region.northEast.x && z in region.southWest.z..region.northEast.z
 
     /** Faces Death and walks to the tile in front of his desk, where he talks across it. */
     fun approachDesk(player: Player) {

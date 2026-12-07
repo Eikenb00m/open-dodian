@@ -11,6 +11,7 @@ import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.content.other.gravestones.inDeathTutorial
 import org.rsmod.content.other.gravestones.metDeath
 import org.rsmod.game.entity.Player
@@ -26,9 +27,16 @@ private var Player.heardKeptOnDeath by boolVarBit("varbit.death_tutorial_heard_k
  * It runs after the respawn teleport, on the death's last tick, as live arrives on the tick of "Oh
  * dear, you are dead!".
  */
-class DeathTutorialArrival @Inject constructor(private val offices: DeathsOffices) :
-    PlayerDeathCleanupHook {
+class DeathTutorialArrival
+@Inject
+constructor(private val offices: DeathsOffices, config: ServerConfig) : PlayerDeathCleanupHook {
+    private val enabled = config.gameplay.death.deathsOfficeTutorial
+
     override fun cleanup(player: Player) {
+        if (!enabled) {
+            player.inDeathTutorial = false
+            return
+        }
         if (!player.inDeathTutorial || player.metDeath) {
             return
         }

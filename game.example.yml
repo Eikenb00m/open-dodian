@@ -90,9 +90,18 @@ gameplay:
     # Run energy stays full everywhere except the Wilderness, where it drains and restores as in
     # OSRS. Only matters while `infinite` is false.
     full-outside-wilderness: true
-  # What a player loses on death. "dodian": nothing outside the Wilderness (inventory and worn
-  # items are kept); in the Wilderness the OSRS rules apply. "osrs": the OSRS rules everywhere.
-  death-mode: "dodian"
+  death:
+    # Lose nothing on death outside the Wilderness (inventory and worn items are kept). false
+    # applies the OSRS rules there.
+    keep-items-outside-wilderness: true
+    # Lose nothing on death in the Wilderness either. false applies the OSRS rules there.
+    keep-items-in-wilderness: false
+    # Lost items in the Wilderness go to a gravestone. false drops them on the floor instead, as
+    # on live. Needs `gravestones.enabled`.
+    gravestones-in-wilderness: true
+    # The first death that loses items sends the player to Death's Office for the OSRS tutorial.
+    # false respawns the player as usual; Death's Office still works for choosing a gravestone.
+    deaths-office-tutorial: false
 
 central:
   same-instance: true

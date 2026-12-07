@@ -1,6 +1,7 @@
 package org.rsmod.content.areas.misc.deathsoffice
 
 import com.google.inject.AbstractModule
+import com.google.inject.Provides
 import com.google.inject.Scopes
 import com.google.inject.multibindings.Multibinder
 import dev.openrune.types.ItemServerType
@@ -19,6 +20,9 @@ import org.rsmod.api.death.plugin.StandardPvmDeathHook
 import org.rsmod.api.music.MusicRepository
 import org.rsmod.api.player.queueDeath
 import org.rsmod.api.registry.region.RegionRegistry
+import org.rsmod.api.server.config.DeathYaml
+import org.rsmod.api.server.config.GameplayConfig
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.content.other.gravestones.GravestoneScript
@@ -35,7 +39,7 @@ import org.rsmod.map.CoordGrid
 class DeathTutorialTest {
     @Test
     fun GameTestState.`a first lossy death sends the player to Death and holds the grave timer`() =
-        runTutorialTest {
+        runTutorialTest(tutorial = true) {
             player.metDeath = false
             dieWithLostItems()
 
@@ -52,7 +56,7 @@ class DeathTutorialTest {
 
     @Test
     fun GameTestState.`a later death respawns as usual`() =
-        runTutorialTest {
+        runTutorialTest(tutorial = true) {
             player.metDeath = true
             dieWithLostItems()
 
@@ -60,6 +64,17 @@ class DeathTutorialTest {
             assertTrue(player.coords.x < RegionRegistry.INSTANCE_MIN_X)
             assertEquals(0, player.vars[OFFICE_COORD])
             assertTrue(player.graveDuration < Gravestones.DURATION)
+        }
+
+    @Test
+    fun GameTestState.`a first lossy death respawns as usual when the tutorial is off`() =
+        runTutorialTest(tutorial = false) {
+            player.metDeath = false
+            dieWithLostItems()
+
+            assertFalse(player.inDeathTutorial)
+            assertTrue(player.coords.x < RegionRegistry.INSTANCE_MIN_X)
+            assertEquals(0, player.vars[OFFICE_COORD])
         }
 
     private fun GameTestScope.dieWithLostItems() {
@@ -73,10 +88,13 @@ class DeathTutorialTest {
     private val GameTestScope.item: ItemServerType
         get() = firstObjType { !it.isStackable && it.tradeable && it.cost in 100 until 1000 }
 
-    private fun GameTestState.runTutorialTest(body: GameTestScope.() -> Unit) =
+    private fun GameTestState.runTutorialTest(
+        tutorial: Boolean,
+        body: GameTestScope.() -> Unit,
+    ) =
         runInjectedGameTest(
             MusicRepository::class,
-            DeathHooks(),
+            DeathHooks(tutorial),
             PlayerDeathScript::class,
             GravestoneScript::class,
             DeathsOfficeScript::class,
@@ -93,7 +111,22 @@ class DeathTutorialTest {
         const val OFFICE_COORD = "varp.death_office_coord"
     }
 
-    private class DeathHooks : AbstractModule() {
+    private class DeathHooks(private val tutorial: Boolean) : AbstractModule() {
+        @Provides
+        fun deathTutorialArrival(offices: DeathsOffices): DeathTutorialArrival {
+            val config =
+                ServerConfig(
+                    name = "test",
+                    gamePort = 0,
+                    revision = 0,
+                    environment = "test",
+                    world = 1,
+                    gameplay =
+                        GameplayConfig(death = DeathYaml(deathsOfficeTutorial = tutorial)),
+                )
+            return DeathTutorialArrival(offices, config)
+        }
+
         override fun configure() {
             Multibinder.newSetBinder(binder(), PlayerGraveHook::class.java)
                 .addBinding()

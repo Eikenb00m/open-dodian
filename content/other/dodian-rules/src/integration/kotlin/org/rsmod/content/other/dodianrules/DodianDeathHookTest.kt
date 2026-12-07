@@ -16,8 +16,7 @@ import org.rsmod.api.death.PlayerRespawnHook
 import org.rsmod.api.death.plugin.PlayerDeathScript
 import org.rsmod.api.death.plugin.StandardPvmDeathHook
 import org.rsmod.api.player.queueDeath
-import org.rsmod.api.server.config.DEATH_MODE_DODIAN
-import org.rsmod.api.server.config.DEATH_MODE_OSRS
+import org.rsmod.api.server.config.DeathYaml
 import org.rsmod.api.server.config.GameplayConfig
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.testing.GameTestState
@@ -30,7 +29,7 @@ import org.rsmod.map.CoordGrid
 class DodianDeathHookTest {
     @Test
     fun GameTestState.`dodian mode keeps every carried and worn item outside the wilderness`() =
-        runDeathTest(DEATH_MODE_DODIAN) {
+        runDeathTest(DeathYaml()) {
             fillCarried()
             val inv = player.inv.objs.toList()
             val worn = player.worn.objs.toList()
@@ -43,7 +42,7 @@ class DodianDeathHookTest {
 
     @Test
     fun GameTestState.`dodian mode keeps a full inventory and worn items without losing a slot`() =
-        runDeathTest(DEATH_MODE_DODIAN) {
+        runDeathTest(DeathYaml()) {
             fillCarried(invSlots = player.inv.size)
             val total = carriedCount()
             assertEquals(player.inv.size + WORN_SLOTS, total)
@@ -55,7 +54,7 @@ class DodianDeathHookTest {
 
     @Test
     fun GameTestState.`dodian mode keeps a stack at the int limit`() =
-        runDeathTest(DEATH_MODE_DODIAN) {
+        runDeathTest(DeathYaml()) {
             player.inv[0] = InvObj("obj.coins", Int.MAX_VALUE)
 
             die()
@@ -64,8 +63,8 @@ class DodianDeathHookTest {
         }
 
     @Test
-    fun GameTestState.`dodian mode keeps nothing special in the wilderness`() =
-        runDeathTest(DEATH_MODE_DODIAN) {
+    fun GameTestState.`default settings keep nothing special in the wilderness`() =
+        runDeathTest(DeathYaml()) {
             fillCarried()
             player.setVarBit("varbit.inside_wilderness", 1)
 
@@ -75,13 +74,52 @@ class DodianDeathHookTest {
         }
 
     @Test
-    fun GameTestState.`osrs mode applies the osrs rules outside the wilderness`() =
-        runDeathTest(DEATH_MODE_OSRS) {
+    fun GameTestState.`keeping outside the wilderness off applies the osrs rules there`() =
+        runDeathTest(DeathYaml(keepItemsOutsideWilderness = false)) {
             fillCarried()
 
             die()
 
             assertEquals(OSRS_KEEP_COUNT, carriedCount())
+        }
+
+    @Test
+    fun GameTestState.`keeping outside the wilderness off still keeps items in the wilderness`() =
+        runDeathTest(
+            DeathYaml(keepItemsOutsideWilderness = false, keepItemsInWilderness = true)
+        ) {
+            fillCarried()
+            val total = carriedCount()
+            player.setVarBit("varbit.inside_wilderness", 1)
+
+            die()
+
+            assertEquals(total, carriedCount())
+        }
+
+    @Test
+    fun GameTestState.`keeping in the wilderness keeps every item there`() =
+        runDeathTest(DeathYaml(keepItemsInWilderness = true)) {
+            fillCarried()
+            val inv = player.inv.objs.toList()
+            val worn = player.worn.objs.toList()
+            player.setVarBit("varbit.inside_wilderness", 1)
+
+            die()
+
+            assertEquals(inv, player.inv.objs.toList())
+            assertEquals(worn, player.worn.objs.toList())
+        }
+
+    @Test
+    fun GameTestState.`keeping in the wilderness leaves the outside rule alone`() =
+        runDeathTest(DeathYaml(keepItemsInWilderness = true)) {
+            fillCarried()
+            val total = carriedCount()
+
+            die()
+
+            assertEquals(total, carriedCount())
         }
 
     private fun GameTestScope.die() {
@@ -103,15 +141,15 @@ class DodianDeathHookTest {
         }
     }
 
-    private fun GameTestState.runDeathTest(mode: String, body: GameTestScope.() -> Unit) =
-        runInjectedGameTest(GameTestScope::class, DeathHooks(mode), PlayerDeathScript::class) {
+    private fun GameTestState.runDeathTest(death: DeathYaml, body: GameTestScope.() -> Unit) =
+        runInjectedGameTest(GameTestScope::class, DeathHooks(death), PlayerDeathScript::class) {
             player.placeAt(CoordGrid(0, 50, 50, 30, 30))
             player.clearAllInvs()
             player.observerUUID = 1L
             body()
         }
 
-    private class DeathHooks(private val mode: String) : AbstractModule() {
+    private class DeathHooks(private val death: DeathYaml) : AbstractModule() {
         override fun configure() {
             val config =
                 ServerConfig(
@@ -120,7 +158,7 @@ class DodianDeathHookTest {
                     revision = 0,
                     environment = "test",
                     world = 1,
-                    gameplay = GameplayConfig(deathMode = mode),
+                    gameplay = GameplayConfig(death = death),
                 )
             val hooks = Multibinder.newSetBinder(binder(), PlayerDeathHook::class.java)
             hooks.addBinding().toInstance(DodianDeathHook(config))

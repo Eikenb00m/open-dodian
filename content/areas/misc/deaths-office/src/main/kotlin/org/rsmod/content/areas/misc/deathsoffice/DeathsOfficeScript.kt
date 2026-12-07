@@ -28,6 +28,7 @@ import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
 import org.rsmod.api.script.onPlayerQueue
 import org.rsmod.api.script.onPlayerQueueWithArgs
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.table.DeathOfficeEntrancesRow
 import org.rsmod.content.other.gravestones.DeathFeeSource
 import org.rsmod.content.other.gravestones.GraveFees
@@ -64,7 +65,10 @@ constructor(
     private val graves: Gravestones,
     private val offices: DeathsOffices,
     private val held: HeldInteractions,
+    config: ServerConfig,
 ) : PluginScript() {
+    private val tutorialEnabled = config.gameplay.death.deathsOfficeTutorial
+
     override fun ScriptContext.startup() {
         onOpNpc1(DEATH) { talk(it.npc) }
         onApNpc1(DEATH) { acrossDesk(it.npc) { talk(it.npc) } }
@@ -120,6 +124,9 @@ constructor(
 
     /** Logging in inside the office puts the player in a new copy, on the login tick. */
     private fun returnToOffice(player: Player) {
+        if (!tutorialEnabled) {
+            player.inDeathTutorial = false
+        }
         if (player.officeCoord == 0) {
             return
         }

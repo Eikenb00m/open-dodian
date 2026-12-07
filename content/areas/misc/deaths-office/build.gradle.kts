@@ -16,6 +16,7 @@ dependencies {
     implementation(projects.api.market)
     implementation(projects.api.pluginCommons)
     implementation(projects.api.registry)
+    implementation(projects.api.serverConfig)
     implementation(projects.content.other.gravestones)
     integrationImplementation(projects.api.pluginCommons)
     integrationImplementation(projects.content.other.gravestones)
@@ -23,4 +24,5 @@ dependencies {
     integrationImplementation(projects.api.deathPlugin)
     integrationImplementation(projects.api.music)
     integrationImplementation(projects.api.registry)
+    integrationImplementation(projects.api.serverConfig)
 }

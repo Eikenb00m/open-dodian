@@ -9,6 +9,7 @@ import org.rsmod.api.player.hook.GroundItemDropContext
 import org.rsmod.api.player.hook.GroundItemDropResolver
 import org.rsmod.api.player.hook.GroundItemDropSource
 import org.rsmod.api.player.output.mes
+import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.MapClock
@@ -29,6 +30,8 @@ constructor(
     private val graveHooks: Set<PlayerGraveHook>,
     private val config: ServerConfig,
 ) {
+    private var Player.insideWilderness by boolVarBit("varbit.inside_wilderness")
+
     public fun selectDrops(
         player: Player,
         context: PlayerDeathContext,
@@ -189,6 +192,9 @@ constructor(
         lost: List<InvObj>,
     ): List<InvObj> {
         if (!config.gameplay.gravestones.enabled) {
+            return lost
+        }
+        if (!config.gameplay.death.gravestonesInWilderness && player.insideWilderness) {
             return lost
         }
         val grave = handling.grave ?: return lost
