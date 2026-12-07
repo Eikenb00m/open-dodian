@@ -29,11 +29,13 @@ class SpiritTreeScript @Inject constructor(private val caster: ItemTeleportCaste
         }
     }
 
-    private fun ProtectedAccess.resting(): Boolean {
+    private suspend fun ProtectedAccess.resting(): Boolean {
         if (SPIRIT_TREES_ENABLED) {
             return false
         }
-        mes("The spirit tree is resting. Perhaps it will help travellers another day.")
+        treeSays(
+            "I am sorry, friend. My roots cannot carry you anywhere yet. Come back another day."
+        )
         return true
     }
 
