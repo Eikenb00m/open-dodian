@@ -3,23 +3,21 @@ package org.rsmod.content.slayer
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
-import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.protect.ProtectedAccess
-import org.rsmod.api.player.stat.slayerLvl
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.script.onOpNpc1
 import org.rsmod.api.script.onOpNpc3
 import org.rsmod.api.script.onOpNpc4
 import org.rsmod.api.script.onOpNpc5
 import org.rsmod.api.shops.Shops
-import org.rsmod.content.other.dodiankeys.DodianKeys
-import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.content.slayer.core.SlayerTaskManager
 import org.rsmod.content.slayer.dialogue.SlayerMasters
 import org.rsmod.content.slayer.dialogue.SlayerMasters.spriaStart
 import org.rsmod.content.slayer.dialogue.SlayerMasters.steveStart
 import org.rsmod.content.slayer.dialogue.StandardSlayerDialogue.openMain
 import org.rsmod.content.slayer.dialogue.StandardSlayerDialogue.requestAssignment
+import org.rsmod.content.slayer.dialogue.masters.DodianMasterDialogue.assignTask as dodianAssignTask
+import org.rsmod.content.slayer.dialogue.masters.DodianMasterDialogue.start as dodianStart
 import org.rsmod.content.slayer.dialogue.masters.KonarDialogue.needAnotherAssignment as konarNeedAssignment
 import org.rsmod.content.slayer.dialogue.masters.KonarDialogue.start as konarStart
 import org.rsmod.content.slayer.dialogue.masters.KrystiliaDialogue.needAnotherAssignment as krystiliaNeedAssignment
@@ -54,10 +52,9 @@ class SlayerEvents @Inject constructor(private val shops: Shops) : PluginScript(
                 SlayerMasters.Npc.mortimer -> mortimerStart()
                 SlayerMasters.Npc.spria, SlayerMasters.Npc.spriaActive -> spriaStart()
                 SlayerMasters.Npc.steve -> steveStart()
-                SlayerMasters.Npc.vannaka ->
-                    if (!vannakaTurnsAway()) {
-                        openMain(npcId, extras = SlayerMasters.extraMenuOptions(this, npcId))
-                    }
+                SlayerMasters.Npc.mazchna,
+                SlayerMasters.Npc.vannaka,
+                SlayerMasters.Npc.duradel -> dodianStart(npcId)
                 else -> openMain(npcId,
                     extras = SlayerMasters.extraMenuOptions(this, npcId)
                 )
@@ -78,19 +75,12 @@ class SlayerEvents @Inject constructor(private val shops: Shops) : PluginScript(
                     else SlayerMasters.Npc.spriaActive
                 )
                 SlayerMasters.Npc.steve -> requestAssignment(SlayerMasters.Npc.steve)
-                SlayerMasters.Npc.vannaka -> if (!vannakaTurnsAway()) requestAssignment(npcId)
+                SlayerMasters.Npc.mazchna,
+                SlayerMasters.Npc.vannaka,
+                SlayerMasters.Npc.duradel -> dodianAssignTask(npcId)
                 else -> requestAssignment(npcId)
             }
         }
-    }
-
-    private suspend fun Dialogue.vannakaTurnsAway(): Boolean {
-        val player = access.player
-        if (player.holdsKey(DodianKeys.CRYSTAL) && player.slayerLvl >= VANNAKA_SLAYER_LEVEL) {
-            return false
-        }
-        chatNpc(neutral, "You need a crystal key and $VANNAKA_SLAYER_LEVEL slayer to be assign tasks from me!")
-        return true
     }
 
     private fun ProtectedAccess.openSlayerShop() {
@@ -111,9 +101,5 @@ class SlayerEvents @Inject constructor(private val shops: Shops) : PluginScript(
     private fun ProtectedAccess.focusMaster(internalName: String) {
         val master = SlayerTaskManager.findMasterByNpc(internalName) ?: return
         VarPlayerIntMapSetter.set(player, "varbit.slayer_master_in_focus", master.masterId)
-    }
-
-    private companion object {
-        const val VANNAKA_SLAYER_LEVEL = 50
     }
 }
