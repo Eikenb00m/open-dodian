@@ -13,7 +13,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 |---|--------------|--------|
 | B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. Getest: de Ice Queen-kill gaf "Ice Queen has been slain by ... (Combat 126)"; de melding gaat naar alle online spelers. | ✅ |
 | B2 | Home teleport animation moet hetzelfde zijn als alle andere teleports. De standaard home teleport gebruikt nu het gewone teleportpad. | ✅ |
-| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. Zahur (Nardah) toont Talk-to/Trade en Trade opent de Herblore Store. | 🧪 |
+| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. Zahur (Nardah) toont Talk-to/Trade en Trade opent de Herblore Store. Alle winkels uit Dodians catalogus getest in de client: General Store, Horvik, bow salesman, Aubury (Yanille en Varrock, met teleport naar Edgeville), slayer-winkel, Fishing Store (tanner) en Herblore Store (Zahur). | ✅ |
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | ✅ |
 | B5 | Wizard Distentor in de Magic Guild had geen teleport-functie. Opgelost: hij (en Aubury, Sedridor) tonen altijd Teleport; opencode's "Desentor" is weggehaald. | ✅ |
 | B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. (T47) | ✅ |
