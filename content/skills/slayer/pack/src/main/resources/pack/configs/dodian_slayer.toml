@@ -42,3 +42,32 @@ valueType = "INT"
 "npc.harmless_island_cave_horror_small_guard" = 65
 "npc.harmless_island_cave_horror_worker" = 65
 "npc.harmless_island_cave_horror_young_worker" = 65
+
+# The monsters Dodian only lets you attack while they are your slayer task: npc to the task id in
+# dbtable.slayer_dodian_tasks. The npcs are the ones Dodian spawns, under their osrs names.
+[[enum]]
+isServerOnly = true
+id = "enum.dodian_slayer_only_npcs"
+keyType = "NPC"
+valueType = "INT"
+
+[enum.values]
+"npc.slayer_crawling_hand_1" = 39
+"npc.slayer_crawling_hand_2" = 39
+"npc.slayer_pyrefiend_1" = 47
+"npc.slayer_nechryael_spawn" = 200
+"npc.slayer_jelly_1" = 50
+"npc.head_mourner" = 201
+"npc.dwarf_chaos" = 57
+"npc.lesser_demon" = 28
+"npc.ics_little_mummy_2" = 202
+"npc.greater_demon" = 29
+"npc.brut_angry_spirit3" = 204
+"npc.brut_mithril_dragon" = 93
+"npc.slayer_bloodveld" = 48
+"npc.slayer_gargoyle_1" = 46
+"npc.slayer_abberant_spectre_1" = 41
+"npc.skeleton_hellhound" = 31
+"npc.tzhaar_ket1" = 96
+"npc.slayer_abyssal" = 42
+"npc.grandtree_blackdemon" = 30

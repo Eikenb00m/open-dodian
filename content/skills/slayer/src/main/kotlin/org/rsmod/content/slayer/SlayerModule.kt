@@ -10,6 +10,7 @@ import org.rsmod.content.slayer.requirements.SlayerFinisherFloor
 import org.rsmod.content.slayer.requirements.SlayerGearAttackHook
 import org.rsmod.content.slayer.requirements.SlayerLevelAttackHook
 import org.rsmod.content.slayer.requirements.SlayerTaskLockAttackHook
+import org.rsmod.content.slayer.requirements.SlayerTaskOnlyAttackHook
 import org.rsmod.content.slayer.superior.SlayerSuperiorAttackHook
 import org.rsmod.content.slayer.superior.SlayerSuperiorEvents
 import org.rsmod.plugin.module.PluginModule
@@ -20,6 +21,7 @@ class SlayerModule : PluginModule() {
         addSetBinding<NpcAttackValidateHook>(SlayerSuperiorAttackHook::class.java)
         addSetBinding<NpcAttackValidateHook>(SlayerLevelAttackHook::class.java)
         addSetBinding<NpcAttackValidateHook>(SlayerTaskLockAttackHook::class.java)
+        addSetBinding<NpcAttackValidateHook>(SlayerTaskOnlyAttackHook::class.java)
         addSetBinding<NpcAttackOverrideHook>(SlayerGearAttackHook::class.java)
         addSetBinding<NpcHitpointsFloorHook>(SlayerFinisherFloor::class.java)
         addSetBinding<PlayerPostTickHook>(SlayerSuperiorEvents::class.java)

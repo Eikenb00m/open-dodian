@@ -29,6 +29,7 @@ slayer_leafy_spells=65342
 slayer_task_tips=65535
 dodian_slayer_streak_bonus=64442
 dodian_slayer_attack_levels=64580
+dodian_slayer_only_npcs=64610
 
 [gamevals.param]
 slayer_task_id=65507
