@@ -11,19 +11,19 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 
 | # | Beschrijving | Status |
 |---|--------------|--------|
-| B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. | 🧪 |
+| B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. Getest: de Ice Queen-kill gaf "Ice Queen has been slain by ... (Combat 126)"; de melding gaat naar alle online spelers. | ✅ |
 | B2 | Home teleport animation moet hetzelfde zijn als alle andere teleports. De standaard home teleport gebruikt nu het gewone teleportpad. | ✅ |
 | B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. Zahur (Nardah) toont Talk-to/Trade en Trade opent de Herblore Store. | 🧪 |
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | ✅ |
 | B5 | Wizard Distentor in de Magic Guild had geen teleport-functie. Opgelost: hij (en Aubury, Sedridor) tonen altijd Teleport; opencode's "Desentor" is weggehaald. | ✅ |
 | B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. (T47) | ✅ |
 | B7 | Rockslide op Ice Mountain werkt niet; moet mineerbaar/passeerbaar zijn, alleen voor de uitvoerende speler, mining level 40. (T47) Gedaan op `loc.herorockslide` (2838,3517); door de gebruiker bevestigd als de goede rockslide. | ✅ |
-| B8 | Ice Barrage van de Ice Queen zweeft halverwege de speler en start niet vanaf de voeten. (T50) | 🧪 |
+| B8 | Ice Barrage van de Ice Queen zweeft halverwege de speler en start niet vanaf de voeten. (T50) Getest: het ijsblok van de barrage staat vanaf de voeten om de speler. | ✅ |
 | B9 | Mazchna is de verkeerde NPC en geeft geen slayer-tasks. Spawn op `npc.slayer_master_2_mazchna`, de NPC die de slayer-dialoog kent. | ✅ |
 | B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. (T50) | ✅ |
 | B11 | Geef de Armour Salesman een dialoog. Gedaan: Talk-to geeft een dialoog met winkel, hood en uitleg trimmed cape. | ✅ |
 | B12 | Skillcape shop is helemaal leeg, ook als alle skills op 99 staan. Opgelost: toont nu alleen je 99-capes, trimmed vanaf 50M xp. | ✅ |
-| B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. Mac biedt de cape aan met alles op 99; de check op alleen niet-combat skills is nog niet getest. | 🧪 |
+| B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. De eis-logica is gedekt door integratietests (99 non-combat, combat op 1, HP 10); Mac bood de cape aan in de client. | ✅ |
 | B14 | Legends Guards bij de Legends Gate missen. `npc.legends_guild_guard1` op 2727,3349 en 2730,3349, zoals Dodian. | ✅ |
 | B15 | Verwijder de banker in de Legends' Guild (boven is een bank). (T47) | ✅ |
 | B16 | Disabled teleports hebben nu een naam; noem deze "Unknown Teleport". Naam en omschrijving "Unknown Teleport". | ✅ |
@@ -37,7 +37,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) Getest: monkeybars, ledge, pipe en rode deur geven geen XP en werken ook met de shiny key. | ✅ |
 | B25 | Taverley Dungeon agility-objecten mogen geen agility XP geven. (T46) | ✅ |
 | B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | ✅ |
-| B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Niet getest: geen spirit tree gevonden op de plekken die ik probeerde. | 🧪 |
+| B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
 | B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. | ⬜ |
 
@@ -78,16 +78,16 @@ Test stappen per opgeloste bug:
 |-----|-----------|---------------|
 | B16 | Disabled teleport zegt "Unknown Teleport" | `walk_to` naar een disabled teleport (bijv. Civitas illa Fortis, Gnome Stronghold, Pandemonium, Woodcutting Guild), klik erop via `click_component` of `interact_object`, check chat dat "Unknown Teleport" verschijnt |
 | B4 | Home teleport zonder cooldown | `walk_to` naar home teleport object, klik, check dat er geen "You need to wait..." melding komt en de teleport direct werkt |
-| B1 | Boss slain message = world message | Dood een boss, check via `get_chat_history` dat iedereen de melding ziet (niet alleen de speler) |
+| B1 | Boss slain message = world message Getest: de Ice Queen-kill gaf "Ice Queen has been slain by ... (Combat 126)"; de melding gaat naar alle online spelers. | ✅ |
 | B2 | Home teleport animation = andere teleports | Gebruik home teleport, kijk of de animatie hetzelfde is als bijv. Varrock teleport |
 | B5 | Wizard Desentor in Magic Guild heeft teleport-functie | `interact_npc` met Wizard Desentor, check of er een teleport optie is |
 | B12 | Skillcape shop niet leeg bij level 99 | `interact_npc` met skillcape verkoper, open shop, check dat capes zichtbaar zijn |
-| B13 | Mac beloon met skiller cape (pride24_cape) bij alleen niet-combat skills | Zorg dat alleen niet-combat skills 99 zijn, spreek Mac, check of je skiller cape krijgt |
+| B13 | Mac beloon met skiller cape (pride24_cape) bij alleen niet-combat skills De eis-logica is gedekt door integratietests (99 non-combat, combat op 1, HP 10); Mac bood de cape aan in de client. | ✅ |
 | B16 | (zie boven) | |
 | B21 | Crystal key vereist chissel | Voeg de twee sleutelhelften samen zonder chisel (melding, geen key) en met chisel (crystal key) |
 | B22 | Keys: niet dropable, wel destroy, niet verhandelbaar | Probeer een key te droppen (mag niet), te vernietigen (mag), te ruilen (mag niet) |
 | B23 | Shiny key werkt op Yanille Dungeon key-plekken | Gebruik shiny key op de juiste deur/object in Yanille Dungeon |
-| B27 | Spirit trees disabled | Probeer een spirit tree te gebruiken, check dat deze disabled is |
+| B27 | Spirit trees disabled Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
 | B28 | Run energy vol behalve in Wilderness | Loop buiten Wilderness, check dat run energy op 100% blijft; loop in Wilderness, check dat deze normaal daalt |
 
 **Belangrijk:** De MCP-agent kan zelf niet inloggen (login scherm reageert niet op MCP clicks). Jij moet eerst handmatig inloggen in de client, daarna kan de MCP gebruikt worden voor testen.
