@@ -6,7 +6,7 @@ id = "obj.48_home_teleport"
 inherit = "obj.48_home_teleport"
 [item.params]
 "param.spell_name"="Yanille Home Teleport"
-"param.spell_desc"="Teleports you to Yanille. Requires no runes - recharge time 30 mins."
+"param.spell_desc"="Teleports you to Yanille. Requires no runes."
 "param.spell_levelreq"=0
 "param.spell_castxp"=0
 "param.spell_questreq_struct"=-1
