@@ -53,14 +53,6 @@ npc = "npc.kalphite_lord"
 coords = "2_54_148_58_27"
 
 [[spawn]]
-npc = "npc.kalphite_queen"
-coords = "0_54_148_39_18"
-
-[[spawn]]
-npc = "npc.kalphite_queen"
-coords = "0_54_148_41_26"
-
-[[spawn]]
 npc = "npc.kalphite_soldier"
 coords = "2_54_148_10_34"
 
