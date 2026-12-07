@@ -13,32 +13,32 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 |---|--------------|--------|
 | B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. | 🧪 |
 | B2 | Home teleport animation moet hetzelfde zijn als alle andere teleports. De standaard home teleport gebruikt nu het gewone teleportpad. | 🧪 |
-| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille (general store, Horvik, bow salesman) en de cape shop zijn gedaan; de rest nog niet. | 🧪 |
+| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. | 🔧 |
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | 🧪 |
-| B5 | Wizard Desentor spawn in de Magic Guild heeft geen teleport-functie. Wizard Distentor (Yanille) heeft zijn Teleport al sinds T21; opencode maakte een nieuwe "Desentor" in Varrock: weghalen? | ❓ |
-| B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. | ⬜ |
-| B7 | Rockslide op Ice Mountain werkt niet; moet mineerbaar/passeerbaar zijn, alleen voor de uitvoerende speler, mining level 40. | ⬜ |
-| B8 | Ice Barrage van de Ice Queen zweeft halverwege de speler en start niet vanaf de voeten. | ⬜ |
+| B5 | Wizard Distentor in de Magic Guild had geen teleport-functie. Opgelost: hij (en Aubury, Sedridor) tonen altijd Teleport; opencode's "Desentor" is weggehaald. | 🧪 |
+| B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. (T47) | 🔧 |
+| B7 | Rockslide op Ice Mountain werkt niet; moet mineerbaar/passeerbaar zijn, alleen voor de uitvoerende speler, mining level 40. (T47) | 🔧 |
+| B8 | Ice Barrage van de Ice Queen zweeft halverwege de speler en start niet vanaf de voeten. (T50) | 🔧 |
 | B9 | Mazchna is de verkeerde NPC en geeft geen slayer-tasks. Spawn op `npc.slayer_master_2_mazchna`, de NPC die de slayer-dialoog kent. | 🧪 |
-| B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. | ⬜ |
-| B11 | Geef de Armour Salesman een dialoog. | ⬜ |
+| B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. (T50) | 🔧 |
+| B11 | Geef de Armour Salesman een dialoog. Gedaan: Talk-to geeft een dialoog met winkel, hood en uitleg trimmed cape. | 🧪 |
 | B12 | Skillcape shop is helemaal leeg, ook als alle skills op 99 staan. Opgelost: toont nu alleen je 99-capes, trimmed vanaf 50M xp. | 🧪 |
 | B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. | 🧪 |
 | B14 | Legends Guards bij de Legends Gate missen. `npc.legends_guild_guard1` op 2727,3349 en 2730,3349, zoals Dodian. | 🧪 |
-| B15 | Verwijder de banker in de Legends' Guild (boven is een bank). | ⬜ |
+| B15 | Verwijder de banker in de Legends' Guild (boven is een bank). (T47) | 🔧 |
 | B16 | Disabled teleports hebben nu een naam; noem deze "Unknown Teleport". Naam en omschrijving "Unknown Teleport". | 🧪 |
-| B17 | Taverley Dungeon, alle upper floors vereisen een crystal key. | ⬜ |
-| B18 | Disable Cerberus lair met de melding "It looks scary in there, you better stay out for now." of soortgelijk. | ⬜ |
-| B19 | Alle Slayer-monsters die in Dodian alleen met task gedood mogen worden, moeten dat hier ook. | ⬜ |
-| B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. | ⬜ |
-| B21 | Crystal key vereist chissel. Opencode eiste een chisel bij het openen van de crystal chest; Dodian vraagt nergens een chisel. Wat is bedoeld? | ❓ |
+| B17 | Taverley Dungeon, alle upper floors vereisen een crystal key. (T46) | 🔧 |
+| B18 | Disable Cerberus lair met de melding "It looks scary in there, you better stay out for now." of soortgelijk. (T47) | 🔧 |
+| B19 | Alle Slayer-monsters die in Dodian alleen met task gedood mogen worden, moeten dat hier ook. (T49) | 🔧 |
+| B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. (T48) | 🔧 |
+| B21 | Crystal key vereist chissel. Opencode's chisel-check op de crystal chest is weggehaald (Dodian heeft hem niet). Open: moet het maken van de key een chisel vragen? | ❓ |
 | B22 | Keys mogen niet dropable zijn, wel destroy; ook niet verhandelbaar (no-trade). Vijfde optie "Destroy" in plaats van "Drop"; niet verhandelbaar. | 🧪 |
-| B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) | ⬜ |
-| B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. | ⬜ |
-| B25 | Taverley Dungeon agility-objecten mogen geen agility XP geven. | ⬜ |
+| B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) (T46) | 🔧 |
+| B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🔧 |
+| B25 | Taverley Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🔧 |
 | B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | 🧪 |
 | B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. | 🧪 |
-| B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). | ⬜ |
+| B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | 🔧 |
 
 ---
 

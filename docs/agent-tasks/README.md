@@ -152,3 +152,14 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T41 | Nieuwsberichten | S | ⬜ |
 | T42 | Highscores-pagina | S | ⬜ |
 | T43 | Accountregistratie | S | ⬜ |
+
+## Ronde 2 (7 december 2026): bugs uit BUGS_TODO.md
+
+| # | Taak | Model | Status |
+|---|---|---|---|
+| T45 | [Alle Dodian-winkels, Aubury in Yanille](T45-dodian-winkels.md) | S | 🔧 |
+| T46 | [Yanille- en Taverley-dungeon](T46-dungeons.md) | S | 🔧 |
+| T47 | [Plekken afsluiten, kleine wereld-fixes](T47-toegang-afsluiten.md) | S | 🔧 |
+| T48 | [Run energy en dood-regels](T48-run-energy-en-dood.md) | S | 🔧 |
+| T49 | [Slayer-monsters alleen met taak](T49-slayer-alleen-met-taak.md) | S | 🔧 |
+| T50 | [Ice Queen-barrage en Ardougne-kraampjes](T50-ice-barrage-en-ardy-stalls.md) | S | 🔧 |
