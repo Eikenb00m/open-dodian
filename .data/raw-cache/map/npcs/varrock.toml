@@ -45,7 +45,7 @@ npc = "npc.brain_monk_4"
 coords = "0_50_53_5_25"
 
 [[spawn]]
-npc = "npc.generalshopkeeper1"
+npc = "npc.varrock_shopkeeper"
 coords = "0_50_53_16_24"
 
 [[spawn]]

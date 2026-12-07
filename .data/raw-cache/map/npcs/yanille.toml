@@ -5,7 +5,7 @@ npc = "npc.abyssal_pyramid"
 coords = "0_41_48_3_10"
 
 [[spawn]]
-npc = "npc.aubury_2op"
+npc = "npc.yanille_aubury"
 coords = "0_40_48_34_32"
 
 [[spawn]]

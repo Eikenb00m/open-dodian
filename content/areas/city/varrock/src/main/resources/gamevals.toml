@@ -1,3 +1,6 @@
 [gamevals.loc]
 vm_barrier_guard_gate_open = 64930
 fai_varrock_resting_broken_door_open = 64931
+
+[gamevals.npc]
+varrock_shopkeeper = 64963

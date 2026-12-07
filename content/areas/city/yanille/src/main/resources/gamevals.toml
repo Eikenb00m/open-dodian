@@ -9,8 +9,11 @@ yanille_yellow_key_stairs = 64904
 yanille_shopkeeper = 64960
 yanille_horvik = 64961
 yanille_bow_salesman = 64962
+yanille_aubury = 64964
 
 [gamevals.inv]
 dodian_general_store = 64960
 dodian_weapon_armour_shop = 64961
 dodian_range_store = 64962
+dodian_aubury_magic_store = 64964
+dodian_slayer_shop = 64965

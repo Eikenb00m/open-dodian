@@ -1,0 +1,46 @@
+# Dodian's herblore store, sold by Zahur in Nardah.
+
+[[npc]]
+id = "npc.nardah_herbalist"
+inherit = "npc.elid_herbalist"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[inventory]]
+id = "inv.dodian_herblore_store"
+name = "Herblore Store"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.pestle_and_mortar"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.vial_empty"
+count = 10000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.pack_vial_empty"
+count = 100
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.vial_water"
+count = 10000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.pack_vial_water"
+count = 100
+restockCycles = 10

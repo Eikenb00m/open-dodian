@@ -1,0 +1,46 @@
+# Dodian's fishing store, sold by the Seers' Village tanner.
+
+[[npc]]
+id = "npc.seers_tanner"
+inherit = "npc.tanner"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[inventory]]
+id = "inv.dodian_fishing_store"
+name = "Fishing Store"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.net"
+count = 1000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.lobster_pot"
+count = 1000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.harpoon"
+count = 1000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.fly_fishing_rod"
+count = 1000
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.raw_shrimp"
+count = 0
+restockCycles = 10

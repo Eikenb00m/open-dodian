@@ -12,6 +12,8 @@ import org.rsmod.api.script.onOpNpc3
 import org.rsmod.api.script.onOpNpc4
 import org.rsmod.api.script.onOpNpc5
 import org.rsmod.api.shops.Shops
+import org.rsmod.content.other.dodiankeys.DodianKeys
+import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.content.slayer.core.SlayerTaskManager
 import org.rsmod.content.slayer.dialogue.SlayerMasters
 import org.rsmod.content.slayer.dialogue.SlayerMasters.spriaStart
@@ -25,8 +27,6 @@ import org.rsmod.content.slayer.dialogue.masters.KrystiliaDialogue.start as krys
 import org.rsmod.content.slayer.dialogue.masters.MortimerDialogue.needAnotherAssignment as mortimerNeedAssignment
 import org.rsmod.content.slayer.dialogue.masters.MortimerDialogue.start as mortimerStart
 import org.rsmod.content.slayer.dialogue.masters.TuradelDialogue.start as turaelStart
-import org.rsmod.content.other.dodiankeys.DodianKeys
-import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.game.entity.Npc
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
@@ -97,7 +97,7 @@ class SlayerEvents @Inject constructor(private val shops: Shops) : PluginScript(
         shops.open(
             player = player,
             title = "Slayer Equipment",
-            shopInv = "inv.slayershop",
+            shopInv = "inv.dodian_slayer_shop",
             buyPercentage = 60.0,
             sellPercentage = 100.0,
             changePercentage = 0.1,

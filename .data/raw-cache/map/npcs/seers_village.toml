@@ -53,5 +53,5 @@ npc = "npc.chicken"
 coords = "0_42_54_62_19"
 
 [[spawn]]
-npc = "npc.tanner"
+npc = "npc.seers_tanner"
 coords = "0_42_54_23_22"

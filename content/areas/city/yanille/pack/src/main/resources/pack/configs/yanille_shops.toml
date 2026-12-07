@@ -340,3 +340,127 @@ restockCycles = 10
 obj = "obj.steel_arrow"
 count = 2000
 restockCycles = 10
+
+[[npc]]
+id = "npc.yanille_aubury"
+inherit = "npc.aubury_3op"
+moveRestrict = "NoMove"
+wanderRange = 0
+
+[[inventory]]
+id = "inv.dodian_aubury_magic_store"
+name = "Aubury's Magic Store"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.saradomin_staff"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.guthix_staff"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.zamorak_staff"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.mystic_hat"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.mystic_robe_top"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.mystic_robe_bottom"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.mystic_gloves"
+count = 10
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.mystic_boots"
+count = 10
+restockCycles = 10
+
+[[inventory]]
+id = "inv.dodian_slayer_shop"
+name = "Slayer Equipment"
+
+scope = "Shared"
+stack = "Always"
+size = 40
+
+protect = false
+runWeight = false
+restock = true
+allStock = false
+placeholders = false
+
+[[inventory.stock]]
+obj = "obj.slayer_staff"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.slayer_mirror_shield"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.slayer_leafbladed_spear"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.slayer_broad_arrows"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.roguesden_body"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.roguesden_helm"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.roguesden_legs"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.roguesden_gloves"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.roguesden_boots"
+count = 1
+restockCycles = 10
+
+[[inventory.stock]]
+obj = "obj.enchanted_onyx_amulet"
+count = 100
+restockCycles = 10
