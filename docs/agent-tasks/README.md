@@ -90,12 +90,12 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T22 | [Boss-inventaris](T22-boss-inventaris.md) → [resultaat](T22-resultaat.md) | S | ✅ |
 | T22-A | [Head Mourner als echte boss](T22-A-head-mourner.md): eigen NPC `npc.head_mourner`, 4 tests groen | S | 🧪 |
 | T22-B | Boss-arena (`boss_area.toml`) en de Jungle Demon in Lumbridge (`lumbridge.toml`) weggehaald door de hoofdchat | HC | 🧪 |
-| T22-C | [Boss kill-meldingen gelijk aan Dodian](T22-C-meldingen.md): enum aangepast; compileren nog, en Prime meldt mogelijk nog via de OSRS-highscores-varp (dan uitzondering in `BossKillBroadcast`) | H | 🧪 |
-| T22-D | [San Tojalon, Black Knight Titan en Jungle Demon](T22-D-key-bosses.md): sleutels, zelf-boosts, magie met genezing | S | 🧪 |
+| T22-C | [Boss kill-meldingen gelijk aan Dodian](T22-C-meldingen.md): enum aangepast; compileren nog, en Prime meldt mogelijk nog via de OSRS-highscores-varp (dan uitzondering in `BossKillBroadcast`). Getest: wereldmelding voor Dwayne, KQ, Jad, Titan, San Tojalon en Jungle Demon; gebiedsmelding voor de drie mini-bosses | H | ✅ |
+| T22-D | [San Tojalon, Black Knight Titan en Jungle Demon](T22-D-key-bosses.md): sleutels, zelf-boosts, magie met genezing. Getest: zonder sleutel "You need a key to attack this monster.", met sleutel kill count, melding en drops | S | ✅ |
 | T22-E | [Speciale aanvallen](T22-E-boss-aanvallen.md) van Abyssal Guardian, Ice Queen, Black Demon, Ungadulu, Dagannoth Prime, Nechryael, Mithril Dragon | S | 🧪 |
-| T22-F | [Venenatis en Kalphite Queen](T22-F-venenatis-kq-kk.md): spawn, stijl-eisen, slayer 88, drops (Kalphite King geschrapt, 3 december) | S | 🧪 |
-| T22-G | [Bandit Boss, Menaphite Thug Boss, Pollnivneach Bandit Boss en Dwayne](T22-G-minibosses.md) | S | 🧪 |
-| T22-H | [TzTok-Jad](T22-H-jad.md): spawn, gevecht, vier loot-rolls, drops | S | 🧪 |
+| T22-F | [Venenatis en Kalphite Queen](T22-F-venenatis-kq-kk.md): spawn, stijl-eisen, slayer 88, drops (Kalphite King geschrapt, 3 december). KQ getest: één koningin, drops werken nu (stonden in een overgeslagen map). Venenatis: alleen-magie-melding getest, een kill met magie nog niet | S | 🧪 |
+| T22-G | [Bandit Boss, Menaphite Thug Boss, Pollnivneach Bandit Boss en Dwayne](T22-G-minibosses.md). Getest: alle vier dood met melding; Dwayne verdween eerst halverwege (ontbrekende varn), opgelost | S | ✅ |
+| T22-H | [TzTok-Jad](T22-H-jad.md): spawn, gevecht, vier loot-rolls, drops. Getest: kill count en melding; de rolls gebruiken nu de OSRS-tabel (alleen de pet, 1/200) | S | ✅ |
 | T22-I | King Black Dragon: upstream-gevecht (OSRS) blijft, besloten 2 december 2026 | HC | ✅ |
 | T22-J | Slayer-levels afdwingen bij aanvallen: gedaan in T17-B | — | ✅ |
 
