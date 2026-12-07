@@ -2,3 +2,18 @@
 id = "loc.fai_wiztower_boxes"
 inherit = "loc.fai_wiztower_boxes"
 contentGroup = "content.empty_boxes"
+
+[[object]]
+id = "loc.wiztowerportal"
+inherit = "loc.wiztowerportal"
+name = "Portal"
+
+[[object]]
+id = "loc.darkwizportal"
+inherit = "loc.darkwizportal"
+name = "Portal"
+
+[[object]]
+id = "loc.thormacportal"
+inherit = "loc.thormacportal"
+name = "Portal"

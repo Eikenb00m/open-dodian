@@ -1,10 +1,6 @@
 ## East Ardougne
 
 [[spawn]]
-npc = "npc.banker1"
-coords = "0_42_52_39_50"
-
-[[spawn]]
 npc = "npc.legends_guild_guard1"
 coords = "0_42_52_39_21"
 
