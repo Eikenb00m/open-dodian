@@ -5,6 +5,11 @@ id = "npc.seers_tanner"
 inherit = "npc.tanner"
 moveRestrict = "NoMove"
 wanderRange = 0
+option1 = "Talk-to"
+option2 = "Trade"
+option3 = "Hidden"
+option4 = "Hidden"
+option5 = "Hidden"
 
 [[inventory]]
 id = "inv.dodian_fishing_store"
