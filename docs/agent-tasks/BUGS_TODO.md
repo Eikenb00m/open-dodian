@@ -31,7 +31,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B18 | Disable Cerberus lair met de melding "It looks scary in there, you better stay out for now." of soortgelijk. (T47) | 🧪 |
 | B19 | Alle Slayer-monsters die in Dodian alleen met task gedood mogen worden, moeten dat hier ook. (T49) | 🧪 |
 | B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. (T48) | 🧪 |
-| B21 | Crystal key vereist chissel. Opencode's chisel-check op de crystal chest is weggehaald (Dodian heeft hem niet). Open: moet het maken van de key een chisel vragen? | ❓ |
+| B21 | Crystal key vereist chissel. Opencode's chisel-check op de crystal chest is weggehaald (Dodian heeft hem niet). De gebruiker koos: de twee helften samenvoegen vraagt een chisel in je inventory. | 🧪 |
 | B22 | Keys mogen niet dropable zijn, wel destroy; ook niet verhandelbaar (no-trade). Vijfde optie "Destroy" in plaats van "Drop"; niet verhandelbaar. | 🧪 |
 | B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) (T46) Op Dodian werkt de shiny key alleen item-op-item op sleutels, nooit op deuren; zo is het hier ook. Moet hij toch een loper worden? | ❓ |
 | B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🧪 |
@@ -83,7 +83,7 @@ Test stappen per opgeloste bug:
 | B12 | Skillcape shop niet leeg bij level 99 | `interact_npc` met skillcape verkoper, open shop, check dat capes zichtbaar zijn |
 | B13 | Mac beloon met skiller cape (pride24_cape) bij alleen niet-combat skills | Zorg dat alleen niet-combat skills 99 zijn, spreek Mac, check of je skiller cape krijgt |
 | B16 | (zie boven) | |
-| B21 | Crystal key vereist chissel | Probeer crystal key te gebruiken zonder chissel, check dat er een melding komt dat een chissel nodig is |
+| B21 | Crystal key vereist chissel | Voeg de twee sleutelhelften samen zonder chisel (melding, geen key) en met chisel (crystal key) |
 | B22 | Keys: niet dropable, wel destroy, niet verhandelbaar | Probeer een key te droppen (mag niet), te vernietigen (mag), te ruilen (mag niet) |
 | B23 | Shiny key werkt op Yanille Dungeon key-plekken | Gebruik shiny key op de juiste deur/object in Yanille Dungeon |
 | B27 | Spirit trees disabled | Probeer een spirit tree te gebruiken, check dat deze disabled is |

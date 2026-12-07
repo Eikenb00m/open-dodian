@@ -20,6 +20,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 private const val CRYSTAL_KEY = "obj.crystal_key"
 private const val KEY_HALF_TOOTH = "obj.keyhalf1"
 private const val KEY_HALF_LOOP = "obj.keyhalf2"
+private const val CHISEL = "obj.chisel"
 
 private const val CHEST_CLOSED = "loc.crystal_chestclosed"
 private const val CHEST_OPEN = "loc.crystal_chestopen"
@@ -69,6 +70,10 @@ class CrystalChestScript @Inject constructor(
     }
 
     private fun ProtectedAccess.combineKeyHalves() {
+        if (invTotal(inv, CHISEL) == 0) {
+            mes("You need a chisel to join the two halves of the key.")
+            return
+        }
         invDel(inv, KEY_HALF_TOOTH, 1, KEY_HALF_LOOP, 1)
         invAddOrDrop(objRepo, CRYSTAL_KEY)
         mes("You join the two halves of the key together.")
