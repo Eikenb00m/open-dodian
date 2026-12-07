@@ -49,7 +49,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T01 | Volledige testsuite groen (op de 2 quest-tests na, zie T44) | HC | ✅ |
 | T02 | Agility testen in de client | HC | ⬜ |
 | T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ⬜ |
-| T04 | Charter boats testen | HC | ⬜ |
+| T04 | Charter boats testen | HC | ❌ |
 | T05 | Looting bag testen | HC | ⬜ |
 | T06 | Seers' Village en Ardougne-pack testen | HC | ⬜ |
 | T07 | Obstakels in de Yanille-dungeon testen | HC | ⬜ |
@@ -57,7 +57,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T09 | Virtuele voorraad in de omnishop testen | HC | ⬜ |
 | T10 | Drop-meldingen en aangepaste Dodian-drops testen | HC | ⬜ |
 | T11 | Extra NPC-spawns nalopen | HC | ⬜ |
-| T12 | [Zwarte strook boven het inlogscherm](T12-zwarte-strook-inlogscherm.md) | H | 🧪 |
+| T12 | [Zwarte strook boven het inlogscherm](T12-zwarte-strook-inlogscherm.md) | H | ✅ |
 | T13 | Alles per feature committen en pushen | HC | ✅ |
 
 ## B. Basis
@@ -75,11 +75,11 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T16 | [Fletching overnemen uit OpenRune PR 262](T16-fletching.md) | S | 🧪 |
 | T17 | [Slayer-masters en takenlijsten van Dodian](T17-slayer-dodian.md), met OSRS-points én de Dodian-streakbonus | S | 🧪 |
-| T18 | [Rock-shell armour smeden](T18-rockshell.md) | H | 🧪 |
+| T18 | [Rock-shell armour smeden](T18-rockshell.md) | H | ⏸️ later |
 | T19 | Agility-ticketruil: zit al in de Brimhaven Agility Arena; meetesten bij T02 | HC | ✅ geen agent nodig |
-| T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S | 🧪 |
+| T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S| ✅ |
 | T20-B | [Capes op de Dodian-plekken](T20-B-capes-op-dodian-plekken.md): skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | 🧪 |
-| T20-C | [Max cape en skiller max cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), skiller max cape (`obj.pride24_cape`, hernoemd) voor pure skillers | H | 🧪 |
+| T20-C | [Max cape en skiller max cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), skiller max cape (`obj.pride24_cape`, hernoemd) voor pure skillers | H| ✅ |
 | T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), [spec](T17-B-slayer-aanvalseis.md), neemt T22-J mee | S | 🧪 |
 | T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
 
