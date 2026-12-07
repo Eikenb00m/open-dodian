@@ -13,7 +13,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 |---|--------------|--------|
 | B1 | Boss slain message wordt gebroadcast; moet een world message zijn die iedereen ziet (verduidelijking nodig: wat is nu het gedrag en wat moet het worden?). Nu een gewone game message voor iedere speler. | 🧪 |
 | B2 | Home teleport animation moet hetzelfde zijn als alle andere teleports. De standaard home teleport gebruikt nu het gewone teleportpad. | ✅ |
-| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. | 🧪 |
+| B3 | Shops moeten hetzelfde worden als op Dodian. Yanille en de cape shop zijn gedaan; de rest in T45. Zahur (Nardah) toont Talk-to/Trade en Trade opent de Herblore Store. | 🧪 |
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | ✅ |
 | B5 | Wizard Distentor in de Magic Guild had geen teleport-functie. Opgelost: hij (en Aubury, Sedridor) tonen altijd Teleport; opencode's "Desentor" is weggehaald. | ✅ |
 | B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. (T47) | ✅ |
@@ -23,22 +23,23 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. (T50) | ✅ |
 | B11 | Geef de Armour Salesman een dialoog. Gedaan: Talk-to geeft een dialoog met winkel, hood en uitleg trimmed cape. | ✅ |
 | B12 | Skillcape shop is helemaal leeg, ook als alle skills op 99 staan. Opgelost: toont nu alleen je 99-capes, trimmed vanaf 50M xp. | ✅ |
-| B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. | 🧪 |
+| B13 | Mac (Legends' Guild) moet alleen niet-combat skills checken voor de Rainbow Cape (eisen: lvl 10 HP, lvl 1 Attack, lvl 1 Strength, lvl 1 Defence, lvl 1 Prayer, lvl 1 Magic, lvl 1 Ranged); beloon met `pride24_cape` en hernoem die naar "skiller cape". Gedaan als T20-C: skiller max cape bij Mac. Mac biedt de cape aan met alles op 99; de check op alleen niet-combat skills is nog niet getest. | 🧪 |
 | B14 | Legends Guards bij de Legends Gate missen. `npc.legends_guild_guard1` op 2727,3349 en 2730,3349, zoals Dodian. | ✅ |
 | B15 | Verwijder de banker in de Legends' Guild (boven is een bank). (T47) | ✅ |
-| B16 | Disabled teleports hebben nu een naam; noem deze "Unknown Teleport". Naam en omschrijving "Unknown Teleport". | 🧪 |
+| B16 | Disabled teleports hebben nu een naam; noem deze "Unknown Teleport". Naam en omschrijving "Unknown Teleport". | ✅ |
 | B17 | Taverley Dungeon, alle upper floors vereisen een crystal key. (T46) | ✅ |
 | B18 | Disable Cerberus lair met de melding "It looks scary in there, you better stay out for now." of soortgelijk. (T47) | ✅ |
 | B19 | Alle Slayer-monsters die in Dodian alleen met task gedood mogen worden, moeten dat hier ook. (T49) | ✅ |
-| B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. (T48) | ✅ |
+| B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. (T48) Nu instelbaar in game.yml (`gameplay.death`): items houden buiten/in de Wilderness, gravestones in de Wilderness, Death's Office-tutorial. Death's Office alleen nog voor gravestones. | ✅ |
 | B21 | Crystal key vereist chissel. Opencode's chisel-check op de crystal chest is weggehaald (Dodian heeft hem niet). De gebruiker koos: de twee helften samenvoegen vraagt een chisel in je inventory. | ✅ |
 | B22 | Keys mogen niet dropable zijn, wel destroy; ook niet verhandelbaar (no-trade). Vijfde optie "Destroy" in plaats van "Drop"; niet verhandelbaar. | ✅ |
 | B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) (T46) Op Dodian werkt de shiny key alleen item-op-item op sleutels, nooit op deuren; zo is het hier ook. De gebruiker koos een loper: met de shiny key in inventory of bank tellen de red, orange, yellow en crystal key als aanwezig (deuren, obstakels, key-NPCs, slayer). | ✅ |
-| B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🧪 |
+| B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) Getest: monkeybars, ledge, pipe en rode deur geven geen XP en werken ook met de shiny key. | ✅ |
 | B25 | Taverley Dungeon agility-objecten mogen geen agility XP geven. (T46) | ✅ |
-| B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | 🧪 |
-| B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. | 🧪 |
+| B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | ✅ |
+| B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Niet getest: geen spirit tree gevonden op de plekken die ik probeerde. | 🧪 |
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
+| B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. | ⬜ |
 
 ---
 
