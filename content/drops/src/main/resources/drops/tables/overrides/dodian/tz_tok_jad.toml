@@ -1,5 +1,5 @@
 id = "TzTok-Jad Drops"
-npcs = ["npc.tzhaar_fightcave_swarm_boss"]
+npcs = ["npc.tzhaar_fightcave_swarm_boss", "npc.dodian_tztok_jad"]
 
 [[tertiary]]
 numerator = 1
