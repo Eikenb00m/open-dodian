@@ -17,7 +17,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B4 | Home teleport mag geen cooldown hebben (cooldown eraf). Cooldown weg voor alle home teleports. | 🧪 |
 | B5 | Wizard Distentor in de Magic Guild had geen teleport-functie. Opgelost: hij (en Aubury, Sedridor) tonen altijd Teleport; opencode's "Desentor" is weggehaald. | 🧪 |
 | B6 | Teleports boven in de Magic Tower mogen disabled worden voor nu; de objecten mogen voorlopig gewoon "portal" heten. (T47) | 🧪 |
-| B7 | Rockslide op Ice Mountain werkt niet; moet mineerbaar/passeerbaar zijn, alleen voor de uitvoerende speler, mining level 40. (T47) Gedaan op `loc.herorockslide` (2838,3517); is dat de goede rockslide? | ❓ |
+| B7 | Rockslide op Ice Mountain werkt niet; moet mineerbaar/passeerbaar zijn, alleen voor de uitvoerende speler, mining level 40. (T47) Gedaan op `loc.herorockslide` (2838,3517); door de gebruiker bevestigd als de goede rockslide. | 🧪 |
 | B8 | Ice Barrage van de Ice Queen zweeft halverwege de speler en start niet vanaf de voeten. (T50) | 🧪 |
 | B9 | Mazchna is de verkeerde NPC en geeft geen slayer-tasks. Spawn op `npc.slayer_master_2_mazchna`, de NPC die de slayer-dialoog kent. | 🧪 |
 | B10 | Ardy (Ardougne) skill-stalls (thieving kraampjes) werken niet. (T50) | 🧪 |
