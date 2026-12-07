@@ -145,3 +145,55 @@ valueType = "INT"
 
 [enum.values]
 "obj.baguette" = 1
+
+# The quiz props have no cache name; the Odd One Out menu shows these.
+
+[[item]]
+id = "obj.macro_quiz_food1"
+inherit = "obj.macro_quiz_food1"
+name = "Trout"
+
+[[item]]
+id = "obj.macro_quiz_food2"
+inherit = "obj.macro_quiz_food2"
+name = "Salmon"
+
+[[item]]
+id = "obj.macro_quiz_weapon1"
+inherit = "obj.macro_quiz_weapon1"
+name = "Longsword"
+
+[[item]]
+id = "obj.macro_quiz_weapon2"
+inherit = "obj.macro_quiz_weapon2"
+name = "Battleaxe"
+
+[[item]]
+id = "obj.macro_quiz_armour1"
+inherit = "obj.macro_quiz_armour1"
+name = "Kiteshield"
+
+[[item]]
+id = "obj.macro_quiz_armour2"
+inherit = "obj.macro_quiz_armour2"
+name = "Full helm"
+
+[[item]]
+id = "obj.macro_quiz_tool1"
+inherit = "obj.macro_quiz_tool1"
+name = "Hammer"
+
+[[item]]
+id = "obj.macro_quiz_tool2"
+inherit = "obj.macro_quiz_tool2"
+name = "Chisel"
+
+[[item]]
+id = "obj.macro_quiz_jewel1"
+inherit = "obj.macro_quiz_jewel1"
+name = "Ring"
+
+[[item]]
+id = "obj.macro_quiz_jewel2"
+inherit = "obj.macro_quiz_jewel2"
+name = "Necklace"
