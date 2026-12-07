@@ -10,6 +10,7 @@ import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.script.onGameStartup
 import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onOpLoc2
+import org.rsmod.api.script.onOpLocU
 import org.rsmod.content.generic.locs.doors.DoorTranslations
 import org.rsmod.content.other.dodiankeys.DodianKeys
 import org.rsmod.content.other.dodiankeys.holdsKey
@@ -33,6 +34,9 @@ class YanilleDungeonDoorScript @Inject constructor(private val locRepo: LocRepos
         onGameStartup { replaceMapDoor() }
         onOpLoc1(DUNGEON_DOOR) { useDoor(it.loc) }
         onOpLoc2(DUNGEON_DOOR) { pickLock() }
+        for (key in listOf(DodianKeys.RED, DodianKeys.SHINY)) {
+            onOpLocU(DUNGEON_DOOR, key) { useDoor(it.loc) }
+        }
         onOpLoc1(OPEN_DOOR) {}
         onOpLoc2(OPEN_DOOR) {}
     }

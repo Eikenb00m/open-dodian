@@ -8,6 +8,7 @@ import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.script.onGameStartup
 import org.rsmod.api.script.onOpLoc1
+import org.rsmod.api.script.onOpLocU
 import org.rsmod.content.other.dodiankeys.DodianKeys
 import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.map.CoordGrid
@@ -26,6 +27,9 @@ class YanilleAgilityDungeonStairs @Inject constructor(private val locRepo: LocRe
     override fun ScriptContext.startup() {
         onGameStartup { replaceMapStairs() }
         onOpLoc1(KEY_STAIRS) { climbDown() }
+        for (key in listOf(DodianKeys.YELLOW, DodianKeys.SHINY)) {
+            onOpLocU(KEY_STAIRS, key) { climbDown() }
+        }
     }
 
     private fun replaceMapStairs() {

@@ -10,6 +10,7 @@ import org.rsmod.api.player.output.ChatType
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.forcedWalk
 import org.rsmod.api.script.onOpLoc1
+import org.rsmod.api.script.onOpLocU
 import org.rsmod.content.other.dodiankeys.DodianKeys
 import org.rsmod.content.other.dodiankeys.holdsKey
 import org.rsmod.game.entity.util.EntityFaceAngle
@@ -28,6 +29,13 @@ class YanilleDungeonObstacles : PluginScript() {
         onOpLoc1(MONKEYBARS) { swingAcross() }
         onOpLoc1(LEDGE) { walkAcross() }
         onOpLoc1(PIPE) { squeezeThrough() }
+        for (key in listOf(DodianKeys.ORANGE, DodianKeys.SHINY)) {
+            onOpLocU(MONKEYBARS, key) { swingAcross() }
+            onOpLocU(PIPE, key) { squeezeThrough() }
+        }
+        for (key in listOf(DodianKeys.YELLOW, DodianKeys.SHINY)) {
+            onOpLocU(LEDGE, key) { walkAcross() }
+        }
     }
 
     private suspend fun ProtectedAccess.swingAcross() {
