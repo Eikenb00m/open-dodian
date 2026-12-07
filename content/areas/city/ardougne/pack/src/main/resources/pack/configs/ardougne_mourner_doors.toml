@@ -38,7 +38,7 @@ option1 = "Close"
 [[object]]
 id = "loc.lathastraining_gatel"
 inherit = "loc.lathastraining_gatel"
-contentGroup = "content.closed_left_picketgate"
+contentGroup = "content.closed_left_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.lathastraining_gatelopen"
@@ -46,7 +46,7 @@ contentGroup = "content.closed_left_picketgate"
 [[object]]
 id = "loc.lathastraining_gatelopen"
 inherit = "loc.lathastraining_gatelopen"
-contentGroup = "content.opened_left_picketgate"
+contentGroup = "content.opened_left_door"
 name = "Gate"
 option1 = "Close"
 
@@ -56,7 +56,7 @@ option1 = "Close"
 [[object]]
 id = "loc.lathastraining_gater"
 inherit = "loc.lathastraining_gater"
-contentGroup = "content.closed_right_picketgate"
+contentGroup = "content.closed_right_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.lathastraining_gateropen"
@@ -64,7 +64,7 @@ contentGroup = "content.closed_right_picketgate"
 [[object]]
 id = "loc.lathastraining_gateropen"
 inherit = "loc.lathastraining_gateropen"
-contentGroup = "content.opened_right_picketgate"
+contentGroup = "content.opened_right_door"
 name = "Gate"
 option1 = "Close"
 
@@ -74,7 +74,7 @@ option1 = "Close"
 [[object]]
 id = "loc.mournerquaters_gatel"
 inherit = "loc.mournerquaters_gatel"
-contentGroup = "content.closed_left_picketgate"
+contentGroup = "content.closed_left_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.mournerquaters_gatelopen"
@@ -82,7 +82,7 @@ contentGroup = "content.closed_left_picketgate"
 [[object]]
 id = "loc.mournerquaters_gatelopen"
 inherit = "loc.mournerquaters_gatelopen"
-contentGroup = "content.opened_left_picketgate"
+contentGroup = "content.opened_left_door"
 name = "Gate"
 option1 = "Close"
 
@@ -92,7 +92,7 @@ option1 = "Close"
 [[object]]
 id = "loc.mournerquaters_gater"
 inherit = "loc.mournerquaters_gater"
-contentGroup = "content.closed_right_picketgate"
+contentGroup = "content.closed_right_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.mournerquaters_gateropen"
@@ -100,7 +100,7 @@ contentGroup = "content.closed_right_picketgate"
 [[object]]
 id = "loc.mournerquaters_gateropen"
 inherit = "loc.mournerquaters_gateropen"
-contentGroup = "content.opened_right_picketgate"
+contentGroup = "content.opened_right_door"
 name = "Gate"
 option1 = "Close"
 

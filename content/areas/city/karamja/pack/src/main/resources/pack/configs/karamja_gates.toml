@@ -3,7 +3,7 @@
 [[object]]
 id = "loc.zqshilogateclosedl"
 inherit = "loc.zqshilogateclosedl"
-contentGroup = "content.closed_left_picketgate"
+contentGroup = "content.closed_left_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.zqshilogateopenl"
@@ -11,7 +11,7 @@ contentGroup = "content.closed_left_picketgate"
 [[object]]
 id = "loc.zqshilogateopenl"
 inherit = "loc.zqshilogateclosedl"
-contentGroup = "content.opened_left_picketgate"
+contentGroup = "content.opened_left_door"
 option1 = "Close"
 
 [object.params]
@@ -20,7 +20,7 @@ option1 = "Close"
 [[object]]
 id = "loc.zqshilogateclosedr"
 inherit = "loc.zqshilogateclosedr"
-contentGroup = "content.closed_right_picketgate"
+contentGroup = "content.closed_right_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.zqshilogateopenr"
@@ -28,7 +28,7 @@ contentGroup = "content.closed_right_picketgate"
 [[object]]
 id = "loc.zqshilogateopenr"
 inherit = "loc.zqshilogateclosedr"
-contentGroup = "content.opened_right_picketgate"
+contentGroup = "content.opened_right_door"
 option1 = "Close"
 
 [object.params]
@@ -37,7 +37,7 @@ option1 = "Close"
 [[object]]
 id = "loc.zqwoodengateclosed_l"
 inherit = "loc.zqwoodengateclosed_l"
-contentGroup = "content.closed_left_picketgate"
+contentGroup = "content.closed_left_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.zqwoodengateopen_l"
@@ -45,7 +45,7 @@ contentGroup = "content.closed_left_picketgate"
 [[object]]
 id = "loc.zqwoodengateopen_l"
 inherit = "loc.zqwoodengateclosed_l"
-contentGroup = "content.opened_left_picketgate"
+contentGroup = "content.opened_left_door"
 option1 = "Close"
 
 [object.params]
@@ -54,7 +54,7 @@ option1 = "Close"
 [[object]]
 id = "loc.zqwoodengateclosed_r"
 inherit = "loc.zqwoodengateclosed_r"
-contentGroup = "content.closed_right_picketgate"
+contentGroup = "content.closed_right_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.zqwoodengateopen_r"
@@ -62,7 +62,7 @@ contentGroup = "content.closed_right_picketgate"
 [[object]]
 id = "loc.zqwoodengateopen_r"
 inherit = "loc.zqwoodengateclosed_r"
-contentGroup = "content.opened_right_picketgate"
+contentGroup = "content.opened_right_door"
 option1 = "Close"
 
 [object.params]

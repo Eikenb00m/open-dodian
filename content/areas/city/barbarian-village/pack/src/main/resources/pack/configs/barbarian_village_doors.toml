@@ -3,7 +3,7 @@
 [[object]]
 id = "loc.barbariangatel"
 inherit = "loc.barbariangatel"
-contentGroup = "content.closed_left_picketgate"
+contentGroup = "content.closed_left_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.barbariangatel_open"
@@ -11,7 +11,7 @@ contentGroup = "content.closed_left_picketgate"
 [[object]]
 id = "loc.barbariangatel_open"
 inherit = "loc.barbariangatel"
-contentGroup = "content.opened_left_picketgate"
+contentGroup = "content.opened_left_door"
 option1 = "Close"
 
 [object.params]
@@ -20,7 +20,7 @@ option1 = "Close"
 [[object]]
 id = "loc.barbariangater"
 inherit = "loc.barbariangater"
-contentGroup = "content.closed_right_picketgate"
+contentGroup = "content.closed_right_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.barbariangater_open"
@@ -28,7 +28,7 @@ contentGroup = "content.closed_right_picketgate"
 [[object]]
 id = "loc.barbariangater_open"
 inherit = "loc.barbariangater"
-contentGroup = "content.opened_right_picketgate"
+contentGroup = "content.opened_right_door"
 option1 = "Close"
 
 [object.params]
