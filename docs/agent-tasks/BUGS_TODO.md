@@ -39,7 +39,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | ✅ |
 | B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
-| B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. | ⬜ |
+| B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. | ❌ |
 
 ---
 
