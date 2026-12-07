@@ -2,14 +2,14 @@ package org.rsmod.content.other.noveltyitems
 
 import org.rsmod.api.player.events.interact.HeldUEvents
 import org.rsmod.api.player.protect.ProtectedAccess
-import org.rsmod.api.script.onOpHeld2
+import org.rsmod.api.script.onOpHeld3
 import org.rsmod.api.script.onOpHeldU
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
 class NoveltyItemsScript : PluginScript() {
     override fun ScriptContext.startup() {
-        onOpHeld2(RUBBER_CHICKEN) { anim(CHICKEN_DANCE) }
+        onOpHeld3(RUBBER_CHICKEN) { anim(CHICKEN_DANCE) }
 
         registerCombo(PartyhatCombos.CRACKER, PartyhatCombos.RAINBOW)
         for (knife in NoveltyItems.KNIVES) {
