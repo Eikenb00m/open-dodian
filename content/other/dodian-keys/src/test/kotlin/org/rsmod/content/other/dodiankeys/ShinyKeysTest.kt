@@ -12,9 +12,9 @@ import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
 import org.rsmod.annotations.InternalApi
+import org.rsmod.api.death.NpcAttackValidateResult
 import org.rsmod.api.inv.storage.PlayerItemStorage
 import org.rsmod.api.invtx.InvTransactionsScript
-import org.rsmod.api.death.NpcAttackValidateResult
 import org.rsmod.events.EventBus
 import org.rsmod.game.cheat.CheatCommandMap
 import org.rsmod.game.client.Client
@@ -220,6 +220,25 @@ class ShinyKeysTest {
         f.bank[0] = obj(DodianKeys.YELLOW)
         assertTrue(f.player.holdsKey(DodianKeys.YELLOW))
         assertFalse(DodianKeys.holdsInInventory(f.player, DodianKeys.YELLOW))
+    }
+
+    @Test
+    fun `the shiny key opens every key door but stands in for no other item`() {
+        val f = Fixture()
+        f.bank[0] = obj(DodianKeys.SHINY)
+        for (key in listOf(DodianKeys.RED, DodianKeys.ORANGE, DodianKeys.YELLOW, DodianKeys.CRYSTAL)) {
+            assertTrue(f.player.holdsKey(key))
+        }
+        assertFalse(f.player.holdsKey(DodianKeys.CYAN_CRYSTAL))
+        assertFalse(DodianKeys.holds(f.player, DodianKeys.RED))
+    }
+
+    @Test
+    fun `a shiny key does not block upgrading a red key`() {
+        val f = Fixture()
+        f.player.inv[0] = obj(DodianKeys.RED)
+        f.player.inv[1] = obj(DodianKeys.SHINY)
+        assertEquals(ShinyKeyOutcome.Turned(DodianKeys.ORANGE), ShinyKeys.use(f.player, DodianKeys.RED))
     }
 
     @Test

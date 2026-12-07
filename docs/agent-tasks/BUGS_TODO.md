@@ -33,7 +33,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B20 | Death instelbaar maken: niets verliezen bij dood tenzij in de Wilderness (daar OSRS-regels), of alle OSRS-regels bij dood. (T48) | 🧪 |
 | B21 | Crystal key vereist chissel. Opencode's chisel-check op de crystal chest is weggehaald (Dodian heeft hem niet). De gebruiker koos: de twee helften samenvoegen vraagt een chisel in je inventory. | 🧪 |
 | B22 | Keys mogen niet dropable zijn, wel destroy; ook niet verhandelbaar (no-trade). Vijfde optie "Destroy" in plaats van "Drop"; niet verhandelbaar. | 🧪 |
-| B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) (T46) Op Dodian werkt de shiny key alleen item-op-item op sleutels, nooit op deuren; zo is het hier ook. Moet hij toch een loper worden? | ❓ |
+| B23 | Shiny key werkt niet op key-plekken (Yanille Dungeon) (T46) Op Dodian werkt de shiny key alleen item-op-item op sleutels, nooit op deuren; zo is het hier ook. De gebruiker koos een loper: met de shiny key in inventory of bank tellen de red, orange, yellow en crystal key als aanwezig (deuren, obstakels, key-NPCs, slayer). | 🧪 |
 | B24 | Yanille Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🧪 |
 | B25 | Taverley Dungeon agility-objecten mogen geen agility XP geven. (T46) | 🧪 |
 | B26 | Voeg de Gnome Tree Stronghold toe. Alleen de teleport (2461, 3444) staat aan. | 🧪 |

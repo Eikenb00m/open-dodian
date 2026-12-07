@@ -1,12 +1,12 @@
 package org.rsmod.content.other.dodiankeys
 
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
 import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.delete
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
 import org.rsmod.game.entity.Player
-import dev.openrune.rscm.RSCM.asRSCM
-import dev.openrune.rscm.RSCMType
 
 sealed interface ShinyKeyOutcome {
     data class Turned(val into: String) : ShinyKeyOutcome
@@ -33,13 +33,13 @@ object ShinyKeys {
     fun use(player: Player, target: String): ShinyKeyOutcome {
         val upgrade = upgrades[target]
         if (upgrade != null) {
-            if (player.holdsKey(upgrade)) return alreadyHeld(player, upgrade)
+            if (DodianKeys.holds(player, upgrade)) return alreadyHeld(player, upgrade)
             return turn(player, upgrade)
         }
         val partner = crystalPartner[target] ?: return ShinyKeyOutcome.Unrelated
-        if (player.holdsKey(DodianKeys.CRYSTAL)) return alreadyHeld(player, DodianKeys.CRYSTAL)
+        if (DodianKeys.holds(player, DodianKeys.CRYSTAL)) return alreadyHeld(player, DodianKeys.CRYSTAL)
         val ownsBoth =
-            player.holdsKey(DodianKeys.CYAN_CRYSTAL) && player.holdsKey(DodianKeys.GREY_CRYSTAL)
+            DodianKeys.holds(player, DodianKeys.CYAN_CRYSTAL) && DodianKeys.holds(player, DodianKeys.GREY_CRYSTAL)
         if (ownsBoth) return ShinyKeyOutcome.HoldsBothCrystals
         return turn(player, partner)
     }

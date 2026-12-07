@@ -13,10 +13,15 @@ object DodianKeys {
 
     private const val BANK = "inv.bank"
 
+    private val MASTER_KEY_OPENS = setOf(RED, ORANGE, YELLOW, CRYSTAL)
+
     fun holdsInInventory(player: Player, key: String): Boolean = key in player.inv
 
     fun holds(player: Player, key: String): Boolean =
         holdsInInventory(player, key) || player.invMap[BANK]?.contains(key) == true
+
+    fun opens(player: Player, key: String): Boolean =
+        holds(player, key) || (key in MASTER_KEY_OPENS && holds(player, SHINY))
 }
 
-fun Player.holdsKey(key: String): Boolean = DodianKeys.holds(this, key)
+fun Player.holdsKey(key: String): Boolean = DodianKeys.opens(this, key)
