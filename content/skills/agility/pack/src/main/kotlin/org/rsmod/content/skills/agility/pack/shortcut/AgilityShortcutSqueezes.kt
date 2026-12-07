@@ -2,7 +2,6 @@ package org.rsmod.content.skills.agility.pack.shortcut
 
 import dev.openrune.definition.dbtables.DBTableBuilder
 import org.rsmod.content.skills.agility.pack.AgilityObstaclesTable.REQUIREMENT_OWNED
-import org.rsmod.content.skills.agility.pack.requirement
 import org.rsmod.content.skills.agility.pack.FACE_EAST
 import org.rsmod.content.skills.agility.pack.FACE_NORTH
 import org.rsmod.content.skills.agility.pack.FACE_SOUTH
@@ -11,6 +10,7 @@ import org.rsmod.content.skills.agility.pack.FallDamage
 import org.rsmod.content.skills.agility.pack.fails
 import org.rsmod.content.skills.agility.pack.lane
 import org.rsmod.content.skills.agility.pack.lanes
+import org.rsmod.content.skills.agility.pack.requirement
 import org.rsmod.content.skills.agility.pack.tile
 
 private const val CRACK_SQUEEZE = "You squeeze through the narrow tunnel."
@@ -478,7 +478,7 @@ internal fun DBTableBuilder.shortcutSqueezes() {
                     lane(start) { rubbleDown(way(start, tile(2616, 9571, 0))) }
                 }
                 .toTypedArray(),
-            *up.map { start -> lane(start) { rubbleUp(way(start, tile(2615, 9506, 0)), 60) } }
+            *up.map { start -> lane(start) { rubbleUp(way(start, tile(2615, 9506, 0))) } }
                 .toTypedArray(),
         )
     }
@@ -504,7 +504,7 @@ internal fun DBTableBuilder.shortcutSqueezes() {
     }
 
     row("dbrow.agility_shortcut_taverley_pipe") {
-        shortcut(level = 70, xp = 100, "loc.taverly_dungeon_pipe_sc")
+        shortcut(level = 70, xp = 0, "loc.taverly_dungeon_pipe_sc")
         requirement(REQUIREMENT_OWNED, "obj.crystal_key")
         ways(
             listOf(

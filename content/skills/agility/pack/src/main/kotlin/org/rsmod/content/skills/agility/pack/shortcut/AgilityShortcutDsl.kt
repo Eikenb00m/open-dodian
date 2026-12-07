@@ -786,14 +786,13 @@ internal fun LaneBuilder.chainClimb(way: Way) {
     land()
 }
 
-/** Captured on the Yanille dungeon rubble: climbed up a tick after reaching for it, paid [xp]. */
-internal fun LaneBuilder.rubbleUp(way: Way, xp: Int) {
+/** Captured on the Yanille dungeon rubble: climbed up a tick after reaching for it. */
+internal fun LaneBuilder.rubbleUp(way: Way) {
     anim(CLIMB)
     next()
     message("You climb up the pile of rubble...")
     telejump(way.to)
     resetAnim()
-    xp(xp)
     land()
 }
 

@@ -2,7 +2,6 @@ package org.rsmod.content.skills.agility.pack.shortcut
 
 import dev.openrune.definition.dbtables.DBTableBuilder
 import org.rsmod.content.skills.agility.pack.AgilityObstaclesTable.REQUIREMENT_OWNED
-import org.rsmod.content.skills.agility.pack.requirement
 import org.rsmod.content.skills.agility.pack.FallDamage
 import org.rsmod.content.skills.agility.pack.LaneBuilder
 import org.rsmod.content.skills.agility.pack.apRange
@@ -10,6 +9,7 @@ import org.rsmod.content.skills.agility.pack.fails
 import org.rsmod.content.skills.agility.pack.failsOn
 import org.rsmod.content.skills.agility.pack.lane
 import org.rsmod.content.skills.agility.pack.lanes
+import org.rsmod.content.skills.agility.pack.requirement
 import org.rsmod.content.skills.agility.pack.tile
 import org.rsmod.map.CoordGrid
 
@@ -756,7 +756,7 @@ internal fun DBTableBuilder.shortcutCrossings() {
     }
 
     row("dbrow.agility_shortcut_taverley_strange_floor") {
-        shortcut(level = 70, xp = 125, "loc.taverly_dungeon_floor_spikes_sc")
+        shortcut(level = 70, xp = 0, "loc.taverly_dungeon_floor_spikes_sc")
         requirement(REQUIREMENT_OWNED, "obj.crystal_key")
         ways(
             listOf(
