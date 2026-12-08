@@ -2,7 +2,8 @@ package org.rsmod.content.skills.runecrafting.essence
 
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
-import org.rsmod.api.enums.NamedEnums.essence_mine_teleporter_exits
+import org.rsmod.api.enums.EssenceMineEnums.essence_mine_landing_tiles
+import org.rsmod.api.enums.EssenceMineEnums.essence_mine_teleporter_exits
 import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.output.soundSynth
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -21,13 +22,10 @@ class EssencePortals : PluginScript() {
 
     companion object {
 
-        private val RUNE_ESSENCE_MINE = CoordGrid(2910, 4832)
-        private const val LANDING_RADIUS = 20
-
         private const val UNRECORDED_TELEPORTER_NPC = "npc.head_wizard"
 
-        fun randomEssenceMineDest(access: ProtectedAccess): CoordGrid =
-            access.mapFindSquareNone(RUNE_ESSENCE_MINE, 0, LANDING_RADIUS) ?: RUNE_ESSENCE_MINE
+        fun randomEssenceMineDest(): CoordGrid =
+            essence_mine_landing_tiles.backing.values.filterNotNull().random()
 
         fun randomizeLocation(base: CoordGrid): CoordGrid {
             if ((0..1).random() == 0) {
@@ -68,7 +66,7 @@ suspend fun ProtectedAccess.teleportToMainLand() {
 suspend fun Dialogue.teleportToRuneEssenceMine() {
     val npc = checkNotNull(npc) { "Rune essence mine teleport requires an npc dialogue context." }
     EssencePortals.checkTeleporter(npc)
-    val dest = EssencePortals.randomEssenceMineDest(access)
+    val dest = EssencePortals.randomEssenceMineDest()
 
     npc.say("Seventior Disthine Molenko!")
     npc.spotanim("spotanim.curse_casting", height = 92)

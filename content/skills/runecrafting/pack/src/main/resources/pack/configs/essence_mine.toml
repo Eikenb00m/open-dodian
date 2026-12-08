@@ -15,6 +15,22 @@ valueType = "COORDGRID"
 "npc.guild_wizard" = 42454030
 "npc.cromperty_pre_diary" = 43928829
 
+[[enum]]
+isServerOnly = true
+id = "enum.essence_mine_landing_tiles"
+keyType = "INT"
+valueType = "COORDGRID"
+
+[enum.values]
+1 = 47502059
+2 = 47715042
+3 = 47862510
+4 = 47715038
+5 = 47878868
+6 = 47665886
+7 = 47502036
+8 = 47665890
+
 # Dodian has no Rune Mysteries, so the wizards always show the menu they have once it is done.
 [[npc]]
 id = "npc.aubury"
