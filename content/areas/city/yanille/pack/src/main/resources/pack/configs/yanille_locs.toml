@@ -75,6 +75,7 @@ option1 = "Close"
 [[item]]
 id = "obj.redkey"
 inherit = "obj.redkey"
+name = "Red key"
 tradeable = false
 ioption5 = "Destroy"
 

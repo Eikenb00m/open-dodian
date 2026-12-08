@@ -18,12 +18,14 @@ valueType = "OBJ"
 [[item]]
 id = "obj.orangekey"
 inherit = "obj.orangekey"
+name = "Orange key"
 tradeable = false
 ioption5 = "Destroy"
 
 [[item]]
 id = "obj.yellowkey"
 inherit = "obj.yellowkey"
+name = "Yellow key"
 tradeable = false
 ioption5 = "Destroy"
 
