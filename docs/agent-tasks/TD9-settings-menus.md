@@ -219,3 +219,7 @@ Concreet:
 - Of de kleurkiezer en zoekbalk van begin tot eind werken.
 - Of Dodian-combat de attack-priority-varps leest.
 - `display_dynamic_setting_2` en `dropdown_close`: wat de client er in 240.2 mee doet.
+
+## Voortgang
+
+- 8 december: C, D en de opruimstap van E gedaan. De slider-events worden gezet als het paneel opent (getest in de client: muziekvolume slepen 5 -> 93), de settings-tab werkt op alle drie de toplevels, een onbekend client-type crasht niet meer. A, B, E (sliders), F-K wachten nog; H en I hangen af van de open vragen.

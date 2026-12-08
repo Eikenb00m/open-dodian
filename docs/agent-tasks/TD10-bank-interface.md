@@ -204,3 +204,7 @@ Via de OpenRune dev-tools MCP (`docs/client-mcp.md`). Interface-id bankmain/bank
 3. Moeten potion store, rune pouch, GIM, Dizana quiver en "Empty containers" verborgen worden (voorstel: ja)?
 4. Banktags (tag-tabs): in scope of negeren?
 5. Instellingen zoals `bankops_toggle` bewaren bij uitloggen (server-handler) of mogen ze per sessie resetten?
+
+## Voortgang
+
+- 8 december: A1-A6 en B1 gedaan. De bank-tests draaiden nooit (de integratie-suite was niet aangesloten); nu `:content:interfaces:bank:integration`, 91 tests groen. Gevonden bug: een negatief aantal (`Int.MIN_VALUE`) uit de X-dialoog crashte; aantallen worden nu op minimaal 0 gezet. Onbekende tab-ops en tab-weergaven worden genegeerd in plaats van te crashen. B3 overgeslagen (geen bestaand patroon). B2, C, D, E wachten; B2, D en E1 hangen af van de open vragen.
