@@ -26,7 +26,14 @@ class SettingsSideScript @Inject constructor(private val protectedAccess: Protec
         onIfOverlayButton("component.settings_side:audio_tab") { player.panel = Panel.Audio }
         onIfOverlayButton("component.settings_side:display_tab") { player.panel = Panel.Display }
 
-        onIfOverlayButton("component.toplevel_osrs_stretch:stone11") { player.selectStoneOp(it.op) }
+        listOf(
+                "component.toplevel:stone11",
+                "component.toplevel_osrs_stretch:stone11",
+                "component.toplevel_pre_eoc:stone11",
+            )
+            .forEach { stone ->
+                onIfOverlayButton(stone) { player.selectStoneOp(it.op) }
+            }
     }
 
     private fun Player.updateIfEvents() {
@@ -38,6 +45,13 @@ class SettingsSideScript @Inject constructor(private val protectedAccess: Protec
         ifSetEvents("component.settings_side:attack_priority_npc_buttons", 1..4, IfEvent.Op1)
         ifSetEvents("component.settings_side:display_dynamic_setting_1_buttons", 1..3, IfEvent.Op1)
         ifSetEvents("component.settings_side:brightness_bobble_container", 0..21, IfEvent.Op1)
+        listOf(
+                "component.settings_side:master_slider_bobble",
+                "component.settings_side:music_slider_bobble",
+                "component.settings_side:sound_slider_bobble",
+                "component.settings_side:areasounds_slider_bobble",
+            )
+            .forEach { ifSetEvents(it, -1..-1, IfEvent.ScriptTrigger) }
     }
 
     private fun Player.selectStoneOp(op: IfButtonOp) {

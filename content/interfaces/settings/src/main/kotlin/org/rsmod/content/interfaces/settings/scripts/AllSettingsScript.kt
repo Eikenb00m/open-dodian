@@ -1,5 +1,6 @@
 package org.rsmod.content.interfaces.settings.scripts
 
+import com.github.michaelbull.logging.InlineLogger
 import dev.openrune.ServerCacheManager
 import dev.openrune.definition.type.widget.IfEvent
 import dev.openrune.rscm.RSCM
@@ -37,6 +38,8 @@ constructor(
     private val config: ServerConfig,
 ) :
     PluginScript() {
+
+    private val logger = InlineLogger()
 
     data class SettingsClick(
         val value: Int,
@@ -176,6 +179,7 @@ constructor(
             0..512,
             IfEvent.Op1,
         )
+        ifSetEvents("component.settings:settings_clickzone", -1..-1, IfEvent.ScriptTrigger)
     }
 
     private fun Player.updateColourPickerEvents() {
@@ -214,7 +218,7 @@ constructor(
             // Handled elsewhere.
             SettingType.DROPDOWN, SettingType.KEYBIND -> {}
 
-            else -> println("$type not implemented for setting id=$settingId")
+            else -> logger.warn { "$type not implemented for setting id=$settingId" }
         }
     }
 

@@ -1,5 +1,6 @@
 package org.rsmod.content.interfaces.settings.scripts.tab.impl
 
+import com.github.michaelbull.logging.InlineLogger
 import jakarta.inject.Inject
 import org.rsmod.api.player.ui.ifMoveTop
 import org.rsmod.api.player.vars.boolVarBit
@@ -11,6 +12,8 @@ import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
 class DisplaySettingsScript @Inject constructor(private val eventBus: EventBus) : PluginScript() {
+    private val logger = InlineLogger()
+
     private var Player.zoomDisabled by boolVarBit("varbit.camera_zoom_mouse_disabled")
 
     override fun ScriptContext.startup() {
@@ -30,7 +33,7 @@ class DisplaySettingsScript @Inject constructor(private val eventBus: EventBus) 
             1 -> ifMoveTop("interface.toplevel", eventBus)
             2 -> ifMoveTop("interface.toplevel_osrs_stretch", eventBus)
             3 -> ifMoveTop("interface.toplevel_pre_eoc", eventBus)
-            else -> error("Invalid comsub: $comsub")
+            else -> logger.warn { "Ignoring unknown client type comsub=$comsub for $this" }
         }
     }
 }

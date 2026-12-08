@@ -1,16 +1,13 @@
 package org.rsmod.content.interfaces.settings.scripts.tab.impl
 
-import dev.openrune.definition.type.widget.IfEvent
 import jakarta.inject.Inject
 import kotlin.math.min
 import org.rsmod.api.player.music.MusicPlayer
 import org.rsmod.api.player.ui.IfScriptArgs
-import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.player.vars.intVarp
 import org.rsmod.api.script.onIfOverlayButton
 import org.rsmod.api.script.onIfScriptTrigger
-import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
@@ -42,18 +39,6 @@ class AudioSettingsScript @Inject constructor(private val musicPlayer: MusicPlay
     private var Player.optionAreaSoundsSavedLegacy by intVarBit("varbit.option_areasounds_saved")
 
     override fun ScriptContext.startup() {
-
-        onPlayerLogin {
-            listOf(
-                "component.settings_side:master_slider_bobble",
-                "component.settings_side:music_slider_bobble",
-                "component.settings_side:sound_slider_bobble",
-                "component.settings_side:areasounds_slider_bobble",
-                "component.settings:settings_clickzone",
-            ).forEach {
-                player.ifSetEvents(it, -1..-1, IfEvent.ScriptTrigger)
-            }
-        }
 
         onIfOverlayButton("component.settings_side:master_icon") { player.toggleMaster() }
         onIfOverlayButton("component.settings_side:master_bobble_container") {
