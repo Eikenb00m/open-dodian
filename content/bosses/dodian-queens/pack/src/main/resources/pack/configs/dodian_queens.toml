@@ -21,6 +21,8 @@ examine = "A giant spider that spits earth."
 "param.attack_anim"="seq.npc_venenatis_magic_01"
 "param.death_anim"="seq.npc_venenatis_death_01"
 "param.npc_attack_type"="category.attacktype_magic"
+# Magic is the only style that hurts her, so her magic defence cannot also be the OSRS one.
+"param.defence_magic"=0
 
 [[npc]]
 id = "npc.dodian_kalphite_queen"
