@@ -14,10 +14,12 @@ import org.rsmod.api.registry.region.RegionRegistry
 import org.rsmod.api.repo.region.RegionTemplate
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
+import org.rsmod.api.script.onPlayerLogoutRequest
 import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.game.MapClock
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
+import org.rsmod.game.entity.player.SessionStateEvent
 import org.rsmod.game.entity.util.PathingEntityCommon
 import org.rsmod.game.map.collision.isZoneValid
 import org.rsmod.game.region.Region
@@ -158,15 +160,20 @@ constructor(
         player.softTimer(ROOM_TIMER, CHECK_TICKS)
     }
 
-    /** A save from inside a room that never reached [logout] (a crash) lands in Yanille. */
     internal fun login(player: Player) {
-        if (player.roomOrigin == 0 || player in rooms) return
+        if (player in rooms) return
+        recoverCrashedRoom(player, player.roomOrigin, collision)
         player.roomOrigin = 0
-        if (player.coords in RegionRegistry.workingAreaSmall ||
-            player.coords in RegionRegistry.workingAreaLarge
-        ) {
-            val fallback = enum<Int, CoordGrid>(RandomEvents.EXILE_TILES_ENUM).backing.values.firstOrNull()
-            PathingEntityCommon.telejump(player, collision, fallback ?: return)
+    }
+
+    /**
+     * The client must be back in the normal map before it logs out: a client that logs out inside
+     * an instance shows an empty world on its next login. Leaving the room first and holding the
+     * logout until the rebuild has gone out avoids that.
+     */
+    internal fun logoutRequest(event: SessionStateEvent.LogoutRequest) {
+        if (leave(event.player)) {
+            event.defer = LOGOUT_DEFER_CYCLES
         }
     }
 
@@ -200,6 +207,22 @@ constructor(
         private const val REGION_OFFSET = 32
         private const val SEARCH_RADIUS = 6
         private const val CHECK_TICKS = 5
+        const val LOGOUT_DEFER_CYCLES = 3
+
+        /**
+         * A save from inside a room that never logged out cleanly (a crash) still stands in the
+         * instance area; such a player lands on a Yanille exile tile.
+         */
+        fun recoverCrashedRoom(player: Player, roomVar: Int, collision: CollisionFlagMap) {
+            if (roomVar == 0) return
+            val inInstance =
+                player.coords in RegionRegistry.workingAreaSmall ||
+                    player.coords in RegionRegistry.workingAreaLarge
+            if (!inInstance) return
+            val fallback =
+                enum<Int, CoordGrid>(RandomEvents.EXILE_TILES_ENUM).backing.values.firstOrNull()
+            PathingEntityCommon.telejump(player, collision, fallback ?: return)
+        }
         private const val BLOCKED_FLAGS = CollisionFlag.BLOCK_WALK or CollisionFlag.BLOCK_PLAYERS
 
         /** A whole map square, copied into the middle of the instance region. */
@@ -219,6 +242,7 @@ constructor(
 class EventRoomsScript @Inject constructor(private val rooms: EventRooms) : PluginScript() {
     override fun ScriptContext.startup() {
         onPlayerLogin { rooms.login(player) }
+        onPlayerLogoutRequest { rooms.logoutRequest(this) }
         onPlayerLogout { rooms.logout(player) }
         onPlayerSoftTimer(EventRooms.ROOM_TIMER) { rooms.tick(player) }
     }

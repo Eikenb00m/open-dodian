@@ -88,6 +88,18 @@ class RoomEventsTest {
         }
 
     @Test
+    fun GameTestState.`a logout request in a room leaves it and holds the logout`() =
+        runRoomTest { deps ->
+            deps.rooms.enter(player, "test", -1, -1, START.translate(4, 4), 100)
+
+            val request = SessionStateEvent.LogoutRequest(player)
+            eventBus.publish(request)
+
+            assertTrue(request.defer > 0)
+            assertTrue(deps.rooms.room(player) == null)
+        }
+
+    @Test
     fun GameTestState.`maze reward potential falls one percent per five ticks and scales the amount`() =
         runRoomTest {
             assertEquals(100, MazeRandomEvent.potential(0))

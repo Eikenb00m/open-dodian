@@ -5,6 +5,7 @@ import dev.openrune.types.NpcMode
 import dev.openrune.types.enums.enum
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
+import org.rsmod.api.instances.InstanceAttributes
 import kotlin.math.abs
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.vars.intVarp
@@ -13,6 +14,7 @@ import org.rsmod.api.repo.region.RegionRepository
 import org.rsmod.api.repo.region.RegionTemplate
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
+import org.rsmod.api.script.onPlayerLogoutRequest
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.util.PathingEntityCommon
@@ -27,7 +29,8 @@ private var Player.roomReturn by intVarp("varp.random_event_return")
 
 /**
  * The private room of a random event: a copy of its map square, with the tile the player came from.
- * Logging out inside one brings the player back to that tile on the next login.
+ * Logging out ends the visit and puts the player back on that tile; see [EventRooms] for why the
+ * logout waits until they are out of the room.
  */
 @Singleton
 class EventVisits
@@ -49,8 +52,12 @@ constructor(
     private val tiles by lazy { enum<Int, CoordGrid>(TILES_ENUM).backing }
 
     override fun ScriptContext.startup() {
-        onPlayerLogin { returnHome(player) }
-        onPlayerLogout { rooms.remove(player)?.let(::free) }
+        onPlayerLogin {
+            EventRooms.recoverCrashedRoom(player, player.roomReturn, collision)
+            player.roomReturn = 0
+        }
+        onPlayerLogoutRequest { if (leaveRoom(player)) defer = EventRooms.LOGOUT_DEFER_CYCLES }
+        onPlayerLogout { logout(player) }
     }
 
     fun roomOf(player: Player): Room? = rooms[player]
@@ -70,9 +77,21 @@ constructor(
     }
 
     fun leave(player: Player) {
-        val room = rooms.remove(player) ?: return
+        leaveRoom(player)
+    }
+
+    private fun leaveRoom(player: Player): Boolean {
+        val room = rooms.remove(player) ?: return false
         player.roomReturn = 0
         PathingEntityCommon.telejump(player, collision, room.back)
+        free(room)
+        return true
+    }
+
+    private fun logout(player: Player) {
+        val room = rooms.remove(player) ?: return
+        player.roomReturn = 0
+        player.attr[InstanceAttributes.LOGIN_EXIT_COORD] = room.back.packed
         free(room)
     }
 
@@ -92,13 +111,6 @@ constructor(
         room.npcs -= npc
         room.taken -= npc.coords
         if (npc.isSlotAssigned) npcRepo.del(npc, Int.MAX_VALUE)
-    }
-
-    private fun returnHome(player: Player) {
-        val back = player.roomReturn
-        if (back == 0) return
-        player.roomReturn = 0
-        PathingEntityCommon.telejump(player, collision, CoordGrid(back))
     }
 
     private fun free(room: Room) {
