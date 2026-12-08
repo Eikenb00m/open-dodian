@@ -14,6 +14,7 @@ import org.rsmod.api.player.ui.ifClose
 import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.ui.ifSetText
 import org.rsmod.api.player.vars.boolVarBit
+import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfOpen
 import org.rsmod.content.interfaces.bank.bankCapacity
@@ -43,6 +44,7 @@ constructor(
         get() = invMap.getOrPut("inv.looting_bag")
 
     private var Player.withdrawCert by boolVarBit("varbit.bank_withdrawnotes")
+    private var Player.bankViewContainer by intVarBit("varbit.bank_viewcontainer")
 
     override fun ScriptContext.startup() {
         // `onBankOpen` occurs on `bank_side` trigger for emulation purposes.
@@ -71,6 +73,7 @@ constructor(
             )
         }
 
+        bankViewContainer = 0
         startInvTransmit(bank)
         startInvTransmit(lootingBag)
     }
@@ -78,6 +81,7 @@ constructor(
     private fun Player.onBankClose() {
         stopInvTransmit(bank)
         stopInvTransmit(lootingBag)
+        bankViewContainer = 0
         mesLayerClose(this, constants.meslayer_mode_objsearch)
         if (!ui.containsOverlay("interface.screenhighlight")) {
             highlightNoClickClear()
