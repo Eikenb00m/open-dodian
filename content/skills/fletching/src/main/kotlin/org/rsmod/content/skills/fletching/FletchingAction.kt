@@ -76,11 +76,16 @@ suspend fun ProtectedAccess.openFletchMenu(
     // Sorted by level because a trigger can now gather recipes from more than one place in the
     // table - a knife on teak logs reaches both the teak stock and the hunter's spear - and the
     // make-X menu should still read low level to high.
-    val affordable =
+    val makeable =
         recipes
             .map { it.withHeldFeather(inv, preferredFeather) }
-            .filter { hasStatReqs(it.statReq) && it.maxProducible(inv) > 0 }
+            .filter { it.maxProducible(inv) > 0 }
             .sortedBy { it.fletchingLevel() }
+    val affordable = makeable.filter { hasStatReqs(it.statReq) }
+    if (affordable.isEmpty() && makeable.isNotEmpty()) {
+        meetsStatReqs(makeable.first().statReq)
+        return
+    }
     val candidates = affordable.filter { it.hasTool(inv) }
     if (candidates.isEmpty()) {
         // Only complain when the tool is the sole thing standing in the way; an empty menu for any
