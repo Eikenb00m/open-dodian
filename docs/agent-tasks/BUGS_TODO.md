@@ -56,6 +56,8 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | TD6 | Website met phpBB | ⬜ |
 | TD7 | Webclient? (onderzoeken) | ⬜ |
 | TD8 | RSPROX custom build voor Uberon | ⬜ |
+| TD9 | Settings-menu's van de client volledig werkend maken: elke knop, toggle, slider en dropdown in alle tabbladen doet wat hij in OSRS doet (inclusief de zoekfunctie) | ⬜ |
+| TD10 | Bank-interface volledig werkend maken: alle knoppen, tabs, instellingen (bank settings-menu, placeholders, noted/item, quantity, rearrange, zoeken, inventory/equipment storen, worn items, PIN-instellingen) doen wat ze in OSRS doen | ⬜ |
 
 ---
 
