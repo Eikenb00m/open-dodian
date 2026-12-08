@@ -40,7 +40,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
 | B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. | ❌ |
-| B30 | Uitloggen terwijl je in een random-event-kamer (instance) staat: bij de volgende login is de wereld leeg (client kent geen positie), terwijl de server je goed op 3090,3505 zet. Nog een keer uit- en inloggen lost het op; eerst de kamer uit teleporteren en dan uitloggen gaat goed. Geprobeerd zonder succes: coords zetten bij PrepareLogin, coords zetten bij logout, NPCs laten staan. Lijkt een engine/client-kwestie met uitloggen in een instance. | ⬜ |
+| B30 | Uitloggen in een random-event-kamer. Het event stopt nu en de volgende login zet je terug op je oude plek (na een crash: Yanille). Nog open: de eerste login daarna toont een lege wereld in de client; nog een keer inloggen lost het op. De server zet je wel goed neer, dus het zit in de engine/client. | 🔧 |
 
 ---
 

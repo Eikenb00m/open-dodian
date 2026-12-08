@@ -50,7 +50,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T02 | Agility testen in de client. Gnome-log en Seers/Ardougne rooftop werken en geven XP | HC | ✅ |
 | T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ✅ |
 | T04 | Charter boats testen | HC | ❌ |
-| T05 | Looting bag testen. Valt in de Wilderness, Open/Close werkt; Deposit en Check doen niets ("Nothing interesting happens"), alleen de wilderness-dispenser vult de tas | HC | ❓ |
+| T05 | Looting bag testen. In de Wilderness items erin (gebruiken of Deposit), Check toont de inhoud, in de bank "View" en "Bank your loot" (getest 8 december) | HC | ✅ |
 | T06 | Seers' Village en Ardougne-pack testen. Seers-ladder en dakluik, Ardougne-deuren en -poorten, beide rooftops | HC | ✅ |
 | T07 | Obstakels in de Yanille-dungeon testen. Getest bij B24 | HC | ✅ |
 | T08 | Dodian-altaar en thieving-kraampjes testen. Botten op het altaar in Seers: één per 3 ticks, multiplier 2 + (Firemaking+1)%; kraampjes bij B10 | HC | ✅ |
@@ -80,7 +80,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T20 | [Skillcapes zoals op Dodian](T20-thieving-skillcape.md): Cape Shop, draageisen (getrimd: 50M XP), hood | S| ✅ |
 | T20-B | [Capes op de Dodian-plekken](T20-B-capes-op-dodian-plekken.md): skillcapes met hood bij de verkoper in de Legends' Guild (2725, 3369), Mac (2735, 3370, max cape en hood, 13,37M, max total), teamcapes bij Dori in Edgeville (3080, 3509) | S | ✅ |
 | T20-C | [Max cape en skiller max cape bij Mac](T20-C-max-en-rainbow-cape.md): max cape bij 99 in 20 skills (zonder Construction, Sailing, Hunter, Farming), skiller max cape (`obj.pride24_cape`, hernoemd) voor pure skillers | H| ✅ |
-| T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), [spec](T17-B-slayer-aanvalseis.md), neemt T22-J mee | S | 🧪 |
+| T17-B | Slayer-aanvalseis volgt de Dodian-taaklevels (Gargoyle vanaf 63 enz.), [spec](T17-B-slayer-aanvalseis.md), neemt T22-J mee. Getest: slayer 62 geweigerd, 63 door de levelcheck (Gargoyle). | S | ✅ |
 | T21 | [Reizen naar de essence mine](T21-essence-mine.md) | H | 🧪 |
 
 ## D. Bosses
@@ -122,7 +122,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...) | H | 🧪 |
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md) wacht op keuzes | H | ❓ |
 | T33 | Samengevoegd met T32 | — | ✅ |
 
 ## H. Items
