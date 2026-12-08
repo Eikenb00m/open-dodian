@@ -100,6 +100,7 @@ constructor(
     override fun ScriptContext.startup() {
         onCommand("master", "Max out all stats", ::master)
         onCommand("reset", "Reset all stats", ::reset)
+        onCommand("setlevel", "Set one stat's level", ::setLevel)
         onCommand("mypos", "Get current coordinates", ::mypos)
         onCommand("tele", "Teleport to coordgrid", ::tele) {
             invalidArgs = "Usage: ::tele mx mz [level](e.g. ::tele 3200 3200 0)"
@@ -748,23 +749,40 @@ constructor(
             player.mes("Varbit '${args[0]}' (id=$typeId) = ${player.vars[type]}")
         }
 
-    @OptIn(InternalApi::class)
     private fun Player.setStatLevels(level: Int) {
-        val xp = PlayerSkillXPTable.getXPFromLevel(level)
         for (stat in ServerCacheManager.getStats().values) {
-            val statInternal = RSCM.getReverseMapping(RSCMType.STAT, stat.id)
-
-            val baseLevel = statMap.getBaseLevel(statInternal)
-            val targetLevel = max(stat.minLevel, level)
-            if (baseLevel > targetLevel) {
-                statRevert(statInternal, targetLevel, xp)
-                continue
-            }
-            val xpDelta = xp - statMap.getXP(statInternal)
-            statMap.setCurrentLevel(statInternal, targetLevel.toByte())
-            statAdvance(statInternal, xpDelta.toDouble(), rate = 1.0, source = XpSource.Manual)
+            setStatLevel(RSCM.getReverseMapping(RSCMType.STAT, stat.id), max(stat.minLevel, level))
         }
     }
+
+    @OptIn(InternalApi::class)
+    private fun Player.setStatLevel(statInternal: String, level: Int) {
+        val xp = PlayerSkillXPTable.getXPFromLevel(level)
+        if (statMap.getBaseLevel(statInternal) > level) {
+            statRevert(statInternal, level, xp)
+            return
+        }
+        val xpDelta = xp - statMap.getXP(statInternal)
+        statMap.setCurrentLevel(statInternal, level.toByte())
+        statAdvance(statInternal, xpDelta.toDouble(), rate = 1.0, source = XpSource.Manual)
+    }
+
+    private fun setLevel(cheat: Cheat) =
+        with(cheat) {
+            val name = args.getOrNull(0)?.lowercase()
+            val level = args.getOrNull(1)?.toIntOrNull()?.coerceIn(1, 99)
+            val stat =
+                ServerCacheManager.getStats().values.firstOrNull {
+                    RSCM.getReverseMapping(RSCMType.STAT, it.id) == "stat.$name"
+                }
+            if (stat == null || level == null) {
+                player.mes("Use as ::setlevel stat level (ex: slayer 63)")
+                return@with
+            }
+            val statInternal = RSCM.getReverseMapping(RSCMType.STAT, stat.id)
+            player.setStatLevel(statInternal, max(stat.minLevel, level))
+            player.mes("Set $name to level $level.")
+        }
 
     // There is, by design, no helper function to decrease stat xp, as xp reduction is not a
     // standard operation in normal gameplay.
