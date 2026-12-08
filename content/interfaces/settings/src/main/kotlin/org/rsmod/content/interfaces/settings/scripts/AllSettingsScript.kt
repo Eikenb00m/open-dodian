@@ -6,7 +6,6 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
-import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessLauncher
 import org.rsmod.api.player.ui.ifCloseOverlay
@@ -418,7 +417,6 @@ constructor(
     }
 
     private companion object {
-        private val SELECTED_CATEGORY = AttributeKey<Int>()
         private const val COLOUR_PALLET_OPEN_CLIENTSCRIPT = 4185
         val opaqueChatColourSettingIds = listOf(87, 89, 92, 94, 97, 99, 101, 103, 105, 196, 434)
         val splitChatColourSettingIds = listOf(96)

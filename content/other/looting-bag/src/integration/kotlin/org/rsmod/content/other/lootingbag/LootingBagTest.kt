@@ -253,6 +253,105 @@ class LootingBagTest {
         }
 
     @Test
+    fun GameTestState.`storing one moves a single copy of a non-stackable obj`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(3) { player.inv[it] = InvObj(HELM, 1) }
+
+            deposit(1, 1)
+
+            assertEquals(1, bag.count(HELM))
+            assertEquals(2, player.inv.count(HELM))
+            assertEquals(3, total(HELM))
+        }
+
+    @Test
+    fun GameTestState.`storing five moves five copies and leaves the rest`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(8) { player.inv[it] = InvObj(HELM, 1) }
+
+            deposit(0, 5)
+
+            assertEquals(5, bag.count(HELM))
+            assertEquals(3, player.inv.count(HELM))
+            assertEquals(8, total(HELM))
+        }
+
+    @Test
+    fun GameTestState.`storing a count above what is held moves only what is held`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(2) { player.inv[it] = InvObj(HELM, 1) }
+
+            deposit(0, 5)
+
+            assertEquals(2, bag.count(HELM))
+            assertEquals(0, player.inv.count(HELM))
+        }
+
+    @Test
+    fun GameTestState.`storing a chosen amount of a stack splits the stack`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            player.inv[0] = InvObj(RUNE, 100)
+
+            deposit(0, 37)
+
+            assertEquals(37, bag.count(RUNE))
+            assertEquals(63, player.inv.count(RUNE))
+            assertEquals(100, total(RUNE))
+        }
+
+    @Test
+    fun GameTestState.`storing one or five of a stack moves exactly that many`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            player.inv[0] = InvObj(RUNE, 100)
+
+            deposit(0, 1)
+            deposit(0, 5)
+
+            assertEquals(6, bag.count(RUNE))
+            assertEquals(94, player.inv.count(RUNE))
+        }
+
+    @Test
+    fun GameTestState.`storing all of a stack empties the slot`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            player.inv[0] = InvObj(RUNE, 100)
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(100, bag.count(RUNE))
+            assertEquals(null, player.inv[0])
+        }
+
+    @Test
+    fun GameTestState.`a bag with room for only some copies keeps the rest in the inventory`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(bag.size - 2) { bag[it] = InvObj(BEER, 1) }
+            repeat(5) { player.inv[it] = InvObj(HELM, 1) }
+            val before = total(HELM)
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(before, total(HELM))
+            assertEquals(bag.size - 2, bag.count(BEER))
+            assertTrue(bag.count(HELM) <= 2)
+            assertEquals(5 - bag.count(HELM), player.inv.count(HELM))
+        }
+
+    @Test
     fun GameTestState.`deposit loot banks everything and keeps the totals`() =
         runGameTest(LootingBagScript::class, BankInvScript::class) {
             player.clearAllInvs()
