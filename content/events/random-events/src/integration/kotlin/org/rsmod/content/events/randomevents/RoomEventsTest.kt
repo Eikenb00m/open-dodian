@@ -6,6 +6,7 @@ import jakarta.inject.Inject
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.instances.InstanceAttributes
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
@@ -76,14 +77,13 @@ class RoomEventsTest {
         }
 
     @Test
-    fun GameTestState.`logging out in a room brings the player back to the old tile`() =
+    fun GameTestState.`logging out in a room ends it and sends the next login to the old tile`() =
         runRoomTest { deps ->
             deps.rooms.enter(player, "test", -1, -1, START.translate(4, 4), 100)
 
             eventBus.publish(SessionStateEvent.Logout(player))
-            eventBus.publish(SessionStateEvent.Login(player))
 
-            assertEquals(START, player.coords)
+            assertEquals(START.packed, player.attr[InstanceAttributes.LOGIN_EXIT_COORD])
             assertTrue(deps.rooms.room(player) == null)
         }
 

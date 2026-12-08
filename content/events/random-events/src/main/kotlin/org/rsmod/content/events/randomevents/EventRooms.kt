@@ -1,13 +1,16 @@
 package org.rsmod.content.events.randomevents
 
 import dev.openrune.types.NpcMode
+import dev.openrune.types.enums.enum
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import kotlin.math.abs
+import org.rsmod.api.instances.InstanceAttributes
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.vars.intVarp
 import org.rsmod.api.repo.npc.NpcRepository
 import org.rsmod.api.repo.region.RegionRepository
+import org.rsmod.api.registry.region.RegionRegistry
 import org.rsmod.api.repo.region.RegionTemplate
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
@@ -155,18 +158,28 @@ constructor(
         player.softTimer(ROOM_TIMER, CHECK_TICKS)
     }
 
+    /** A save from inside a room that never reached [logout] (a crash) lands in Yanille. */
     internal fun login(player: Player) {
-        val origin = player.roomOrigin
-        if (origin == 0 || player in rooms) return
+        if (player.roomOrigin == 0 || player in rooms) return
         player.roomOrigin = 0
-        PathingEntityCommon.telejump(player, collision, CoordGrid(origin))
+        if (player.coords in RegionRegistry.workingAreaSmall ||
+            player.coords in RegionRegistry.workingAreaLarge
+        ) {
+            val fallback = enum<Int, CoordGrid>(RandomEvents.EXILE_TILES_ENUM).backing.values.firstOrNull()
+            PathingEntityCommon.telejump(player, collision, fallback ?: return)
+        }
     }
 
+    /**
+     * Logging out ends the event. A telejump here would never run before the save, so the origin
+     * goes through the login exit coord, which login applies before the first map build.
+     */
     internal fun logout(player: Player) {
         val room = rooms.remove(player) ?: return
         room.onExit?.invoke(player)
         release(room)
-        PathingEntityCommon.telejump(player, collision, room.origin)
+        player.roomOrigin = 0
+        player.attr[InstanceAttributes.LOGIN_EXIT_COORD] = room.origin.packed
     }
 
     private fun release(room: Room) {
