@@ -88,6 +88,8 @@ constructor(
 
         onIfModalButton("component.bankside:items") { sideInvOp(it.comsub, it.op) }
         onIfModalButton("component.bankmain:items") { mainInvOp(it.comsub, it.op) }
+        onIfModalButton("component.bankside:lootingbag_items") { lootingBagOp(it.comsub, it.op) }
+        onIfModalButton("component.bankside:lootingbag_bankall") { depositLootingBag() }
         onIfModalButton("component.bankside:wornops") { wornInvOp(it.comsub, it.op) }
         onIfModalButton("component.bankmain:depositinv") { depositInv() }
         onIfModalButton("component.bankmain:depositworn") { depositWorn() }
@@ -203,6 +205,7 @@ constructor(
                     input
                 }
                 IfButtonOp.Op8 -> Int.MAX_VALUE
+                IfButtonOp.Op1,
                 IfButtonOp.Op9 -> {
                     clickBanksideExtraOp(slot)
                     return
@@ -210,6 +213,41 @@ constructor(
                 else -> throw IllegalStateException("Invalid main inv op: $op")
             }
         invDeposit(slot, count, inv)
+    }
+
+    private suspend fun ProtectedAccess.lootingBagOp(slot: Int, op: IfButtonOp) {
+        val bag = player.invMap.getOrPut(LOOTING_BAG_INV)
+        val count =
+            when (op) {
+                IfButtonOp.Op1 -> resolveLeftClickQty()
+                IfButtonOp.Op2 -> 1
+                IfButtonOp.Op3 -> 5
+                IfButtonOp.Op4 -> 10
+                IfButtonOp.Op5 -> resolveLastDepositQty()
+                IfButtonOp.Op6 -> {
+                    val input = countDialog()
+                    lastQtyInput = input
+                    input
+                }
+                IfButtonOp.Op7 -> Int.MAX_VALUE
+                IfButtonOp.Op10 -> {
+                    objExamine(bag, slot)
+                    return
+                }
+                else -> return
+            }
+        if (count > 0) {
+            invDeposit(slot, count, bag)
+        }
+    }
+
+    public fun ProtectedAccess.depositLootingBag() {
+        val bag = player.invMap.getOrPut(LOOTING_BAG_INV)
+        if (bag.isEmpty()) {
+            mes("You have nothing to deposit.")
+            return
+        }
+        depositInventory(bag)
     }
 
     public fun ProtectedAccess.invDeposit(slot: Int, count: Int, inventory: Inventory): Boolean {
@@ -346,7 +384,7 @@ constructor(
         }
     }
 
-    private fun ProtectedAccess.depositInventory(from: Inventory) {
+    public fun ProtectedAccess.depositInventory(from: Inventory) {
         val unbankableSlots =
             from.indices
                 .filter {
@@ -1231,3 +1269,5 @@ constructor(
         }
     }
 }
+
+private const val LOOTING_BAG_INV = "inv.looting_bag"

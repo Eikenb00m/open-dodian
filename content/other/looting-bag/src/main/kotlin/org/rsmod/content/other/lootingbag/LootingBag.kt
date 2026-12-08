@@ -1,11 +1,18 @@
 package org.rsmod.content.other.lootingbag
 
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
+import org.rsmod.api.area.checker.isInWildernessBasic
 import org.rsmod.api.invtx.add
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.player.output.UpdateInventory
+import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
+import org.rsmod.game.type.getInvObj
+import org.rsmod.objtx.isOk
 
 /**
  * The looting bag (https://oldschool.runescape.wiki/w/Looting_bag): the carried obj says whether
@@ -40,4 +47,47 @@ public object LootingBag {
             }
             .success
     }
+
+    /**
+     * Moves up to [count] of the obj in inventory [slot] into the bag. Only works in the
+     * Wilderness, and never moves the bag itself or anything untradeable.
+     */
+    public fun deposit(access: ProtectedAccess, slot: Int, count: Int): Boolean {
+        val inv = access.inv
+        val obj = inv[slot]
+        if (obj == null) {
+            UpdateInventory.resendSlot(inv, 0)
+            return false
+        }
+        if (!access.player.coords.isInWildernessBasic()) {
+            access.mes(OUTSIDE_WILDERNESS)
+            return false
+        }
+        if (obj.id in bagIds) {
+            access.mes(BAGCEPTION)
+            return false
+        }
+        if (!getInvObj(obj).tradeable) {
+            access.mes(UNTRADEABLE)
+            return false
+        }
+        val bag = contents(access.player)
+        val moved =
+            access.invMoveFromSlot(from = inv, into = bag, fromSlot = slot, count = count, strict = false)
+        if (!moved[0].isOk()) {
+            access.mes(BAG_FULL)
+            return false
+        }
+        return true
+    }
+
+    private val bagIds: Set<Int> by lazy {
+        BAGS.mapTo(hashSetOf()) { it.asRSCM(RSCMType.OBJ) }
+    }
+
+    // UNVERIFIED: wording guessed, except bagception.
+    private const val OUTSIDE_WILDERNESS = "You can only add items to the bag in the Wilderness."
+    private const val UNTRADEABLE = "You can't put that item in the looting bag."
+    private const val BAGCEPTION = "You may be surprised to learn that bagception is not permitted."
+    private const val BAG_FULL = "Your looting bag is full."
 }

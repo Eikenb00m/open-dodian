@@ -39,6 +39,9 @@ constructor(
     private val Player.bank
         get() = invMap.getOrPut("inv.bank")
 
+    private val Player.lootingBag
+        get() = invMap.getOrPut("inv.looting_bag")
+
     private var Player.withdrawCert by boolVarBit("varbit.bank_withdrawnotes")
 
     override fun ScriptContext.startup() {
@@ -69,10 +72,12 @@ constructor(
         }
 
         startInvTransmit(bank)
+        startInvTransmit(lootingBag)
     }
 
     private fun Player.onBankClose() {
         stopInvTransmit(bank)
+        stopInvTransmit(lootingBag)
         mesLayerClose(this, constants.meslayer_mode_objsearch)
         if (!ui.containsOverlay("interface.screenhighlight")) {
             highlightNoClickClear()
@@ -173,6 +178,7 @@ constructor(
             IfEvent.DragTarget,
         )
 
+        ifSetEvents("component.bankside:lootingbag_bankall", -1..-1, IfEvent.Op1)
         ifSetEvents("component.bankmain:incinerator_confirm", 1..bank.size, IfEvent.Op1)
         ifSetEvents("component.bankmain:dropdown_content", 0..8, IfEvent.Op1)
     }

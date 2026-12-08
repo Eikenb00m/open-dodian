@@ -1,12 +1,21 @@
 package org.rsmod.content.other.lootingbag
 
+import dev.openrune.ServerCacheManager
+import dev.openrune.definition.type.widget.IfEvent
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
+import dev.openrune.types.aconverted.interf.IfButtonOp
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.game.inv.InvObj
 import org.rsmod.game.inv.Inventory
+import org.rsmod.content.interfaces.bank.openBank
+import org.rsmod.content.interfaces.bank.scripts.BankInvScript
+import org.rsmod.map.CoordGrid
 
 @Execution(ExecutionMode.SAME_THREAD)
 class LootingBagTest {
@@ -120,7 +129,204 @@ class LootingBagTest {
         assertTrue(LootingBag.owns(player))
     }
 
+    private fun GameTestScope.enterWilderness() {
+        player.teleport(WILDERNESS)
+        advance()
+    }
+
+    private fun GameTestScope.deposit(slot: Int, count: Int) {
+        player.withProtectedAccess { LootingBag.deposit(this, slot, count) }
+    }
+
+    private val GameTestScope.bank: Inventory
+        get() = player.invMap.getOrPut(BANK)
+
+    private fun GameTestScope.total(obj: String): Int =
+        player.inv.count(obj) + bag.count(obj) + bank.count(obj)
+
+    private fun GameTestScope.pressBankAll() {
+        player.ifButton(ServerCacheManager.fromComponent(BANK_ALL.asRSCM(RSCMType.COMPONENT)))
+        advance()
+    }
+
+    @Test
+    fun GameTestState.`using an obj on the bag in the wilderness stores it`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            player.inv[0] = InvObj(HELM, 1)
+            player.inv[1] = InvObj(LootingBag.BAG, 1)
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(1, bag.count(HELM))
+            assertEquals(0, player.inv.count(HELM))
+            assertEquals(1, total(HELM))
+        }
+
+    @Test
+    fun GameTestState.`storing outside the wilderness moves nothing`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            player.teleport(CoordGrid(3222, 3218))
+            advance()
+            player.inv[0] = InvObj(HELM, 1)
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(1, player.inv.count(HELM))
+            assertEquals(0, bag.count(HELM))
+            assertMessageSent("You can only add items to the bag in the Wilderness.")
+        }
+
+    @Test
+    fun GameTestState.`the bag refuses itself and untradeables`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            val untradeable = firstObjType { !it.tradeable && !it.isStackable && !it.isCert }
+            player.inv[0] = InvObj(LootingBag.OPEN_BAG, 1)
+            player.inv[1] = InvObj(untradeable, 1)
+
+            deposit(0, Int.MAX_VALUE)
+            deposit(1, Int.MAX_VALUE)
+
+            assertEquals(0, bag.objs.count { it != null })
+            assertEquals(2, player.inv.objs.count { it != null })
+        }
+
+    @Test
+    fun GameTestState.`store-all moves every copy of a non-stackable obj`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(5) { player.inv[it] = InvObj(HELM, 1) }
+
+            deposit(2, Int.MAX_VALUE)
+
+            assertEquals(5, bag.count(HELM))
+            assertEquals(0, player.inv.count(HELM))
+        }
+
+    @Test
+    fun GameTestState.`a full bag takes nothing and loses nothing`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            repeat(bag.size) { bag[it] = InvObj(BEER, 1) }
+            player.inv[0] = InvObj(HELM, 3)
+            val before = total(HELM)
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(0, bag.count(HELM))
+            assertEquals(before, total(HELM))
+            assertEquals(bag.size, bag.count(BEER))
+        }
+
+    @Test
+    fun GameTestState.`a stack that would overflow the bag keeps the rest in the inventory`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            bag[0] = InvObj(RUNE, Int.MAX_VALUE - 2)
+            player.inv[0] = InvObj(RUNE, 10)
+
+            deposit(0, Int.MAX_VALUE)
+
+            val held = bag.count(RUNE).toLong() + player.inv.count(RUNE).toLong()
+            assertEquals(Int.MAX_VALUE.toLong() + 8L, held)
+            assertTrue(bag.count(RUNE) >= Int.MAX_VALUE - 2)
+        }
+
+    @Test
+    fun GameTestState.`an obj that left the slot before the store is not duplicated`() =
+        runGameTest(LootingBagScript::class) {
+            player.clearAllInvs()
+            enterWilderness()
+            player.inv[0] = InvObj(HELM, 1)
+            player.inv[0] = null
+
+            deposit(0, Int.MAX_VALUE)
+
+            assertEquals(0, total(HELM))
+        }
+
+    @Test
+    fun GameTestState.`deposit loot banks everything and keeps the totals`() =
+        runGameTest(LootingBagScript::class, BankInvScript::class) {
+            player.clearAllInvs()
+            bag[0] = InvObj(RUNE, 500)
+            bag[1] = InvObj(HELM, 1)
+            bag[2] = InvObj(BEER, 1)
+            player.openBank(eventBus)
+
+            pressBankAll()
+
+            assertEquals(500, bank.count(RUNE))
+            assertEquals(1, bank.count(HELM))
+            assertEquals(1, bank.count(BEER))
+            assertEquals(0, bag.objs.count { it != null })
+        }
+
+    @Test
+    fun GameTestState.`deposit loot into a full bank never loses an obj`() =
+        runGameTest(LootingBagScript::class, BankInvScript::class) {
+            player.clearAllInvs()
+            player.openBank(eventBus)
+            for (slot in bank.indices) {
+                bank[slot] = InvObj("obj.cert_coal", 1)
+            }
+            bag[0] = InvObj(HELM, 2)
+            bag[1] = InvObj(BEER, 1)
+            val before = total(HELM) + total(BEER)
+
+            pressBankAll()
+
+            assertEquals(before, total(HELM) + total(BEER))
+        }
+
+    @Test
+    fun GameTestState.`deposit loot stacks past the int limit without losing the excess`() =
+        runGameTest(LootingBagScript::class, BankInvScript::class) {
+            player.clearAllInvs()
+            player.openBank(eventBus)
+            bank[0] = InvObj(RUNE, Int.MAX_VALUE - 5)
+            bag[0] = InvObj(RUNE, 100)
+
+            pressBankAll()
+
+            val held = bank.count(RUNE).toLong() + bag.count(RUNE).toLong()
+            assertEquals(Int.MAX_VALUE.toLong() + 95L, held)
+        }
+
+    @Test
+    fun GameTestState.`banking one obj from the bag moves only that obj`() =
+        runGameTest(LootingBagScript::class, BankInvScript::class) {
+            player.clearAllInvs()
+            bag[0] = InvObj(RUNE, 500)
+            bag[1] = InvObj(HELM, 1)
+            player.openBank(eventBus)
+            player.ifSetEvents(BANK_ITEMS, bag.indices, IfEvent.Op7)
+
+            player.ifButton(
+                ServerCacheManager.fromComponent(BANK_ITEMS.asRSCM(RSCMType.COMPONENT)),
+                comsub = 0,
+                op = IfButtonOp.Op7,
+                obj = RUNE.asRSCM(RSCMType.OBJ),
+            )
+            advance()
+
+            assertEquals(500, bank.count(RUNE))
+            assertEquals(0, bag.count(RUNE))
+            assertEquals(1, bag.count(HELM))
+        }
+
     private companion object {
+        val WILDERNESS = CoordGrid(3100, 3700)
+        const val BANK_ALL = "component.bankside:lootingbag_bankall"
+        const val BANK_ITEMS = "component.bankside:lootingbag_items"
+        const val RUNE = "obj.firerune"
         const val BANK = "inv.bank"
         const val BEER = "obj.beer"
         const val HELM = "obj.adamant_full_helm"
