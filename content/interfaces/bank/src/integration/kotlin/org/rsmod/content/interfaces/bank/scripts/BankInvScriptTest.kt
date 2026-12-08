@@ -10,13 +10,13 @@ import org.rsmod.content.interfaces.bank.BankTab
 import org.rsmod.game.inv.InvObj
 
 /* Obj transaction system is not thread-safe. */
-@Execution(ExecutionMode.SAME_THREAD)
-@OptIn(UncheckedType::class)
 /*
  * It is important to note that the bank inv type automatically uncertifies banknotes, so you may
  * run into unexpected bank inv results after certain transactions if you are not aware of the
  * objs being used as input.
  */
+@Execution(ExecutionMode.SAME_THREAD)
+@OptIn(UncheckedType::class)
 class BankInvScriptTest {
     @Test
     fun GameTestState.`withdraw single obj`() =
@@ -49,10 +49,10 @@ class BankInvScriptTest {
     @Test
     fun GameTestState.`withdraw obj with MAX_VALUE count`() =
         runGameTest(BankInvScript::class) {
-            val stackable = objTypes.values.firstOrNull { it.isStackable }
+            val stackable = objTypes.values.firstOrNull { it.isStackable && it.id > 10 }
             checkNotNull(stackable) { "Could not find an ItemServerType with `isStackable` flag." }
 
-            val nonStackable = objTypes.values.firstOrNull { !it.isStackable }
+            val nonStackable = objTypes.values.firstOrNull { !it.isStackable && it.id > 10 }
             checkNotNull(nonStackable) {
                 "Could not find an ItemServerType without `isStackable` flag."
             }

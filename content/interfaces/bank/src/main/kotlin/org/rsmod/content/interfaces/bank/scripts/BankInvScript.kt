@@ -142,7 +142,7 @@ constructor(
                 IfButtonOp.Op4 -> 10
                 IfButtonOp.Op5 -> resolveLastDepositQty()
                 IfButtonOp.Op6 -> {
-                    val input = countDialog()
+                    val input = quantityDialog()
                     lastQtyInput = input
                     input
                 }
@@ -200,7 +200,7 @@ constructor(
                 IfButtonOp.Op5 -> 10
                 IfButtonOp.Op6 -> resolveLastDepositQty()
                 IfButtonOp.Op7 -> {
-                    val input = countDialog()
+                    val input = quantityDialog()
                     lastQtyInput = input
                     input
                 }
@@ -225,7 +225,7 @@ constructor(
                 IfButtonOp.Op4 -> 10
                 IfButtonOp.Op5 -> resolveLastDepositQty()
                 IfButtonOp.Op6 -> {
-                    val input = countDialog()
+                    val input = quantityDialog()
                     lastQtyInput = input
                     input
                 }
@@ -860,7 +860,7 @@ constructor(
             IfButtonOp.Op1 -> selectedTab = tab
             IfButtonOp.Op6 -> collapseTab(tab)
             IfButtonOp.Op7 -> removePlaceholders(tab)
-            else -> throw NotImplementedError("Bank tab op not implemented: op=$op")
+            else -> return
         }
     }
 
@@ -1231,7 +1231,7 @@ constructor(
             return
         }
 
-        val count = requestedCount ?: access.countDialog()
+        val count = requestedCount ?: access.quantityDialog()
         val cappedCount = min(freeSpace, count)
         if (cappedCount == 0) {
             return
@@ -1269,5 +1269,8 @@ constructor(
         }
     }
 }
+
+internal suspend fun ProtectedAccess.quantityDialog(title: String = constants.cm_count): Int =
+    countDialog(title).coerceAtLeast(0)
 
 private const val LOOTING_BAG_INV = "inv.looting_bag"

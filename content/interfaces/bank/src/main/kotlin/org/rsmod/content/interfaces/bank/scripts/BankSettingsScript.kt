@@ -54,7 +54,7 @@ class BankSettingsScript @Inject constructor(private val bankScript: BankInvScri
 
     private suspend fun ProtectedAccess.selectQuantityX(op: IfButtonOp) {
         if (op == IfButtonOp.Op2) {
-            lastQtyInput = countDialog("Enter amount:")
+            lastQtyInput = quantityDialog("Enter amount:")
         }
         leftClickQtyMode = if (lastQtyInput == 0) QuantityMode.One else QuantityMode.X
     }
@@ -65,7 +65,7 @@ class BankSettingsScript @Inject constructor(private val bankScript: BankInvScri
                 1 -> TabDisplayMode.Obj
                 3 -> TabDisplayMode.Digit
                 5 -> TabDisplayMode.Roman
-                else -> throw NotImplementedError("Unhandled tab display comsub selection: $comsub")
+                else -> return
             }
         tabDisplayMode = mode
     }
