@@ -7,6 +7,8 @@ plugins {
 dependencies {
     implementation(projects.api.pluginCommons)
     implementation(projects.content.interfaces.bank)
+    implementation(projects.api.combat.combatWeapon)
+    implementation(projects.api.combat.combatCommons)
     integrationImplementation(projects.content.interfaces.bank)
     integrationImplementation(projects.content.interfaces.equipment)
     integrationImplementation(projects.api.combat.combatWeapon)
