@@ -9,10 +9,14 @@ import org.rsmod.api.player.hat
 import org.rsmod.api.player.legs
 import org.rsmod.api.player.righthand
 import org.rsmod.api.player.torso
+import org.rsmod.api.player.worn.DizanasQuiver
 import org.rsmod.api.player.worn.EquipmentChecks
 import org.rsmod.game.entity.Player
 import org.rsmod.game.type.getInvObj
 import org.rsmod.game.type.getOrNull
+
+private const val SUNFIRE_RANGED_ATTACK = 10
+private const val SUNFIRE_RANGED_STRENGTH = 1
 
 public class WornBonuses {
     public fun strengthBonus(player: Player): Int {
@@ -194,9 +198,14 @@ public class WornBonuses {
             magicDmg += 50
         }
 
-        // TODO: +10 off ranged and +1 ranged str with dizana's quiver.
-        //  Verify if this is visible in equipment bonus interface. If it's not then it can be
-        //  handled purely in combat formulae and not here.
+        val firesArrowsOrBolts =
+            weapon != null &&
+                (weapon.isCategoryType("category.bow") ||
+                    weapon.isCategoryType("category.crossbow"))
+        if (firesArrowsOrBolts && DizanasQuiver.hasSunfire(player)) {
+            offRange += SUNFIRE_RANGED_ATTACK
+            rangedStr += SUNFIRE_RANGED_STRENGTH
+        }
 
         return Bonuses(
             offStab = offStab,

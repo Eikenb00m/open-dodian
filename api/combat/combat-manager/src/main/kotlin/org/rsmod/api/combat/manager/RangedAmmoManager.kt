@@ -3,11 +3,15 @@ package org.rsmod.api.combat.manager
 import dev.openrune.types.ItemServerType
 import dev.openrune.util.Wearpos
 import jakarta.inject.Inject
+import org.rsmod.api.combat.commons.ranged.DizanasQuiverAmmo
 import org.rsmod.api.combat.commons.ranged.RangedAmmunition
+import org.rsmod.api.player.quiver
+import org.rsmod.api.player.worn.DizanasQuiver
 import org.rsmod.api.random.GameRandom
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
+import org.rsmod.game.inv.InvObj
 import org.rsmod.game.queue.WorldQueueList
 import org.rsmod.map.CoordGrid
 import org.rsmod.routefinder.collision.CollisionFlagMap
@@ -43,6 +47,15 @@ constructor(
     ): Boolean = RangedAmmunition.attemptAmmoUsage(player, weapon, ammo)
 
     /**
+     * Returns the ammunition the next shot uses. When the worn ammo slot cannot feed the wielded
+     * weapon, ammunition stored in Dizana's quiver takes its place first.
+     */
+    public fun readyAmmo(player: Player): InvObj? {
+        DizanasQuiverAmmo.refillWornAmmo(player)
+        return player.quiver
+    }
+
+    /**
      * Consumes ammunition from the player's `quiver` slot, deducting it and handling possible ammo
      * drops.
      *
@@ -58,6 +71,7 @@ constructor(
      * @param useCount The number of ammo units to consume from the `quiver` slot. If the `quiver`
      *   slot obj does not have at least this value as its `count`, an [IllegalStateException] will
      *   be thrown.
+     * @param sunfire Whether the shot may spend a Dizana's quiver charge (a third of shots do).
      */
     public fun useQuiverAmmo(
         player: Player,
@@ -66,6 +80,21 @@ constructor(
         dropDelay: Int,
         dropDuration: Int = RangedAmmunition.DEFAULT_AMMO_DROP_DURATION,
         useCount: Int = 1,
+        sunfire: Boolean = true,
+    ) {
+        if (sunfire && random.of(maxExclusive = SUNFIRE_CHARGE_CHANCE) == 0) {
+            DizanasQuiver.spendCharge(player)
+        }
+        useQuiverAmmoInternal(player, quiverType, dropCoord, dropDelay, dropDuration, useCount)
+    }
+
+    private fun useQuiverAmmoInternal(
+        player: Player,
+        quiverType: ItemServerType,
+        dropCoord: CoordGrid,
+        dropDelay: Int,
+        dropDuration: Int,
+        useCount: Int,
     ): Unit =
         useAmmo(
             player = player,
@@ -144,5 +173,9 @@ constructor(
                 objRepo = objRepo,
             )
         }
+    }
+
+    private companion object {
+        const val SUNFIRE_CHARGE_CHANCE = 3
     }
 }

@@ -15,7 +15,6 @@ import org.rsmod.api.death.NpcAttackValidateResult
 import org.rsmod.api.npc.isValidTarget
 import org.rsmod.api.obj.charges.ObjChargeManager.Companion.isFailure
 import org.rsmod.api.player.protect.ProtectedAccess
-import org.rsmod.api.player.quiver
 import org.rsmod.api.repo.npc.NpcRepository
 import org.rsmod.api.repo.world.WorldRepository
 import org.rsmod.api.weapons.RangedWeapon
@@ -78,7 +77,7 @@ constructor(
             bounce: Boolean = true,
         ) {
             val righthandType = getInvObj(attack.weapon)
-            val quiverType = getOrNull(player.quiver)
+            val quiverType = getOrNull(ammunition.readyAmmo(player))
 
             val canUseAmmo = ammunition.attemptAmmoUsage(player, righthandType, quiverType)
             if (!canUseAmmo) {
@@ -115,6 +114,7 @@ constructor(
                 quiverType = quiverType,
                 dropCoord = target.coords,
                 dropDelay = primaryServerDelay,
+                sunfire = false,
             )
 
             val primaryDamage = manager.rollRangedDamage(this, target, attack)

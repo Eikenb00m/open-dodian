@@ -9,6 +9,7 @@ import org.rsmod.api.config.refs.params
 import org.rsmod.api.player.back
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.torso
+import org.rsmod.api.player.worn.DizanasQuiver
 import org.rsmod.api.player.worn.WornUnequipOp
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.events.EventBus
@@ -31,18 +32,6 @@ public object RangedAmmunition {
     // UNVERIFIED: which value of the 3-bit varbit stands for which device.
     private const val QUIVER_SAVE_ACCUMULATOR = 1
     private const val QUIVER_SAVE_ASSEMBLER = 2
-
-    private val DIZANAS_QUIVERS =
-        listOf(
-            "obj.dizanas_quiver_uncharged",
-            "obj.dizanas_quiver_uncharged_trouver",
-            "obj.dizanas_quiver_charged",
-            "obj.dizanas_quiver_charged_trouver",
-            "obj.dizanas_quiver_infinite",
-            "obj.dizanas_quiver_infinite_trouver",
-            "obj.skillcape_max_dizanas",
-            "obj.skillcape_max_dizanas_trouver",
-        )
 
     /** The obj spawn duration when an ammunition is dropped on the ground after being fired. */
     public const val DEFAULT_AMMO_DROP_DURATION: Int = 200
@@ -139,7 +128,7 @@ public object RangedAmmunition {
      */
     public fun ammoRecoveryRate(player: Player): Int {
         val back = player.back ?: return 0
-        if (DIZANAS_QUIVERS.any { back.isType(it) }) {
+        if (DizanasQuiver.isQuiver(back)) {
             return when (player.vars["varbit.dizanas_quiver_ammo_save"]) {
                 QUIVER_SAVE_ACCUMULATOR -> ACCUMULATOR_RECOVERY
                 QUIVER_SAVE_ASSEMBLER -> ASSEMBLER_RECOVERY
