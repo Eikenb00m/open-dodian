@@ -1,0 +1,27 @@
+[[inventory]]
+isServerOnly = true
+id = "inv.duel_stake"
+name = "Duel stake"
+stack = "Normal"
+size = 28
+scope = "Perm"
+protect = false
+
+[[inventory]]
+isServerOnly = true
+id = "inv.duel_pending"
+name = "Duel winnings"
+stack = "Normal"
+size = 224
+scope = "Perm"
+protect = false
+
+[[enum]]
+isServerOnly = true
+id = "enum.duel_fun_weapons"
+keyType = "OBJ"
+valueType = "INT"
+
+[enum.values]
+"obj.rubber_chicken" = 1
+"obj.stale_baguette" = 1

@@ -1,0 +1,6 @@
+[gamevals.inv]
+duel_stake = 64150
+duel_pending = 64151
+
+[gamevals.enum]
+duel_fun_weapons = 64150
