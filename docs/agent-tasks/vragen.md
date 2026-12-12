@@ -34,6 +34,15 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | Anti-bot-rust | Geen "You take a rest"-melding bij gathering-skills | Nooit overnemen |
 | XP-lampen | Geen Dodian-lampen of eventpakketten; lampen via de Genie, plus meer random events, ook met eigen kamer en hun outfits | T34, T34-B |
 | Genegeerd random event | Speler teleporteert naar een willekeurige tegel op het plein van Yanille (later misschien een jail) | T34 |
+| Settings verbergen | Alleen de league-instellingen; de rest blijft staan | TD9 |
+| Layouts | Alle OSRS-layouts, ook mobiel; pre-EoC is niet van toepassing | TD9 |
+| Bank PIN | Ja, werkend maken | TD10 D |
+| Banktags | Ja, moeten werken | TD10 C2 |
+| Bankcapaciteit | Gebruiker heeft geen voorkeur; voorlopig OSRS (800 + 400 koopbaar) | TD10 E1 |
+| Potion storage (bank) | Voorlopig niet gebruiken, knop verbergen | TD10 B2 |
+| GIM-opslag (bank) | Voorlopig overslaan; hoort bij een latere Group Ironman-modus (dan pas bouwen) | TD10 B2, later GIM |
+| Dizana's quiver in de bank | Ja, toevoegen | TD10 B2 |
+| Empty containers (bank) | Ja, toevoegen | TD10 B2 |
 
 ## Ter info (geen vraag)
 

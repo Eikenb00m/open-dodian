@@ -149,7 +149,7 @@ Bewust nooit:
 
 - De anti-bot-melding "You take a rest".
 - Dodian-XP-lampen: lampen komen alleen via de Genie.
-- Het casino en duel-verzoeken.
+- Het casino. (Duels zijn op 11 december 2026 alsnog gekozen: T30.)
 - De Kalphite King.
 
 ## 6. Een nieuwe taak oppakken

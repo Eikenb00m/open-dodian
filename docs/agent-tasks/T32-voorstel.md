@@ -1,6 +1,6 @@
 # T32-voorstel: commando's per rang (speler, moderator, admin, dev)
 
-**Status:** voorstel, nog niets gebouwd. Beslis eerst de punten onder "Open vragen".
+**Status:** besloten op 11 december 2026; de besluiten in sectie 6 gaan voor op de voorstellen en open vragen hierboven.
 
 ## 1. Hoe rangen nu werken
 
@@ -161,3 +161,52 @@ Ook meteen goed te zetten in dezelfde ronde: `SkillGuideEvents` (regel 40) en `S
 8. **Op een `devMode` realm** is iedereen nu automatisch admin. Moet iedereen daar dan ook dev zijn, of blijft dev afgeschermd?
 9. **`::bank`:** admins mogen de bank overal openen? Op Dodian alleen op de hoofdwereld.
 10. **Rangloze commando's** (`::star`, `::gemstonecrab`, `::echo`, `::bots`) afdichten bij de rangronde: akkoord?
+
+## 6. Besluiten van de gebruiker (per commando)
+
+| Commando | Rang | Besluit |
+|---|---|---|
+| `::players` | iedereen | Laten zoals het is |
+| `::max` | iedereen | Laten zoals het is |
+| `::price` | - | Eruit halen |
+| `::rules` `::droplist` `::drops` `::news` `::bug` `::suggest` `::request` `::highscores` | - | Eruit halen (alle link-commando's weg) |
+| `::report` | - | Eruit halen; in plaats daarvan de normale OSRS Report-interface werkend maken (nieuwe taak) |
+| `::yell` | iedereen behalve gemute spelers | Met Dodian-kleurcodes (`b: r: p: o: g: y: d:`) en crown |
+| `::commands` | iedereen | Nieuw; toont alleen wat je rang mag |
+| `::worldtype` | moderator en hoger | Nu voor iedereen, rang toevoegen |
+| `::discordlink` | iedereen | Voorlopig laten staan; misschien later weg |
+| `::mod` | moderator en hoger | Staffchat met `[STAFF]` |
+| `::kick` | moderator en hoger | |
+| `::teleto` | admin en hoger | Geen Wilderness-regel |
+| `::teletome` | admin en hoger | Geen Wilderness-regel |
+| `::invis` | admin en hoger | |
+| `::checkbank` `::checkinv` | admin en hoger | Alleen bekijken |
+| `::slots` | - | Eruit (opende op Dodian de casino-gokkast, T29 niet doen) |
+| `::tradelock` | moderator en hoger | |
+| `::mute` `::unmute` | moderator en hoger | Met duur; via `muted_until` |
+| `::staffzone` | moderator en hoger | Naar 2120, 4914, 0 |
+| `::ban` `::unban` | admin en hoger | Met duur; via `banned_until` |
+| `::banmac` | - | Voorlopig weglaten. Uitzoeken: kan RSProx een apparaat-ID (MAC/UUID) meesturen? |
+| `::jail` `::unjail` | moderator en hoger | Houden. Nog bedenken: waar komt de cel (locatie) |
+| `::toggleyell` | moderator en hoger | |
+| `::toggletrade` `::toggledrop` `::toggleshop` `::togglebank` `::togglepvp` | admin en hoger | |
+| `::toggleduel` | admin en hoger | Duels komen terug zoals op Dodian (T30, spec in de maak) |
+| `::test_area` | - | Eruit |
+| `::camera` `::creset` | - | Eruit |
+| `::alltome` | admin en hoger | Alle online spelers naar jou |
+| `::openbank` | admin en hoger | Bestaat al; geen `::bank`/`::b` |
+| `::meeting` | - | Eruit |
+| `::busy` | - | Eruit |
+| Dev-rang | - | Optie A: dev-vlag naast admin, admin-crown, `::rank <naam> <niveau>` alleen dev; op een devMode-realm is iedereen dev |
+| `::tele` `::mypos` | admin en hoger | |
+| `::item` | dev | |
+| `::up` `::down` `::forward` `::back` `::left` `::right` | admin en hoger | Zelfde rang als `::tele` |
+| Stats, spawnen, vars, beeld/debug, gevecht/test (sectie 3.4, groepen 1-5) | dev | Alle bestaande debug-commando's |
+| Plugin-commando's (`::loadplugin` `::pluginenable` `::plugindisable` `::pluginreload` `::plugins`) | - | Eruit |
+| `::reboot` `::slowreboot` | dev | Eén commando: `::reboot` doet hetzelfde als `::slowreboot` (met aftelling) |
+| `::gamemode` | dev | |
+| Content-tests (`::randomevent` `::star` `::gemstonecrab` `::echo` `::bots` `::doomsim` `::gauntlet` `::pet` `::craftmat` en de ToA-commando's) | dev | Nu deels zonder rangcontrole: afdichten |
+| Nieuw: `::setlevel` `::setxp` `::pnpc` `::droptable` `::findnpc` | dev | |
+| Nieuw: `::remitem <item> <aantal> <speler>` `::remskill <skill> <xp> <speler>` | dev | Haalt items of XP weg bij een speler, zoals Dodian |
+
+**Logging:** elk staff-commando (moderator en hoger) wordt in de database gelogd: wie het gebruikte, welk commando, voor welke speler (doelwit) en wanneer.

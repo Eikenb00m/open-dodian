@@ -111,7 +111,7 @@ overzicht per boss staat in `docs/agent-tasks/T22-resultaat.md`.
 
 - [ ] Party Room met drop parties en ballonnen (`activity/partyroom`): later.
 - [ ] De omroeper voor het spelersaantal.
-- Niet doen (besloten 2 december 2026): de casino-gokkast en duels (`::duelreq`, `::chalreq`).
+- Niet doen (besloten 2 december 2026): de casino-gokkast. Duels komen er wel (besloten 11 december 2026, T30).
 
 ### 4.6 Spelercommando's (Dodian `command/player`)
 

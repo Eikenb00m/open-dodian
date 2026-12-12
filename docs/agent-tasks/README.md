@@ -49,12 +49,12 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | T01 | Volledige testsuite groen (op de 2 quest-tests na, zie T44) | HC | ✅ |
 | T02 | Agility testen in de client. Gnome-log en Seers/Ardougne rooftop werken en geven XP | HC | ✅ |
 | T03 | Welkomstscherm testen (banner, nieuws, Play) | HC | ✅ |
-| T04 | Charter boats testen | HC | ❌ |
+| T04 | Charter boats: niet in de eerste versie | HC | ⏸️ later |
 | T05 | Looting bag testen. In de Wilderness items erin (gebruiken of Deposit), Check toont de inhoud, in de bank "View" en "Bank your loot" (getest 8 december) | HC | ✅ |
 | T06 | Seers' Village en Ardougne-pack testen. Seers-ladder en dakluik, Ardougne-deuren en -poorten, beide rooftops | HC | ✅ |
 | T07 | Obstakels in de Yanille-dungeon testen. Getest bij B24 | HC | ✅ |
 | T08 | Dodian-altaar en thieving-kraampjes testen. Botten op het altaar in Seers: één per 3 ticks, multiplier 2 + (Firemaking+1)%; kraampjes bij B10 | HC | ✅ |
-| T09 | Virtuele voorraad in de omnishop testen. Geen omnishop-NPC in de Dodian-gebieden (Pirate Jackie, Wormtongue en de Forestry-winkel staan niet gespawnd) | HC | ❌ |
+| T09 | Virtuele voorraad in de omnishop testen. Geen omnishop-NPC in de Dodian-gebieden (Pirate Jackie, Wormtongue en de Forestry-winkel staan niet gespawnd) | HC | ⏸️ later (niet nodig voor Dodian) |
 | T10 | Drop-meldingen en aangepaste Dodian-drops testen. Dodian-drops bij KQ, Jad en de key-bosses gezien; een broadcast-drop zelf niet gezien (kans ~2%) | HC | ✅ |
 | T11 | Extra NPC-spawns nalopen. Customs officers staan er (Canifis gecontroleerd), maar horen bij de charter boats (T04 ❌) | HC | ✅ |
 | T12 | [Zwarte strook boven het inlogscherm](T12-zwarte-strook-inlogscherm.md) | H | ✅ |
@@ -66,7 +66,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T14 | [Deuren, ladders en ingangen in de Dodian-gebieden](T14-reizen-in-dodian-gebieden.md): 18 van 85 opgelost, 67 terecht overgeslagen ([resultaat](T14-resultaat.md)) | S | ✅ |
 | T14-B | [Gilde-deuren die Dodian gebruikt](T14-B-gilde-deuren.md): Legends' Guild voor iedereen, Heroes'/Cooking met OSRS-eisen | S | ✅ |
-| T15 | Muziek per regio | S | ⬜ |
+| T15 | Muziek per regio: 35 regio's met moderne gebiedsmuziek (getest 12 december: Yanille, Varrock, Falador, Wilderness). De Wilderness is nog één grote zone die 26 nummers tegelijk vrijspeelt; opsplitsen in kleinere zones staat nog open | S | ✅ |
 | T44 | [OSRS-quests uitzetten](T44-quests-uit.md) | S | ✅ |
 
 ## C. Skills
@@ -115,14 +115,14 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T28 | Party Room met drop parties | S | ⏸️ later |
 | T29 | ~~Casino-gokkast~~ | — | ❌ niet doen |
-| T30 | ~~Duel- en uitdaagverzoeken~~ | — | ❌ niet doen |
+| T30 | [Duels zoals op Dodian](T30-duels.md) (besluit 11 december: toch doen). Gebouwd en getest met unit- en integratietests; nog niet in de client getest (vraagt twee accounts) | S | 🧪 testen in client |
 | T31 | [Omroeper voor het spelersaantal](T31-omroeper.md) | H | ✅ |
 
 ## G. Spelercommando's
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md) wacht op keuzes | H | ❓ |
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Open: plek van de jailcel, `::banmac` (kan RSProx een device-id sturen?), Report-interface | H | ✅ |
 | T33 | Samengevoegd met T32 | — | ✅ |
 
 ## H. Items
