@@ -80,11 +80,12 @@ class DuelRulesTest {
     @Test
     fun `countdown speaks one line per tick and starts the fight on the last`() {
         assertEquals("It is time to D-D-D-DUEL!", DuelCountdown.lineAt(0))
-        assertEquals("3", DuelCountdown.lineAt(1))
-        assertEquals("Fight!", DuelCountdown.lineAt(4))
-        assertNull(DuelCountdown.lineAt(5))
-        assertFalse(DuelCountdown.fightBegun(3))
-        assertTrue(DuelCountdown.fightBegun(4))
+        assertNull(DuelCountdown.lineAt(1))
+        assertEquals("3", DuelCountdown.lineAt(2))
+        assertEquals("Fight!", DuelCountdown.lineAt(8))
+        assertNull(DuelCountdown.lineAt(10))
+        assertFalse(DuelCountdown.fightBegun(7))
+        assertTrue(DuelCountdown.fightBegun(8))
     }
 
     @Test

@@ -56,6 +56,10 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attemptCombatAp(target: Player) {
+        if (requestOf(target) != null) {
+            apRange(-1)
+            return
+        }
         val type = types.get(player)
         val style = styles.get(player)
         val attackRange = attackRange(style)
@@ -86,6 +90,12 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attemptCombatOp(target: Player) {
+        val request = requestOf(target)
+        if (request != null) {
+            player.clearInteraction()
+            spam(request.onReach(player, target))
+            return
+        }
         if (!canAttack(target)) {
             return
         }
@@ -98,6 +108,9 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.attemptCombatSpell(target: Player, spell: MagicSpell) {
+        if (requestOf(target) != null) {
+            return
+        }
         val canCast = runes.canCastSpell(player, spell)
         if (!canCast) {
             return
@@ -111,6 +124,14 @@ constructor(
         // away, which is the same as the default engine valid-ap range.
         val attack = resolveCombatAttack(player.righthand, null, null, spell)
         combat.attack(this, target, attack)
+    }
+
+    private fun ProtectedAccess.requestOf(target: Player): PvPAttackValidateResult.Request? {
+        val results = attackValidateHooks.map { it.validate(player, target) }
+        if (results.any { it is PvPAttackValidateResult.Deny }) {
+            return null
+        }
+        return results.firstNotNullOfOrNull { it as? PvPAttackValidateResult.Request }
     }
 
     private fun ProtectedAccess.canAttack(target: Player): Boolean {
@@ -135,7 +156,8 @@ constructor(
 
         for (hook in attackValidateHooks) {
             when (val result = hook.validate(player, target)) {
-                is PvPAttackValidateResult.Pass -> Unit
+                is PvPAttackValidateResult.Pass,
+                is PvPAttackValidateResult.Request -> Unit
                 is PvPAttackValidateResult.Deny -> {
                     spam(result.message)
                     clearPendingAction()

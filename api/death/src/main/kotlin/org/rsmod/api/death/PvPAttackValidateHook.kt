@@ -10,4 +10,8 @@ public sealed class PvPAttackValidateResult {
     public data object Pass : PvPAttackValidateResult()
 
     public data class Deny(val message: String) : PvPAttackValidateResult()
+
+    /** Walk up to the target like a trade, then run [onReach] instead of attacking. */
+    public class Request(public val onReach: (attacker: Player, target: Player) -> String) :
+        PvPAttackValidateResult()
 }

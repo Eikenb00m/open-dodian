@@ -4,3 +4,6 @@ duel_pending = 64151
 
 [gamevals.enum]
 duel_fun_weapons = 64150
+
+[gamevals.timer]
+duel_countdown = 64150

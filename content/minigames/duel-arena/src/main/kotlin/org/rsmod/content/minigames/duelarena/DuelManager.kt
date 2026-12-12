@@ -7,6 +7,7 @@ import org.rsmod.api.invtx.invTransfer
 import org.rsmod.api.player.disablePrayers
 import org.rsmod.api.player.ironman.isSoloIronman
 import org.rsmod.api.player.isInCombat
+import org.rsmod.api.player.output.GameMessage
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.stat.baseHitpointsLvl
 import org.rsmod.api.player.stat.hitpoints
@@ -87,8 +88,7 @@ constructor(
             return "Duel request accepted."
         }
         challenges[from] = Challenge(target, now)
-        target.mes("${from.displayName}:duelreq:")
-        target.mes("${from.displayName} wishes to duel with you.")
+        GameMessage.requestMes(target, "wishes to duel with you.", from.displayName)
         return "Sending duel request..."
     }
 
@@ -318,6 +318,21 @@ constructor(
             session.anchors[session.indexOf(p)] = p.coords
             org.rsmod.api.player.output.MiscOutput.setPlayerOp(p, slot = 1, op = "Fight", priority = true)
             p.mes("Duel with ${session.other(p).displayName}: ${session.rules.describe()}.")
+            DuelCountdown.lineAt(0)?.let(p::say)
+            p.softTimer(COUNTDOWN_TIMER, 1)
+        }
+    }
+
+    fun countdownTick(player: Player) {
+        val session = sessions[player]
+        if (session == null || !session.isActive()) {
+            player.clearSoftTimer(COUNTDOWN_TIMER)
+            return
+        }
+        val elapsed = player.currentMapClock - session.countdownStartTick
+        DuelCountdown.lineAt(elapsed)?.let(player::say)
+        if (DuelCountdown.finished(elapsed)) {
+            player.clearSoftTimer(COUNTDOWN_TIMER)
         }
     }
 
@@ -501,5 +516,6 @@ constructor(
 
     companion object {
         const val CHALLENGE_TICKS = 50
+        private const val COUNTDOWN_TIMER = "timer.duel_countdown"
     }
 }

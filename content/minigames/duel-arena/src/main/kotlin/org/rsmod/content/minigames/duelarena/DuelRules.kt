@@ -109,12 +109,18 @@ object DuelOutcome {
 }
 
 object DuelCountdown {
-    /** Forced-chat lines, one per tick, ending with the tick the fight begins. */
+    /** Forced-chat lines, one every [TICKS_PER_LINE] ticks, ending with the tick the fight begins. */
     val LINES: List<String> = listOf("It is time to D-D-D-DUEL!", "3", "2", "1", "Fight!")
 
-    const val FIGHT_DELAY_TICKS: Int = 5
+    const val TICKS_PER_LINE: Int = 2
 
-    fun lineAt(ticksSinceStart: Int): String? = LINES.getOrNull(ticksSinceStart)
+    const val FIGHT_DELAY_TICKS: Int = (5 - 1) * TICKS_PER_LINE + 1
+
+    fun lineAt(ticksSinceStart: Int): String? =
+        if (ticksSinceStart % TICKS_PER_LINE != 0) null
+        else LINES.getOrNull(ticksSinceStart / TICKS_PER_LINE)
+
+    fun finished(ticksSinceStart: Int): Boolean = ticksSinceStart >= FIGHT_DELAY_TICKS
 
     fun fightBegun(ticksSinceStart: Int): Boolean = ticksSinceStart >= FIGHT_DELAY_TICKS - 1
 }

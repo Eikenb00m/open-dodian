@@ -18,11 +18,20 @@ import org.rsmod.api.player.ui.ifClose
 import org.rsmod.api.player.ui.ifOpenMain
 import org.rsmod.api.player.ui.ifOpenMainSidePair
 import org.rsmod.api.player.ui.ifSetEvents
+import org.rsmod.api.player.ui.ifSetHide
+import org.rsmod.api.player.ui.ifSetPosition
 import org.rsmod.api.player.ui.ifSetText
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
+
+private const val OPPONENT_DETAIL_X = 140
+private const val OPPONENT_DETAIL_Y = 2
+private const val STATUS_X = 140
+private const val STATUS_Y = 121
+private const val RULES_INSTRUCTIONS =
+    "Choose the options for your duel on the left. Restrict usable worn slots on the right."
 
 const val OPTIONS_INTERFACE = "interface.pvp_arena_legacyduel_options"
 const val STAKE_INTERFACE = "interface.trademain"
@@ -52,6 +61,10 @@ class DuelScreens @Inject constructor(private val eventBus: EventBus) {
         sendRules(player, rules)
         VarPlayerIntMapSetter.set(player, ACCEPT_VARBIT, 0)
         val prefix = "component.pvp_arena_legacyduel_options"
+        player.ifSetPosition("$prefix:opponent_detail", OPPONENT_DETAIL_X, OPPONENT_DETAIL_Y)
+        player.ifSetHide("$prefix:preset_layer", hide = true)
+        player.ifSetHide("$prefix:instructions", hide = true)
+        player.ifSetPosition("$prefix:duelstatus", STATUS_X, STATUS_Y)
         player.ifSetText("$prefix:opponent_name", opponent.displayName)
         player.ifSetText("$prefix:opponent_level", "Level: ${opponent.appearance.combatLevel}")
         player.ifSetText("$prefix:attack_level", opponent.baseAttackLvl.toString())
@@ -73,7 +86,8 @@ class DuelScreens @Inject constructor(private val eventBus: EventBus) {
     }
 
     fun setRulesStatus(player: Player, text: String) {
-        player.ifSetText("component.pvp_arena_legacyduel_options:acceptwarning", text)
+        val shown = text.ifEmpty { RULES_INSTRUCTIONS }
+        player.ifSetText("component.pvp_arena_legacyduel_options:duelstatus", shown)
     }
 
     fun resetRulesVars(player: Player) {

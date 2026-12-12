@@ -45,9 +45,9 @@ constructor(private val manager: DuelManager, private val attackTypes: AttackTyp
             if (attacker.vars["varbit.inside_wilderness"] != 0) {
                 return PvPAttackValidateResult.Pass
             }
-            return PvPAttackValidateResult.Deny(
-                manager.challenge(attacker, target, attacker.currentMapClock)
-            )
+            return PvPAttackValidateResult.Request { from, to ->
+                manager.challenge(from, to, from.currentMapClock)
+            }
         }
         if (!session.isActive()) {
             return PvPAttackValidateResult.Deny("You are currently busy.")
@@ -179,7 +179,6 @@ constructor(private val manager: DuelManager, private val collision: CollisionFl
         }
         val now = player.currentMapClock
         val elapsed = now - session.countdownStartTick
-        DuelCountdown.lineAt(elapsed)?.let(player::say)
         if (DuelCountdown.fightBegun(elapsed) && session.phase == DuelPhase.Countdown) {
             session.phase = DuelPhase.Fight
         }

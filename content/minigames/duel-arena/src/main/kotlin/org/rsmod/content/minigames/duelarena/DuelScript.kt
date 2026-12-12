@@ -9,6 +9,7 @@ import org.rsmod.api.script.onCommand
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfModalButton
+import org.rsmod.api.script.onPlayerSoftTimer
 import org.rsmod.game.entity.player.SessionStateEvent
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
@@ -30,6 +31,7 @@ constructor(private val manager: DuelManager, private val postTick: DuelPostTick
                 manager.onZeroHitpoints(player)
             }
         }
+        onPlayerSoftTimer("timer.duel_countdown") { manager.countdownTick(player) }
         onEvent<SessionStateEvent.Login> { manager.onLogin(player) }
         onEvent<SessionStateEvent.Logout> {
             manager.onLogout(player)

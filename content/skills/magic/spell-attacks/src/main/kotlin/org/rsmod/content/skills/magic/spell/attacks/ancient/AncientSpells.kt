@@ -215,7 +215,7 @@ constructor(
             if (pvpValidators.isEmpty()) {
                 return false
             }
-            return pvpValidators.none { it.validate(player, other) is PvPAttackValidateResult.Deny }
+            return pvpValidators.all { it.validate(player, other) is PvPAttackValidateResult.Pass }
         }
 
         private fun PathingEntity.hasLineOfSightTo(other: PathingEntity): Boolean {
