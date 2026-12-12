@@ -1,6 +1,7 @@
 package org.rsmod.api.net.rsprot.handlers
 
 import net.rsprot.protocol.game.incoming.messaging.MessagePublic
+import org.rsmod.api.player.output.mes
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.player.PublicMessage
 
@@ -16,6 +17,11 @@ class MessagePublicHandler : MessageHandler<MessagePublic> {
          *  - When trade is implemented, trade requests should be blocked when
          *  either side has the other ignored.
          */
+
+        if (player.isMuted()) {
+            player.mes("You are currently muted!")
+            return
+        }
 
         val publicMessage =
             PublicMessage(

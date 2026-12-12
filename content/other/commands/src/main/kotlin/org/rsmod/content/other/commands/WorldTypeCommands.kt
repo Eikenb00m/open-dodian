@@ -1,6 +1,7 @@
 package org.rsmod.content.other.commands
 
 import com.github.michaelbull.logging.InlineLogger
+import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.account.character.main.CharacterAccountRepository
 import org.rsmod.api.db.gateway.GameDbManager
@@ -37,6 +38,7 @@ constructor(
 
     override fun ScriptContext.startup() {
         onCommand("worldtype") {
+            requiredRights = Rights.MOD
             desc = "Pick a world type to play"
             cheat { protectedAccess.launch(player) { worldTypeMenu() } }
         }

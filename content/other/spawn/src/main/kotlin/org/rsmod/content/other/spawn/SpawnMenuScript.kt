@@ -6,7 +6,6 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import java.util.WeakHashMap
 import org.rsmod.api.invtx.invAdd
@@ -150,7 +149,7 @@ class SpawnMenuScript @Inject constructor(private val protectedAccess: Protected
         onGameStartup { SpawnSearchIndex.build() }
 
         onCommand("spawn") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Search for and spawn items from a visual grid"
             cheat { openMenu() }
         }
@@ -182,7 +181,7 @@ class SpawnMenuScript @Inject constructor(private val protectedAccess: Protected
     }
 
     private fun ProtectedAccess.isAdmin(): Boolean {
-        if (player.modLevel.isAtLeast(Rights.ADMINISTRATOR)) {
+        if (player.dev) {
             return true
         }
         ifClose()

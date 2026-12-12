@@ -179,6 +179,7 @@ constructor(
             // The applier reloads `modLevel` from the account row, so a dev realm has to re-grant.
             if (realm.config.devMode) {
                 player.modLevel = Rights.ADMINISTRATOR
+                player.dev = true
             }
             val after = snapshot(player)
 

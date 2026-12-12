@@ -21,6 +21,7 @@ class RagingEchoesRelics @Inject constructor() : PluginScript() {
         onOpNpc1("npc.league_sage") { player.mes("The relic keeper nods. Relics are active here.") }
 
         onCommand("echo") {
+            requiresDev = true
             desc = "List this world type's relics"
             cheat {
                 player.mes("Relics on ${WorldType.RAGING_ECHOES_LEAGUE.label}:")

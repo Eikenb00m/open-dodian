@@ -6,9 +6,11 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.InvScope
+import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.player.output.ClientScripts.interfaceInvInit
 import org.rsmod.api.player.output.ClientScripts.shopMainInit
+import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.output.runClientScript
 import org.rsmod.api.player.startInvTransmit
 import org.rsmod.api.player.ui.ifOpenMainSidePair
@@ -20,6 +22,7 @@ import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
 import org.rsmod.game.shop.Shop
+import org.rsmod.game.staff.WorldToggles
 
 public class Shops @Inject constructor(private val eventBus: EventBus) {
     public val globalInvs: MutableMap<String, Inventory> = mutableMapOf()
@@ -102,6 +105,10 @@ public class Shops @Inject constructor(private val eventBus: EventBus) {
         refundable: Set<String> = emptySet(),
         refusalMessages: Map<String, String> = emptyMap(),
     ) {
+        if (!WorldToggles.shop && !player.hasRights(Rights.MOD)) {
+            player.mes("Shops are currently disabled.")
+            return
+        }
         val refundableIds = refundable.mapTo(mutableSetOf()) { it.asRSCM(RSCMType.OBJ) }
         val refusalIds = refusalMessages.entries.associate { it.key.asRSCM(RSCMType.OBJ) to it.value }
         player.openedShop =

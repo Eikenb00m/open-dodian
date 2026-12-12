@@ -1,6 +1,5 @@
 package org.rsmod.content.minigames.gauntlet
 
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.instances.InstanceManager
 import org.rsmod.api.player.hook.TeleportType
@@ -18,7 +17,7 @@ constructor(
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         onCommand("gauntlet") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Teleport to the Gauntlet entrance, or leave a run if inside one"
             cheat {
                 protectedAccess.launch(player) {
@@ -32,7 +31,7 @@ constructor(
         }
         for ((name, mode) in listOf("gauntletkit" to GauntletMode.NORMAL, "gauntletkithm" to GauntletMode.CORRUPTED)) {
             onCommand(name) {
-                requiredRights = Rights.ADMINISTRATOR
+                requiresDev = true
                 desc = "Enter the ${if (mode.corrupted) "Corrupted " else ""}Gauntlet with full tier 3 gear and paddlefish"
                 cheat {
                     protectedAccess.launch(player) {

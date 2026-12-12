@@ -7,20 +7,26 @@ import org.rsmod.game.cheat.Cheat
 import org.rsmod.plugin.scripts.ScriptContext
 
 /**
- * Registers an admin command under [command], as well as under every name in [aliases]. Each name
- * is registered as its own handler sharing the same [desc], [cheat] and [init], so alternative
- * spellings do not require duplicating the registration.
+ * Registers a dev command under [command], as well as under every name in [aliases]. Each name is
+ * registered as its own handler sharing the same [desc], [cheat] and [init], so alternative
+ * spellings do not require duplicating the registration. [adminLevel] lowers the requirement from
+ * dev to administrator.
  */
 internal fun ScriptContext.onCommand(
     command: String,
     desc: String,
     cheat: Cheat.() -> Unit,
     aliases: List<String> = emptyList(),
+    adminLevel: Boolean = false,
     init: CheatHandlerBuilder.() -> Unit = {},
 ) {
     for (name in listOf(command) + aliases) {
         onCommand(name) {
-            this.requiredRights = Rights.ADMINISTRATOR
+            if (adminLevel) {
+                this.requiredRights = Rights.ADMINISTRATOR
+            } else {
+                this.requiresDev = true
+            }
             this.desc = desc
             this.cheat(cheat)
             init()

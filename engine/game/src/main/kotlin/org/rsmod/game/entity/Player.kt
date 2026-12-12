@@ -218,6 +218,17 @@ public class Player(
 
     public var modLevel: Rights = Rights.NONE
 
+    /** Dev sits above [Rights.ADMINISTRATOR], which the external [Rights] enum cannot express. */
+    public var dev: Boolean = false
+
+    public var mutedUntilMillis: Long = 0L
+    public var tradeLocked: Boolean = false
+
+    public fun hasRights(required: Rights): Boolean = dev || modLevel.isAtLeast(required)
+
+    public fun isMuted(nowMillis: Long = System.currentTimeMillis()): Boolean =
+        mutedUntilMillis > nowMillis
+
     public val attr: AttributeMap = AttributeMap()
     public var xpRate: Double = 1.0
     public var globalXpRate: Double = 1.0

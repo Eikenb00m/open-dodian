@@ -6,6 +6,7 @@ import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
+import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import kotlin.math.min
 import org.rsmod.api.config.constants
@@ -37,6 +38,7 @@ import org.rsmod.game.inv.isType
 import org.rsmod.game.obj.Obj
 import org.rsmod.game.obj.ObjEntity
 import org.rsmod.game.obj.ObjScope
+import org.rsmod.game.staff.WorldToggles
 import org.rsmod.game.type.getInvObj
 import org.rsmod.game.type.hasInvOp
 import org.rsmod.map.CoordGrid
@@ -418,6 +420,10 @@ constructor(
         type: ItemServerType,
     ) {
         val player = access.player
+        if (!WorldToggles.drop && !player.hasRights(Rights.MOD)) {
+            player.mes("Dropping items is currently disabled.")
+            return
+        }
         val trigger = player.dropTrigger
         if (trigger != null) {
             player.clearDropTrigger(trigger)

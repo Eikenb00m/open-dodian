@@ -6,7 +6,6 @@ import dev.openrune.rscm.RSCMType
 import dev.openrune.types.NpcMode
 import dev.openrune.types.aconverted.SpotanimType
 import dev.openrune.types.enums.enum
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.rsmod.api.area.checker.AreaChecker
@@ -84,7 +83,7 @@ constructor(
         }
         onPlayerSoftTimer(EVENT_TIMER) { tick(player) }
         onCommand("randomevent") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Spawn a random event beside you (optionally by name)"
             cheat(::summon)
         }

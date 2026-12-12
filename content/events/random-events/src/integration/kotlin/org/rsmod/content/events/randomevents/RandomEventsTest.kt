@@ -1,8 +1,8 @@
 package org.rsmod.content.events.randomevents
 
-import dev.or2.central.account.Rights
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
+import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
@@ -180,6 +180,7 @@ class RandomEventsTest {
             }
             player.clearAllInvs()
             player.modLevel = Rights.ADMINISTRATOR
+            player.dev = true
             player.observerUUID = 1L
             body(deps)
         }

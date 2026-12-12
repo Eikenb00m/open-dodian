@@ -164,7 +164,7 @@ constructor(
             if (characterId != 0 && player.characterId != characterId) {
                 continue
             }
-            // TODO MUTED
+            player.mutedUntilMillis = mutedUntilEpochMillis.coerceAtLeast(0L)
         }
     }
 

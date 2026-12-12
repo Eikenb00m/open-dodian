@@ -3,7 +3,6 @@ package org.rsmod.content.skills.crafting.scripts
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
-import dev.or2.central.account.Rights
 import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.script.onCommand
@@ -16,7 +15,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 class CraftingCommandsScript : PluginScript() {
     override fun ScriptContext.startup() {
         onCommand("craftmat") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Spawn materials for a crafting recipe"
             invalidArgs =
                 "Use as ::craftmat objDebugName [amount] (ex: ::craftmat red_dragonhide_body 6)"

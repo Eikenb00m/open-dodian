@@ -33,6 +33,7 @@ constructor(
         onOpLoc1("loc.cave_rock02_entrance01_gemstone") { with(cave) { crawl(it.loc) } }
 
         onCommand("gemstonecrab") {
+            requiresDev = true
             desc = "Force the active gemstone crab to burrow immediately"
             cheat { crab.forceBurrow() }
         }

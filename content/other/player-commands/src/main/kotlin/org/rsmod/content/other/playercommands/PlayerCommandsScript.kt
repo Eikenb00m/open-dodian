@@ -5,12 +5,10 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.NpcServerType
 import jakarta.inject.Inject
-import java.util.Locale
 import org.rsmod.api.combat.formulas.maxhit.magic.PvNMagicMaxHit
 import org.rsmod.api.combat.formulas.maxhit.melee.PvNMeleeMaxHit
 import org.rsmod.api.combat.formulas.maxhit.ranged.PvNRangedMaxHit
 import org.rsmod.api.config.refs.params
-import org.rsmod.api.market.MarketPrices
 import org.rsmod.api.player.bonus.WornBonuses
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.output.runClientScript
@@ -18,8 +16,6 @@ import org.rsmod.api.player.protect.ProtectedAccessLauncher
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.script.onCommand
-import org.rsmod.api.server.config.LinksYaml
-import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.spells.MagicSpellRegistry
 import org.rsmod.game.cheat.Cheat
 import org.rsmod.game.entity.Player
@@ -31,8 +27,6 @@ class PlayerCommandsScript
 @Inject
 constructor(
     private val players: PlayerList,
-    private val config: ServerConfig,
-    private val marketPrices: MarketPrices,
     private val meleeMaxHit: PvNMeleeMaxHit,
     private val rangedMaxHit: PvNRangedMaxHit,
     private val magicMaxHit: PvNMagicMaxHit,
@@ -52,44 +46,6 @@ constructor(
             desc = "Show your melee, ranged and magic max hit against a normal NPC"
             cheat { showMaxHits() }
         }
-        onCommand("price") {
-            desc = "Show the market price of an item: ::price <item name>"
-            cheat { showPrice() }
-        }
-        onCommand("highscores") {
-            desc = "Open the highscores: ::highscores [name] [name2]"
-            cheat {
-                val base = config.links.highscores?.takeIf { it.isNotBlank() }
-                openLink(base?.let { highscoresUrl(it, rawArgs) })
-            }
-        }
-        linkCommand("rules", "Open the rules page") { rules }
-        linkCommand("droplist", "Open the droplist page") { droplist }
-        linkCommand("drops", "Open the droplist page") { droplist }
-        linkCommand("news", "Open the latest news") { news }
-        linkCommand("bug", "Open the bug report forum") { bug }
-        linkCommand("report", "Open the report forum") { report }
-        linkCommand("suggest", "Open the suggestion forum") { suggest }
-        linkCommand("request", "Open the request forum") { request }
-    }
-
-    private fun ScriptContext.linkCommand(
-        command: String,
-        description: String,
-        url: LinksYaml.() -> String?,
-    ) {
-        onCommand(command) {
-            desc = description
-            cheat { openLink(config.links.url()) }
-        }
-    }
-
-    private fun Cheat.openLink(url: String?) {
-        if (url.isNullOrBlank()) {
-            player.mes(PAGE_NOT_AVAILABLE)
-            return
-        }
-        player.runClientScript(OPEN_URL_SCRIPT.asRSCM(RSCMType.CLIENTSCRIPT), 1, url)
     }
 
     private fun Cheat.listPlayers() {
@@ -181,30 +137,9 @@ constructor(
             "(Magic damage increase: $magicIncrease%)"
     }
 
-    private fun Cheat.showPrice() {
-        val query = rawArgs.joinToString(" ").trim()
-        if (query.isEmpty()) {
-            player.mes("Use ::price followed by an item name.")
-            return
-        }
-        val item = ItemLookup.find(query)
-        if (item == null) {
-            player.mes("No item found called \"$query\".")
-            return
-        }
-        val price = marketPrices[item]
-        if (price == null) {
-            player.mes("There is no price known for ${item.name}.")
-            return
-        }
-        player.mes("${item.name}: <col=006600>${"%,d".format(Locale.US, price)}</col> coins")
-    }
-
     private companion object {
-        const val OPEN_URL_SCRIPT = "clientscript.[clientscript,openurl_raw_silent]"
         const val SCROLL_SETUP = "clientscript.[clientscript,longscroll_setup]"
         const val LONG_SCROLL = "interface.longscroll"
-        const val PAGE_NOT_AVAILABLE = "This page is not available yet."
 
         const val MAX_LISTED_PLAYERS = 100
 

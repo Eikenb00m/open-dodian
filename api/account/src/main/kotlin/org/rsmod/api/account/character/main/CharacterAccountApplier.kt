@@ -1,7 +1,9 @@
 package org.rsmod.api.account.character.main
 
+import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import java.time.LocalDateTime
+import java.time.ZoneOffset
 import org.rsmod.api.account.character.CharacterAccountLoginSegment
 import org.rsmod.api.account.character.CharacterDataStage
 import org.rsmod.game.entity.Player
@@ -44,6 +46,9 @@ public class CharacterAccountApplier @Inject constructor() :
         if (c.attrs.isNotEmpty()) {
             player.attr.putAllFromPersistence(c.attrs)
         }
-        player.modLevel = d.rights
+        player.dev = data.dev
+        player.modLevel = if (data.dev) Rights.ADMINISTRATOR else d.rights
+        player.mutedUntilMillis =
+            c.mutedUntil?.toInstant(ZoneOffset.UTC)?.toEpochMilli() ?: 0L
     }
 }

@@ -26,6 +26,7 @@ import org.rsmod.api.db.util.getStringOrNull
 import org.rsmod.api.db.util.setNullableString
 import org.rsmod.api.parsers.json.Json
 import org.rsmod.game.entity.Player
+import org.rsmod.game.staff.AccountRank
 import org.rsmod.game.world.WorldType
 
 public class CharacterAccountRepository
@@ -209,7 +210,9 @@ constructor(
                     val accountId = resultSet.getInt("account_id")
                     val characterId = resultSet.getInt("character_id")
                     val canonicalName = resultSet.getString("account_name")
-                    val rights = Rights.fromRightsColumn(resultSet.getString("rights"))
+                    val rightsColumn = resultSet.getString("rights")
+                    val rights = Rights.fromRightsColumn(rightsColumn)
+                    val dev = AccountRank.hasDevToken(rightsColumn)
                     val displayName = resultSet.getString("display_name")
                     val previousDisplayName = resultSet.getStringOrNull("previous_display_name")
                     val displayNameChangedAtMillis =
@@ -279,7 +282,7 @@ constructor(
                             characterData = characterData,
                         )
                     val metadataList = CharacterMetadataList(accountData, mutableListOf())
-                    metadataList.add(applier, CharacterAccountLoginSegment(accountData))
+                    metadataList.add(applier, CharacterAccountLoginSegment(accountData, dev))
                     return metadataList
                 }
             }

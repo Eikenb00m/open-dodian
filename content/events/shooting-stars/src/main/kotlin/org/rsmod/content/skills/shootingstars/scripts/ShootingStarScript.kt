@@ -43,6 +43,7 @@ constructor(
         }
 
         onCommand("star") {
+            requiresDev = true
             desc = "Force-spawn a shooting star"
             invalidArgs = "Usage: ::star [LOCATION|ANY] (ex: ::star MINING_GUILD)"
             cheat { forceStar() }

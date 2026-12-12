@@ -31,6 +31,7 @@ constructor(private val bots: BotWorld, private val hotspots: BotHotspots) : Plu
         onEvent<GameLifecycle.Shutdown> { bots.despawnAll() }
 
         onCommand("bots") {
+            requiresDev = true
             desc = "Manage cosmetic world bots"
             invalidArgs =
                 "Usage: ::bots [on|off|count|perf|reset|here ACTIVITY [COUNT] [RADIUS] [STYLES]] " +

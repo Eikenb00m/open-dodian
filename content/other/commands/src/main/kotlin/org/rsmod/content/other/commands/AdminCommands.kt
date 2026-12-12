@@ -1,7 +1,6 @@
 package org.rsmod.content.other.commands
 
 import com.github.michaelbull.logging.InlineLogger
-import com.google.inject.Injector
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM
 import dev.openrune.rscm.RSCM.asRSCM
@@ -34,7 +33,6 @@ import org.rsmod.api.player.ironman.setGamemode
 import org.rsmod.api.player.output.MiscOutput
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.output.soundSynth
-import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessLauncher
 import org.rsmod.api.player.queueDeath
 import org.rsmod.api.player.stat.PlayerSkillXP
@@ -51,7 +49,6 @@ import org.rsmod.api.repo.loc.LocRepository
 import org.rsmod.api.repo.npc.NpcRepository
 import org.rsmod.api.spells.autocast.MagicSpellbookManager
 import org.rsmod.api.utils.format.formatAmount
-import org.rsmod.api.utils.system.SafeServiceExit
 import org.rsmod.game.GameUpdate
 import org.rsmod.game.cheat.Cheat
 import org.rsmod.game.entity.Npc
@@ -69,8 +66,6 @@ import org.rsmod.map.square.MapSquareKey
 import org.rsmod.map.zone.ZoneGrid
 import org.rsmod.map.zone.ZoneKey
 import org.rsmod.objtx.TransactionResult
-import org.rsmod.plugin.loader.ExternalPluginLoader
-import org.rsmod.plugin.loader.PluginStatus
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 import org.rsmod.routefinder.loc.LocLayerConstants
@@ -88,7 +83,6 @@ constructor(
     private val regions: RegionRegistry,
     private val deathKillHooks: Set<NpcDeathKillHook>,
     private val instanceRegistry: BossInstanceRegistry,
-    private val injector: Injector,
     private val spellbooks: MagicSpellbookManager,
 ) : PluginScript() {
     private val logger = InlineLogger()
@@ -101,28 +95,44 @@ constructor(
         onCommand("master", "Max out all stats", ::master)
         onCommand("reset", "Reset all stats", ::reset)
         onCommand("setlevel", "Set one stat's level", ::setLevel)
-        onCommand("mypos", "Get current coordinates", ::mypos)
-        onCommand("tele", "Teleport to coordgrid", ::tele) {
+        onCommand("mypos", "Get current coordinates", ::mypos, adminLevel = true)
+        onCommand("tele", "Teleport to coordgrid", ::tele, adminLevel = true) {
             invalidArgs = "Usage: ::tele mx mz [level](e.g. ::tele 3200 3200 0)"
         }
         onCommand("telezone", "Teleport to zone key", ::teleZone) {
             invalidArgs = "Use as ::telezone zoneX zoneY level (ex: 400 400 0)"
         }
-        onCommand("up", "Teleport up levels", ::up) {
+        onCommand("up", "Teleport up levels", ::up, adminLevel = true) {
             invalidArgs = "Use as ::up [amount] (ex: ::up 2)"
         }
-        onCommand("down", "Teleport down levels", ::down) {
+        onCommand("down", "Teleport down levels", ::down, adminLevel = true) {
             invalidArgs = "Use as ::down [amount] (ex: ::down 2)"
         }
-        onCommand("forward", "Teleport north tiles (ex: ::forward or ::forward 5)", ::forward)
+        onCommand(
+            "forward",
+            "Teleport north tiles (ex: ::forward or ::forward 5)",
+            ::forward,
+            adminLevel = true,
+        )
         onCommand(
             "backwards",
             "Teleport south tiles (ex: ::back or ::backwards 5)",
             ::backwards,
             aliases = listOf("back"),
+            adminLevel = true,
         )
-        onCommand("left", "Teleport west tiles (ex: ::left or ::left 5)", ::left)
-        onCommand("right", "Teleport east tiles (ex: ::right or ::right 5)", ::right)
+        onCommand(
+            "left",
+            "Teleport west tiles (ex: ::left or ::left 5)",
+            ::left,
+            adminLevel = true,
+        )
+        onCommand(
+            "right",
+            "Teleport east tiles (ex: ::right or ::right 5)",
+            ::right,
+            adminLevel = true,
+        )
         onCommand("anim", "Play animation", ::anim)
         onCommand("spot", "Play spotanim", ::spotanim) {
             invalidArgs = "Use as ::spot spotanimDebugNameOrId (ex: fx_emote_party01_active)"
@@ -170,37 +180,9 @@ constructor(
         onCommand("getvarbit", "Get varbit value", ::getVarBit) {
             invalidArgs = "Use as ::getvarbit debugNameOrId (ex: emote_hotline_bling)"
         }
-        onCommand("reboot", "Reboots the game world, applying packed changes", ::reboot)
-        onCommand("slowreboot", "Reboots the game world, with a timer", ::slowReboot)
-        onCommand("loadplugin", "Hot-loads a plugin from the plugins/ directory", ::loadPlugin) {
-            invalidArgs = "Use as ::loadplugin name (jar or folder name, no extension needed)"
+        onCommand("reboot", "Reboots the game world with a countdown (0 cancels)", ::reboot) {
+            invalidArgs = "Use as ::reboot cycles (ex: ::reboot 500, or ::reboot 0 to cancel)"
         }
-        onCommand(
-            "pluginenable",
-            "Enables an external plugin, loading it now if the server is already running",
-            ::pluginEnable,
-        ) {
-            invalidArgs = "Use as ::pluginenable name"
-        }
-        onCommand(
-            "plugindisable",
-            "Disables an external plugin so it won't load again at next restart",
-            ::pluginDisable,
-        ) {
-            invalidArgs = "Use as ::plugindisable name"
-        }
-        onCommand(
-            "pluginreload",
-            "Loads an external plugin that isn't already running",
-            ::pluginReload,
-        ) {
-            invalidArgs = "Use as ::pluginreload name"
-        }
-        onCommand(
-            "plugins",
-            "Lists external plugins with a menu to enable/disable/load them",
-            ::openPluginsMenu,
-        )
         onCommand(
             "poison",
             "Test player poison (wiki initial damage, optional raw severity)",
@@ -238,8 +220,13 @@ constructor(
             ::componentDebug,
         )
         onCommand("maxhit", "Toggle always max hit", ::maxhit)
-        onCommand("openbank", "Open the bank", ::bank)
-        onCommand("transmog", "Transmog player to NPC appearance (no args to reset)", ::transmog) {
+        onCommand("openbank", "Open the bank", ::bank, adminLevel = true)
+        onCommand(
+            "transmog",
+            "Transmog player to NPC appearance (no args to reset)",
+            ::transmog,
+            aliases = listOf("pnpc"),
+        ) {
             invalidArgs = "Use as ::transmog npcNameOrId (ex: goblin or 126) or ::transmog to reset"
         }
         onCommand("gamemode", "Set account gamemode (normal|ironman|uim|hcim)", ::gamemode) {
@@ -798,12 +785,7 @@ constructor(
         PlayerInterfaceUpdates.updateCombatLevel(this)
     }
 
-    private fun reboot(cheat: Cheat) {
-        logger.info { "Reboot initiated by '${cheat.player.displayName}'." }
-        SafeServiceExit.terminate()
-    }
-
-    private fun slowReboot(cheat: Cheat) =
+    private fun reboot(cheat: Cheat) =
         with(cheat) {
             val cycles = min(args[0].toInt(), 65535)
             if (cycles <= 0) {
@@ -815,140 +797,6 @@ constructor(
                 MiscOutput.updateRebootTimer(p, cycles)
             }
         }
-
-    private fun loadPlugin(cheat: Cheat) =
-        with(cheat) {
-            val name = args[0]
-            val scriptContext = injector.getInstance(ScriptContext::class.java)
-            val scripts = ExternalPluginLoader.load(name, injector, scriptContext)
-            player.mes(pluginLoadResultMessage(name, scripts))
-        }
-
-    private fun pluginEnable(cheat: Cheat) =
-        with(cheat) {
-            val name = args[0]
-            ExternalPluginLoader.setEnabled(name, enabled = true)
-            val status = ExternalPluginLoader.listStatuses().find { it.id.equals(name, true) }
-            if (status?.loaded == true) {
-                player.mes("Enabled '$name' (already running).")
-            } else {
-                val scriptContext = injector.getInstance(ScriptContext::class.java)
-                val scripts = ExternalPluginLoader.load(name, injector, scriptContext)
-                player.mes(
-                    if (scripts != null) {
-                        "Enabled and loaded '$name': ${scripts.size} script(s) started."
-                    } else {
-                        pluginLoadResultMessage(name, scripts)
-                    },
-                )
-            }
-        }
-
-    private fun pluginDisable(cheat: Cheat) =
-        with(cheat) {
-            val name = args[0]
-            ExternalPluginLoader.setEnabled(name, enabled = false)
-            val scriptContext = injector.getInstance(ScriptContext::class.java)
-            val wasRunning = ExternalPluginLoader.unload(name, scriptContext)
-            player.mes(
-                if (wasRunning) {
-                    "Disabled and unloaded '$name'."
-                } else {
-                    "Disabled '$name'. It won't load at next boot or via ::loadplugin/" +
-                        "::pluginenable."
-                },
-            )
-        }
-
-    private fun pluginReload(cheat: Cheat) =
-        with(cheat) {
-            val name = args[0]
-            val scriptContext = injector.getInstance(ScriptContext::class.java)
-            val scripts = ExternalPluginLoader.load(name, injector, scriptContext)
-            player.mes(pluginLoadResultMessage(name, scripts))
-        }
-
-    private fun pluginLoadResultMessage(name: String, scripts: List<PluginScript>?): String =
-        if (scripts != null) {
-            "Loaded '$name': ${scripts.size} script(s) started."
-        } else {
-            "Could not load '$name' - not found, disabled, or missing plugin.properties. Check " +
-                "the server log."
-        }
-
-    private fun openPluginsMenu(cheat: Cheat) =
-        with(cheat) { protectedAccess.launch(player) { pluginsMenuFlow() } }
-
-    private suspend fun ProtectedAccess.pluginsMenuFlow() {
-        val statuses = ExternalPluginLoader.listStatuses()
-        if (statuses.isEmpty()) {
-            player.mes("No external plugins found in the plugins/ directory.")
-            return
-        }
-
-        val labels = statuses.map(::pluginStatusLabel)
-        val index = menu("Plugins", hotkeys = true, choices = labels)
-        val selected = statuses.getOrNull(index) ?: return
-
-        val actionLabels = listOf("Enable", "Disable", "Load", "Reload")
-        val actionIndex = menu(selected.id, hotkeys = true, choices = actionLabels)
-        val action = PluginMenuAction.entries.getOrNull(actionIndex) ?: return
-        runPluginMenuAction(selected, action)
-    }
-
-    private fun pluginStatusLabel(status: PluginStatus): String {
-        val state = if (status.enabled) "enabled" else "disabled"
-        val loaded = if (status.loaded) ", loaded" else ""
-        val displayName = status.manifest?.name ?: "${status.id} (no manifest)"
-        return "$displayName ($state$loaded)"
-    }
-
-    private suspend fun ProtectedAccess.runPluginMenuAction(
-        selected: PluginStatus,
-        action: PluginMenuAction,
-    ) {
-        val scriptContext = injector.getInstance(ScriptContext::class.java)
-        when (action) {
-            PluginMenuAction.Enable -> {
-                ExternalPluginLoader.setEnabled(selected.id, enabled = true)
-                if (selected.loaded) {
-                    player.mes("Enabled '${selected.id}' (already running).")
-                } else {
-                    val scripts = ExternalPluginLoader.load(selected.id, injector, scriptContext)
-                    player.mes(
-                        if (scripts != null) {
-                            "Enabled and loaded '${selected.id}': " +
-                                "${scripts.size} script(s) started."
-                        } else {
-                            pluginLoadResultMessage(selected.id, scripts)
-                        },
-                    )
-                }
-            }
-            PluginMenuAction.Disable -> {
-                ExternalPluginLoader.setEnabled(selected.id, enabled = false)
-                val wasRunning = ExternalPluginLoader.unload(selected.id, scriptContext)
-                player.mes(
-                    if (wasRunning) {
-                        "Disabled and unloaded '${selected.id}'."
-                    } else {
-                        "Disabled '${selected.id}'. It won't load at next boot."
-                    },
-                )
-            }
-            PluginMenuAction.Load, PluginMenuAction.Reload -> {
-                val scripts = ExternalPluginLoader.load(selected.id, injector, scriptContext)
-                player.mes(pluginLoadResultMessage(selected.id, scripts))
-            }
-        }
-    }
-
-    private enum class PluginMenuAction {
-        Enable,
-        Disable,
-        Load,
-        Reload,
-    }
 
     private fun dieTest(cheat: Cheat) =
         with(cheat) {

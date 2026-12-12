@@ -1,6 +1,5 @@
 package org.rsmod.content.raids.toa.raid.encounter.het.puzzle
 
-import dev.or2.central.account.Rights
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.script.onCommand
 import org.rsmod.content.raids.toa.raid.encounter.ToaRooms
@@ -11,7 +10,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 class HetCheatScript : PluginScript() {
     override fun ScriptContext.startup() {
         onCommand("het") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Trigger a Path of Het mechanic"
             invalidArgs = USAGE
             cheat { trigger(args[0].lowercase()) }

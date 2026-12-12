@@ -1,7 +1,6 @@
 package org.rsmod.content.interfaces.skill.guides
 
 import dev.openrune.definition.type.widget.IfEvent
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.annotations.InternalApi
 import org.rsmod.api.player.output.runClientScript
@@ -37,7 +36,7 @@ class SkillGuideEvents @Inject constructor(
                 ifClose()
 
                 protectedAccess.launch(player) {
-                    if (!player.modLevel.isAtLeast(Rights.ADMINISTRATOR)) {
+                    if (!player.dev) {
                         openStatGuide(row.bit)
                         return@launch
                     }
@@ -49,7 +48,6 @@ class SkillGuideEvents @Inject constructor(
                 }
             }
         }
-
 
         onIfOverlayButton("component.skill_guide:close") {
             player.ifCloseOverlay("interface.skill_guide", eventBus)
@@ -73,8 +71,8 @@ class SkillGuideEvents @Inject constructor(
         player.statMap.setBaseLevel(stat, targetLevel.toByte())
 
         when {
-            levelDelta > 0 -> statAdd(stat, constant = levelDelta,percent = 0)
-            levelDelta < 0 -> statSub(stat, constant = -levelDelta,percent = 0)
+            levelDelta > 0 -> statAdd(stat, constant = levelDelta, percent = 0)
+            levelDelta < 0 -> statSub(stat, constant = -levelDelta, percent = 0)
         }
 
         player.appearance.combatLevel = PlayerSkillXP.calculateCombatLevel(player)

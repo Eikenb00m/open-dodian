@@ -1,6 +1,5 @@
 package org.rsmod.content.raids.toa.raid.encounter.wardens
 
-import dev.or2.central.account.Rights
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.script.onCommand
 import org.rsmod.content.raids.toa.raid.encounter.ToaRooms
@@ -12,7 +11,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 class WardensCheatScript : PluginScript() {
     override fun ScriptContext.startup() {
         onCommand("wardens") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Trigger a Wardens mechanic"
             invalidArgs = USAGE
             cheat { trigger(args[0].lowercase(), args.getOrNull(1)) }

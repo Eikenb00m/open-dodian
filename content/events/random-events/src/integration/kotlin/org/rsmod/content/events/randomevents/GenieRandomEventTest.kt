@@ -101,6 +101,7 @@ class GenieRandomEventTest {
             }
             player.clearAllInvs()
             player.modLevel = Rights.ADMINISTRATOR
+            player.dev = true
             player.observerUUID = 1L
             body(deps)
         }

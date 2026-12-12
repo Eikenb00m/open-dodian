@@ -32,6 +32,7 @@ import org.rsmod.game.GameUpdate.Companion.isUpdating
 import org.rsmod.game.MapClock
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.player.SessionStateEvent
+import org.rsmod.game.staff.AccountRank
 import org.rsmod.map.CoordGrid
 
 class AccountLoadResponseHook(
@@ -299,6 +300,10 @@ class AccountLoadResponseHook(
     private fun applyCentralStaffFromPending(player: Player) {
         pendingCentralRights?.takeIf { it.isNotBlank() }?.let { rights ->
             player.modLevel = Rights.fromRightsColumn(rights)
+            player.dev = player.dev || AccountRank.hasDevToken(rights)
+            if (player.dev) {
+                player.modLevel = Rights.ADMINISTRATOR
+            }
         }
         pendingCentralRights = null
     }
@@ -314,6 +319,7 @@ class AccountLoadResponseHook(
         // Before the early return: a dev realm grants admin on every login, not just the first.
         if (config.devMode) {
             modLevel = Rights.ADMINISTRATOR
+            dev = true
         }
         if (!newAccount && !firstVisitToWorldType) {
             val hasExit = attr[LOGIN_EXIT_COORD]

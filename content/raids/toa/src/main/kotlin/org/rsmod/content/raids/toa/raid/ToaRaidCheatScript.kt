@@ -1,6 +1,5 @@
 package org.rsmod.content.raids.toa.raid
 
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.mes
@@ -28,12 +27,12 @@ constructor(
 
     override fun ScriptContext.startup() {
         onCommand("toababa") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Enter Ba-Ba's room, starting a raid if you are not in one"
             cheat { enterRoom(ToaRoom.APMEKEN_BOSS) }
         }
         onCommand("toawardens") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Enter the Wardens room in front of Osmumten, starting a raid if needed"
             cheat {
                 enterRoom(ToaRoom.WARDENS_FIRST_ROOM) {
@@ -42,7 +41,7 @@ constructor(
             }
         }
         onCommand("toareward") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Set your loot points and enter the reward room, starting a raid if needed"
             invalidArgs = REWARD_USAGE
             cheat {
@@ -55,22 +54,22 @@ constructor(
             }
         }
         onCommand("toacomplete") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Complete your current Tombs of Amascut room"
             cheat { completeRoom() }
         }
         onCommand("toanext") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Move on to the next Tombs of Amascut room"
             cheat { nextRoom() }
         }
         onCommand("toalobby") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Teleport to the Tombs of Amascut lobby"
             cheat { toLobby() }
         }
         onCommand("toapoints") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Show your Tombs of Amascut reward points"
             cheat { showPoints() }
         }

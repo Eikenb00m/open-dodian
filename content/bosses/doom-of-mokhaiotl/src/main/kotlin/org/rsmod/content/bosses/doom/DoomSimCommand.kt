@@ -3,7 +3,6 @@ package org.rsmod.content.bosses.doom
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccessLauncher
@@ -22,7 +21,7 @@ internal constructor(
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         onCommand("doomsim") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Simulate clearing delves 1..N and open the end-level loot interface"
             invalidArgs = "Use as ::doomsim <levels> [startLevel] (ex: ::doomsim 12, ::doomsim 5 8)"
             cheat { simulate() }

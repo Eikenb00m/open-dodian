@@ -1,6 +1,5 @@
 package org.rsmod.content.other.pets
 
-import dev.or2.central.account.Rights
 import jakarta.inject.Inject
 import org.rsmod.api.player.hook.PlayerPostTickHook
 import org.rsmod.api.player.output.mes
@@ -37,7 +36,7 @@ constructor(
             }
         }
         onCommand("pet") {
-            requiredRights = Rights.ADMINISTRATOR
+            requiresDev = true
             desc = "Award a pet through the normal pet-obtain rules"
             invalidArgs = "Use as ::pet to pick from a list, or ::pet objDebugName (ex: ::pet hell_pet)"
             cheat { givePet() }
