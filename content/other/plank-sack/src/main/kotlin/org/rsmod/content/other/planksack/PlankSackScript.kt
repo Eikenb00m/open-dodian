@@ -1,6 +1,8 @@
 package org.rsmod.content.other.planksack
 
+import org.rsmod.api.player.events.bank.BankEmptyContainers
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onOpHeld1
 import org.rsmod.api.script.onOpHeld3
 import org.rsmod.api.script.onOpHeld4
@@ -15,6 +17,19 @@ class PlankSackScript : PluginScript() {
         onOpHeld4(PlankSack.SACK) { empty() }
         for (plank in PlankSack.planks) {
             onOpHeldU(plank.obj, PlankSack.SACK) { fill(listOf(plank)) }
+        }
+        onEvent<BankEmptyContainers> { emptyIntoBank() }
+    }
+
+    private fun BankEmptyContainers.emptyIntoBank() {
+        if (!PlankSack.hasSack(player)) {
+            return
+        }
+        for (plank in PlankSack.planks) {
+            val stored = PlankSack.stored(player, plank)
+            if (stored <= 0) continue
+            val moved = sink.deposit(plank.obj, stored)
+            PlankSack.remove(player, plank, moved)
         }
     }
 

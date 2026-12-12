@@ -1,0 +1,29 @@
+[[varp]]
+id = "varp.bank_pin"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.bank_pin_pending_until"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.bank_pin_long_delay"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.bank_pin_failed_attempts"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.bank_pin_locked_until"
+scope = "Perm"
+transmit = "Never"
+
+[[varp]]
+id = "varp.bank_pin_verified"
+scope = "Temp"
+transmit = "Never"

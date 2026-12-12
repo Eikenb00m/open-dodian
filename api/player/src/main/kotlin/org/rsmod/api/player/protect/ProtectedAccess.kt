@@ -2915,6 +2915,18 @@ public class ProtectedAccess(
     }
 
     /**
+     * Suspends until the client sends a count value without opening a count dialog, for custom
+     * interfaces that call `resume_countdialog` themselves (such as the bank pin keypad).
+     *
+     * @throws ProtectedAccessLostException if protected access was lost while waiting.
+     */
+    public suspend fun awaitCount(): Int {
+        val modal = player.ui.getModalOrNull("component.toplevel_osrs_stretch:mainmodal")
+        val input = coroutine.pause(ResumePCountDialogInput::class)
+        return resumeWithMainModalProtectedAccess(input.count, modal)
+    }
+
+    /**
      * Suspends the current script until the player submits a signed 64-bit value.
      *
      * Open the long input dialog through a clientscript before calling this method. The

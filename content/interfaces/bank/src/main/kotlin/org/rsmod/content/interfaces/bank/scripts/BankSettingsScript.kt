@@ -3,6 +3,7 @@ package org.rsmod.content.interfaces.bank.scripts
 import dev.openrune.types.aconverted.interf.IfButtonOp
 import jakarta.inject.Inject
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.content.interfaces.bank.BankFillerMode
 import org.rsmod.content.interfaces.bank.QuantityMode
@@ -43,6 +44,10 @@ class BankSettingsScript @Inject constructor(private val bankScript: BankInvScri
         onIfModalButton("component.bankmain:sideops_toggle") { toggleInvItemOptions() }
         onIfModalButton("component.bankmain:depositinv_toggle") { depositInvButton = !depositInvButton }
         onIfModalButton("component.bankmain:depositworn_toggle") { depositWornButton = !depositWornButton }
+        onIfModalButton("component.bankmain:depositcontainers_toggle") {
+            depositContainersButton = !depositContainersButton
+        }
+        onIfModalButton("component.bankmain:bankops_toggle") { bankOpsToggle = !bankOpsToggle }
         onIfModalButton("component.bankmain:release_placeholders") { selectReleasePlaceholders() }
         onIfModalButton("component.bankmain:bank_filler_1") { bankFillerMode = BankFillerMode.One }
         onIfModalButton("component.bankmain:bank_filler_10") { bankFillerMode = BankFillerMode.Ten }
@@ -96,3 +101,6 @@ class BankSettingsScript @Inject constructor(private val bankScript: BankInvScri
             BankFillerMode.All -> Int.MAX_VALUE
         }
 }
+
+private var ProtectedAccess.depositContainersButton by boolVarBit("varbit.bank_hidedepositcontainers")
+private var ProtectedAccess.bankOpsToggle by boolVarBit("varbit.bank_bankops_toggle_on")

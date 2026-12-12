@@ -19,6 +19,7 @@ import org.rsmod.api.script.onOpContentNpc4
 import org.rsmod.api.script.onOpContentNpcU
 import org.rsmod.api.utils.format.formatAmount
 import org.rsmod.content.interfaces.bank.confirmAndExchangeBanknote
+import org.rsmod.content.interfaces.bank.openBankPinSettings
 import org.rsmod.content.interfaces.bank.openCollectionBox
 import org.rsmod.content.interfaces.bank.scripts.BankTutorialScript
 import org.rsmod.content.interfaces.bank.tryOpenBank
@@ -56,19 +57,19 @@ private constructor(
         spaceShop.startup()
     }
 
-    private fun ProtectedAccess.apOpenCollectionBox(npc: Npc) {
+    private suspend fun ProtectedAccess.apOpenCollectionBox(npc: Npc) {
         if (isWithinApRange(npc, distance = 2)) {
             openCollectionBox()
         }
     }
 
-    private fun ProtectedAccess.apOpenBank(npc: Npc) {
+    private suspend fun ProtectedAccess.apOpenBank(npc: Npc) {
         if (isWithinApRange(npc, distance = 2)) {
             openBank()
         }
     }
 
-    private fun ProtectedAccess.openBank() {
+    private suspend fun ProtectedAccess.openBank() {
         tryOpenBank()
     }
 
@@ -208,8 +209,8 @@ private constructor(
         access.openBank()
     }
 
-    private fun ProtectedAccess.openPin() {
-        ifOpenMainModal("interface.bankpin_settings")
+    private suspend fun ProtectedAccess.openPin() {
+        openBankPinSettings()
     }
 
     private suspend fun Dialogue.buyBankSlots() {

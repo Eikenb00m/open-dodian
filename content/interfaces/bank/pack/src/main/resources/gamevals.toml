@@ -1,0 +1,7 @@
+[gamevals.varp]
+bank_pin = 64870
+bank_pin_pending_until = 64871
+bank_pin_long_delay = 64872
+bank_pin_failed_attempts = 64873
+bank_pin_locked_until = 64874
+bank_pin_verified = 64875

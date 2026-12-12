@@ -9,6 +9,7 @@ import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.config.refs.params
 import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.invtx.invDel
+import org.rsmod.api.player.events.bank.BankEmptyContainers
 import org.rsmod.api.player.events.interact.HeldBanksideEvents
 import org.rsmod.api.player.events.interact.HeldObjEvents
 import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
@@ -45,6 +46,8 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
             onEvent<HeldBanksideEvents.Type>(barrel.asRSCM(RSCMType.OBJ)) { emptyIntoBank(player) }
         }
 
+        onEvent<BankEmptyContainers> { emptyIntoBank() }
+
         onOpHeldU(FISH_SACK, BARREL_CLOSED) { combine(BARREL_CLOSED, SACK_CLOSED) }
         onOpHeldU(FISH_SACK, BARREL_OPEN) { combine(BARREL_OPEN, SACK_OPEN) }
 
@@ -63,6 +66,23 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
         mes("You attach the fish sack to the barrel, making a fish sack barrel.")
     }
 
+    private fun BankEmptyContainers.emptyIntoBank() {
+        if (ALL_BARRELS.none { it in player.inv || it in player.worn }) {
+            return
+        }
+        val store = player.attr[FISH_BARREL_ATTR] ?: return
+        val iterator = store.entries.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            val moved = sink.deposit(entry.key, entry.value)
+            if (moved >= entry.value) {
+                iterator.remove()
+            } else {
+                entry.setValue(entry.value - moved)
+            }
+        }
+    }
+
     private fun emptyIntoBank(player: Player) {
         val store = player.attr.getOrPut(FISH_BARREL_ATTR) { mutableMapOf() }
         if (store.isEmpty()) {
@@ -73,10 +93,14 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
         val iterator = store.entries.iterator()
         while (iterator.hasNext()) {
             val entry = iterator.next()
-            player.invAdd(bank, entry.key, entry.value)
-            iterator.remove()
+            if (player.invAdd(bank, entry.key, entry.value).success) {
+                iterator.remove()
+            }
         }
-        player.mes("You empty the fish barrel into your bank.")
+        player.mes(
+            if (store.isEmpty()) "You empty the fish barrel into your bank."
+            else "Your bank cannot hold all of the fish."
+        )
     }
 
     private suspend fun ProtectedAccess.dispatch(op: Int, barrel: String) {

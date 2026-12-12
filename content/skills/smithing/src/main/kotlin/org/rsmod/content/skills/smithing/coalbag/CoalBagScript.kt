@@ -1,6 +1,8 @@
 package org.rsmod.content.skills.smithing.coalbag
 
+import org.rsmod.api.player.events.bank.BankEmptyContainers
 import org.rsmod.api.player.protect.ProtectedAccess
+import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onOpHeld1
 import org.rsmod.api.script.onOpHeld2
 import org.rsmod.api.script.onOpHeld3
@@ -20,6 +22,19 @@ class CoalBagScript : PluginScript() {
         onOpHeld2("obj.coal_bag") { openBag() }
         onOpHeld2("obj.coal_bag_open") { closeBag() }
 
+        onEvent<BankEmptyContainers> { emptyIntoBank() }
+    }
+
+    private fun BankEmptyContainers.emptyIntoBank() {
+        if ("obj.coal_bag" !in player.inv && !CoalBag.isOpenInInventory(player)) {
+            return
+        }
+        val stored = CoalBag.storedAmount(player)
+        if (stored <= 0) {
+            return
+        }
+        val moved = sink.deposit("obj.coal", stored)
+        CoalBag.removeStored(player, moved)
     }
 
     private fun ProtectedAccess.fillBag() {
