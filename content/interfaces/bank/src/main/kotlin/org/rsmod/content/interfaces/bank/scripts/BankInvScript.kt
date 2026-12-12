@@ -110,8 +110,11 @@ constructor(
     }
 
     private suspend fun ProtectedAccess.mainInvOp(slot: Int, op: IfButtonOp) {
-        if (op == IfButtonOp.Op10) {
+        if (op == IfButtonOp.Op11) {
             objExamine(bank, slot)
+            return
+        }
+        if (op == IfButtonOp.Op9) {
             return
         }
         mainInvWithdraw(slot, op)
@@ -148,7 +151,7 @@ constructor(
                 }
                 IfButtonOp.Op7 -> obj.count
                 IfButtonOp.Op8 -> obj.count - 1
-                IfButtonOp.Op9 -> obj.count
+                IfButtonOp.Op10 -> obj.count
                 else -> throw IllegalStateException("Invalid main inv op: $op")
             }
         val transaction =
@@ -159,7 +162,7 @@ constructor(
                 count = count,
                 strict = false,
                 cert = withdrawCert,
-                placehold = alwaysPlacehold || op == IfButtonOp.Op9,
+                placehold = alwaysPlacehold || op == IfButtonOp.Op10,
             )
         val result = transaction[0]
 
