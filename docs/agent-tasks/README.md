@@ -66,7 +66,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T14 | [Deuren, ladders en ingangen in de Dodian-gebieden](T14-reizen-in-dodian-gebieden.md): 18 van 85 opgelost, 67 terecht overgeslagen ([resultaat](T14-resultaat.md)) | S | ✅ |
 | T14-B | [Gilde-deuren die Dodian gebruikt](T14-B-gilde-deuren.md): Legends' Guild voor iedereen, Heroes'/Cooking met OSRS-eisen | S | ✅ |
-| T15 | Muziek per regio: 35 regio's met moderne gebiedsmuziek (getest 12 december: Yanille, Varrock, Falador, Wilderness). De Wilderness is nog één grote zone die 26 nummers tegelijk vrijspeelt; opsplitsen in kleinere zones staat nog open | S | ✅ |
+| T15 | Muziek per regio: 35 regio's met moderne gebiedsmuziek (getest 12 december: Yanille, Varrock, Falador, Wilderness). De Wilderness is één zone die al haar nummers tegelijk vrijspeelt, net als in de moderne OSRS-modus (besluit 12 december: zo laten) | S | ✅ |
 | T44 | [OSRS-quests uitzetten](T44-quests-uit.md) | S | ✅ |
 
 ## C. Skills
