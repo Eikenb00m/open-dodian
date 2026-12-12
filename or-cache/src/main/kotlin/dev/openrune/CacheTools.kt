@@ -244,6 +244,8 @@ private fun loadGamevalProvider(snapshot: File?): GameValProvider {
 }
 
 fun buildCache(type: TaskType, force: Boolean = false) {
+    // Unchanged scripts keep Jagex's bytes, or RuneLite drops its script overlays (bank tags, chat).
+    PackCs2.rewriteAllLibraries = false
     GameValProvider.load("../")
 
     val packs = PluginPacks.discover(projectRoot)
