@@ -122,7 +122,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Open: plek van de jailcel, `::banmac` (kan RSProx een device-id sturen?), Report-interface | H | ✅ |
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Open: plek van de jailcel, Report-interface | H | ✅ |
 | T33 | Samengevoegd met T32 | — | ✅ |
 
 ## H. Items

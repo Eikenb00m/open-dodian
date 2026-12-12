@@ -186,7 +186,7 @@ Ook meteen goed te zetten in dezelfde ronde: `SkillGuideEvents` (regel 40) en `S
 | `::mute` `::unmute` | moderator en hoger | Met duur; via `muted_until` |
 | `::staffzone` | moderator en hoger | Naar 2120, 4914, 0 |
 | `::ban` `::unban` | admin en hoger | Met duur; via `banned_until` |
-| `::banmac` | - | Voorlopig weglaten. Uitzoeken: kan RSProx een apparaat-ID (MAC/UUID) meesturen? |
+| `::banmac` | - | Valt af (besluit 12 december): de client stuurt geen MAC of apparaat-ID mee. |
 | `::jail` `::unjail` | moderator en hoger | Houden. Nog bedenken: waar komt de cel (locatie) |
 | `::toggleyell` | moderator en hoger | |
 | `::toggletrade` `::toggledrop` `::toggleshop` `::togglebank` `::togglepvp` | admin en hoger | |
