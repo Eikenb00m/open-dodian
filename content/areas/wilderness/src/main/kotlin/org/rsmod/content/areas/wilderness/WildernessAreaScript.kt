@@ -3,6 +3,7 @@ package org.rsmod.content.areas.wilderness
 import jakarta.inject.Inject
 import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.player.isInPvpCombat
+import org.rsmod.api.player.music.MusicPlayer
 import org.rsmod.api.player.output.MiscOutput
 import org.rsmod.api.player.ui.ifCloseOverlay
 import org.rsmod.api.player.ui.ifOpenOverlay
@@ -21,6 +22,7 @@ class WildernessAreaScript
 @Inject
 constructor(
     private val eventBus: EventBus,
+    private val musicPlayer: MusicPlayer,
 ) : PluginScript() {
 
     private var Player.insideWilderness by boolVarBit("varbit.inside_wilderness")
@@ -58,6 +60,7 @@ constructor(
 
         onArea("area.wilderness") {
             player.insideWilderness = true
+            musicPlayer.enterArea(player, "area.wilderness")
             if (!player.hasWildernessOptOut()) {
                 setAttackable(player)
             }
@@ -65,6 +68,7 @@ constructor(
 
         onAreaExit("area.wilderness") {
             player.insideWilderness = false
+            musicPlayer.exitArea(player, "area.wilderness")
             setUnAttackable(player)
         }
     }

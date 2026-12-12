@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Piscatoris"
+area_id = "area.music_piscatoris"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [2300, 3600],
+    [2400, 3600],
+    [2400, 3720],
+    [2300, 3720],
+]

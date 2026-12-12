@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Kharidian Desert"
+area_id = "area.music_kharidian_desert"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [3150, 2880],
+    [3520, 2880],
+    [3520, 3136],
+    [3150, 3136],
+]

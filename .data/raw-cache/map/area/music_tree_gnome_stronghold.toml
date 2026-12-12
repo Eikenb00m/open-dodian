@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Tree Gnome Stronghold"
+area_id = "area.music_tree_gnome_stronghold"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [2370, 3400],
+    [2500, 3400],
+    [2500, 3530],
+    [2370, 3530],
+]

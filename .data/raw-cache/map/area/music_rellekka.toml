@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Rellekka"
+area_id = "area.music_rellekka"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [2600, 3600],
+    [2750, 3600],
+    [2750, 3700],
+    [2600, 3700],
+]

@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Isafdar"
+area_id = "area.music_isafdar"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [2160, 3130],
+    [2330, 3130],
+    [2330, 3300],
+    [2160, 3300],
+]

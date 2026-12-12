@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Farming Guild"
+area_id = "area.music_farming_guild"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [1200, 3680],
+    [1280, 3680],
+    [1280, 3780],
+    [1200, 3780],
+]

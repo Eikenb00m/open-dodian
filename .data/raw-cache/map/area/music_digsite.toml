@@ -1,0 +1,12 @@
+[[area]]
+name = "Music Digsite"
+area_id = "area.music_digsite"
+levels = [0, 1, 2, 3]
+
+[[area.polygons]]
+vertices = [
+    [3340, 3390],
+    [3400, 3390],
+    [3400, 3450],
+    [3340, 3450],
+]
