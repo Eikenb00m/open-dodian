@@ -12,6 +12,7 @@ import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.stat.baseHitpointsLvl
 import org.rsmod.api.player.stat.hitpoints
 import org.rsmod.api.player.stat.statRestore
+import org.rsmod.api.player.stat.statRestoreAll
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerPersistenceHints
 import org.rsmod.game.staff.WorldToggles
@@ -175,7 +176,8 @@ constructor(
         for (p in session.players) {
             val other = session.other(p)
             screens.sendOffers(p, p.stakeInv, other.stakeInv, other.inv.freeSpace())
-            screens.setStakeStatus(p, "")
+            val modified = session.removedStake[session.indexOf(other)]
+            screens.setStakeStatus(p, if (modified) STAKE_MODIFIED else "")
         }
     }
 
@@ -199,7 +201,7 @@ constructor(
         if (!DuelStakes.remove(player, stakeSlot, count)) {
             return
         }
-        screens.markModified(player, session.other(player))
+        session.removedStake[session.indexOf(player)] = true
         stakeChanged(session)
     }
 
@@ -236,7 +238,9 @@ constructor(
         } else {
             session.phase = DuelPhase.Confirm
             for (p in session.players) {
-                screens.openConfirm(p, session.other(p))
+                val other = session.other(p)
+                val removed = session.removedStake[session.indexOf(other)]
+                screens.openConfirm(p, other, session.rules, removed)
                 p.mes("Your stake: ${DuelStakes.describe(p.stakeInv)}.")
                 p.mes("Their stake: ${DuelStakes.describe(session.other(p).stakeInv)}.")
                 p.mes("Rules: ${session.rules.describe()}.")
@@ -473,9 +477,11 @@ constructor(
         for (p in session.players) {
             screens.resetRulesVars(p)
             clearFightOp(p)
-        }
-        if (winner.hitpoints > 0) {
-            winner.statRestore("stat.hitpoints")
+            p.clearInteraction()
+            p.resetFaceEntity()
+            if (p.hitpoints > 0) {
+                p.statRestoreAll(ALL_STATS)
+            }
         }
         winner.mes("You have defeated ${loser.displayName}!")
         loser.mes(
@@ -517,5 +523,15 @@ constructor(
     companion object {
         const val CHALLENGE_TICKS = 50
         private const val COUNTDOWN_TIMER = "timer.duel_countdown"
+        private val ALL_STATS =
+            listOf(
+                "stat.attack",
+                "stat.defence",
+                "stat.strength",
+                "stat.hitpoints",
+                "stat.ranged",
+                "stat.prayer",
+                "stat.magic",
+            )
     }
 }

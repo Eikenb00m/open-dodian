@@ -16,6 +16,7 @@ class DuelSession(val first: Player, val second: Player) {
     var phase: DuelPhase = DuelPhase.Rules
     var rules: DuelRules = DuelRules.NONE
     val accepted: BooleanArray = BooleanArray(2)
+    val removedStake: BooleanArray = BooleanArray(2)
     val startedAtMillis: Long = System.currentTimeMillis()
     var countdownStartTick: Int = 0
     var firstZeroIndex: Int = -1

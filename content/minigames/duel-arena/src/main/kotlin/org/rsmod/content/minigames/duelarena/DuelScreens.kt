@@ -7,13 +7,8 @@ import net.rsprot.protocol.common.game.outgoing.inv.InventoryObject
 import net.rsprot.protocol.game.outgoing.inv.UpdateInvFull
 import org.rsmod.api.player.output.ClientScripts.interfaceInvInit
 import org.rsmod.api.player.startInvTransmit
-import org.rsmod.api.player.stat.baseAttackLvl
-import org.rsmod.api.player.stat.baseDefenceLvl
-import org.rsmod.api.player.stat.baseHitpointsLvl
-import org.rsmod.api.player.stat.baseMagicLvl
-import org.rsmod.api.player.stat.basePrayerLvl
-import org.rsmod.api.player.stat.baseRangedLvl
-import org.rsmod.api.player.stat.baseStrengthLvl
+import org.rsmod.api.player.stat.stat
+import org.rsmod.api.player.stat.statBase
 import org.rsmod.api.player.ui.ifClose
 import org.rsmod.api.player.ui.ifOpenMain
 import org.rsmod.api.player.ui.ifOpenMainSidePair
@@ -30,6 +25,17 @@ private const val OPPONENT_DETAIL_X = 140
 private const val OPPONENT_DETAIL_Y = 2
 private const val STATUS_X = 140
 private const val STATUS_Y = 121
+const val STAKE_MODIFIED = "<col=ff0000>Stake modified!</col>"
+private val OPPONENT_STATS =
+    listOf(
+        "attack_level" to "stat.attack",
+        "strength_level" to "stat.strength",
+        "defence_level" to "stat.defence",
+        "hitpoints_level" to "stat.hitpoints",
+        "prayer_level" to "stat.prayer",
+        "ranged_level" to "stat.ranged",
+        "magic_level" to "stat.magic",
+    )
 private const val RULES_INSTRUCTIONS =
     "Choose the options for your duel on the left. Restrict usable worn slots on the right."
 
@@ -54,6 +60,20 @@ private const val OFFER_INV_ID = 90
 private const val MIRROR_COMBINED_ID = -70001
 private const val OWN_COMBINED_ID = -1
 
+/** The usual OSRS colour for a combat level, from green (much lower) to red (much higher). */
+fun combatLevelColour(own: Int, other: Int): String =
+    when (other - own) {
+        in Int.MIN_VALUE..-10 -> "00ff00"
+        in -9..-7 -> "40ff00"
+        in -6..-4 -> "80ff00"
+        in -3..-1 -> "c0ff00"
+        0 -> "ffff00"
+        in 1..3 -> "ffb000"
+        in 4..6 -> "ff7000"
+        in 7..9 -> "ff3000"
+        else -> "ff0000"
+    }
+
 @Singleton
 class DuelScreens @Inject constructor(private val eventBus: EventBus) {
     fun openRules(player: Player, opponent: Player, rules: DuelRules) {
@@ -65,15 +85,14 @@ class DuelScreens @Inject constructor(private val eventBus: EventBus) {
         player.ifSetHide("$prefix:preset_layer", hide = true)
         player.ifSetHide("$prefix:instructions", hide = true)
         player.ifSetPosition("$prefix:duelstatus", STATUS_X, STATUS_Y)
-        player.ifSetText("$prefix:opponent_name", opponent.displayName)
-        player.ifSetText("$prefix:opponent_level", "Level: ${opponent.appearance.combatLevel}")
-        player.ifSetText("$prefix:attack_level", opponent.baseAttackLvl.toString())
-        player.ifSetText("$prefix:strength_level", opponent.baseStrengthLvl.toString())
-        player.ifSetText("$prefix:defence_level", opponent.baseDefenceLvl.toString())
-        player.ifSetText("$prefix:hitpoints_level", opponent.baseHitpointsLvl.toString())
-        player.ifSetText("$prefix:prayer_level", opponent.basePrayerLvl.toString())
-        player.ifSetText("$prefix:ranged_level", opponent.baseRangedLvl.toString())
-        player.ifSetText("$prefix:magic_level", opponent.baseMagicLvl.toString())
+        player.ifSetText("$prefix:opponent_name", "Dueling with: ${opponent.displayName}")
+        val level = opponent.appearance.combatLevel
+        val colour = combatLevelColour(player.appearance.combatLevel, level)
+        player.ifSetText("$prefix:opponent_level", "<col=$colour>Combat level: $level</col>")
+        for ((component, stat) in OPPONENT_STATS) {
+            val text = "${opponent.stat(stat)}<br>${opponent.statBase(stat)}"
+            player.ifSetText("$prefix:$component", text)
+        }
         setRulesStatus(player, "")
     }
 
@@ -86,7 +105,7 @@ class DuelScreens @Inject constructor(private val eventBus: EventBus) {
     }
 
     fun setRulesStatus(player: Player, text: String) {
-        val shown = text.ifEmpty { RULES_INSTRUCTIONS }
+        val shown = text.ifEmpty { "<col=ff981f>$RULES_INSTRUCTIONS</col>" }
         player.ifSetText("component.pvp_arena_legacyduel_options:duelstatus", shown)
     }
 
@@ -154,14 +173,14 @@ class DuelScreens @Inject constructor(private val eventBus: EventBus) {
         )
     }
 
-    fun markModified(remover: Player, other: Player) {
-        VarPlayerIntMapSetter.set(remover, "varbit.trade_this_player_removed", 1)
-        VarPlayerIntMapSetter.set(other, "varbit.trade_other_player_removed", 1)
-    }
-
-    fun openConfirm(player: Player, opponent: Player) {
+    fun openConfirm(player: Player, opponent: Player, rules: DuelRules, opponentRemoved: Boolean) {
         player.ifOpenMain(CONFIRM_INTERFACE, eventBus)
         player.ifSetText("component.tradeconfirm:title", "Confirm duel stake")
+        val warning = if (opponentRemoved) " $STAKE_MODIFIED" else ""
+        val summary = "<col=ff981f>Rules:</col> ${rules.describe()}.$warning"
+        player.ifSetText("component.tradeconfirm:com_5", summary)
+        player.ifSetText("component.tradeconfirm:you_will_give", "Your stake:")
+        player.ifSetText("component.tradeconfirm:you_will_receive", "Their stake:")
         player.ifSetText("component.tradeconfirm:tradeopponent", opponent.displayName)
     }
 
