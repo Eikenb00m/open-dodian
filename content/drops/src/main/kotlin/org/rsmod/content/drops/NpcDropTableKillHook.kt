@@ -21,6 +21,7 @@ import org.rsmod.api.droptable.DropRollItem
 import org.rsmod.api.droptable.DropTableRegistry
 import org.rsmod.api.droptable.KillRollContext
 import org.rsmod.api.droptable.rollCount
+import org.rsmod.api.market.MarketPrices
 import org.rsmod.api.player.output.ClientScripts
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.random.GameRandom
@@ -43,6 +44,7 @@ constructor(
     private val deathDropHooks: Set<NpcDeathDropHook>,
     private val receiveHooks: Set<NpcDropReceiveHook>,
     private val players: PlayerList,
+    private val marketPrices: MarketPrices,
 ) : NpcDeathKillHook {
 
     override fun onKill(context: NpcDeathKillContext) {
@@ -106,6 +108,7 @@ constructor(
         val obj = drop.transformObj(receiver) ?: drop.obj
         val count = drop.rollCount(random)
         CollectionLog.grant(receiver, obj, count)
+        notifyLoot(receiver, obj, count)
         if (
             !receiveHooks.any { it.tryReceive(receiver, obj, count) } &&
                 !consumedByHook(obj, count, coords, duration, receiver)
@@ -134,6 +137,24 @@ constructor(
         val type = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ)) ?: return false
         val context = NpcDeathDropContext(receiver, type, coords, duration, objRepo)
         return deathDropHooks.any { it.tryConsume(context) }
+    }
+
+    private fun notifyLoot(receiver: Player, obj: String, count: Int) {
+        if (receiver.vars["varbit.option_lootnotification_on"] != 1) {
+            return
+        }
+        val type = ServerCacheManager.getItem(obj.asRSCM(RSCMType.OBJ)) ?: return
+        val item = if (count > 1) "$count x ${type.name}" else type.name
+        if (!type.tradeable) {
+            if (receiver.vars["varbit.option_lootnotification_untradeables"] == 1) {
+                receiver.mes("<col=$RARE_DROP_COLOUR>Untradeable drop: $item</col>")
+            }
+            return
+        }
+        val value = (marketPrices[type] ?: type.cost).toLong() * count
+        if (value >= receiver.vars["varbit.option_lootnotification_value"]) {
+            receiver.mes("<col=$RARE_DROP_COLOUR>Valuable drop: $item (${"%,d".format(value)} coins)</col>")
+        }
     }
 
     /** "Name has received 2 x Item from Boss (kill: 12)", the kill count only for npcs with one. */

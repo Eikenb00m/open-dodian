@@ -1,5 +1,2 @@
 [gamevals.clientscript]
 welcome_banner_init = 45610
-
-[gamevals.sprites]
-welcome_banner = 9100

@@ -204,6 +204,10 @@ constructor(
                     when (settingId) {
                         COLLECTION_NEW_ITEM_CHAT_SETTING_ID -> toggleSharedVarbitFlag(it, bit = 0)
                         COLLECTION_NEW_ITEM_POPUP_SETTING_ID -> toggleSharedVarbitFlag(it, bit = 1)
+                        QUEST_RATING_PROMPTS_SETTING_ID -> {
+                            VarPlayerIntMapSetter.toggle(player, it)
+                            VarPlayerIntMapSetter.set(player, "varbit.settings_quest_rating_prompts_ever_changed", 1)
+                        }
                         else -> VarPlayerIntMapSetter.toggle(player, it)
                     }
                 }
@@ -428,6 +432,7 @@ constructor(
 
         private const val COLLECTION_NEW_ITEM_CHAT_SETTING_ID = 85
         private const val COLLECTION_NEW_ITEM_POPUP_SETTING_ID = 171
+        private const val QUEST_RATING_PROMPTS_SETTING_ID = 505
 
         private const val MASTER_VOLUME_DEFAULT = 100
         private const val MUSIC_VOLUME_DEFAULT = 20

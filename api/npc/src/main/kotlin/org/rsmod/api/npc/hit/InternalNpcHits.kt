@@ -144,6 +144,9 @@ internal object InternalNpcHits {
     private fun Player.currentMaxHit(): Int = vars["varp.com_maxhit"]
 
     private fun Player.maxDamageLitThreshold(sourceMaxHit: Int): Int? {
+        if (vars["varbit.hitsplat_maxhit_disabled"] == 1) {
+            return null
+        }
         val varThreshold = vars["varbit.settings_hitsplat_threshold"]
         val minThreshold = max(constants.setting_lit_maxhit_min_threshold, varThreshold)
         val threshold = max(minThreshold, sourceMaxHit)

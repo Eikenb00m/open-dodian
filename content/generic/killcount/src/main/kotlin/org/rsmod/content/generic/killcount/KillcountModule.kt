@@ -27,7 +27,7 @@ public class KillcountNpcKillHook @Inject constructor() : NpcDeathKillHook {
         val notify = context.npc.paramOrNull(BaseParams.killcount_notify) ?: true
         val count = context.hero.vars[varp] + 1
         VarPlayerIntMapSetter.set(context.hero, varp, count)
-        if (notify) {
+        if (notify && context.hero.vars["varbit.boss_killcount_filtered"] == 0) {
             // live capture, rev 241
             context.hero.mes("Your ${context.npc.visType.name} kill count is: <col=ff0000>$count</col>.")
         }
