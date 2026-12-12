@@ -115,7 +115,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T28 | Party Room met drop parties | S | ⏸️ later |
 | T29 | ~~Casino-gokkast~~ | — | ❌ niet doen |
-| T30 | [Duels zoals op Dodian](T30-duels.md) (besluit 11 december: toch doen). Gebouwd en getest met unit- en integratietests; nog niet in de client getest (vraagt twee accounts) | S | 🧪 testen in client |
+| T30 | [Duels zoals op Dodian](T30-duels.md) (besluit 11 december: toch doen). 12 december met twee accounts in de client getest: uitdagen (naar de speler lopen), regels, inzet, bevestigen, aftellen (2 ticks per stap), gevecht, uitbetaling, logboek en volledig herstel van de stats | S | ✅ |
 | T31 | [Omroeper voor het spelersaantal](T31-omroeper.md) | H | ✅ |
 
 ## G. Spelercommando's
