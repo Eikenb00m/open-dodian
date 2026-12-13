@@ -25,8 +25,9 @@ object DepositBoxConstants {
     const val COMP_QUANTITY_X = "component.bank_depositbox:x"
     const val COMP_QUANTITY_ALL = "component.bank_depositbox:all"
 
-    //TODO: Inventory slot-lock settings button is not implemented.
+    // Inventory slot-lock settings button and the popup layer its settings open in.
     const val COM_LOCK_MENU = "component.bank_depositbox:lock_menu"
+    const val COM_POPUP = "component.bank_depositbox:popup"
 
     // Wearpos of each equipment slot shown in the box; the per-slot component is "slot<wearpos>".
     val WORN_WEAPOS_SLOTS = intArrayOf(0, 1, 2, 3, 4, 5, 7, 9, 10, 12, 13)

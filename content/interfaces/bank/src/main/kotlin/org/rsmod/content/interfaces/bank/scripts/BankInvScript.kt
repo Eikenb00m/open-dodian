@@ -39,9 +39,12 @@ import org.rsmod.content.interfaces.bank.configs.bank_constants
 import org.rsmod.content.interfaces.bank.insertMode
 import org.rsmod.content.interfaces.bank.lastQtyInput
 import org.rsmod.content.interfaces.bank.leftClickQtyMode
+import org.rsmod.content.interfaces.bank.lockOpVisible
+import org.rsmod.content.interfaces.bank.lockedInvSlots
 import org.rsmod.content.interfaces.bank.selectedTab
 import org.rsmod.content.interfaces.bank.setBankWornBonuses
 import org.rsmod.content.interfaces.bank.setBanksideExtraOps
+import org.rsmod.content.interfaces.bank.toggleSlotLock
 import org.rsmod.content.interfaces.bank.util.BankSlots
 import org.rsmod.content.interfaces.bank.util.bulkShift
 import org.rsmod.content.interfaces.bank.util.leftShift
@@ -192,7 +195,11 @@ constructor(
 
     private suspend fun ProtectedAccess.sideInvOp(slot: Int, op: IfButtonOp) {
         if (op == IfButtonOp.Op10) {
-            objExamine(inv, slot)
+            if (player.lockOpVisible) {
+                player.toggleSlotLock(slot)
+            } else {
+                objExamine(inv, slot)
+            }
             return
         }
         val count =
@@ -364,11 +371,12 @@ constructor(
     }
 
     public fun ProtectedAccess.depositInv() {
-        if (inv.isEmpty()) {
+        val locked = player.lockedInvSlots
+        if (inv.indices.none { inv[it] != null && it !in locked }) {
             mes("You have nothing to deposit.")
             return
         }
-        depositInventory(inv)
+        depositInventory(inv, locked)
     }
 
     public fun ProtectedAccess.depositWorn() {
@@ -387,7 +395,10 @@ constructor(
         }
     }
 
-    public fun ProtectedAccess.depositInventory(from: Inventory) {
+    public fun ProtectedAccess.depositInventory(
+        from: Inventory,
+        lockedSlots: Set<Int> = emptySet(),
+    ) {
         val unbankableSlots =
             from.indices
                 .filter {
@@ -406,7 +417,7 @@ constructor(
                     untransform = true,
                     intoStartSlot = tab.firstSlot(this),
                     intoCapacity = bankCapacity,
-                    keepSlots = unbankableSlots,
+                    keepSlots = unbankableSlots + lockedSlots,
                 )
             val result = transaction[0]
 
@@ -440,8 +451,11 @@ constructor(
         val containedBankObjs = bank.mapNotNull { it?.id }.toHashSet()
 
         val uniqueInvObjs = mutableSetOf<Int>()
-        for (invObj in from) {
-            val type = getOrNull(invObj) ?: continue
+        for (slot in from.indices) {
+            if (slot in lockedSlots) {
+                continue
+            }
+            val type = getOrNull(from[slot]) ?: continue
             val uncert = uncert(type)
             if (uncert.param(params.no_bank) != 0) {
                 continue
@@ -495,11 +509,15 @@ constructor(
             }
         }
 
-        val fromSlots = from.indices.filter { from[it] != null }.distinctBy { from[it]?.id }
+        val fromSlots =
+            from.indices
+                .filter { from[it] != null && it !in lockedSlots }
+                .let { slots -> if (lockedSlots.isEmpty()) slots.distinctBy { from[it]?.id } else slots }
         val tabSlots = tab.slotRange(this)
 
         val bankCapacity = bankCapacity
         val filteredFromSlots = fromSlots - unbankableSlots
+        val slotCounts = filteredFromSlots.associateWith { from[it]!!.count }
         val transferQuery =
             player.invTransaction(from, bank) {
                 val fromInv = select(from)
@@ -511,7 +529,8 @@ constructor(
                         this.fromSlot = slot
                         this.intoSlot = tabSlots.first
                         this.intoCapacity = bankCapacity
-                        this.count = Int.MAX_VALUE
+                        this.count =
+                            if (lockedSlots.isEmpty()) Int.MAX_VALUE else slotCounts.getValue(slot)
                         this.uncert = true
                         this.untransform = true
                         this.strict = false

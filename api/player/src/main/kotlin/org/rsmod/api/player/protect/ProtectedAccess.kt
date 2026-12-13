@@ -109,6 +109,7 @@ import org.rsmod.api.player.ui.ifChatPlayer
 import org.rsmod.api.player.ui.ifChoice
 import org.rsmod.api.player.ui.ifClose
 import org.rsmod.api.player.ui.ifCloseChat
+import org.rsmod.api.player.ui.ifCloseOverlay
 import org.rsmod.api.player.ui.ifCloseSub
 import org.rsmod.api.player.ui.ifConfirmDestroy
 import org.rsmod.api.player.ui.ifConfirmOverlay
@@ -3007,6 +3008,28 @@ public class ProtectedAccess(
         val confirmed = resumeWithMainModalProtectedAccess(input.count != 0, modal)
         player.ifConfirmOverlayClose(context.eventBus)
         return confirmed
+    }
+
+    /**
+     * Opens [interf] as an overlay on [target] and suspends until the client dismisses it with a
+     * count dialog resume (the `popupintoverlay` scripts send one for "Done" or a click outside).
+     * [init] runs right after the interface opens, e.g. to run its init clientscript and set
+     * events. Buttons inside the popup are answered beside this suspension.
+     *
+     * @throws ProtectedAccessLostException if the player could not retain protected access after
+     *   the coroutine suspension.
+     * @see [resumeWithMainModalProtectedAccess]
+     */
+    public suspend fun popupOverlay(interf: String, target: String, init: Player.() -> Unit) {
+        player.ifOpenSub(interf, target, IfSubType.Overlay, context.eventBus)
+        player.init()
+        val modal = player.ui.getModalOrNull("component.toplevel_osrs_stretch:mainmodal")
+        try {
+            val input = coroutine.pause(ResumePCountDialogInput::class)
+            resumeWithMainModalProtectedAccess(input, modal)
+        } finally {
+            player.ifCloseOverlay(interf, context.eventBus)
+        }
     }
 
     /**
