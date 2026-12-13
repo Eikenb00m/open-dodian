@@ -9,7 +9,7 @@ wiki, only that it exists.
 
 🟢 added · 🔴 not added
 
-Skills **22/23** · Bosses **28/179** · Raids **0/4** · Minigames **2/46**
+Skills **22/23** · Bosses **28/179** · Raids **0/4** · Minigames **3/46**
 
 These counts only cover skills, bosses, raids and minigames. Interfaces, areas,
 quests, drops and travel are real work that no category above points at, so check
@@ -29,15 +29,15 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Runecraft_icon.png?c278c" height="20" alt=""> [Runecraft](content/skills/runecrafting) | 2,745 loc | [wiki](https://oldschool.runescape.wiki/w/Runecraft) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Slayer_icon.png?cd34f" height="20" alt=""> [Slayer](content/skills/slayer) | 6,736 loc | [wiki](https://oldschool.runescape.wiki/w/Slayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Mining_icon.png?00870" height="20" alt=""> [Mining](content/skills/mining) | 1,067 loc | [wiki](https://oldschool.runescape.wiki/w/Mining) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Smithing_icon.png?d26c5" height="20" alt=""> [Smithing](content/skills/smithing) | 2,375 loc | [wiki](https://oldschool.runescape.wiki/w/Smithing) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Smithing_icon.png?d26c5" height="20" alt=""> [Smithing](content/skills/smithing) | 2,390 loc | [wiki](https://oldschool.runescape.wiki/w/Smithing) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Woodcutting_icon.png?6ead4" height="20" alt=""> [Woodcutting](content/skills/woodcutting) | 529 loc | [wiki](https://oldschool.runescape.wiki/w/Woodcutting) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Firemaking_icon.png?45ea0" height="20" alt=""> [Firemaking](content/skills/firemaking) | 589 loc | [wiki](https://oldschool.runescape.wiki/w/Firemaking) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Cooking_icon.png?a0156" height="20" alt=""> [Cooking](content/skills/cooking) | 1,424 loc | [wiki](https://oldschool.runescape.wiki/w/Cooking) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Herblore_icon.png?ffa9e" height="20" alt=""> [Herblore](content/skills/herblore) | 1,189 loc | [wiki](https://oldschool.runescape.wiki/w/Herblore) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Fishing_icon.png?15a98" height="20" alt=""> [Fishing](content/skills/fishing) | 1,699 loc | [wiki](https://oldschool.runescape.wiki/w/Fishing) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Fishing_icon.png?15a98" height="20" alt=""> [Fishing](content/skills/fishing) | 1,723 loc | [wiki](https://oldschool.runescape.wiki/w/Fishing) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Agility_icon.png?389e0" height="20" alt=""> [Agility](content/skills/agility) | 16,053 loc | [wiki](https://oldschool.runescape.wiki/w/Agility) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Thieving_icon.png?973fe" height="20" alt=""> [Thieving](content/skills/thieving) | 601 loc | [wiki](https://oldschool.runescape.wiki/w/Thieving) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Crafting_icon.png?a1f71" height="20" alt=""> [Crafting](content/skills/crafting) | 6,057 loc | [wiki](https://oldschool.runescape.wiki/w/Crafting) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Crafting_icon.png?a1f71" height="20" alt=""> [Crafting](content/skills/crafting) | 6,056 loc | [wiki](https://oldschool.runescape.wiki/w/Crafting) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Fletching_icon.png?15cda" height="20" alt=""> [Fletching](content/skills/fletching) | 2,688 loc | [wiki](https://oldschool.runescape.wiki/w/Fletching) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Construction_icon.png?f9bf7" height="20" alt=""> Construction | no module, code in content/areas/city | [wiki](https://oldschool.runescape.wiki/w/Construction) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Farming_icon.png?558fa" height="20" alt=""> [Farming](content/skills/farming) | 346 loc | [wiki](https://oldschool.runescape.wiki/w/Farming) |
@@ -57,9 +57,9 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Corrupted_Hunllef.png/48px-Corrupted_Hunllef.png?0cd55" height="20" alt=""> Corrupted Hunllef | no module, code in content/minigames/gauntlet | [wiki](https://oldschool.runescape.wiki/w/Corrupted_Hunllef) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Crystalline_Hunllef.png/48px-Crystalline_Hunllef.png?7737a" height="20" alt=""> Crystalline Hunllef | no module, code in content/minigames/gauntlet | [wiki](https://oldschool.runescape.wiki/w/Crystalline_Hunllef) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Demonic_Brutus.png/48px-Demonic_Brutus.png?eda9e" height="20" alt=""> [Demonic Brutus](content/bosses/brutus) | 1,410 loc | [wiki](https://oldschool.runescape.wiki/w/Demonic_Brutus) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Doom_of_Mokhaiotl.png/48px-Doom_of_Mokhaiotl.png?e5edb" height="20" alt=""> [Doom of Mokhaiotl](content/bosses/doom-of-mokhaiotl) | 3,271 loc | [wiki](https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Doom_of_Mokhaiotl.png/48px-Doom_of_Mokhaiotl.png?e5edb" height="20" alt=""> [Doom of Mokhaiotl](content/bosses/doom-of-mokhaiotl) | 3,270 loc | [wiki](https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Duke_Sucellus.png/48px-Duke_Sucellus.png?d588a" height="20" alt=""> [Duke Sucellus](content/bosses/duke-sucellus) | 1,269 loc | [wiki](https://oldschool.runescape.wiki/w/Duke_Sucellus) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Gemstone_Crab.png/48px-Gemstone_Crab.png?79415" height="20" alt=""> [Gemstone Crab](content/bosses/gemstone-crab) | 662 loc | [wiki](https://oldschool.runescape.wiki/w/Gemstone_Crab) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Gemstone_Crab.png/48px-Gemstone_Crab.png?79415" height="20" alt=""> [Gemstone Crab](content/bosses/gemstone-crab) | 663 loc | [wiki](https://oldschool.runescape.wiki/w/Gemstone_Crab) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/General_Graardor.png/48px-General_Graardor.png?4dd90" height="20" alt=""> [General Graardor](content/bosses/graardor) | 166 loc | [wiki](https://oldschool.runescape.wiki/w/General_Graardor) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/K%27ril_Tsutsaroth.png/48px-K%27ril_Tsutsaroth.png?73bda" height="20" alt=""> [K'ril Tsutsaroth](content/bosses/kril) | 191 loc | [wiki](https://oldschool.runescape.wiki/w/K'ril_Tsutsaroth) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Kalphite_Queen.png/48px-Kalphite_Queen.png?a4955" height="20" alt=""> Kalphite Queen | no module, code in content/other/dwarf-multicannon | [wiki](https://oldschool.runescape.wiki/w/Kalphite_Queen) |
@@ -98,19 +98,20 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🔴 | <img src="https://oldschool.runescape.wiki/images/thumb/Theatre_of_Blood_logo.png/48px-Theatre_of_Blood_logo.png?e6e68" height="20" alt=""> Theatre of Blood | nothing yet | [wiki](https://oldschool.runescape.wiki/w/Theatre_of_Blood) |
 | 🔴 | <img src="https://oldschool.runescape.wiki/images/thumb/Tombs_of_Amascut.png/48px-Tombs_of_Amascut.png?f9992" height="20" alt=""> Tombs of Amascut | nothing yet | [wiki](https://oldschool.runescape.wiki/w/Tombs_of_Amascut) |
 
-### Minigames <sup>2/46</sup>
+### Minigames <sup>3/46</sup>
 
 | | Feature | Status | |
 |---|---|---|---|
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Duel_Arena.png/48px-Duel_Arena.png?f7f09" height="20" alt=""> [Duel Arena](content/minigames/duel-arena) | 1,503 loc | [wiki](https://oldschool.runescape.wiki/w/Duel_Arena) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Giants%27_Foundry.png/48px-Giants%27_Foundry.png?70b44" height="20" alt=""> [Giants' Foundry](content/minigames/giants-foundry) | 4,470 loc | [wiki](https://oldschool.runescape.wiki/w/Giants'_Foundry) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/The_Gauntlet.png/48px-The_Gauntlet.png?1a926" height="20" alt=""> [The Gauntlet](content/minigames/gauntlet) | 3,514 loc | [wiki](https://oldschool.runescape.wiki/w/The_Gauntlet) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/The_Gauntlet.png/48px-The_Gauntlet.png?1a926" height="20" alt=""> [The Gauntlet](content/minigames/gauntlet) | 3,513 loc | [wiki](https://oldschool.runescape.wiki/w/The_Gauntlet) |
 
 <details>
-<summary>🔴 <b>44 not started</b></summary>
+<summary>🔴 <b>43 not started</b></summary>
 
-**Nothing yet (44)**
+**Nothing yet (43)**
 
-[Barbarian Assault](https://oldschool.runescape.wiki/w/Barbarian_Assault) · [Barracuda Trials](https://oldschool.runescape.wiki/w/Barracuda_Trials) · [Blast Furnace](https://oldschool.runescape.wiki/w/Blast_Furnace) · [Bounty Hunter](https://oldschool.runescape.wiki/w/Bounty_Hunter) · [Brimhaven Agility Arena](https://oldschool.runescape.wiki/w/Brimhaven_Agility_Arena) · [Burthorpe Games Room](https://oldschool.runescape.wiki/w/Burthorpe_Games_Room) · [Castle Wars](https://oldschool.runescape.wiki/w/Castle_Wars) · [Clan Wars](https://oldschool.runescape.wiki/w/Clan_Wars) · [Duel Arena](https://oldschool.runescape.wiki/w/Duel_Arena) · [Emir's Arena](https://oldschool.runescape.wiki/w/Emir's_Arena) · [Fishing Trawler](https://oldschool.runescape.wiki/w/Fishing_Trawler) · [Fortis Colosseum](https://oldschool.runescape.wiki/w/Fortis_Colosseum) · [Games Zone](https://oldschool.runescape.wiki/w/Games_Zone) · [Gnome Ball](https://oldschool.runescape.wiki/w/Gnome_Ball) · [Gnome Restaurant](https://oldschool.runescape.wiki/w/Gnome_Restaurant) · [Guardians of the Rift](https://oldschool.runescape.wiki/w/Guardians_of_the_Rift) · [Hallowed Sepulchre](https://oldschool.runescape.wiki/w/Hallowed_Sepulchre) · [Impetuous Impulses](https://oldschool.runescape.wiki/w/Impetuous_Impulses) · [Inferno](https://oldschool.runescape.wiki/w/Inferno) · [Intelligence Gathering](https://oldschool.runescape.wiki/w/Intelligence_Gathering) · [Last Man Standing](https://oldschool.runescape.wiki/w/Last_Man_Standing) · [Mage Arena](https://oldschool.runescape.wiki/w/Mage_Arena) · [Mage Training Arena](https://oldschool.runescape.wiki/w/Mage_Training_Arena) · [Mahogany Homes](https://oldschool.runescape.wiki/w/Mahogany_Homes) · [Mastering Mixology](https://oldschool.runescape.wiki/w/Mastering_Mixology) · [Mess](https://oldschool.runescape.wiki/w/Mess) · [Nightmare Zone](https://oldschool.runescape.wiki/w/Nightmare_Zone) · [Pest Control](https://oldschool.runescape.wiki/w/Pest_Control) · [Pyramid Plunder](https://oldschool.runescape.wiki/w/Pyramid_Plunder) · [Rat Pits](https://oldschool.runescape.wiki/w/Rat_Pits) · [Rogues' Den](https://oldschool.runescape.wiki/w/Rogues'_Den) · [Shades of Mort'ton (minigame)](https://oldschool.runescape.wiki/w/Shades_of_Mort'ton_(minigame)) · [Sorceress's Garden](https://oldschool.runescape.wiki/w/Sorceress's_Garden) · [Soul Wars](https://oldschool.runescape.wiki/w/Soul_Wars) · [Tai Bwo Wannai Cleanup](https://oldschool.runescape.wiki/w/Tai_Bwo_Wannai_Cleanup) · [Tears of Guthix (minigame)](https://oldschool.runescape.wiki/w/Tears_of_Guthix_(minigame)) · [Temple Trekking](https://oldschool.runescape.wiki/w/Temple_Trekking) · [Tithe Farm](https://oldschool.runescape.wiki/w/Tithe_Farm) · [Trouble Brewing](https://oldschool.runescape.wiki/w/Trouble_Brewing) · [TzHaar Fight Cave](https://oldschool.runescape.wiki/w/TzHaar_Fight_Cave) · [TzHaar Fight Pit](https://oldschool.runescape.wiki/w/TzHaar_Fight_Pit) · [TzHaar-Ket-Rak's Challenges](https://oldschool.runescape.wiki/w/TzHaar-Ket-Rak's_Challenges) · [Vale Totems](https://oldschool.runescape.wiki/w/Vale_Totems) · [Volcanic Mine](https://oldschool.runescape.wiki/w/Volcanic_Mine)
+[Barbarian Assault](https://oldschool.runescape.wiki/w/Barbarian_Assault) · [Barracuda Trials](https://oldschool.runescape.wiki/w/Barracuda_Trials) · [Blast Furnace](https://oldschool.runescape.wiki/w/Blast_Furnace) · [Bounty Hunter](https://oldschool.runescape.wiki/w/Bounty_Hunter) · [Brimhaven Agility Arena](https://oldschool.runescape.wiki/w/Brimhaven_Agility_Arena) · [Burthorpe Games Room](https://oldschool.runescape.wiki/w/Burthorpe_Games_Room) · [Castle Wars](https://oldschool.runescape.wiki/w/Castle_Wars) · [Clan Wars](https://oldschool.runescape.wiki/w/Clan_Wars) · [Emir's Arena](https://oldschool.runescape.wiki/w/Emir's_Arena) · [Fishing Trawler](https://oldschool.runescape.wiki/w/Fishing_Trawler) · [Fortis Colosseum](https://oldschool.runescape.wiki/w/Fortis_Colosseum) · [Games Zone](https://oldschool.runescape.wiki/w/Games_Zone) · [Gnome Ball](https://oldschool.runescape.wiki/w/Gnome_Ball) · [Gnome Restaurant](https://oldschool.runescape.wiki/w/Gnome_Restaurant) · [Guardians of the Rift](https://oldschool.runescape.wiki/w/Guardians_of_the_Rift) · [Hallowed Sepulchre](https://oldschool.runescape.wiki/w/Hallowed_Sepulchre) · [Impetuous Impulses](https://oldschool.runescape.wiki/w/Impetuous_Impulses) · [Inferno](https://oldschool.runescape.wiki/w/Inferno) · [Intelligence Gathering](https://oldschool.runescape.wiki/w/Intelligence_Gathering) · [Last Man Standing](https://oldschool.runescape.wiki/w/Last_Man_Standing) · [Mage Arena](https://oldschool.runescape.wiki/w/Mage_Arena) · [Mage Training Arena](https://oldschool.runescape.wiki/w/Mage_Training_Arena) · [Mahogany Homes](https://oldschool.runescape.wiki/w/Mahogany_Homes) · [Mastering Mixology](https://oldschool.runescape.wiki/w/Mastering_Mixology) · [Mess](https://oldschool.runescape.wiki/w/Mess) · [Nightmare Zone](https://oldschool.runescape.wiki/w/Nightmare_Zone) · [Pest Control](https://oldschool.runescape.wiki/w/Pest_Control) · [Pyramid Plunder](https://oldschool.runescape.wiki/w/Pyramid_Plunder) · [Rat Pits](https://oldschool.runescape.wiki/w/Rat_Pits) · [Rogues' Den](https://oldschool.runescape.wiki/w/Rogues'_Den) · [Shades of Mort'ton (minigame)](https://oldschool.runescape.wiki/w/Shades_of_Mort'ton_(minigame)) · [Sorceress's Garden](https://oldschool.runescape.wiki/w/Sorceress's_Garden) · [Soul Wars](https://oldschool.runescape.wiki/w/Soul_Wars) · [Tai Bwo Wannai Cleanup](https://oldschool.runescape.wiki/w/Tai_Bwo_Wannai_Cleanup) · [Tears of Guthix (minigame)](https://oldschool.runescape.wiki/w/Tears_of_Guthix_(minigame)) · [Temple Trekking](https://oldschool.runescape.wiki/w/Temple_Trekking) · [Tithe Farm](https://oldschool.runescape.wiki/w/Tithe_Farm) · [Trouble Brewing](https://oldschool.runescape.wiki/w/Trouble_Brewing) · [TzHaar Fight Cave](https://oldschool.runescape.wiki/w/TzHaar_Fight_Cave) · [TzHaar Fight Pit](https://oldschool.runescape.wiki/w/TzHaar_Fight_Pit) · [TzHaar-Ket-Rak's Challenges](https://oldschool.runescape.wiki/w/TzHaar-Ket-Rak's_Challenges) · [Vale Totems](https://oldschool.runescape.wiki/w/Vale_Totems) · [Volcanic Mine](https://oldschool.runescape.wiki/w/Volcanic_Mine)
 
 </details>
 
@@ -220,7 +221,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/misc/wizards_tower/pack` | 1 | 6 | 0 | 0 | 2026-12-07 |
 | `areas/misc/zanaris` | 1 | 36 | 0 | 0 | 2026-10-21 |
 | `areas/varlamore` | 1 | 12 | 0 | 0 | 2026-11-11 |
-| `areas/wilderness` | 22 | 1,589 | 0 | 0 | 2026-11-11 |
+| `areas/wilderness` | 22 | 1,593 | 0 | 0 | 2026-12-12 |
 | `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-10-17 |
 | `areas/zeah` | 4 | 246 | 0 | 0 | 2026-11-11 |
 | `bosses/amoxliatl` | 2 | 387 | 0 | 0 | 2026-10-01 |
@@ -232,10 +233,10 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/dodian-queens` | 9 | 394 | 3 | 0 | 2026-12-08 |
 | `bosses/dodian-queens/pack` | 1 | 6 | 0 | 0 | 2026-12-08 |
 | `bosses/dodian-specials` | 3 | 304 | 1 | 0 | 2026-12-07 |
-| `bosses/doom-of-mokhaiotl` | 20 | 3,271 | 3 | 0 | 2026-11-11 |
+| `bosses/doom-of-mokhaiotl` | 20 | 3,270 | 3 | 0 | 2026-12-12 |
 | `bosses/duke-sucellus` | 3 | 1,269 | 0 | 0 | 2026-11-09 |
 | `bosses/dwayne` | 3 | 109 | 1 | 0 | 2026-12-03 |
-| `bosses/gemstone-crab` | 6 | 662 | 0 | 0 | 2026-11-09 |
+| `bosses/gemstone-crab` | 6 | 663 | 0 | 0 | 2026-12-12 |
 | `bosses/graardor` | 2 | 166 | 0 | 0 | 2026-09-30 |
 | `bosses/head-mourner` | 3 | 56 | 1 | 0 | 2026-12-03 |
 | `bosses/head-mourner/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
@@ -254,23 +255,24 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `bosses/vardorvis` | 7 | 1,287 | 0 | 0 | 2026-10-01 |
 | `bosses/whisperer` | 5 | 1,853 | 0 | 0 | 2026-09-30 |
 | `bosses/zilyana` | 2 | 164 | 0 | 0 | 2026-09-30 |
-| `drops` | 253 | 14,276 | 1 | 0 | 2026-12-07 |
-| `events/raging-echoes-league` | 2 | 49 | 0 | 0 | 2026-10-06 |
-| `events/random-events` | 20 | 2,766 | 4 | 0 | 2026-12-08 |
+| `drops` | 253 | 14,297 | 1 | 0 | 2026-12-12 |
+| `events/raging-echoes-league` | 2 | 50 | 0 | 0 | 2026-12-12 |
+| `events/random-events` | 20 | 2,765 | 4 | 0 | 2026-12-12 |
 | `events/random-events/pack` | 1 | 6 | 0 | 0 | 2026-12-07 |
-| `events/shooting-stars` | 9 | 1,261 | 0 | 0 | 2026-11-09 |
+| `events/shooting-stars` | 9 | 1,262 | 0 | 0 | 2026-12-12 |
 | `events/shooting-stars/pack` | 2 | 440 | 0 | 0 | 2026-08-21 |
 | `generic/generic-items` | 2 | 150 | 2 | 0 | 2026-10-31 |
 | `generic/generic-items/pack` | 2 | 140 | 0 | 0 | 2026-10-31 |
-| `generic/generic-locs` | 45 | 2,438 | 9 | 1 | 2026-12-03 |
+| `generic/generic-locs` | 46 | 2,563 | 9 | 1 | 2026-12-12 |
 | `generic/generic-locs/pack` | 2 | 73 | 0 | 0 | 2026-11-12 |
-| `generic/generic-npcs` | 10 | 1,669 | 3 | 3 | 2026-11-10 |
+| `generic/generic-npcs` | 10 | 1,670 | 3 | 3 | 2026-12-12 |
 | `generic/generic-npcs/pack` | 1 | 6 | 0 | 0 | 2026-11-10 |
-| `generic/killcount` | 1 | 36 | 0 | 0 | 2026-11-04 |
-| `interfaces/bank` | 16 | 2,442 | 4 | 1 | 2026-12-08 |
+| `generic/killcount` | 1 | 36 | 0 | 0 | 2026-12-12 |
+| `interfaces/bank` | 21 | 3,138 | 7 | 1 | 2026-12-13 |
+| `interfaces/bank/pack` | 1 | 6 | 0 | 0 | 2026-12-12 |
 | `interfaces/collection-log` | 4 | 543 | 0 | 0 | 2026-08-18 |
 | `interfaces/combat-tab` | 1 | 613 | 1 | 0 | 2026-06-21 |
-| `interfaces/deposit-box` | 6 | 459 | 0 | 1 | 2026-08-08 |
+| `interfaces/deposit-box` | 6 | 471 | 2 | 0 | 2026-12-13 |
 | `interfaces/emotes` | 2 | 637 | 2 | 0 | 2026-11-09 |
 | `interfaces/equipment` | 3 | 698 | 1 | 0 | 2026-11-01 |
 | `interfaces/fade-overlay` | 1 | 20 | 0 | 0 | 2026-05-03 |
@@ -281,25 +283,28 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/menu` | 1 | 23 | 0 | 1 | 2026-05-03 |
 | `interfaces/omnishop` | 4 | 425 | 1 | 0 | 2026-12-03 |
 | `interfaces/prayer-tab` | 10 | 797 | 0 | 0 | 2026-11-09 |
-| `interfaces/settings` | 11 | 1,160 | 2 | 0 | 2026-12-08 |
+| `interfaces/settings` | 11 | 1,165 | 2 | 0 | 2026-12-12 |
 | `interfaces/settings/pack` | 2 | 222 | 0 | 0 | 2026-10-21 |
-| `interfaces/skill-guides` | 1 | 114 | 0 | 0 | 2026-07-04 |
+| `interfaces/skill-guides` | 1 | 112 | 0 | 0 | 2026-12-12 |
 | `interfaces/spellbook` | 1 | 63 | 0 | 0 | 2026-11-09 |
 | `interfaces/worldmap` | 1 | 104 | 0 | 0 | 2026-11-09 |
 | `interfaces/xp-drops` | 1 | 44 | 0 | 0 | 2026-09-28 |
-| `minigames/gauntlet` | 35 | 3,514 | 2 | 0 | 2026-10-09 |
+| `minigames/duel-arena` | 8 | 1,497 | 2 | 0 | 2026-12-12 |
+| `minigames/duel-arena/pack` | 1 | 6 | 0 | 0 | 2026-12-12 |
+| `minigames/gauntlet` | 35 | 3,513 | 2 | 0 | 2026-12-12 |
 | `minigames/giants-foundry` | 17 | 4,125 | 5 | 2 | 2026-12-03 |
 | `minigames/giants-foundry/pack` | 2 | 345 | 0 | 0 | 2026-11-09 |
 | `other/boss-kills` | 1 | 95 | 1 | 0 | 2026-12-06 |
 | `other/boss-kills/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
-| `other/bots` | 9 | 1,237 | 1 | 0 | 2026-11-10 |
+| `other/bots` | 9 | 1,238 | 1 | 0 | 2026-12-12 |
 | `other/bots/pack` | 3 | 686 | 0 | 0 | 2026-11-10 |
 | `other/charter-boats` | 1 | 94 | 0 | 0 | 2026-12-03 |
 | `other/charter-boats/pack` | 2 | 49 | 0 | 0 | 2026-12-03 |
-| `other/commands` | 5 | 1,598 | 0 | 0 | 2026-12-08 |
+| `other/commands` | 5 | 1,454 | 0 | 0 | 2026-12-12 |
 | `other/consumables` | 42 | 8,716 | 5 | 0 | 2026-11-09 |
 | `other/dave/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `other/discord` | 2 | 80 | 0 | 0 | 2026-07-01 |
+| `other/dizanas-quiver` | 1 | 195 | 1 | 0 | 2026-12-12 |
 | `other/dodian-keys` | 4 | 247 | 1 | 0 | 2026-12-08 |
 | `other/dodian-keys/pack` | 1 | 6 | 0 | 0 | 2026-12-08 |
 | `other/dodian-rules` | 2 | 46 | 1 | 0 | 2026-12-07 |
@@ -315,10 +320,10 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/mapclock` | 1 | 63 | 0 | 0 | 2026-10-22 |
 | `other/novelty-items` | 4 | 234 | 1 | 0 | 2026-12-07 |
 | `other/novelty-items/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
-| `other/pets` | 100 | 7,859 | 0 | 0 | 2026-11-09 |
+| `other/pets` | 100 | 7,858 | 0 | 0 | 2026-12-12 |
 | `other/pets/pack` | 7 | 1,292 | 0 | 0 | 2026-10-09 |
-| `other/plank-sack` | 4 | 164 | 0 | 0 | 2026-10-18 |
-| `other/player-commands` | 3 | 280 | 2 | 0 | 2026-12-03 |
+| `other/plank-sack` | 4 | 179 | 0 | 0 | 2026-12-12 |
+| `other/player-commands` | 1 | 151 | 0 | 0 | 2026-12-12 |
 | `other/player-design` | 1 | 157 | 0 | 0 | 2026-12-03 |
 | `other/poll-booth` | 3 | 561 | 0 | 0 | 2026-11-13 |
 | `other/poll-booth/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
@@ -329,32 +334,33 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/server-banner/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/skillcapes` | 8 | 568 | 6 | 0 | 2026-12-06 |
 | `other/skillcapes/pack` | 1 | 6 | 0 | 0 | 2026-12-06 |
-| `other/spawn` | 1 | 333 | 0 | 0 | 2026-09-23 |
+| `other/spawn` | 1 | 332 | 0 | 0 | 2026-12-12 |
 | `other/spawn/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
-| `other/special-attacks` | 6 | 822 | 0 | 0 | 2026-11-11 |
-| `other/special-weapons` | 23 | 2,980 | 2 | 1 | 2026-11-11 |
+| `other/special-attacks` | 6 | 821 | 0 | 0 | 2026-12-12 |
+| `other/special-weapons` | 23 | 2,980 | 2 | 1 | 2026-12-12 |
+| `other/staff-commands` | 8 | 1,076 | 4 | 0 | 2026-12-12 |
 | `other/starter-kit` | 1 | 27 | 1 | 0 | 2026-11-13 |
 | `other/starter-kit/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/travel-coverage` | 9 | 922 | 2 | 0 | 2026-11-09 |
-| `other/welcome-news` | 4 | 184 | 1 | 0 | 2026-12-03 |
+| `other/welcome-news` | 4 | 184 | 1 | 0 | 2026-12-12 |
 | `other/welcome-news/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
 | `other/windmill` | 2 | 133 | 0 | 0 | 2026-09-23 |
 | `other/windmill/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
-| `other/yell` | 1 | 56 | 0 | 0 | 2026-11-13 |
+| `other/yell` | 2 | 92 | 1 | 0 | 2026-12-12 |
 | `quest` | 87 | 19,565 | 16 | 4 | 2026-12-03 |
 | `quest/pack` | 4 | 279 | 0 | 0 | 2026-12-03 |
-| `raids/toa` | 159 | 22,808 | 3 | 1 | 2026-11-10 |
+| `raids/toa` | 159 | 22,799 | 3 | 1 | 2026-12-12 |
 | `raids/toa/pack` | 8 | 1,629 | 0 | 0 | 2026-11-08 |
 | `skills/agility` | 34 | 5,505 | 32 | 6 | 2026-12-07 |
 | `skills/agility/pack` | 35 | 10,548 | 0 | 1 | 2026-12-07 |
 | `skills/cooking` | 13 | 1,418 | 0 | 0 | 2026-12-03 |
 | `skills/cooking/pack` | 1 | 6 | 0 | 0 | 2026-11-05 |
-| `skills/crafting` | 29 | 3,373 | 1 | 0 | 2026-11-11 |
+| `skills/crafting` | 29 | 3,372 | 1 | 0 | 2026-12-12 |
 | `skills/crafting/pack` | 2 | 2,684 | 0 | 0 | 2026-11-11 |
 | `skills/farming` | 5 | 296 | 2 | 0 | 2026-11-11 |
 | `skills/farming/pack` | 2 | 50 | 0 | 0 | 2026-11-11 |
 | `skills/firemaking` | 6 | 589 | 0 | 0 | 2026-08-08 |
-| `skills/fishing` | 15 | 1,493 | 2 | 0 | 2026-10-25 |
+| `skills/fishing` | 15 | 1,517 | 2 | 0 | 2026-12-12 |
 | `skills/fishing/pack` | 3 | 206 | 0 | 0 | 2026-09-25 |
 | `skills/fletching` | 11 | 621 | 1 | 0 | 2026-12-08 |
 | `skills/fletching/pack` | 2 | 2,067 | 0 | 0 | 2026-12-03 |
@@ -362,7 +368,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/magic/alchemy` | 1 | 253 | 0 | 0 | 2026-11-09 |
 | `skills/magic/arceuus-spells` | 14 | 1,387 | 1 | 1 | 2026-10-31 |
 | `skills/magic/rune-pouch` | 2 | 299 | 1 | 0 | 2026-10-21 |
-| `skills/magic/spell-attacks` | 8 | 1,505 | 3 | 0 | 2026-10-04 |
+| `skills/magic/spell-attacks` | 8 | 1,505 | 3 | 0 | 2026-12-12 |
 | `skills/magic/spell-teleports` | 2 | 543 | 2 | 1 | 2026-12-07 |
 | `skills/magic/spell-teleports/pack` | 1 | 6 | 0 | 0 | 2026-12-07 |
 | `skills/magic/spellbook-altars` | 1 | 37 | 0 | 0 | 2026-11-09 |
@@ -372,7 +378,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-12-08 |
 | `skills/slayer` | 59 | 6,528 | 12 | 1 | 2026-12-07 |
 | `skills/slayer/pack` | 2 | 208 | 0 | 0 | 2026-12-07 |
-| `skills/smithing` | 17 | 2,245 | 2 | 1 | 2026-12-03 |
+| `skills/smithing` | 17 | 2,260 | 2 | 1 | 2026-12-12 |
 | `skills/smithing/pack` | 2 | 130 | 0 | 0 | 2026-12-03 |
 | `skills/thieving` | 2 | 601 | 1 | 0 | 2026-12-07 |
 | `skills/utils` | 2 | 365 | 0 | 0 | 2026-11-05 |
