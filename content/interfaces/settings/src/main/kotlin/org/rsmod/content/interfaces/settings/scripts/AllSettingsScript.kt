@@ -14,7 +14,9 @@ import org.rsmod.api.player.ui.ifSetEvents
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarBit
+import org.rsmod.api.player.vars.resyncVar
 import org.rsmod.api.script.onDialogInput
+import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfOpen
 import org.rsmod.api.script.onIfOverlayButton
 import org.rsmod.api.script.onPlayerLogin
@@ -53,9 +55,13 @@ constructor(
     )
 
     internal enum class ConfirmationAction {
-        NoOp,
+        WipePlaylist1,
+        WipePlaylist2,
+        WipePlaylist3,
         ResetOpaqueChatColours,
+        ResetTransparentChatColours,
         ResetSplitChatColours,
+        ResetMusicPlayerColours,
         ResetQuestListColours,
         ResetVolumeSliders,
         ResetKeybinds,
@@ -86,27 +92,32 @@ constructor(
         }
 
         onDialogInput {
-            if (player.settingsColourModalOpened == 1) {
-                val setting = Settings.getSetting(player.selectedSetting)
-                val colour = count
-                if (colour == 2147483647) return@onDialogInput
-                SettingUtils.setColour(player, colour, setting)
+            if (player.settingsColourModalOpened != 1) return@onDialogInput
+            val setting = Settings.allSettings.firstOrNull { it.id == player.selectedSetting }
+            player.resetColourPickerState()
+            player.ifCloseOverlay("interface.colour_pallet", eventBus)
+            if (setting != null && count != COLOUR_PICKER_CANCELLED) {
+                SettingUtils.setColour(player, count, setting)
             }
         }
 
         onIfOpen("interface.settings") {
             player.updateIfEvents()
-            player.settingsColourModalOpened = 0
+            player.resetColourPickerState()
         }
 
         onIfOpen("interface.colour_pallet") {
             player.updateColourPickerEvents()
         }
 
+        onIfClose("interface.colour_pallet") {
+            player.resetColourPickerState()
+        }
+
         onIfOverlayButton("component.settings:close") {
             player.ifCloseOverlay("interface.settings", eventBus)
             runClientScript(2158)
-            player.settingsColourModalOpened = 0
+            player.resetColourPickerState()
         }
 
         onIfOverlayButton("component.settings:searchbar_image") {
@@ -134,10 +145,10 @@ constructor(
                 mes("Please finish what you are doing before opening the settings menu.")
                 return@onIfOverlayButton
             }
-            ifOpenOverlay("interface.settings")
             player.selectCategory(0)
             player.settingsCategory = 0
             player.endSearch()
+            ifOpenOverlay("interface.settings")
         }
 
         onIfOverlayButton("component.settings:dropdown_buttons") {
@@ -167,6 +178,12 @@ constructor(
         searchListenForKeyboard = 0
     }
 
+    private fun Player.resetColourPickerState() {
+        settingsColourModalOpened = 0
+        chatboxOpened = 0
+        resyncVar("varbit.settings_colour_modal_opened")
+    }
+
     private fun Player.updateIfEvents() {
         ifSetEvents("component.settings:categories_clickzone", 0..9, IfEvent.Op1)
         ifSetEvents(
@@ -174,12 +191,13 @@ constructor(
             0..512,
             IfEvent.Op1,
         )
+        // An end of -1 is stored as unbounded and the last matching range wins, so this goes first.
+        ifSetEvents("component.settings:settings_clickzone", -1..-1, IfEvent.ScriptTrigger)
         ifSetEvents(
             "component.settings:settings_clickzone",
             0..512,
             IfEvent.Op1,
         )
-        ifSetEvents("component.settings:settings_clickzone", -1..-1, IfEvent.ScriptTrigger)
     }
 
     private fun Player.updateColourPickerEvents() {
@@ -217,7 +235,12 @@ constructor(
 
             SettingType.INPUT -> setNumberSetting(setting)
             SettingType.COLOUR_PICKER -> setColourSetting(setting)
-            SettingType.BUTTON -> confirmSetting(setting)
+            SettingType.BUTTON ->
+                if (settingId == HOTKEY_SETTINGS_SETTING_ID) {
+                    ifOpenMainModal("interface.hotkey_settings_new")
+                } else {
+                    confirmSetting(setting)
+                }
 
             // Handled elsewhere.
             SettingType.DROPDOWN, SettingType.KEYBIND -> {}
@@ -235,8 +258,12 @@ constructor(
         player.chatboxOpened = 1
         player.isSearching = 0
 
-        val value = countDialog(setting.row?.prompt ?: "Enter amount:")
-        SettingUtils.setNumber(player, value, setting)
+        try {
+            val value = countDialog(setting.row?.prompt ?: "Enter amount:")
+            SettingUtils.setNumber(player, value, setting)
+        } finally {
+            player.chatboxOpened = 0
+        }
     }
 
     private fun ProtectedAccess.setColourSetting(setting: Setting) {
@@ -246,11 +273,8 @@ constructor(
 
         ifOpenOverlay("interface.colour_pallet", "component.settings:popup")
 
-        val defaultColour = if (vars[varValue] == 0) {
-            setting.defaultColour
-        } else {
-            vars[varValue]
-        }
+        val stored = vars[varValue]
+        val defaultColour = if (stored == 0) setting.defaultColour else stored - 1
 
         runClientScript(
             COLOUR_PALLET_OPEN_CLIENTSCRIPT,
@@ -270,7 +294,17 @@ constructor(
         }
 
         when (setting.action) {
-            ConfirmationAction.NoOp -> Unit
+            ConfirmationAction.WipePlaylist1 -> wipePlaylist(MusicPlaylistVarps.PLAYLIST_1)
+            ConfirmationAction.WipePlaylist2 -> wipePlaylist(MusicPlaylistVarps.PLAYLIST_2)
+            ConfirmationAction.WipePlaylist3 -> wipePlaylist(MusicPlaylistVarps.PLAYLIST_3)
+            ConfirmationAction.ResetTransparentChatColours -> {
+                resetColours(player, transparentChatColourSettingIds)
+                mes("Default transparent colours restored.")
+            }
+            ConfirmationAction.ResetMusicPlayerColours -> {
+                resetColours(player, musicPlayerColourSettingIds)
+                mes("Default music player text colours restored.")
+            }
             ConfirmationAction.ResetOpaqueChatColours -> {
                 resetColours(player, opaqueChatColourSettingIds)
                 mes("Default opaque colours restored.")
@@ -289,6 +323,11 @@ constructor(
             }
             ConfirmationAction.ResetKeybinds -> player.resetDefaultKeybinds()
         }
+    }
+
+    private fun ProtectedAccess.wipePlaylist(varps: List<String>) {
+        varps.forEach { VarPlayerIntMapSetter.set(player, it, 0) }
+        mes("Your music playlist has been wiped.")
     }
 
     private fun Player.resetVolumeSliders() {
@@ -369,6 +408,11 @@ constructor(
                 action = ConfirmationAction.ResetOpaqueChatColours,
             ),
             ConfirmationSetting(
+                setting = Settings.getSetting(108),
+                title = "Are you sure you want to reset your transparent chatbox colours?",
+                action = ConfirmationAction.ResetTransparentChatColours,
+            ),
+            ConfirmationSetting(
                 setting = Settings.getSetting(109),
                 title = "Are you sure you want to reset your split chat colours?",
                 action = ConfirmationAction.ResetSplitChatColours,
@@ -379,6 +423,11 @@ constructor(
                 action = ConfirmationAction.ResetQuestListColours,
             ),
             ConfirmationSetting(
+                setting = Settings.getSetting(489),
+                title = "Are you sure you want to reset your music player text colours?",
+                action = ConfirmationAction.ResetMusicPlayerColours,
+            ),
+            ConfirmationSetting(
                 setting = Settings.getSetting(468),
                 title = "Are you sure you want to reset your volume sliders?",
                 action = ConfirmationAction.ResetVolumeSliders,
@@ -386,17 +435,17 @@ constructor(
             ConfirmationSetting(
                 setting = Settings.getSetting(490),
                 title = "Are you sure you want to wipe playlist 1?",
-                action = ConfirmationAction.NoOp,
+                action = ConfirmationAction.WipePlaylist1,
             ),
             ConfirmationSetting(
                 setting = Settings.getSetting(491),
                 title = "Are you sure you want to wipe playlist 2?",
-                action = ConfirmationAction.NoOp,
+                action = ConfirmationAction.WipePlaylist2,
             ),
             ConfirmationSetting(
                 setting = Settings.getSetting(492),
                 title = "Are you sure you want to wipe playlist 3?",
-                action = ConfirmationAction.NoOp,
+                action = ConfirmationAction.WipePlaylist3,
             ),
             ConfirmationSetting(
                 setting = Settings.getSetting(58),
@@ -426,13 +475,19 @@ constructor(
 
     private companion object {
         private const val COLOUR_PALLET_OPEN_CLIENTSCRIPT = 4185
-        val opaqueChatColourSettingIds = listOf(87, 89, 92, 94, 97, 99, 101, 103, 105, 196, 434)
-        val splitChatColourSettingIds = listOf(96)
+        val opaqueChatColourSettingIds =
+            listOf(87, 89, 92, 94, 97, 99, 101, 103, 105, 193, 196, 198, 434)
+        val transparentChatColourSettingIds =
+            listOf(88, 90, 93, 95, 98, 100, 102, 104, 106, 194, 197, 199, 435)
+        val splitChatColourSettingIds = listOf(91, 96)
+        val musicPlayerColourSettingIds = listOf(485, 486, 487, 488)
         val questListColourSettingIds = listOf(224, 225, 226, 227)
 
         private const val COLLECTION_NEW_ITEM_CHAT_SETTING_ID = 85
         private const val COLLECTION_NEW_ITEM_POPUP_SETTING_ID = 171
         private const val QUEST_RATING_PROMPTS_SETTING_ID = 505
+        private const val HOTKEY_SETTINGS_SETTING_ID = 412
+        private const val COLOUR_PICKER_CANCELLED = Int.MAX_VALUE
 
         private const val MASTER_VOLUME_DEFAULT = 100
         private const val MUSIC_VOLUME_DEFAULT = 20
