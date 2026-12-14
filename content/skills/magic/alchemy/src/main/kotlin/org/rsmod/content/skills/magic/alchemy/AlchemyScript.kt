@@ -13,12 +13,15 @@ import org.rsmod.api.combat.manager.MagicRuneManager.Companion.isFailure
 import org.rsmod.api.config.refs.params
 import org.rsmod.api.invtx.invTransaction
 import org.rsmod.api.invtx.select
+import org.rsmod.api.market.MarketPrices
 import org.rsmod.api.player.output.UpdateInventory.resendSlot
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.protect.ProtectedAccessLauncher
 import org.rsmod.api.player.protect.clearPendingAction
 import org.rsmod.api.player.ui.IfOverlayButtonT
+import org.rsmod.api.player.vars.boolVarBit
+import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onPlayerQueueWithArgs
 import org.rsmod.api.spells.MagicSpellRegistry
@@ -38,7 +41,11 @@ constructor(
     private val protectedAccess: ProtectedAccessLauncher,
     private val spells: MagicSpellRegistry,
     private val runes: MagicRuneManager,
+    private val marketPrices: MarketPrices,
 ) : PluginScript() {
+    private val Player.warnUntradeables by boolVarBit("varbit.alchemy_warning_untradeables")
+    private val Player.warnValueThreshold by intVarBit("varbit.alchemy_warning_valuethreshold")
+
     override fun ScriptContext.startup() {
         for (alchemy in AlchemySpell.entries) {
             val spell = alchemy.resolveSpell() ?: continue
@@ -79,7 +86,7 @@ constructor(
         }
     }
 
-    private fun ProtectedAccess.castAlchemy(
+    private suspend fun ProtectedAccess.castAlchemy(
         targetSlot: Int,
         targetObj: ItemServerType,
         spell: MagicSpell,
@@ -95,14 +102,23 @@ constructor(
             return
         }
 
-        val invObj = inv[targetSlot]
-        if (!invObj.isType(targetObj)) {
+        if (!inv[targetSlot].isType(targetObj)) {
             resendSlot(inv, 0)
             return
         }
 
         if (!targetObj.isAlchable()) {
             mes("You can not cast alchemy on that.")
+            return
+        }
+
+        if (needsWarning(targetObj) && !confirmCast(targetObj, alchemy)) {
+            return
+        }
+
+        val invObj = inv[targetSlot]
+        if (!invObj.isType(targetObj)) {
+            resendSlot(inv, 0)
             return
         }
 
@@ -136,8 +152,8 @@ constructor(
         }
 
         actionDelay = mapClock + alchemy.castDelay
-        PathingEntityCommon.anim(player, RSCM.getReverseMapping(RSCMType.SEQ,alchemy.castingAnim), delay = 0, priority = 0)
-        player.spotanim(RSCM.getReverseMapping(RSCMType.SPOTANIM,alchemy.castingSpotanim), height = AlchemySpotanimHeight)
+        PathingEntityCommon.anim(player, RSCM.getReverseMapping(RSCMType.SEQ, alchemy.castingAnim), delay = 0, priority = 0)
+        player.spotanim(RSCM.getReverseMapping(RSCMType.SPOTANIM, alchemy.castingSpotanim), height = AlchemySpotanimHeight)
         soundSynth(alchemy.sound, delay = AlchemySoundDelay)
         runClientScript(ToplevelSidebuttonSwitch, SpellbookSideTab)
         statAdvance("stat.magic", spell.castXp)
@@ -153,11 +169,25 @@ constructor(
         queue(AlchemyQueue, delay, PendingAlchemy(alchemy, targetSlot, targetObj.id))
     }
 
-    private fun ProtectedAccess.processQueuedAlchemy(task: PendingAlchemy) {
+    private suspend fun ProtectedAccess.processQueuedAlchemy(task: PendingAlchemy) {
         val spell = task.alchemy.resolveSpell() ?: return
         val targetObj = ServerCacheManager.getItem(task.targetObj) ?: return resendSlot(inv, 0)
         castAlchemy(task.targetSlot, targetObj, spell, task.alchemy)
     }
+
+    private fun ProtectedAccess.needsWarning(targetObj: ItemServerType): Boolean =
+        AlchemyWarning.required(
+            tradeable = targetObj.tradeable,
+            warnUntradeables = player.warnUntradeables,
+            marketValue = marketPrices[targetObj] ?: 0,
+            threshold = player.warnValueThreshold,
+        )
+
+    private suspend fun ProtectedAccess.confirmCast(
+        targetObj: ItemServerType,
+        alchemy: AlchemySpell,
+    ): Boolean =
+        choice2("Yes", true, "No", false, title = "${alchemy.title} ${targetObj.name}?")
 
     private fun ItemServerType.isAlchable(): Boolean = param(params.no_alchemy) == 0
 
@@ -214,6 +244,7 @@ constructor(
     private enum class AlchemySpell(
         val spellObj: String,
         val high: Boolean,
+        val title: String,
         val castDelay: Int,
         val castingAnim: Int,
         val castingSpotanim: Int,
@@ -222,6 +253,7 @@ constructor(
         Low(
             "obj.21_low_alchemy",
             high = false,
+            title = "Cast Low Level Alchemy on",
             castDelay = 3,
             castingAnim = 712,
             castingSpotanim = 112,
@@ -230,6 +262,7 @@ constructor(
         High(
             "obj.55_high_alchemy",
             high = true,
+            title = "Cast High Level Alchemy on",
             castDelay = 5,
             castingAnim = 713,
             castingSpotanim = 113,

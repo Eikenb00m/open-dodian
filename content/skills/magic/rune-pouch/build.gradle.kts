@@ -4,5 +4,7 @@ plugins {
 }
 
 dependencies {
+    implementation(projects.api.death)
     implementation(projects.api.pluginCommons)
+    integrationImplementation(projects.api.death)
 }

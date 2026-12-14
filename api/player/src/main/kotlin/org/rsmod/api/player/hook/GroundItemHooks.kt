@@ -44,6 +44,14 @@ public fun interface PlayerObjTakeValidateHook {
     public fun validateTake(player: Player, obj: Obj, objType: ItemServerType): String?
 }
 
+public interface PlayerObjTakeStoreHook {
+    /** Whether [store] would take the whole stack of [count] [type]. */
+    public fun canStore(player: Player, type: ItemServerType, count: Int): Boolean
+
+    /** Takes the whole stack, or nothing at all. Returns `true` if it was stored. */
+    public fun store(player: Player, type: ItemServerType, count: Int): Boolean
+}
+
 public class GroundItemDropResolver
 @Inject
 constructor(private val hooks: Set<@JvmSuppressWildcards PlayerGroundItemDropHook>) {
@@ -74,4 +82,14 @@ constructor(private val hooks: Set<@JvmSuppressWildcards PlayerObjTakeValidateHo
         }
         return null
     }
+}
+
+public class PlayerObjTakeStorer
+@Inject
+constructor(private val hooks: Set<@JvmSuppressWildcards PlayerObjTakeStoreHook>) {
+    public fun canStore(player: Player, type: ItemServerType, count: Int): Boolean =
+        hooks.any { it.canStore(player, type, count) }
+
+    public fun store(player: Player, type: ItemServerType, count: Int): Boolean =
+        hooks.any { it.canStore(player, type, count) && it.store(player, type, count) }
 }

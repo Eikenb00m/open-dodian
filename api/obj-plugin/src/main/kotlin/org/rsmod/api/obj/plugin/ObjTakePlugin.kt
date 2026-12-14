@@ -4,6 +4,7 @@ import dev.openrune.ServerCacheManager
 import jakarta.inject.Inject
 import org.rsmod.api.config.Constants
 import org.rsmod.api.invtx.invAdd
+import org.rsmod.api.player.hook.PlayerObjTakeStorer
 import org.rsmod.api.player.hook.PlayerObjTakeValidator
 import org.rsmod.api.player.output.mes
 import org.rsmod.api.player.protect.ProtectedAccess
@@ -21,6 +22,7 @@ public class ObjTakePlugin
 constructor(
     private val repo: ObjRepository,
     private val takeValidator: PlayerObjTakeValidator,
+    private val takeStorer: PlayerObjTakeStorer,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         onDefaultOpObj3 { triggerTake(it.obj) }
@@ -33,7 +35,7 @@ constructor(
             mes(denial)
             return
         }
-        if (!player.hasInvSpace(obj)) {
+        if (!takeStorer.canStore(player, type, obj.count) && !player.hasInvSpace(obj)) {
             player.mes(Constants.dm_take_invspace)
             return
         }
@@ -54,6 +56,17 @@ constructor(
     }
 
     private fun Player.takeClose(obj: Obj) {
+        val type = ServerCacheManager.getItem(obj.type)
+        if (type != null && takeStorer.canStore(this, type, obj.count)) {
+            if (!repo.del(obj)) {
+                mes(Constants.dm_take_taken)
+                return
+            }
+            if (!takeStorer.store(this, type, obj.count)) {
+                repo.add(type, obj.coords, FALLBACK_DURATION, receiver = this, count = obj.count)
+            }
+            return
+        }
         val take = transaction(obj)
         if (take.failure) {
             mes(Constants.dm_take_invspace)
@@ -70,4 +83,8 @@ constructor(
 
     private fun Player.transaction(obj: Obj): TransactionResultList<InvObj> =
         invAdd(inv, obj.type, obj.count, autoCommit = false)
+
+    private companion object {
+        const val FALLBACK_DURATION = 200
+    }
 }

@@ -1,12 +1,20 @@
 package org.rsmod.api.obj.plugin
 
+import com.google.inject.AbstractModule
+import dev.openrune.ServerCacheManager
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
+import dev.openrune.util.Wearpos
 import jakarta.inject.Inject
 import net.rsprot.protocol.game.incoming.objs.OpObjV2
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.rsmod.api.net.rsprot.handlers.OpObjHandler
+import org.rsmod.api.player.hook.PlayerObjTakeStorer
+import org.rsmod.api.player.quiver
+import org.rsmod.api.player.worn.DizanasQuiver
 import org.rsmod.api.repo.obj.ObjRepository
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
@@ -76,6 +84,113 @@ class ObjTakePluginTest {
             assertEquals(7, deps.onGround(stack))
         }
 
+    @Test
+    fun GameTestState.`ammo joins the worn stack with the setting on`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Quiver.slot] = InvObj(ARROW, 100)
+            player.fillInv(InvObj(filler, 1))
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(107, player.quiver?.count)
+            assertEquals(0, player.count(arrow))
+            assertEquals(0, deps.onGround(arrow))
+        }
+
+    @Test
+    fun GameTestState.`ammo goes to the inv with the setting off`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 0)
+            player.worn[Wearpos.Quiver.slot] = InvObj(ARROW, 100)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(100, player.quiver?.count)
+            assertEquals(7, player.count(arrow))
+            assertEquals(0, deps.onGround(arrow))
+        }
+
+    @Test
+    fun GameTestState.`ammo of another type goes to the inv`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Quiver.slot] = InvObj(OTHER_ARROW, 100)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(100, player.quiver?.count)
+            assertEquals(7, player.count(arrow))
+        }
+
+    @Test
+    fun GameTestState.`a worn stack that would overflow leaves the ammo for the inv`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Quiver.slot] = InvObj(ARROW, Int.MAX_VALUE - 3)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(Int.MAX_VALUE - 3, player.quiver?.count)
+            assertEquals(7, player.count(arrow))
+            assertEquals(0, deps.onGround(arrow))
+        }
+
+    @Test
+    fun GameTestState.`a second take of the same ammo adds nothing`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Quiver.slot] = InvObj(ARROW, 100)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            deps.opTake(player, obj)
+            advance(ticks = 5)
+
+            assertEquals(107, player.quiver?.count)
+            assertEquals(0, player.count(arrow))
+            assertEquals(0, deps.onGround(arrow))
+        }
+
+    @Test
+    fun GameTestState.`ammo joins the stack stored in a worn quiver`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Back.slot] = InvObj(DizanasQuiver.CHARGED[0])
+            DizanasQuiver.setStored(player, arrow.id, 500)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(507, DizanasQuiver.storedAmount(player))
+            assertEquals(0, player.count(arrow))
+            assertEquals(0, deps.onGround(arrow))
+        }
+
+    @Test
+    fun GameTestState.`a stored stack of another type is left alone`() =
+        runTakeTest { deps ->
+            player.setVarBit(TAKE_AMMO, 1)
+            player.worn[Wearpos.Back.slot] = InvObj(DizanasQuiver.CHARGED[0])
+            DizanasQuiver.setStored(player, otherArrow.id, 500)
+            val obj = deps.repo.add(ARROW, GROUND, duration = 100, receiver = player, count = 7)
+
+            deps.opTake(player, obj)
+            advance(ticks = 3)
+
+            assertEquals(500, DizanasQuiver.storedAmount(player))
+            assertEquals(7, player.count(arrow))
+        }
+
     class Deps
     @Inject
     constructor(
@@ -97,7 +212,7 @@ class ObjTakePluginTest {
     }
 
     private fun GameTestState.runTakeTest(body: GameTestScope.(Deps) -> Unit) =
-        runInjectedGameTest(Deps::class, null, ObjTakePlugin::class) { deps ->
+        runInjectedGameTest(Deps::class, AmmoModule, ObjTakePlugin::class) { deps ->
             player.placeAt(GROUND)
             player.clearAllInvs()
             // Owner-only floor objs are only visible to a player with an observer id.
@@ -111,7 +226,23 @@ class ObjTakePluginTest {
     private val GameTestScope.filler
         get() = firstObjType { !it.isStackable && it.cost > 0 }
 
+    private val arrow
+        get() = ServerCacheManager.getItem(ARROW.asRSCM(RSCMType.OBJ))!!
+
+    private val otherArrow
+        get() = ServerCacheManager.getItem(OTHER_ARROW.asRSCM(RSCMType.OBJ))!!
+
+    private object AmmoModule : AbstractModule() {
+        override fun configure() {
+            bind(PlayerObjTakeStorer::class.java)
+                .toInstance(PlayerObjTakeStorer(setOf(AmmoTakeHook())))
+        }
+    }
+
     private companion object {
+        const val ARROW = "obj.bronze_arrow"
+        const val OTHER_ARROW = "obj.iron_arrow"
+        const val TAKE_AMMO = "varbit.take_ammo_toggle"
         val GROUND = CoordGrid(0, 50, 50, 10, 10)
     }
 }
