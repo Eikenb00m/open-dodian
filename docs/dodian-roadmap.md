@@ -110,6 +110,12 @@ oudere OpenRune-containers daar blijven los draaien):
 |---|---|---|
 | `dodian-postgres` (Postgres 18) | 5433 | database `dodian_central`, gebruiker `dodian` |
 | `dodian-central` (jar uit de fork) | 8070 (http), 9071 (world-link) | `central-config.yaml` in `/mnt/user/appdata/dodian-central` |
+| `dodian-admin-web` (nginx + pg-bridge) | 8071 | De admin-web van de fork; bron en Dockerfile in `/mnt/user/appdata/dodian-admin-web` |
+
+De admin-web open je op `http://10.0.0.46:8071/`; die stuurt door naar `/admin/` met de bridge op
+`/bridge`. Verbind daar met host `dodian-postgres`, poort 5432, database `dodian_central`,
+gebruiker `dodian`. De bridge heeft geen eigen login en voert elke query uit die de browser stuurt:
+houd poort 8071 binnen het LAN en zet hem niet achter Traefik.
 
 In `game.yml` (niet in git): `central.same-instance: false`, `host` 10.0.0.46, `link-port` 9071,
 een `world-key` en `central.postgres.jdbc-url` naar 10.0.0.46:5433. De world key staat als SHA-256
@@ -135,5 +141,5 @@ Getest op 16 december met `claudetest` en `claudetest2`: inloggen, spawn en welk
 save (positie en inventaris na opnieuw inloggen), vrienden en ignore (opgeslagen in Central en na
 opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en `abuse_reports`.
 
-- [ ] De admin-web en het portaal naar de nieuwe database laten wijzen.
+- [ ] Het portaal (`uber-osrs-portal`) naar de nieuwe database laten wijzen.
 - [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
