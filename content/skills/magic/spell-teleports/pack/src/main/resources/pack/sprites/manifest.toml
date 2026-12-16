@@ -34,3 +34,7 @@ gnome_stronghold_teleport_on = 9232
 gnome_stronghold_teleport_off = 9233
 gnome_stronghold_teleport_2x_on = 9234
 gnome_stronghold_teleport_2x_off = 9235
+empty_teleport_on = 9236
+empty_teleport_off = 9237
+empty_teleport_2x_on = 9238
+empty_teleport_2x_off = 9239
