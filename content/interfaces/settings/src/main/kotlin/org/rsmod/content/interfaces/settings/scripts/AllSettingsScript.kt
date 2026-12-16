@@ -236,16 +236,28 @@ constructor(
             SettingType.INPUT -> setNumberSetting(setting)
             SettingType.COLOUR_PICKER -> setColourSetting(setting)
             SettingType.BUTTON ->
-                if (settingId == HOTKEY_SETTINGS_SETTING_ID) {
-                    ifOpenMainModal("interface.hotkey_settings_new")
-                } else {
-                    confirmSetting(setting)
+                when (settingId) {
+                    HOTKEY_SETTINGS_SETTING_ID -> ifOpenMainModal("interface.hotkey_settings_new")
+                    DISABLE_TABLET_WARNINGS_SETTING_ID -> setWarnings(TABLET_WARNING_SETTING_IDS, 0)
+                    ENABLE_TABLET_WARNINGS_SETTING_ID -> setWarnings(TABLET_WARNING_SETTING_IDS, 1)
+                    DISABLE_WILDERNESS_TELEPORT_WARNINGS_SETTING_ID ->
+                        setWarnings(WILDERNESS_TELEPORT_WARNING_SETTING_IDS, 0)
+                    ENABLE_WILDERNESS_TELEPORT_WARNINGS_SETTING_ID ->
+                        setWarnings(WILDERNESS_TELEPORT_WARNING_SETTING_IDS, 1)
+                    else -> confirmSetting(setting)
                 }
 
             // Handled elsewhere.
             SettingType.DROPDOWN, SettingType.KEYBIND -> {}
 
             else -> logger.warn { "$type not implemented for setting id=$settingId" }
+        }
+    }
+
+    private fun ProtectedAccess.setWarnings(settingIds: Iterable<Int>, value: Int) {
+        for (id in settingIds) {
+            val varValue = Settings.getSetting(id).row?.varValue ?: continue
+            VarPlayerIntMapSetter.set(player, varValue, value)
         }
     }
 
@@ -482,6 +494,13 @@ constructor(
         val splitChatColourSettingIds = listOf(91, 96)
         val musicPlayerColourSettingIds = listOf(485, 486, 487, 488)
         val questListColourSettingIds = listOf(224, 225, 226, 227)
+        val WILDERNESS_TELEPORT_WARNING_SETTING_IDS = listOf(60, 61, 62, 63, 64)
+        val TABLET_WARNING_SETTING_IDS = listOf(67, 68, 69, 70, 71, 72, 73)
+
+        private const val DISABLE_TABLET_WARNINGS_SETTING_ID = 74
+        private const val ENABLE_TABLET_WARNINGS_SETTING_ID = 75
+        private const val DISABLE_WILDERNESS_TELEPORT_WARNINGS_SETTING_ID = 76
+        private const val ENABLE_WILDERNESS_TELEPORT_WARNINGS_SETTING_ID = 77
 
         private const val COLLECTION_NEW_ITEM_CHAT_SETTING_ID = 85
         private const val COLLECTION_NEW_ITEM_POPUP_SETTING_ID = 171
