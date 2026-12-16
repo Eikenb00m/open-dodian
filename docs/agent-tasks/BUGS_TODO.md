@@ -41,7 +41,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
 | B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. Opgelost 12 december: slashen kan met een scherp wapen (getest in de Wilderness). | ✅ |
 | B30 | Uitloggen in een random-event-kamer. Opnieuw getest op 16 december met de maze: in orde. Het event stopt en je staat weer op je oude plek (na een crash: Yanille). De lege wereld bij de volgende login is opgelost: de logout wacht nu tot de client de kamer uit is. Getest met de mime (visit) en de maze (room): uitloggen, inloggen, de wereld is gewoon zichtbaar. | ✅ |
-| B31 | Settings, "Quest list sorting": de 12e keuze ("Classic") valt onder de rand van het settings-venster en is niet aan te klikken. | ⬜ |
+| B31 | Settings, "Quest list sorting": de 12e keuze ("Classic") valt onder de rand van het settings-venster en is niet aan te klikken. Besloten 16 december: niet oplossen, de quests worden mogelijk nog aangepast. | ❌ |
 
 ---
 
