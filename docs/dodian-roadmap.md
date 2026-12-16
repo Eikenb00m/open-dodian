@@ -70,7 +70,7 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 - De drie lege teleports ("Unknown Teleport", zonder eigen icoon) blijven leeg tot er een
   invulling voor is (besloten 16 december). Dragon Dungeon en Gnome Tree Stronghold zijn klaar.
-- [x] Eigen sprites voor de teleports (T25), nog te zien in de client.
+- [x] Eigen sprites voor de teleports (T25).
 - [ ] Boat-teleports (T26, later).
 - [ ] De reis-NPC's en -objecten van Dodian, zoals Captain Tobias (T27, later).
 
