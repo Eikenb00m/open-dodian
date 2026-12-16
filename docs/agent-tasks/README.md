@@ -103,9 +103,9 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T24 | De vijf "coming soon"-teleports invullen (tot dan melden ze "coming soon") | H | ⏸️ later |
+| T24 | De lege teleports invullen. Dragon Dungeon (T24-A) en Gnome Tree Stronghold (agility course, B26) zijn klaar; Pandemonium, Civitas illa Fortis en Woodcutting Guild heten nog "Unknown Teleport" | H | ⏸️ later |
 | T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | ✅ |
-| T25 | Eigen sprites voor de teleports | S | ⏸️ later |
+| T25 | Eigen sprites voor de teleports | S | 🔧 |
 | T26 | Boat-teleports werkend maken | S | ⏸️ later |
 | T27 | Reis-NPC's en -objecten van Dodian | S | ⏸️ later |
 
@@ -122,7 +122,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Open: plek van de jailcel, Report-interface | H | ✅ |
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Jail valt weg (besloten 16 december: mute, kick of ban, en voor een gesprek neemt staff een speler apart). Open: Report-interface | H | 🔧 |
 | T33 | Samengevoegd met T32 | — | ✅ |
 
 ## H. Items
@@ -130,7 +130,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 | # | Taak | Model | Status |
 |---|---|---|---|
 | T34 | [Meer random events](T34-random-events.md); XP-lampen alleen via de Genie (besloten 3 december) | S | ✅ |
-| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille. Open bug (B30): uitloggen in een event-kamer geeft bij de volgende login een leeg scherm; nog een keer inloggen lost het op. | S | ✅ |
+| T34-B | [Random events met eigen kamer en hun beloningen](T34-B-random-events-met-kamer.md), twee agents na T34; genegeerd event = teleport naar het plein van Yanille. Bug B30 (leeg scherm na uitloggen in een event-kamer) is opgelost, zie BUGS_TODO. | S | ✅ |
 | T35 | [Speelgoed en novelty-combinaties](T35-speelgoed.md): 15 tests groen | H | ✅ |
 | T35-B | Spunky-actie op item 13203 en de zinnen-enum weggehaald door de hoofdchat (freshCache) Getest 8 december: alleen Wear/Use/Drop/Examine. | HC | | ✅ |
 | T36 | Barrows-reparatie: op Dodian nooit af ("WIP: Repair!"), dus niets over te nemen; OSRS-reparatie blijft | — | ❌ niet nodig |

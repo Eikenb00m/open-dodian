@@ -10,7 +10,9 @@ Bronnen voor "wat Dodian heeft": de originele Dodian Ub3r-server in `../ub3r-mon
 
 Houd dit bestand bij: vink dingen af zodra ze op `main` staan en voeg toe wat je tegenkomt.
 
-Stand van 2 december 2026.
+Stand van 16 december 2026. De takenlijst met status per taak staat in
+[`agent-tasks/README.md`](agent-tasks/README.md), losse bugs en to-do's in
+[`agent-tasks/BUGS_TODO.md`](agent-tasks/BUGS_TODO.md).
 
 ## 1. Klaar (op `main`)
 
@@ -33,116 +35,65 @@ Stand van 2 december 2026.
 - **`::yell`** voor elke speler.
 - **Boss kill-meldingen** met de bosses van Dodian.
 
-## 2. Gecommit, nog te testen in de client
+## 2. Klaar sinds 3 december (op `main`, getest in de client)
 
-Op 3 december per feature gecommit en naar `main` gepusht (alle tests groen). Wat nog in de client
-getest moet worden, staat met 🧪 in [`agent-tasks/README.md`](agent-tasks/README.md): agility,
-welkomstscherm, charter boats, looting bag, Seers' Village, Yanille-dungeon, altaar en kraampjes,
-omnishop, drops, NPC-spawns, en het werk van de agents (Fletching, rock-shell, slayer, sleutels,
-skillcapes, essence mine, bosses, deuren, speelgoed, commando's, omroeper, quests uit).
+Fletching, agility (met de ticketruil), slayer-masters en takenlijsten van Dodian, skillcapes
+(Legends' Guild, Mac, Dori), essence mine, alle Dodian-bosses (T22), Dragon Dungeon-teleport,
+Gnome Tree Stronghold-teleport (voor de agility course), muziek per regio, quests uit, sleutels en
+de shiny key, random events met eigen kamer, speelgoed, duels, de omroeper, spelercommando's,
+alle Dodian-winkels, de Yanille- en Taverley-dungeon, run energy en dood-regels, de bank-interface
+(TD10) en de settings-menu's (TD9). Details per taak in `agent-tasks/README.md`.
 
-Let op bij eigen id's: de verse cache gaat tot loc 63475, terwijl
-`.data/gamevals-binary/max-ids.toml` nog 63338 zegt. Kies eigen id's ruim boven wat de cache echt
-heeft.
+Let op bij eigen id's: kies ze ruim boven wat de cache echt heeft (de verse cache gaat tot
+loc 63475, `.data/gamevals-binary/max-ids.toml` zegt nog 63338).
 
-## 3. Besloten op 3 december
+## 3. Besluiten
 
-Alle besluiten en de taak die ze uitvoert: [`agent-tasks/vragen.md`](agent-tasks/vragen.md). Kort:
-zwarte strook boven het inlogscherm (T12), volledige OSRS-kaart, boss-arena en de Jungle Demon in
-Lumbridge weg (T22-B), capes op de Dodian-plekken met Mac in de Legends' Guild (T20-B), slayer-eis
-volgens Dodian (T17-B), sleutel-aanpassingen en een shiny key uit de vier sleutels (T37-B), geen
-Spunky-item (T35-B). Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
+Alle besluiten en de taak die ze uitvoert: [`agent-tasks/vragen.md`](agent-tasks/vragen.md).
+Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 ## 4. Nog te doen voor een Dodian-kloon
 
 ### 4.1 Basis
 
-- [ ] Het werk uit hoofdstuk 2 testen en per feature committen.
-- [ ] `gradlew travelReport` draaien en ladders, trappen en deuren in de Dodian-gebieden die nergens
-      op reageren oplossen.
 - [ ] De NPC-spawns in de client nalopen en verkeerde rechtzetten (wil je later zelf doen).
-- [ ] Muziek per regio (de eerdere poging heeft een muziekeditor en `DodianMusic`).
-- [ ] OSRS-quests uitzetten, zoals op Dodian (besloten 2 december 2026; taak T44). De
-      quest-manager blijft, quests tellen als voltooid. Gebouwd: `disabled-script-packages` in
-      `game.yml` zet `org.rsmod.content.quest.area` en de quest-packages in Draynor, Barbarian
-      Village, Lumbridge en Taverley uit. Uitgeschakelde quests staan niet meer in het quest-journal.
-      Quest-dialogen in gemengde NPC-scripts (Duke Horacio, Reldo, Aubury enz.) en Sleeping Giants
-      in Giants' Foundry draaien nog.
-- [ ] Getallen in speltekst altijd als in OSRS ("1,500"): server en tests draaien met
-      `-Duser.language=en -Duser.country=US` (gedaan op 2 december, nog niet gecommit).
+- [ ] Quest-dialogen in gemengde NPC-scripts (Duke Horacio, Reldo, Aubury enz.) en Sleeping Giants
+      in Giants' Foundry draaien nog (quests zelf staan uit, T44).
 
 ### 4.2 Skills
 
-| Skill | Upstream | Nog te doen voor Dodian |
-|---|---|---|
-| Fletching | **ontbreekt** | De hele skill: bows, arrows, darts, bolts (Dodian `skill/fletching`) |
-| Agility | niet gecommit (2) | De ticketruil van Dodian (`AgilityTicketExchangeService`) |
-| Slayer | aanwezig | De masters van Dodian (Turael, Mazchna, Vannaka, Duradel) en hun takenlijst, ook boss-taken (KBD, Dagannoth Prime, Ice Queen, San Tojalon, Black Knight Titan, ...) |
-| Smithing | aanwezig | Rockshell smithing van Dodian (`skill/smithing/rockshell`) |
-| Thieving | aanwezig | De marktkraampjes in Yanille (niet gecommit), de thieving skillcape-winkel |
-| Prayer | aanwezig | Het Dodian-altaar (niet gecommit) |
-| Runecrafting | aanwezig | Reizen naar de essence mine zoals op Dodian |
-| Farming | deels | Was op Dodian ook niet af: kiezen hoe ver we gaan |
-| Hunter, Construction | n.v.t. | Dodian heeft ze niet: weglaten of uitzetten |
+- [ ] Rock-shell smithing (T18, later).
+- [ ] Farming: was op Dodian ook niet af; kiezen hoe ver we gaan.
+- [ ] Hunter en Construction: Dodian heeft ze niet; weglaten of uitzetten.
 
-Alle andere skills bestaan upstream; check ze tegen de trainingsplekken van Dodian (met OSRS-XP).
+### 4.3 Reizen
 
-### 4.3 Bosses en gevaarlijke NPC's
+- [ ] De drie lege teleports (nu "Unknown Teleport"): Pandemonium, Civitas illa Fortis en
+      Woodcutting Guild (T24). Dragon Dungeon en Gnome Tree Stronghold zijn klaar.
+- [ ] Eigen sprites voor de teleports (T25).
+- [ ] Boat-teleports (T26, later).
+- [ ] De reis-NPC's en -objecten van Dodian, zoals Captain Tobias (T27, later).
 
-Dodian-bosses om één voor één na te lopen (upstream heeft 28 van de 179 OSRS-bosses):
-King Black Dragon, Kalphite Queen, Kalphite King, Dagannoth Prime, TzTok-Jad, Ice Queen,
-Black Knight Titan, San Tojalon, Venenatis, Mithril dragon, Abyssal Guardian, Ungadulu,
-Head Mourner, Jungle Demon, Bandit boss, Menaphite thug boss, Ogre Chieftain, de "Final boss".
-Elk heeft nodig: spawn, combat-stats/script, droptabel (meestal al aanwezig), boss kill-melding.
-De King Black Dragon houdt het OSRS-gevecht van upstream (besloten 2 december 2026). Het volledige
-overzicht per boss staat in `docs/agent-tasks/T22-resultaat.md`.
+### 4.4 Activiteiten en sociaal
 
-### 4.4 Reizen
+- [ ] Party Room met drop parties en ballonnen (T28, later).
+- Niet doen: de casino-gokkast.
 
-- [ ] De vijf "coming soon"-teleports: Dragon Dungeon, Gnome Stronghold, Pandemonium,
-      Civitas illa Fortis, Woodcutting Guild. Geparkeerd (2 december 2026); tot dan geven ze
-      "This teleport is coming soon!".
-- [ ] Eigen sprites voor de teleports.
-- [ ] Boat-teleports (werkten nooit: er moet ondersteuning voor bootlocaties komen).
-- [ ] De reis-NPC's en -objecten van Dodian: Captain Tobias, het hek van de Legends' Guild,
-      de essence mine, de `::travel`/`::tele`-plekken van Dodian.
+### 4.5 Moderatie
 
-### 4.5 Activiteiten en sociaal
+- [ ] De OSRS Report-interface werkend maken (T32). Geen jail: wie zich niet gedraagt krijgt een
+      mute, kick of ban, en voor een gesprek neemt staff een speler apart (besloten 16 december).
 
-- [ ] Party Room met drop parties en ballonnen (`activity/partyroom`): later.
-- [ ] De omroeper voor het spelersaantal.
-- Niet doen (besloten 2 december 2026): de casino-gokkast. Duels komen er wel (besloten 11 december 2026, T30).
+### 4.6 Interfaces en client
 
-### 4.6 Spelercommando's (Dodian `command/player`)
+- [ ] "Read more" op het welkomstscherm als echte link, met de Central Server (T39).
 
-- [x] `::yell`
-- [ ] `::players`, `::drops` / `::droplist`, `::highscores`, `::news`, `::rules`, `::price`,
-      `::max`, `::slay_sim`
-- [ ] `::bug`, `::report`, `::suggest`, `::request` (naar het admin-portaal of Discord)
+### 4.7 Website, admin-portaal en central server
 
-### 4.7 Items
-
-- [ ] XP-lampen en eventpakketten (`item/reward`).
-- [ ] Speelgoed en novelty-combinaties (`item/cosmetic`).
-- [ ] Barrows-reparatie zoals op Dodian (`item/equipment`).
-- [ ] De sleutels van Dodian: de red key (1543) valt al als drop (onder meer `abyssal_pyramid`,
-      `troll_champion`); met een shiny key (85) wordt red een orange (1544) en orange een
-      yellow key (1545). Op Dodian mag je bepaalde NPC's alleen aanvallen met de juiste sleutel
-      (`PlayerAttackCombat.requireKey`), en de fire giants-slayertaak vraagt de red key.
-
-### 4.8 Interfaces en client
-
-- [ ] Character designer: de pronoun-dropdown springt terug naar He/him; sommige onderdelen voelen
-      als ontbrekend.
-- [ ] "Read more" op het welkomstscherm als echte link (adres van de website nodig).
-- [ ] Keuze voor de inlogachtergrond (hoofdstuk 3).
-
-### 4.9 Website en admin-portaal (`uber-osrs-portal`)
-
-- [ ] Polls beheren (de polls staan nu in Postgres).
-- [ ] Nieuwsberichten (voor het welkomstscherm).
-- [ ] Highscores-pagina.
-- [ ] Accountregistratie.
+- [ ] Polls beheren, nieuwsberichten, highscores-pagina, accountregistratie (T40-T43).
+- [ ] Central cache server, central server en admintool samenvoegen (TD1-TD2).
+- [ ] phpBB-forum, website en de login-koppeling (TD3-TD6).
+- [ ] Webclient onderzoeken (TD7), eigen RSProx-build (TD8).
 
 ## 5. Later: OpenRune Central Server
 
