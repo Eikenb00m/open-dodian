@@ -95,23 +95,45 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 - [ ] phpBB-forum, website en de login-koppeling (TD3-TD6).
 - [ ] Webclient onderzoeken (TD7), eigen RSProx-build (TD8).
 
-## 5. Later: OpenRune Central Server
+## 5. OpenRune Central Server (los, sinds 16 december)
 
-De gameserver gaat later draaien met de
-[OpenRune Central Server](https://github.com/OpenRune/OpenRune-Central-Server) (lokale checkout:
-`../OpenRune-Central-Server`). De realm-instellingen horen daar, in de tabel `realms`, en worden
-beheerd via de admin-web daarvan (tabblad Realms). Die stellen we dus in bij die overstap, niet in
-deze repo.
+De gameserver draait niet meer met central in hetzelfde proces, maar met de losse
+[Central Server-fork van Ub3rOn](https://github.com/Ub3rOn/OpenRune-Central-Server) (lokale clone:
+`../Ub3rOn-Central-Server`). Die fork staat gelijk aan upstream en heeft dezelfde migraties
+(V01-V28, versie 2.0.2) als de central-bibliotheek in deze repo; houd die twee gelijk als een van
+beide bijwerkt, want de gameserver migreert dezelfde database mee.
 
-Nu draait central in hetzelfde proces als de gameserver (`central.same-instance: true` in
-`game.yml`), met de ontwikkelrealm 255 die `dev_realm.sql` van central aanmaakt. De huidige
-waarden, om te regelen als de Central Server erbij komt:
+Opzet, op de Unraid-server 10.0.0.46 als compose-project `dodian` (Docker-netwerk `dodian`; de
+oudere OpenRune-containers daar blijven los draaien):
 
-| Instelling | Nu | Voor een Dodian-kloon met OSRS-XP |
+| Container | Poort op de host | Inhoud |
 |---|---|---|
-| `player_xp_rate_in_hundreds` | 15000 (150x, gekopieerd naar elk nieuw character) | 100 (1x OSRS-XP); kiezen wat er met characters op 150x gebeurt |
+| `dodian-postgres` (Postgres 18) | 5433 | database `dodian_central`, gebruiker `dodian` |
+| `dodian-central` (jar uit de fork) | 8070 (http), 9071 (world-link) | `central-config.yaml` in `/mnt/user/appdata/dodian-central` |
+
+In `game.yml` (niet in git): `central.same-instance: false`, `host` 10.0.0.46, `link-port` 9071,
+een `world-key` en `central.postgres.jdbc-url` naar 10.0.0.46:5433. De world key staat als SHA-256
+in `worlds.world_key_sha256` van world 255; zolang die kolom leeg is, accepteert Central alleen een
+lege key en weigert hij de gameserver. Het schema `dodian` (polls en nieuws) maakt het portaal aan
+met zijn migraties; zonder dat schema blijft de database-gateway van de gameserver in zijn
+foutpauze hangen.
+
+Realm 255 (`realms`), na de overstap met een schone database:
+
+| Instelling | Nu | Nog te doen |
+|---|---|---|
+| `player_xp_rate_in_hundreds` | 100 (1x OSRS-XP) | - |
 | `dev_mode` | 1 (elke login wordt ADMIN) | 0 bij live gaan |
-| `login_message` | "Welcome to OpenRune." | Een eigen welkom van Uber OSRS |
+| `login_message` | "Welcome to Uber OSRS." | - |
 | `require_registration` | 0 | 1 zodra registratie bestaat (4.9) |
 | `auto_assign_display_names` | 1 | Kiezen |
-| `spawn_coord` / `respawn_coord` | Yanille (2606, 3102) | Zo houden |
+| `spawn_coord` / `respawn_coord` | Yanille (2606, 3102) | - |
+
+Een wijziging in `realms` werkt pas na een herstart van de gameserver.
+
+Getest op 16 december met `claudetest` en `claudetest2`: inloggen, spawn en welkomstbericht, de
+save (positie en inventaris na opnieuw inloggen), vrienden en ignore (opgeslagen in Central en na
+opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en `abuse_reports`.
+
+- [ ] De admin-web en het portaal naar de nieuwe database laten wijzen.
+- [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
