@@ -8,7 +8,6 @@ import java.time.ZoneOffset
 import kotlin.reflect.KMutableProperty0
 import org.rsmod.api.cheat.StaffAudit
 import org.rsmod.api.player.output.mes
-import org.rsmod.api.realm.Realm
 import org.rsmod.game.cheat.Cheat
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerList
@@ -28,7 +27,6 @@ constructor(
     private val players: PlayerList,
     private val database: StaffDatabase,
     private val collision: CollisionFlagMap,
-    private val realm: Realm,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         StaffAudit.sink = database::log
@@ -132,34 +130,6 @@ constructor(
             val hidden = !player.appearance.softHidden
             player.appearance.softHidden = hidden
             reply("You turn invis to $hidden.")
-        }
-        staffCommand(
-            "jail",
-            Rights.MOD,
-            "Send a player to jail: ::jail <name>",
-            "Use as ::jail name",
-            0,
-        ) {
-            val other = onlineTarget() ?: return@staffCommand
-            if (!player.outranks(other)) {
-                reply("You can't jail ${other.displayName}.")
-                return@staffCommand
-            }
-            teleport(other, JAIL_COORD)
-            other.mes("You have been jailed.")
-            reply("You jailed ${other.displayName}.")
-        }
-        staffCommand(
-            "unjail",
-            Rights.MOD,
-            "Release a player from jail: ::unjail <name>",
-            "Use as ::unjail name",
-            0,
-        ) {
-            val other = onlineTarget() ?: return@staffCommand
-            teleport(other, realm.config.spawnCoord)
-            other.mes("You have been released from jail.")
-            reply("You released ${other.displayName}.")
         }
     }
 
@@ -384,9 +354,6 @@ constructor(
 
     private companion object {
         val STAFF_ZONE = CoordGrid(2120, 4914, 0)
-
-        /** Placeholder until the real cell location is decided. */
-        val JAIL_COORD = CoordGrid(2120, 4914, 0)
 
         val DEFAULT_MUTE: Duration = Duration.ofHours(1)
     }

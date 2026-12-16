@@ -143,7 +143,6 @@ public data class LinksYaml(
     val droplist: String? = null,
     val news: String? = null,
     val bug: String? = null,
-    val report: String? = null,
     val suggest: String? = null,
     val request: String? = null,
 )

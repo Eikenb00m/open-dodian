@@ -19,11 +19,24 @@ import org.rsmod.game.staff.AccountRank
  * Staff command log and the account updates behind `::mute`, `::ban` and `::rank`. Timestamps in
  * the account tables are stored as UTC, which is also what Central's mute trigger assumes.
  */
+data class AbuseReportRecord(
+    val reporterCharacterId: Int,
+    val reporterName: String,
+    val targetName: String,
+    val ruleId: Int,
+    val muteRequested: Boolean,
+    val muteApplied: Boolean,
+    val worldId: Int,
+    val atMillis: Long,
+)
+
 @Singleton
 class StaffDatabase @Inject constructor(private val db: GameDbManager) {
     private val logger = InlineLogger()
 
     @Volatile private var logTableReady = false
+
+    @Volatile private var reportTableReady = false
 
     fun log(record: StaffCommandRecord) {
         db.request(
@@ -46,6 +59,34 @@ class StaffDatabase @Inject constructor(private val db: GameDbManager) {
             response = { result ->
                 if (!result.isOk()) {
                     logger.warn { "Could not store staff command log entry: $record ($result)" }
+                }
+            },
+        )
+    }
+
+    fun logReport(report: AbuseReportRecord) {
+        db.request(
+            request = { connection ->
+                if (!reportTableReady) {
+                    connection.prepareStatement(CREATE_REPORT_TABLE).use { it.executeUpdate() }
+                    reportTableReady = true
+                }
+                connection.prepareStatement(INSERT_REPORT).use { statement ->
+                    statement.setObject(1, utcFromMillis(report.atMillis))
+                    statement.setInt(2, report.reporterCharacterId)
+                    statement.setString(3, report.reporterName)
+                    statement.setString(4, report.targetName)
+                    statement.setInt(5, report.ruleId)
+                    statement.setBoolean(6, report.muteRequested)
+                    statement.setBoolean(7, report.muteApplied)
+                    statement.setInt(8, report.worldId)
+                    statement.executeUpdate()
+                }
+                GameDbResult.Ok(Unit)
+            },
+            response = { result ->
+                if (!result.isOk()) {
+                    logger.warn { "Could not store abuse report: $report ($result)" }
                 }
             },
         )
@@ -151,6 +192,23 @@ class StaffDatabase @Inject constructor(private val db: GameDbManager) {
             "INSERT INTO staff_command_log " +
                 "(occurred_at, staff_character_id, staff_name, command, target) " +
                 "VALUES (?, ?, ?, ?, ?)"
+
+        private const val CREATE_REPORT_TABLE =
+            "CREATE TABLE IF NOT EXISTS abuse_reports (" +
+                "id BIGSERIAL PRIMARY KEY, " +
+                "reported_at TIMESTAMP NOT NULL, " +
+                "reporter_character_id INTEGER NOT NULL, " +
+                "reporter_name TEXT NOT NULL, " +
+                "target_name TEXT NOT NULL, " +
+                "rule_id INTEGER NOT NULL, " +
+                "mute_requested BOOLEAN NOT NULL, " +
+                "mute_applied BOOLEAN NOT NULL, " +
+                "world_id INTEGER NOT NULL)"
+
+        private const val INSERT_REPORT =
+            "INSERT INTO abuse_reports (reported_at, reporter_character_id, reporter_name, " +
+                "target_name, rule_id, mute_requested, mute_applied, world_id) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
 
         private const val UPDATE_MUTE =
             "UPDATE account_characters SET muted_until = ? " +

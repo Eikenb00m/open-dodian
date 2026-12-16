@@ -36,7 +36,7 @@ world-types: ["main"]
 disabled-script-packages: []
 
 # Pages opened by the player commands: ::rules, ::droplist (and ::drops), ::news, ::highscores,
-# ::bug, ::report, ::suggest and ::request. Each one is optional; a page left out or blank answers
+# ::bug, ::suggest and ::request. Each one is optional; a page left out or blank answers
 # "This page is not available yet." in game. ::highscores adds ?player1=name&player2=name to its URL.
 #links:
 #  rules: "https://example.com/rules"
@@ -44,7 +44,6 @@ disabled-script-packages: []
 #  droplist: "https://example.com/droplist"
 #  news: "https://example.com/news"
 #  bug: "https://example.com/bug"
-#  report: "https://example.com/report"
 #  suggest: "https://example.com/suggest"
 #  request: "https://example.com/request"
 

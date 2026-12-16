@@ -85,3 +85,23 @@ prijs van een item, en snel naar de regels, highscores, droplijst, nieuws of een
 4. `::rules` zonder URL in de config: "This page is not available yet."; met URL: de browser
    opent de pagina.
 5. Een gewone speler (geen admin) kan alle commando's gebruiken.
+
+## Aanpassing 16 december: jail eruit, echte Report-knop
+
+- `::jail`, `::unjail` en `JAIL_COORD` zijn verwijderd uit `StaffCommands.kt`. Wie zich misdraagt
+  krijgt mute, kick of ban; voor een gesprek neemt staff de speler apart.
+- `::report` is geen commando meer: `links.report` is uit `ServerConfig` en `game.example.yml`
+  gehaald. De Report-knop in de chatbalk doet dit nu zelf.
+- Flow: de knop (`component.chatbox:reportabuse`, optie "Report abuse") opent
+  `interface.reportabuse` in de chatbox (`AbuseReportScript`). De client stuurt na de regelkeuze
+  het `SendSnapshot`-pakket; `SendSnapshotHandler` (api/net) geeft dat door aan
+  `AbuseReports.sink`. Daar wordt de naam en regel gecontroleerd (`AbuseReportPolicy`: geen
+  zelfreport, onbekende regel of ongeldige naam, 10 seconden wachttijd), opgeslagen in de tabel
+  `abuse_reports` (wordt zelf aangemaakt), krijgt online staff (moderator+) een regel
+  `[REPORT] ...` en krijgt de melder "Thank you, your abuse report has been received."
+- Staat het vinkje "Mute player" aan en is de melder moderator of hoger (en rangt hoger dan het
+  doelwit), dan wordt de speler 48 uur gemute via dezelfde route als `::mute`.
+- "Report game bug" (optie 4 van dezelfde knop) geeft alleen een melding; de bugreport-interface
+  is niet gebouwd.
+- Test in de client: Report klikken, speler kiezen, regel kiezen; rij in `abuse_reports`; staff
+  ziet de regel; mute-vinkje alleen als moderator.
