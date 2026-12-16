@@ -103,7 +103,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T24 | De lege teleports invullen. Dragon Dungeon (T24-A) en Gnome Tree Stronghold (agility course, B26) zijn klaar; Pandemonium, Civitas illa Fortis en Woodcutting Guild heten nog "Unknown Teleport" | H | ⏸️ later |
+| T24 | De lege teleports invullen. Dragon Dungeon (T24-A) en Gnome Tree Stronghold (agility course, B26) zijn klaar; de drie andere slots blijven leeg ("Unknown Teleport") tot er een invulling is (besloten 16 december) | H | ⏸️ later |
 | T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | ✅ |
 | T25 | Eigen sprites voor de teleports: 9 iconen ([voorbeeld](T25-sprites-preview.png)); de drie lege teleports houden geen eigen icoon (besloten 16 december). In de cache gebouwd, nog niet in de client gezien | S | 🧪 |
 | T26 | Boat-teleports werkend maken | S | ⏸️ later |

@@ -68,8 +68,8 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 ### 4.3 Reizen
 
-- [ ] De drie lege teleports (nu "Unknown Teleport"): Pandemonium, Civitas illa Fortis en
-      Woodcutting Guild (T24). Dragon Dungeon en Gnome Tree Stronghold zijn klaar.
+- De drie lege teleports ("Unknown Teleport", zonder eigen icoon) blijven leeg tot er een
+  invulling voor is (besloten 16 december). Dragon Dungeon en Gnome Tree Stronghold zijn klaar.
 - [x] Eigen sprites voor de teleports (T25), nog te zien in de client.
 - [ ] Boat-teleports (T26, later).
 - [ ] De reis-NPC's en -objecten van Dodian, zoals Captain Tobias (T27, later).
