@@ -70,7 +70,7 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 - [ ] De drie lege teleports (nu "Unknown Teleport"): Pandemonium, Civitas illa Fortis en
       Woodcutting Guild (T24). Dragon Dungeon en Gnome Tree Stronghold zijn klaar.
-- [ ] Eigen sprites voor de teleports (T25).
+- [x] Eigen sprites voor de teleports (T25), nog te zien in de client.
 - [ ] Boat-teleports (T26, later).
 - [ ] De reis-NPC's en -objecten van Dodian, zoals Captain Tobias (T27, later).
 
@@ -81,7 +81,7 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 ### 4.5 Moderatie
 
-- [ ] De OSRS Report-interface werkend maken (T32). Geen jail: wie zich niet gedraagt krijgt een
+- [x] De OSRS Report-interface werkend maken (T32). Geen jail: wie zich niet gedraagt krijgt een
       mute, kick of ban, en voor een gesprek neemt staff een speler apart (besloten 16 december).
 
 ### 4.6 Interfaces en client

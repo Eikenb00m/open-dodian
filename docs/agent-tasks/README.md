@@ -105,7 +105,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T24 | De lege teleports invullen. Dragon Dungeon (T24-A) en Gnome Tree Stronghold (agility course, B26) zijn klaar; Pandemonium, Civitas illa Fortis en Woodcutting Guild heten nog "Unknown Teleport" | H | ⏸️ later |
 | T24-A | [Dragon Dungeon](T24-A-dragon-dungeon.md) in de Smoke Dungeon: teleport, draken in 12946 en 13202, KBD achter de poort (5 dragon bones) | S | ✅ |
-| T25 | Eigen sprites voor de teleports | S | 🔧 |
+| T25 | Eigen sprites voor de teleports: 12 iconen ([voorbeeld](T25-sprites-preview.png)), ook voor de drie lege teleports. In de cache gebouwd, nog niet in de client gezien | S | 🧪 |
 | T26 | Boat-teleports werkend maken | S | ⏸️ later |
 | T27 | Reis-NPC's en -objecten van Dodian | S | ⏸️ later |
 
@@ -122,7 +122,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Jail valt weg (besloten 16 december: mute, kick of ban, en voor een gesprek neemt staff een speler apart). Open: Report-interface | H | 🔧 |
+| T32 | [Spelercommando's](T32-spelercommandos.md): `::players`, `::max`, `::price` en de links (`::rules`, `::highscores`, `::bug`, ...). [Voorstel per rang](T32-voorstel.md), keuzes gemaakt op 11 december (sectie 6). Gebouwd; getest 12 december: `::commands`, `::players`, `::max`, `::yell` met kleurcodes en kroon, `::staffzone`, `::tele`, dev-commando's, logging naar de database. Jail valt weg (besloten 16 december: mute, kick of ban, en voor een gesprek neemt staff een speler apart). Report-knop werkt (16 december getest: venster, regel kiezen, bevestiging; rapporten in `abuse_reports`, staff krijgt een melding) | H | ✅ |
 | T33 | Samengevoegd met T32 | — | ✅ |
 
 ## H. Items

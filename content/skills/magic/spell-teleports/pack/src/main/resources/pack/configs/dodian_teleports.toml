@@ -5,6 +5,10 @@
 id = "obj.48_home_teleport"
 inherit = "obj.48_home_teleport"
 [item.params]
+"param.spell_graphic1_on"=9200
+"param.spell_graphic1_off"=9201
+"param.spell_graphic2_on"=9202
+"param.spell_graphic2_off"=9203
 "param.spell_name"="Yanille Home Teleport"
 "param.spell_desc"="Teleports you to Yanille. Requires no runes."
 "param.spell_levelreq"=0
@@ -19,6 +23,10 @@ inherit = "obj.48_home_teleport"
 id = "obj.25_varrock_teleport"
 inherit = "obj.25_varrock_teleport"
 [item.params]
+"param.spell_graphic1_on"=9204
+"param.spell_graphic1_off"=9205
+"param.spell_graphic2_on"=9206
+"param.spell_graphic2_off"=9207
 "param.spell_name"="Seers' Village Teleport"
 "param.spell_desc"="Teleports you to Seers' Village"
 "param.spell_levelreq"=0
@@ -33,6 +41,10 @@ inherit = "obj.25_varrock_teleport"
 id = "obj.31_lumbridge_teleport"
 inherit = "obj.31_lumbridge_teleport"
 [item.params]
+"param.spell_graphic1_on"=9208
+"param.spell_graphic1_off"=9209
+"param.spell_graphic2_on"=9210
+"param.spell_graphic2_off"=9211
 "param.spell_name"="Catherby Teleport"
 "param.spell_desc"="Teleports you to Catherby"
 "param.spell_levelreq"=0
@@ -47,6 +59,10 @@ inherit = "obj.31_lumbridge_teleport"
 id = "obj.37_falador_teleport"
 inherit = "obj.37_falador_teleport"
 [item.params]
+"param.spell_graphic1_on"=9212
+"param.spell_graphic1_off"=9213
+"param.spell_graphic2_on"=9214
+"param.spell_graphic2_off"=9215
 "param.spell_name"="Taverley Teleport"
 "param.spell_desc"="Teleports you to Taverley"
 "param.spell_levelreq"=0
@@ -61,6 +77,10 @@ inherit = "obj.37_falador_teleport"
 id = "obj.67_house_teleport"
 inherit = "obj.67_house_teleport"
 [item.params]
+"param.spell_graphic1_on"=9216
+"param.spell_graphic1_off"=9217
+"param.spell_graphic2_on"=9218
+"param.spell_graphic2_off"=9219
 "param.spell_name"="Legends' Guild Teleport"
 "param.spell_desc"="Teleports you to the Legends' Guild"
 "param.spell_levelreq"=0
@@ -75,6 +95,10 @@ inherit = "obj.67_house_teleport"
 id = "obj.45_camelot_teleport"
 inherit = "obj.45_camelot_teleport"
 [item.params]
+"param.spell_graphic1_on"=9220
+"param.spell_graphic1_off"=9221
+"param.spell_graphic2_on"=9222
+"param.spell_graphic2_off"=9223
 "param.spell_name"="Fishing Guild Teleport"
 "param.spell_desc"="Teleports you to the Fishing Guild"
 "param.spell_levelreq"=0
@@ -89,6 +113,10 @@ inherit = "obj.45_camelot_teleport"
 id = "obj.51_ardougne_teleport"
 inherit = "obj.51_ardougne_teleport"
 [item.params]
+"param.spell_graphic1_on"=9224
+"param.spell_graphic1_off"=9225
+"param.spell_graphic2_on"=9226
+"param.spell_graphic2_off"=9227
 "param.spell_name"="Ardougne Teleport"
 "param.spell_desc"="Teleports you to Ardougne"
 "param.spell_levelreq"=0
@@ -103,6 +131,10 @@ inherit = "obj.51_ardougne_teleport"
 id = "obj.cert_deadman_level99_lamp"
 inherit = "obj.cert_deadman_level99_lamp"
 [item.params]
+"param.spell_graphic1_on"=9228
+"param.spell_graphic1_off"=9229
+"param.spell_graphic2_on"=9230
+"param.spell_graphic2_off"=9231
 "param.spell_name"="Dragon Dungeon Teleport"
 "param.spell_desc"="Teleports you to the Dragon Dungeon"
 "param.spell_levelreq"=0
@@ -119,6 +151,10 @@ inherit = "obj.cert_deadman_level99_lamp"
 id = "obj.placeholder_blighted_sack_snare"
 inherit = "obj.placeholder_blighted_sack_snare"
 [item.params]
+"param.spell_graphic1_on"=9240
+"param.spell_graphic1_off"=9241
+"param.spell_graphic2_on"=9242
+"param.spell_graphic2_off"=9243
 "param.spell_name"="Unknown Teleport"
 "param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0
@@ -133,6 +169,10 @@ inherit = "obj.placeholder_blighted_sack_snare"
 id = "obj.58_watchtower_teleport"
 inherit = "obj.58_watchtower_teleport"
 [item.params]
+"param.spell_graphic1_on"=9232
+"param.spell_graphic1_off"=9233
+"param.spell_graphic2_on"=9234
+"param.spell_graphic2_off"=9235
 "param.spell_name"="Gnome Tree Stronghold Teleport"
 "param.spell_desc"="Teleport to the Gnome Tree Stronghold."
 "param.spell_levelreq"=0
@@ -147,6 +187,10 @@ inherit = "obj.58_watchtower_teleport"
 id = "obj.61_trollheim_teleport"
 inherit = "obj.61_trollheim_teleport"
 [item.params]
+"param.spell_graphic1_on"=9244
+"param.spell_graphic1_off"=9245
+"param.spell_graphic2_on"=9246
+"param.spell_graphic2_off"=9247
 "param.spell_name"="Unknown Teleport"
 "param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0
@@ -161,6 +205,10 @@ inherit = "obj.61_trollheim_teleport"
 id = "obj.64_ape_atoll_teleport"
 inherit = "obj.64_ape_atoll_teleport"
 [item.params]
+"param.spell_graphic1_on"=9236
+"param.spell_graphic1_off"=9237
+"param.spell_graphic2_on"=9238
+"param.spell_graphic2_off"=9239
 "param.spell_name"="Unknown Teleport"
 "param.spell_desc"="Unknown Teleport"
 "param.spell_levelreq"=0

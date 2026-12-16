@@ -40,7 +40,8 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | B27 | Disable spirit trees. Spirit trees zeggen dat ze rusten. Er staan geen spirit trees in de wereld; een neergezette spirit tree zegt in een dialoog dat hij je nog nergens heen kan brengen. | ✅ |
 | B28 | Run energy altijd vol houden voor iedereen, behalve in de Wilderness (daar geldt het normale OSRS-gedrag). (T48) | ✅ |
 | B29 | Webs slashen (bijv. Yanille 2569,3118) doet niets: er is geen web-script. Voorheen teleporteerde het je per ongeluk naar de Wilderness; dat is opgelost. Opgelost 12 december: slashen kan met een scherp wapen (getest in de Wilderness). | ✅ |
-| B30 | Uitloggen in een random-event-kamer. Het event stopt en je staat weer op je oude plek (na een crash: Yanille). De lege wereld bij de volgende login is opgelost: de logout wacht nu tot de client de kamer uit is. Getest met de mime (visit) en de maze (room): uitloggen, inloggen, de wereld is gewoon zichtbaar. | ✅ |
+| B30 | Uitloggen in een random-event-kamer. Opnieuw getest op 16 december met de maze: in orde. Het event stopt en je staat weer op je oude plek (na een crash: Yanille). De lege wereld bij de volgende login is opgelost: de logout wacht nu tot de client de kamer uit is. Getest met de mime (visit) en de maze (room): uitloggen, inloggen, de wereld is gewoon zichtbaar. | ✅ |
+| B31 | Settings, "Quest list sorting": de 12e keuze ("Classic") valt onder de rand van het settings-venster en is niet aan te klikken. | ⬜ |
 
 ---
 
@@ -56,7 +57,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | TD6 | Website met phpBB | ⬜ |
 | TD7 | Webclient? (onderzoeken) | ⬜ |
 | TD8 | RSPROX custom build voor Uberon | ⬜ |
-| TD9 | [Settings-menu's](TD9-settings-menus.md) van de client volledig werkend maken: elke knop, toggle, slider en dropdown in alle tabbladen doet wat hij in OSRS doet (inclusief de zoekfunctie). Keuzes gemaakt (alleen league-instellingen verborgen). Loot-meldingen, killcount-filter, max-hit splat en ontbrekende instellingen gebouwd. Nog niet elke knop in de client nagelopen. | 🔧 |
+| TD9 | [Settings-menu's](TD9-settings-menus.md) van de client volledig werkend maken. Nagelopen op 16 december met een script dat elke instelling aanklikt en de var controleert: alle ~150 checkboxen en ~20 dropdowns zetten hun waarde en weer terug, sliders slepen werkt, en de knoppen "Enable/Disable tablet warnings" en "Enable/Disable Wilderness teleport warnings" zijn gebouwd. Over: B31. | ✅ |
 | TD10 | [Bank-interface](TD10-bank-interface.md) volledig werkend maken: alle knoppen, tabs, instellingen (bank settings-menu, placeholders, noted/item, quantity, rearrange, zoeken, inventory/equipment storen, worn items, PIN-instellingen) doen wat ze in OSRS doen. Keuzes gemaakt. Gebouwd en getest 12 december: bank-PIN (instellen, bevestigen, vragen na inloggen), Empty containers, quiver (Dizana's). Potion storage en GIM verborgen (GIM komt bij de Group Ironman-modus). Bank tags werken sinds 12 december (RuneLite-scripts blijven byte-gelijk aan Jagex). De andere knoppen zijn 12 december in de client nagelopen en werken, ook "Deposit Lock Settings" (13 december gebouwd). | ✅ |
 
 ---
