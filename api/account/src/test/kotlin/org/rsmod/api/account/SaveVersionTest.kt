@@ -88,6 +88,12 @@ class SaveVersionTest {
     }
 
     @Test
+    fun `online saves stamp the last online save and the final save clears it`() {
+        assertTrue(Regex("last_online_save_at\\s*=\\s*CURRENT_TIMESTAMP").containsMatchIn(setPresence))
+        assertTrue(Regex("last_online_save_at\\s*=\\s*NULL").containsMatchIn(clearPresence))
+    }
+
+    @Test
     fun `save writes with the expected version and returns the next one`() {
         val db = FakeDb(progressRows = 1)
         assertEquals(4L, repository.save(db.connection, data(), 2, 1, expectedVersion = 3))
