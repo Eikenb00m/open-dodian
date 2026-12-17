@@ -29,6 +29,9 @@ public class SessionStateEvent {
     /** Fired before the player's account data is queued for saving. */
     public data class Logout(override val player: Player) : UnboundEvent, PlayerEvent
 
+    /** Fired once the logout save has been answered, whatever the answer, before [Delete]. */
+    public data class LogoutSaved(override val player: Player) : UnboundEvent, PlayerEvent
+
     /** Fired when a player is unregistered from the player list. */
     public data class Delete(override val player: Player) : UnboundEvent, PlayerEvent
 }

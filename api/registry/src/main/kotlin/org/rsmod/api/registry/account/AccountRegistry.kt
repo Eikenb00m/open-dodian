@@ -8,6 +8,7 @@ import org.rsmod.api.account.saver.request.AccountSaveResponse
 import org.rsmod.api.registry.player.PlayerRegistry
 import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Player
+import org.rsmod.game.entity.player.SessionStateEvent
 
 public class AccountRegistry
 @Inject
@@ -62,6 +63,7 @@ constructor(
     }
 
     private fun handleLogout(player: Player) {
+        eventBus.publish(SessionStateEvent.LogoutSaved(player))
         playerRegistry.del(player)
     }
 

@@ -81,7 +81,7 @@ constructor(
             finalizeCentralSessionIfNeeded()
         }
         onEvent<SessionStateEvent.Login> { markDbOnlineSession() }
-        onEvent<SessionStateEvent.Logout> { notifyCentralLogout() }
+        onEvent<SessionStateEvent.LogoutSaved> { notifyCentralLogout() }
         onEvent<NpcStateEvents.Create> { createNpcAvatar(npc) }
         onEvent<NpcStateEvents.Delete> { deleteNpcAvatar(npc) }
     }
@@ -182,7 +182,7 @@ constructor(
         centralActivityLogWriter.logPlayerLogin(player)
     }
 
-    private fun SessionStateEvent.Logout.notifyCentralLogout() {
+    private fun SessionStateEvent.LogoutSaved.notifyCentralLogout() {
         centralActivityLogWriter.logPlayerLogout(player)
         finalizeCentralSession(player)
     }
