@@ -91,6 +91,14 @@ tasks {
         args = listOf("DUMP_LOCS", (project.findProperty("locs") ?: "").toString())
     }
 
+    register<JavaExec>("exportSaveCatalog") {
+        group = "tools"
+        description = "Writes the obj, inv and stat catalog the Central admin panel validates save edits with"
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("dev.openrune.CacheToolsKt")
+        args = listOf("EXPORT_SAVE_CATALOG", (project.findProperty("out") ?: "build/reports/save-catalog.json").toString())
+    }
+
     register<JavaExec>("dumpSeqs") {
         group = "tools"
         description = "Prints how many ticks the animations in -Pseqs run for"

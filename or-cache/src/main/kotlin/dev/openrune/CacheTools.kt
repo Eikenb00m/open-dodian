@@ -64,6 +64,7 @@ import dev.openrune.tools.LocSpawnDumper
 import dev.openrune.tools.MinifyServerCache
 import dev.openrune.tools.PackServerConfig
 import dev.openrune.tools.ProjectGamevalNames
+import dev.openrune.tools.SaveCatalogExport
 import dev.openrune.tools.SeqDumper
 import dev.openrune.tools.ShortestPathTransports
 import dev.openrune.tools.SlayerBossKeys
@@ -102,6 +103,16 @@ fun main(args: Array<String>) {
         SeqDumper.dump(
             Cache.load(File(getServerCacheLocation()).toPath()),
             args.drop(1).flatMap { it.split(',') }.map(String::trim).filter(String::isNotEmpty),
+        )
+        return
+    }
+
+    if (command == "EXPORT_SAVE_CATALOG") {
+        GameValProvider.load("../")
+        SaveCatalogExport.export(
+            Cache.load(File(getServerCacheLocation()).toPath()),
+            revision.first,
+            File(args.getOrNull(1) ?: "build/reports/save-catalog.json"),
         )
         return
     }
