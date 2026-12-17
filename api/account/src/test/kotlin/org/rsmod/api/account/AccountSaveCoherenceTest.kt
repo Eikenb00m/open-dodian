@@ -136,6 +136,17 @@ class AccountSaveCoherenceTest {
     }
 
     @Test
+    fun `stale autosave suspends persistence and logs the player out`() {
+        val player = player()
+        val autosave = PlayerAutosaveOrchestrator(manager)
+        PlayerPersistenceHints.notify(player)
+        autosave.processEndOfTick(listOf(player))
+        requests.single().callback(AccountSaveResponse.StaleSave(player))
+        assertTrue(player.persistenceSuspended)
+        assertTrue(player.forceDisconnect)
+    }
+
+    @Test
     fun `retry consumes the same snapshot before the newer final logout save`() = runBlocking {
         val player = player()
         manager.save(player) {}
@@ -150,12 +161,13 @@ class AccountSaveCoherenceTest {
         val config = mockk<ServerConfig> { every { world } returns 1 }
         val attempts = mutableListOf<SqlWrites>()
         val schemas = mutableListOf<String?>()
-        coEvery { database.withSchemaTransaction<Unit>(any(), any()) } coAnswers {
+        coEvery { database.withSchemaTransaction<Any?>(any(), any()) } coAnswers {
             schemas += firstArg<String?>()
             val writes = SqlWrites()
             attempts += writes
-            secondArg<(DatabaseConnection) -> Unit>()(writes.connection)
+            val result = secondArg<(DatabaseConnection) -> Any?>()(writes.connection)
             if (attempts.size == 1) error("retry this transaction")
+            result
         }
         val service = AccountSavingService(database, repository, config)
         requests.forEach(service::queue)
@@ -183,15 +195,16 @@ class AccountSaveCoherenceTest {
         val entered = CompletableDeferred<Unit>()
         val saved = mutableListOf<Int>()
         var interrupt = true
-        coEvery { database.withSchemaTransaction<Unit>(any(), any()) } coAnswers {
+        coEvery { database.withSchemaTransaction<Any?>(any(), any()) } coAnswers {
             if (interrupt) {
                 interrupt = false
                 entered.complete(Unit)
                 awaitCancellation()
             }
             val writes = SqlWrites()
-            secondArg<(DatabaseConnection) -> Unit>()(writes.connection)
+            val result = secondArg<(DatabaseConnection) -> Any?>()(writes.connection)
             saved += writes.varpValue()
+            result
         }
         val service = AccountSavingService(database, repository, config)
         requests.take(2).forEach(service::queue)

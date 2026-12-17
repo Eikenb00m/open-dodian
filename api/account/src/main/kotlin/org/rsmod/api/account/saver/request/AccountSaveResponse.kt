@@ -24,5 +24,7 @@ public sealed class AccountSaveResponse {
      * This should be handled similarly to [ExcessiveRetries], but may warrant higher-priority
      * actions such as notifying the operator or writing critical diagnostics.
      */
+    public data class StaleSave(override val player: Player) : Failure()
+
     public data class InternalShutdownError(override val player: Player) : Failure()
 }

@@ -16,6 +16,7 @@ public class CharacterAccountApplier @Inject constructor() :
         val c = d.characterData
         player.accountId = d.accountId
         player.characterId = c.characterId
+        player.saveVersion = data.saveVersion
 
         val accountHash = (d.accountId.toLong() shl 32) or c.characterId.toLong()
         val userHash = d.accountName.hashCode().toLong()

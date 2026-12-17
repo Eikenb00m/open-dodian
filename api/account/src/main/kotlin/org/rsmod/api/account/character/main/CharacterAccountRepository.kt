@@ -17,6 +17,7 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 import org.rsmod.api.account.character.CharacterAccountLoginSegment
+import org.rsmod.api.account.saver.StaleSaveException
 import org.rsmod.api.account.character.CharacterMetadataList
 import org.rsmod.api.account.persistence.GamePersistenceRscmKeys
 import org.rsmod.api.db.DatabaseConnection
@@ -194,6 +195,7 @@ constructor(
     public fun selectAndCreateMetadataList(
         connection: DatabaseConnection,
         accountName: String,
+        versionedSaves: Boolean = false,
         onFirstVisitToWorldType: () -> Unit = {},
     ): CharacterMetadataList? {
         val loginLookup = accountName.trim()
@@ -282,7 +284,9 @@ constructor(
                             characterData = characterData,
                         )
                     val metadataList = CharacterMetadataList(accountData, mutableListOf())
-                    metadataList.add(applier, CharacterAccountLoginSegment(accountData, dev))
+                    val saveVersion =
+                        if (versionedSaves) selectSaveVersion(connection, characterId) else null
+                    metadataList.add(applier, CharacterAccountLoginSegment(accountData, dev, saveVersion))
                     return metadataList
                 }
             }
@@ -296,13 +300,18 @@ constructor(
         data: SaveData,
         characterId: Int,
         gameWorldId: Int,
-    ) {
+        expectedVersion: Long? = null,
+    ): Long? {
         val clearPresence = data.clearPresence
         val progressSql =
-            if (clearPresence) {
-                OpenRuneSql.text("game/character/character_progress_update_clear_presence.sql")
-            } else {
-                OpenRuneSql.text("game/character/character_progress_update_set_presence.sql")
+            when {
+                expectedVersion != null && clearPresence ->
+                    OpenRuneSql.text("game/character/character_progress_save_versioned_clear_presence.sql")
+                expectedVersion != null ->
+                    OpenRuneSql.text("game/character/character_progress_save_versioned_set_presence.sql")
+                clearPresence ->
+                    OpenRuneSql.text("game/character/character_progress_update_clear_presence.sql")
+                else -> OpenRuneSql.text("game/character/character_progress_update_set_presence.sql")
             }
 
         val identitySql = OpenRuneSql.text("game/character/characters_update_identity.sql")
@@ -320,17 +329,31 @@ constructor(
             it.setTimestamp(4, Timestamp.valueOf(data.lastLogin))
             it.setInt(5, data.runEnergy)
             it.setInt(6, data.xpRatePercent)
+            var index = 7
             if (!clearPresence) {
-                it.setInt(7, gameWorldId)
-                it.setInt(8, characterId)
-            } else {
-                it.setInt(7, characterId)
+                it.setInt(index++, gameWorldId)
             }
-            it.executeUpdate()
+            it.setInt(index++, characterId)
+            if (expectedVersion != null) {
+                it.setLong(index, expectedVersion)
+            }
+            val updated = it.executeUpdate()
+            if (expectedVersion != null && updated == 0) {
+                throw StaleSaveException(characterId, expectedVersion)
+            }
         }
 
         replacePersistentVarps(connection, characterId, data.varps)
         replacePersistentAttrs(connection, characterId, data.attrsJson)
+        return expectedVersion?.plus(1)
+    }
+
+    public fun selectSaveVersion(connection: DatabaseConnection, characterId: Int): Long? {
+        val sql = OpenRuneSql.text("game/character/character_progress_select_save_version.sql")
+        return connection.prepareStatement(sql).use { ps ->
+            ps.setInt(1, characterId)
+            ps.executeQuery().use { rs -> if (rs.next()) rs.getLong(1) else null }
+        }
     }
 
     private fun selectPersistentAttrs(

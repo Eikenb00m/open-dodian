@@ -74,11 +74,9 @@ constructor(
     private suspend fun handleRequestWithTimeout(request: AccountSaveRequest, timeoutMillis: Long) {
         while (true) {
             try {
-                val result = withTimeoutOrNull(timeoutMillis) {
-                    saveSegments(request)
-                    true
-                }
-                if (result != null) {
+                val saved = withTimeoutOrNull(timeoutMillis) { saveSegments(request) }
+                if (saved != null) {
+                    saved.version?.let { request.player.saveVersion = it }
                     invokeSaveCallback(request)
                     resetConsecutiveFailures()
                     return
@@ -86,6 +84,10 @@ constructor(
                 logger.warn { "Account save timed out for character: ${request.characterId}" }
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: StaleSaveException) {
+                logger.warn { e.message }
+                safeInvokeCallback(request, AccountSaveResponse.StaleSave(request.player))
+                return
             } catch (e: Exception) {
                 logger.warn(e) { "Could not save character: ${request.characterId}" }
             }
@@ -96,19 +98,23 @@ constructor(
         }
     }
 
-    private suspend fun saveSegments(request: AccountSaveRequest) {
+    private class Saved(val version: Long?)
+
+    private suspend fun saveSegments(request: AccountSaveRequest): Saved =
         database.withSchemaTransaction(request.worldType.key) { connection ->
-            repository.save(
-                connection,
-                request.account,
-                request.characterId,
-                serverConfig.world,
-            )
+            val version =
+                repository.save(
+                    connection,
+                    request.account,
+                    request.characterId,
+                    serverConfig.world,
+                    expectedVersion = request.player.saveVersion,
+                )
             for (segment in request.segments) {
                 segment.save(connection, request.characterId)
             }
+            Saved(version)
         }
-    }
 
     private fun invokeSaveCallback(request: AccountSaveRequest) {
         safeInvokeCallback(request, AccountSaveResponse.Success(request.player))

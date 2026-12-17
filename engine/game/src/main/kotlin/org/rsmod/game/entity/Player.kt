@@ -186,6 +186,9 @@ public class Player(
     /** Blocks background saves while this player's state is deliberately inconsistent. */
     public var persistenceSuspended: Boolean = false
 
+    /** The stored save version this player's state builds on; null when the save has none. */
+    @Volatile public var saveVersion: Long? = null
+
     // Currently unsure of the exact requirements for this value's use case, however, it should
     // **always** be set on login (like the other player identifiers).
     /** _This value is **always** expected to be set on login._ */

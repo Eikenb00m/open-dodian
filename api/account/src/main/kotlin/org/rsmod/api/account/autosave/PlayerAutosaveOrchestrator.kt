@@ -96,6 +96,11 @@ constructor(
                     logger.error { "Background autosave failed after retries for $displayName" }
                 is AccountSaveResponse.InternalShutdownError ->
                     logger.error { "Background autosave shutdown error for $displayName" }
+                is AccountSaveResponse.StaleSave -> {
+                    logger.warn { "Save of $displayName was edited elsewhere; logging out without saving" }
+                    response.player.persistenceSuspended = true
+                    response.player.forceDisconnect = true
+                }
             }
         }
         return true

@@ -256,7 +256,11 @@ constructor(
     ): AccountLoadResponse {
         var firstVisitToWorldType = false
         val metadataList =
-            repository.selectAndCreateMetadataList(this, request.accountName) {
+            repository.selectAndCreateMetadataList(
+                this,
+                request.accountName,
+                versionedSaves = worldType == WorldType.MAIN,
+            ) {
                 firstVisitToWorldType = true
             }
         if (metadataList == null) {
@@ -293,7 +297,8 @@ constructor(
         worldType: WorldType,
     ): AccountLoadResponse =
         try {
-            val metadataList = createMetadataList(request.accountName, request.hashedPassword())
+            val metadataList =
+            createMetadataList(request.accountName, request.hashedPassword(), worldType == WorldType.MAIN)
             AccountLoadResponse.Ok.NewAccount(
                 request.auth,
                 metadataList.accountData,
@@ -307,6 +312,7 @@ constructor(
     private fun DatabaseConnection.createMetadataList(
         accountName: String,
         hashedPassword: String,
+        versionedSaves: Boolean,
     ): CharacterMetadataList {
         val accountId = repository.insertOrSelectAccountId(this, accountName, hashedPassword)
         if (accountId == null) {
@@ -318,7 +324,7 @@ constructor(
             throw IllegalStateException("Could not insert character for: '$accountName' ($accountId)")
         }
 
-        val metadataList = repository.selectAndCreateMetadataList(this, accountName)
+        val metadataList = repository.selectAndCreateMetadataList(this, accountName, versionedSaves)
         if (metadataList == null) {
             throw IllegalStateException("Could not select character after creation: '$accountName'")
         }

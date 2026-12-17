@@ -57,6 +57,7 @@ constructor(
             is AccountSaveResponse.Success -> {}
             is AccountSaveResponse.ExcessiveRetries -> saveEmergencyBackup(response.player)
             is AccountSaveResponse.InternalShutdownError -> saveEmergencyBackup(response.player)
+            is AccountSaveResponse.StaleSave -> {}
         }
     }
 
