@@ -99,9 +99,10 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 De gameserver draait niet meer met central in hetzelfde proces, maar met de losse
 [Central Server-fork van Ub3rOn](https://github.com/Ub3rOn/OpenRune-Central-Server) (lokale clone:
-`../Ub3rOn-Central-Server`). Die fork staat gelijk aan upstream en heeft dezelfde migraties
-(V01-V28, versie 2.0.2) als de central-bibliotheek in deze repo; houd die twee gelijk als een van
-beide bijwerkt, want de gameserver migreert dezelfde database mee.
+`../Ub3rOn-Central-Server`). De fork heeft dezelfde migraties V01-V28 (versie 2.0.2) als de
+central-bibliotheek in deze repo, plus V30 voor het beheerpaneel (tabellen `admin_sessions` en
+`admin_audit_log`). De gameserver migreert dezelfde database mee en start gewoon met V30 erin
+(getest op 16 december); houd V01-V28 gelijk als een van beide bijwerkt.
 
 Opzet, op de Unraid-server 10.0.0.46 als compose-project `dodian` (Docker-netwerk `dodian`; de
 oudere OpenRune-containers daar blijven los draaien):
@@ -110,12 +111,28 @@ oudere OpenRune-containers daar blijven los draaien):
 |---|---|---|
 | `dodian-postgres` (Postgres 18) | 5433 | database `dodian_central`, gebruiker `dodian` |
 | `dodian-central` (jar uit de fork) | 8070 (http), 9071 (world-link) | `central-config.yaml` in `/mnt/user/appdata/dodian-central` |
-| `dodian-admin-web` (nginx + pg-bridge) | 8071 | De admin-web van de fork; bron en Dockerfile in `/mnt/user/appdata/dodian-admin-web` |
+| `dodian-admin-web` (nginx) | 8071 | Het beheerpaneel van de fork; bron en Dockerfile in `/mnt/user/appdata/dodian-admin-web` |
 
-De admin-web open je op `http://10.0.0.46:8071/`; die stuurt door naar `/admin/` met de bridge op
-`/bridge`. Verbind daar met host `dodian-postgres`, poort 5432, database `dodian_central`,
-gebruiker `dodian`. De bridge heeft geen eigen login en voert elke query uit die de browser stuurt:
-houd poort 8071 binnen het LAN en zet hem niet achter Traefik.
+Het beheerpaneel open je op `http://10.0.0.46:8071/`. Het praat alleen met de admin-API van Central
+(nginx stuurt `/api/` door naar `dodian-central:8080`); niemand logt meer rechtstreeks op de
+database in, en de oude pg-bridge is weg. Staff logt in met zijn eigen game-account:
+
+| Rang | `accounts.rights` | Mag in het paneel |
+|---|---|---|
+| Eigenaar | `ADMINISTRATOR,OWNER` | alles; er blijft altijd minstens één eigenaar |
+| Administrator | `ADMINISTRATOR` | rangen speler/moderator, wachtwoorden, display names, worlds, realms, logboek |
+| Moderator | `MOD` | accounts en saves bekijken, mutes, kicks, bans en locks geven en opheffen |
+
+Je kunt alleen iets doen met een account dat een lagere rang heeft dan jij (eigenaars uitgezonderd).
+Zolang er geen eigenaar is, zet Central bij het starten `Admin setup code: XXXX-XXXX` in zijn log
+(`docker logs dodian-central`); met die code maak je in het paneel de eerste eigenaar aan. Elke
+wijziging komt in het Logboek. Een ban, tijdelijke ban of lock zet de speler binnen een paar
+seconden uit de game en beëindigt zijn paneelsessies. `http.trustProxy` staat aan in
+`central-config.yaml`, zodat Central het IP van de bezoeker ziet. Houd poort 8071 toch binnen het
+LAN tot er https voor staat.
+
+Het beheerpaneel staat sinds 17 december op `main` van de fork; de jar en het paneel op de server
+zijn van `main`.
 
 In `game.yml` (niet in git): `central.same-instance: false`, `host` 10.0.0.46, `link-port` 9071,
 een `world-key` en `central.postgres.jdbc-url` naar 10.0.0.46:5433. De world key staat als SHA-256
@@ -140,6 +157,16 @@ Een wijziging in `realms` werkt pas na een herstart van de gameserver.
 Getest op 16 december met `claudetest` en `claudetest2`: inloggen, spawn en welkomstbericht, de
 save (positie en inventaris na opnieuw inloggen), vrienden en ignore (opgeslagen in Central en na
 opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en `abuse_reports`.
+Het beheerpaneel is dezelfde dag getest: `claudetest` is eigenaar via de setup-code, `claudetest2`
+moderator; de moderator krijgt 403 op rang, wachtwoord, world key en logboek; een ban zet
+`claudetest2` binnen 2 seconden uit de game en weigert zijn paneellogin; na opheffen kan hij weer
+in. Het doorklikken van de schermen in de browser moet de eigenaar nog doen.
 
 - [ ] Het portaal (`uber-osrs-portal`) naar de nieuwe database laten wijzen.
 - [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
+- [ ] Spelersregistratie via een API vanaf de website (bouwt op de admin-API en de rang-checks).
+- [ ] Saves via Central laten lopen, zodat een speler met dezelfde stats op een andere world kan
+      inloggen (met de race bij uitloggen, TD13).
+- [ ] Gameserver-problemen die bij de overstap zijn gevonden: TD11 (geen nieuwe databaseverbinding na
+      een stille verbreking) en TD12 (`last_login` een uur verschoven), in
+      `docs/agent-tasks/BUGS_TODO.md`.
