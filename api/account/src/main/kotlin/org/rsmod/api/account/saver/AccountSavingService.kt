@@ -17,6 +17,7 @@ import org.rsmod.api.account.saver.request.AccountSaveRequest
 import org.rsmod.api.account.saver.request.AccountSaveResponse
 import org.rsmod.api.db.jdbc.GameDatabase
 import org.rsmod.api.server.config.ServerConfig
+import org.rsmod.game.world.WorldType
 import org.rsmod.server.services.concurrent.ScheduledDrainService
 
 // Serialized account saves: one writer at a time avoids overlapping transactions on the game DB.
@@ -76,7 +77,10 @@ constructor(
             try {
                 val saved = withTimeoutOrNull(timeoutMillis) { saveSegments(request) }
                 if (saved != null) {
-                    saved.version?.let { request.player.saveVersion = it }
+                    val player = request.player
+                    if (saved.version != null && player.worldType == request.worldType) {
+                        player.saveVersion = saved.version
+                    }
                     invokeSaveCallback(request)
                     resetConsecutiveFailures()
                     return
@@ -108,7 +112,8 @@ constructor(
                     request.account,
                     request.characterId,
                     serverConfig.world,
-                    expectedVersion = request.player.saveVersion,
+                    expectedVersion =
+                        request.player.saveVersion.takeIf { request.worldType == WorldType.MAIN },
                 )
             for (segment in request.segments) {
                 segment.save(connection, request.characterId)

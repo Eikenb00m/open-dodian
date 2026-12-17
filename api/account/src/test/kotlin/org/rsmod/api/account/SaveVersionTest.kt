@@ -120,6 +120,31 @@ class SaveVersionTest {
     }
 
     @Test
+    fun `save for another world type is unversioned and keeps the main version`() = runBlocking {
+        val player = player(version = 5)
+        val responses = mutableListOf<AccountSaveResponse>()
+        val db = FakeDb(progressRows = 0)
+        val service = service(db, mutableListOf())
+        service.queue(AccountSaveRequest(1, 2, player, WorldType.GRIDMASTER, data(), emptyList(), { responses += it }))
+        service.run()
+        assertTrue(responses.single() is AccountSaveResponse.Success)
+        assertTrue(db.progressParams.isEmpty())
+        assertEquals(5L, player.saveVersion)
+    }
+
+    @Test
+    fun `late save of the previous world type does not overwrite the loaded version`() = runBlocking {
+        val player = player(version = 5)
+        val db = FakeDb(progressRows = 1)
+        val service = service(db, mutableListOf())
+        service.queue(AccountSaveRequest(1, 2, player, WorldType.MAIN, data(), emptyList(), {}))
+        player.worldType = WorldType.GRIDMASTER
+        player.saveVersion = null
+        service.run()
+        assertEquals(null, player.saveVersion)
+    }
+
+    @Test
     fun `successful save advances the player's version`() = runBlocking {
         val player = player(version = 5)
         val responses = mutableListOf<AccountSaveResponse>()

@@ -5,6 +5,7 @@ import dev.openrune.types.InvScope
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import org.rsmod.api.account.AccountManager
 import org.rsmod.api.account.saver.request.AccountSaveResponse
 import org.rsmod.api.attr.AttributeKey
@@ -27,6 +28,7 @@ constructor(
     private val queuedSave: MutableSet<Player> =
         ConcurrentHashMap.newKeySet()
     private val dirtyPlayers: MutableSet<Player> = HashSet()
+    private val staleSaves = ConcurrentLinkedQueue<Player>()
 
     private var periodicCounter: Int = PERIODIC_INTERVAL_CYCLES
 
@@ -42,6 +44,11 @@ constructor(
      * report [org.rsmod.game.inv.Inventory.hasModifiedSlots]).
      */
     public fun processEndOfTick(players: Iterable<Player>) {
+        while (true) {
+            val stale = staleSaves.poll() ?: break
+            stale.persistenceSuspended = true
+            stale.forceDisconnect = true
+        }
         for (player in players) {
             if (!player.canProcess) {
                 continue
@@ -98,8 +105,7 @@ constructor(
                     logger.error { "Background autosave shutdown error for $displayName" }
                 is AccountSaveResponse.StaleSave -> {
                     logger.warn { "Save of $displayName was edited elsewhere; logging out without saving" }
-                    response.player.persistenceSuspended = true
-                    response.player.forceDisconnect = true
+                    staleSaves.add(response.player)
                 }
             }
         }

@@ -142,6 +142,8 @@ class AccountSaveCoherenceTest {
         PlayerPersistenceHints.notify(player)
         autosave.processEndOfTick(listOf(player))
         requests.single().callback(AccountSaveResponse.StaleSave(player))
+        assertTrue(!player.forceDisconnect, "the saver thread must not touch game-thread state")
+        autosave.processEndOfTick(emptyList())
         assertTrue(player.persistenceSuspended)
         assertTrue(player.forceDisconnect)
     }
