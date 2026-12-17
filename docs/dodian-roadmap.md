@@ -101,7 +101,8 @@ De gameserver draait niet meer met central in hetzelfde proces, maar met de loss
 [Central Server-fork van Ub3rOn](https://github.com/Ub3rOn/OpenRune-Central-Server) (lokale clone:
 `../Ub3rOn-Central-Server`). De fork heeft dezelfde migraties V01-V28 (versie 2.0.2) als de
 central-bibliotheek in deze repo, plus V30 voor het beheerpaneel (tabellen `admin_sessions` en
-`admin_audit_log`). De gameserver migreert dezelfde database mee en start gewoon met V30 erin
+`admin_audit_log`) en V31 (kolom `worlds.world_key_plain`, zodat de eigenaar een world key kan
+terugzien). De gameserver migreert dezelfde database mee en start gewoon met V30 erin
 (getest op 16 december); houd V01-V28 gelijk als een van beide bijwerkt.
 
 Opzet, op de Unraid-server 10.0.0.46 als compose-project `dodian` (Docker-netwerk `dodian`; de
@@ -132,7 +133,10 @@ seconden uit de game en beëindigt zijn paneelsessies. `http.trustProxy` staat a
 LAN tot er https voor staat.
 
 Het beheerpaneel staat sinds 17 december op `main` van de fork; de jar en het paneel op de server
-zijn van `main`.
+zijn van `main`. Het paneel en de meldingen van de API zijn Engels. Een eigenaar kan op het
+Worlds-tabblad de key van een world tonen ("Show key") en een nieuwe maken; een key die vóór V31 is
+gezet (zoals die van world 255 nu) bestaat alleen als hash en is pas te zien na een nieuwe key, die
+dan ook in `game.yml` moet.
 
 In `game.yml` (niet in git): `central.same-instance: false`, `host` 10.0.0.46, `link-port` 9071,
 een `world-key` en `central.postgres.jdbc-url` naar 10.0.0.46:5433. De world key staat als SHA-256
@@ -160,7 +164,7 @@ opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en
 Het beheerpaneel is dezelfde dag getest: `claudetest` is eigenaar via de setup-code, `claudetest2`
 moderator; de moderator krijgt 403 op rang, wachtwoord, world key en logboek; een ban zet
 `claudetest2` binnen 2 seconden uit de game en weigert zijn paneellogin; na opheffen kan hij weer
-in. Het doorklikken van de schermen in de browser moet de eigenaar nog doen.
+in. De schermen na het inloggen zijn nog niet in de browser doorgeklikt.
 
 - [ ] Het portaal (`uber-osrs-portal`) naar de nieuwe database laten wijzen.
 - [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
