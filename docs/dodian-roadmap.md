@@ -164,7 +164,9 @@ opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en
 Het beheerpaneel is dezelfde dag getest: `claudetest` is eigenaar via de setup-code, `claudetest2`
 moderator; de moderator krijgt 403 op rang, wachtwoord, world key en logboek; een ban zet
 `claudetest2` binnen 2 seconden uit de game en weigert zijn paneellogin; na opheffen kan hij weer
-in. De schermen na het inloggen zijn nog niet in de browser doorgeklikt.
+in. Op 17 december zijn alle schermen in de browser doorgeklikt, als eigenaar en als moderator:
+accounts, save, straffen, worlds (key maken, tonen, wissen op een test-world), realms en logboek. De
+moderator ziet geen logboek en kan alleen bekijken en straffen.
 
 - [ ] Het portaal (`uber-osrs-portal`) naar de nieuwe database laten wijzen.
 - [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
