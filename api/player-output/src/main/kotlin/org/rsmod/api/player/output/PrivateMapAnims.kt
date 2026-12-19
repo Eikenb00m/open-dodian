@@ -2,7 +2,7 @@ package org.rsmod.api.player.output
 
 import net.rsprot.protocol.game.outgoing.specific.AnimSpecific
 import net.rsprot.protocol.game.outgoing.specific.MapAnimSpecific
-import net.rsprot.protocol.game.outgoing.specific.ProjAnimSpecificV4
+import net.rsprot.protocol.game.outgoing.specific.ProjAnimSpecificV5
 import org.rsmod.game.entity.Player
 import org.rsmod.game.proj.ProjAnim
 import org.rsmod.map.CoordGrid
@@ -38,7 +38,7 @@ public fun Player.animSpecific(sequence: Int, delay: Int = 0) {
  */
 public fun Player.projAnimSpecific(projectile: ProjAnim) {
     client.write(
-        ProjAnimSpecificV4(
+        ProjAnimSpecificV5(
             id = projectile.spotanim,
             startHeight = projectile.startHeight,
             endHeight = projectile.endHeight,
