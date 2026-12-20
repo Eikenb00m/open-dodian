@@ -24,9 +24,9 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Defence_icon.png?ca0cd" height="20" alt=""> Defence | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Defence) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Ranged_icon.png?01b0e" height="20" alt=""> Ranged | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Ranged) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Hitpoints_icon.png?a4819" height="20" alt=""> Hitpoints | in `api/combat` | [wiki](https://oldschool.runescape.wiki/w/Hitpoints) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Magic_icon.png?334cf" height="20" alt=""> [Magic](content/skills/magic) | 4,030 loc | [wiki](https://oldschool.runescape.wiki/w/Magic) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Magic_icon.png?334cf" height="20" alt=""> [Magic](content/skills/magic) | 4,170 loc | [wiki](https://oldschool.runescape.wiki/w/Magic) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Prayer_icon.png?7e70b" height="20" alt=""> [Prayer](content/skills/prayer) | 2,668 loc | [wiki](https://oldschool.runescape.wiki/w/Prayer) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/Runecraft_icon.png?c278c" height="20" alt=""> [Runecraft](content/skills/runecrafting) | 2,745 loc | [wiki](https://oldschool.runescape.wiki/w/Runecraft) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/Runecraft_icon.png?c278c" height="20" alt=""> [Runecraft](content/skills/runecrafting) | 2,784 loc | [wiki](https://oldschool.runescape.wiki/w/Runecraft) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Slayer_icon.png?cd34f" height="20" alt=""> [Slayer](content/skills/slayer) | 6,736 loc | [wiki](https://oldschool.runescape.wiki/w/Slayer) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Mining_icon.png?00870" height="20" alt=""> [Mining](content/skills/mining) | 1,067 loc | [wiki](https://oldschool.runescape.wiki/w/Mining) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/Smithing_icon.png?d26c5" height="20" alt=""> [Smithing](content/skills/smithing) | 2,390 loc | [wiki](https://oldschool.runescape.wiki/w/Smithing) |
@@ -57,14 +57,14 @@ the module table at the bottom before reading a 0 as "nothing exists".
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Corrupted_Hunllef.png/48px-Corrupted_Hunllef.png?0cd55" height="20" alt=""> Corrupted Hunllef | no module, code in content/minigames/gauntlet | [wiki](https://oldschool.runescape.wiki/w/Corrupted_Hunllef) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Crystalline_Hunllef.png/48px-Crystalline_Hunllef.png?7737a" height="20" alt=""> Crystalline Hunllef | no module, code in content/minigames/gauntlet | [wiki](https://oldschool.runescape.wiki/w/Crystalline_Hunllef) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Demonic_Brutus.png/48px-Demonic_Brutus.png?eda9e" height="20" alt=""> [Demonic Brutus](content/bosses/brutus) | 1,410 loc | [wiki](https://oldschool.runescape.wiki/w/Demonic_Brutus) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Doom_of_Mokhaiotl.png/48px-Doom_of_Mokhaiotl.png?e5edb" height="20" alt=""> [Doom of Mokhaiotl](content/bosses/doom-of-mokhaiotl) | 3,270 loc | [wiki](https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Doom_of_Mokhaiotl_%28Christmas%29.png/48px-Doom_of_Mokhaiotl_%28Christmas%29.png?c76cc" height="20" alt=""> [Doom of Mokhaiotl](content/bosses/doom-of-mokhaiotl) | 3,270 loc | [wiki](https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Duke_Sucellus.png/48px-Duke_Sucellus.png?d588a" height="20" alt=""> [Duke Sucellus](content/bosses/duke-sucellus) | 1,269 loc | [wiki](https://oldschool.runescape.wiki/w/Duke_Sucellus) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Gemstone_Crab.png/48px-Gemstone_Crab.png?79415" height="20" alt=""> [Gemstone Crab](content/bosses/gemstone-crab) | 663 loc | [wiki](https://oldschool.runescape.wiki/w/Gemstone_Crab) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Gemstone_Crab_%28Christmas%29.png/48px-Gemstone_Crab_%28Christmas%29.png?c97c3" height="20" alt=""> [Gemstone Crab](content/bosses/gemstone-crab) | 663 loc | [wiki](https://oldschool.runescape.wiki/w/Gemstone_Crab) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/General_Graardor.png/48px-General_Graardor.png?4dd90" height="20" alt=""> [General Graardor](content/bosses/graardor) | 166 loc | [wiki](https://oldschool.runescape.wiki/w/General_Graardor) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/K%27ril_Tsutsaroth.png/48px-K%27ril_Tsutsaroth.png?73bda" height="20" alt=""> [K'ril Tsutsaroth](content/bosses/kril) | 191 loc | [wiki](https://oldschool.runescape.wiki/w/K'ril_Tsutsaroth) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Kalphite_Queen.png/48px-Kalphite_Queen.png?a4955" height="20" alt=""> Kalphite Queen | no module, code in content/other/dwarf-multicannon | [wiki](https://oldschool.runescape.wiki/w/Kalphite_Queen) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/King_Black_Dragon.png/48px-King_Black_Dragon.png?d25f0" height="20" alt=""> [King Black Dragon](content/bosses/kbd) | 143 loc | [wiki](https://oldschool.runescape.wiki/w/King_Black_Dragon) |
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Kraken.png/48px-Kraken.png?a4955" height="20" alt=""> [Kraken](content/bosses/kraken) | 712 loc | [wiki](https://oldschool.runescape.wiki/w/Kraken) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/King_Black_Dragon_%28Christmas%29.png/48px-King_Black_Dragon_%28Christmas%29.png?a4b99" height="20" alt=""> [King Black Dragon](content/bosses/kbd) | 143 loc | [wiki](https://oldschool.runescape.wiki/w/King_Black_Dragon) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Kraken_%28Christmas%29.png/48px-Kraken_%28Christmas%29.png?9c9b4" height="20" alt=""> [Kraken](content/bosses/kraken) | 712 loc | [wiki](https://oldschool.runescape.wiki/w/Kraken) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Kree%27arra.png/48px-Kree%27arra.png?ba75c" height="20" alt=""> [Kree'arra](content/bosses/kreearra) | 229 loc | [wiki](https://oldschool.runescape.wiki/w/Kree'arra) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Phantom_Muspah_%28ranged%29.png/48px-Phantom_Muspah_%28ranged%29.png?9cf6a" height="20" alt=""> [Phantom Muspah](content/bosses/muspah) | 1,295 loc | [wiki](https://oldschool.runescape.wiki/w/Phantom_Muspah) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Revenant_maledictus.png/48px-Revenant_maledictus.png?73c48" height="20" alt=""> Revenant maledictus | no module, code in content/areas/wilderness | [wiki](https://oldschool.runescape.wiki/w/Revenant_maledictus) |
@@ -283,7 +283,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/menu` | 1 | 23 | 0 | 1 | 2026-05-03 |
 | `interfaces/omnishop` | 4 | 425 | 1 | 0 | 2026-12-03 |
 | `interfaces/prayer-tab` | 10 | 797 | 0 | 0 | 2026-11-09 |
-| `interfaces/settings` | 11 | 1,165 | 2 | 0 | 2026-12-12 |
+| `interfaces/settings` | 12 | 1,479 | 2 | 0 | 2026-12-16 |
 | `interfaces/settings/pack` | 2 | 222 | 0 | 0 | 2026-10-21 |
 | `interfaces/skill-guides` | 1 | 112 | 0 | 0 | 2026-12-12 |
 | `interfaces/spellbook` | 1 | 63 | 0 | 0 | 2026-11-09 |
@@ -338,7 +338,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/spawn/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `other/special-attacks` | 6 | 821 | 0 | 0 | 2026-12-12 |
 | `other/special-weapons` | 23 | 2,980 | 2 | 1 | 2026-12-12 |
-| `other/staff-commands` | 8 | 1,076 | 4 | 0 | 2026-12-12 |
+| `other/staff-commands` | 10 | 1,275 | 5 | 0 | 2026-12-16 |
 | `other/starter-kit` | 1 | 27 | 1 | 0 | 2026-11-13 |
 | `other/starter-kit/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/travel-coverage` | 9 | 922 | 2 | 0 | 2026-11-09 |
@@ -365,16 +365,16 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `skills/fletching` | 11 | 621 | 1 | 0 | 2026-12-08 |
 | `skills/fletching/pack` | 2 | 2,067 | 0 | 0 | 2026-12-03 |
 | `skills/herblore` | 11 | 1,189 | 1 | 0 | 2026-10-31 |
-| `skills/magic/alchemy` | 1 | 253 | 0 | 0 | 2026-11-09 |
+| `skills/magic/alchemy` | 2 | 301 | 1 | 0 | 2026-12-14 |
 | `skills/magic/arceuus-spells` | 14 | 1,387 | 1 | 1 | 2026-10-31 |
-| `skills/magic/rune-pouch` | 2 | 299 | 1 | 0 | 2026-10-21 |
+| `skills/magic/rune-pouch` | 5 | 391 | 3 | 0 | 2026-12-14 |
 | `skills/magic/spell-attacks` | 8 | 1,505 | 3 | 0 | 2026-12-12 |
-| `skills/magic/spell-teleports` | 2 | 543 | 2 | 1 | 2026-12-07 |
-| `skills/magic/spell-teleports/pack` | 1 | 6 | 0 | 0 | 2026-12-07 |
+| `skills/magic/spell-teleports` | 2 | 543 | 2 | 1 | 2026-12-16 |
+| `skills/magic/spell-teleports/pack` | 1 | 6 | 0 | 0 | 2026-12-16 |
 | `skills/magic/spellbook-altars` | 1 | 37 | 0 | 0 | 2026-11-09 |
 | `skills/mining` | 11 | 1,067 | 0 | 0 | 2026-11-09 |
 | `skills/prayer` | 30 | 2,668 | 0 | 0 | 2026-12-03 |
-| `skills/runecrafting` | 25 | 2,739 | 0 | 0 | 2026-12-08 |
+| `skills/runecrafting` | 26 | 2,778 | 1 | 0 | 2026-12-14 |
 | `skills/runecrafting/pack` | 1 | 6 | 0 | 0 | 2026-12-08 |
 | `skills/slayer` | 59 | 6,528 | 12 | 1 | 2026-12-07 |
 | `skills/slayer/pack` | 2 | 208 | 0 | 0 | 2026-12-07 |
