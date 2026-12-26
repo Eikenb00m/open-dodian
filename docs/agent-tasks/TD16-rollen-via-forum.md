@@ -135,8 +135,9 @@ Voor "Alles opnieuw synchroniseren".
 - Hoogstens 100 accounts per verzoek; meer geeft 400 `batch_too_large`. Het forum stuurt in
   pagina's.
 - Per account dezelfde regels als hierboven. Onbekende forum-ID's worden overgeslagen.
-- Antwoord: `{"updated": 12, "unknown": [99], "discordFailed": 0}`.
-- De Discord-wijzigingen gaan op een wachtrij en hoeven niet klaar te zijn voor het antwoord.
+- Antwoord: `{"updated": 12, "unknown": [99], "discordQueued": 10}`.
+- De Discord-wijzigingen gaan op een wachtrij en hoeven niet klaar te zijn voor het antwoord;
+  mislukte wijzigingen staan in de log van Central (bouwplan, 26 december).
 
 ## Worker A: Central (repo `Ub3rOn-Central-Server`)
 
