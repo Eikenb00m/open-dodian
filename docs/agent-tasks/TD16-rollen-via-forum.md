@@ -1,0 +1,232 @@
+# TD16: rollen toewijzen via het forum (game én Discord)
+
+**Model:** Sonnet (twee workers: A, B) · **Status:** 📄 uitgewerkt, wacht op akkoord van de
+gebruiker. Bouwt voort op TD4/TD5 ([forumregistratie](TD4-TD5-forumregistratie.md)).
+
+## Doel
+
+Rollen worden op één plek toegewezen: de usergroepen van het phpBB-forum. Wie de beheerder op het
+forum in een groep zet, krijgt daarmee vanzelf:
+
+- de bijbehorende rang in Central, en dus in de game (mod of admin);
+- de bijbehorende rollen in de Discord-server.
+
+Haalt de beheerder iemand uit de groep, dan verdwijnen de rang en de rollen ook overal. Zo lopen
+forum, game en Discord niet uit de pas: geen oud-mod die in Discord nog mod is.
+
+Een forumgroep mag ook alleen Discord-rollen geven zonder game-rang (bijvoorbeeld "Donateur" of
+"Beta-tester").
+
+## Wat er al is
+
+- **Forumaccount = game-account.** Elk account dat via het forum is gemaakt heeft in Central
+  `accounts.forum_user_id` (TD4/TD5, `V36__forum_registration.sql`).
+- **Getekende API tussen forum en Central.** `RegistrationGuard` (HMAC-SHA256 met
+  `X-Gamelink-Timestamp/Nonce/Signature`, rate limits, optioneel IP-filter) beschermt
+  `/api/registration/*`. De extensie `dodian/gamelink` heeft er al een client voor
+  (`service/central_client.php`, `service/request_signer.php`).
+- **Discord-bot in Central** (`central-app/.../discord/`, JDA, intent `GUILD_MEMBERS`). Hij
+  koppelt een game-account aan een Discord-gebruiker met een code in de game; de koppeling staat
+  in `accounts.discord_id` (`V25__discord_link.sql`). Een wijziging van `discord_id` geeft een
+  `pg_notify` (`account_discord_id_events`, afgehandeld in `AccountDiscordIdNotifyHandler`).
+  `DiscordGuildMembers` hoort het als iemand de server binnenkomt of verlaat. Rollen geven doet de
+  bot nog niet.
+- **Rangen in Central.** `accounts.rights` is een komma-lijst met tokens: `MOD`, `ADMINISTRATOR`,
+  `OWNER` en niet-rangtokens zoals `DEV`. `AdminRank` (PLAYER, MOD, ADMIN, OWNER) en
+  `rightsColumnFor(rank, current)` bouwen die kolom opnieuw op en laten `DEV` staan. Het
+  adminpaneel van Central zet rangen nu met de hand (`account_update_rights.sql`).
+- **De game leest de rang bij het inloggen** (LOGIN_OK stuurt `rights`). Een rang die tijdens
+  het spelen verandert, merkt de game pas bij de volgende login.
+- **phpBB-events voor groepen** (`includes/functions_user.php`): `core.group_add_user_after`,
+  `core.group_delete_user_after`, `core.user_set_group_attributes` (goedkeuren, promoveren,
+  degraderen, standaardgroep), `core.user_set_default_group`, `core.delete_group_after` en
+  `core.delete_user_after`. Leden met `user_pending = 1` in `user_group` zijn nog niet
+  goedgekeurd en tellen niet mee.
+
+## Besluiten
+
+Door de gebruiker (26 december):
+
+- De bron van de waarheid is het forum. Central en Discord volgen.
+- De beheerder koppelt in het ACP per forumgroep een game-rang en nul of meer Discord-rollen.
+- De Discord-koppeling blijft zoals hij is (code in de game). Er komt geen Discord-login op het
+  forum.
+- De sync beheert alleen de Discord-rollen die in de koppeling staan. Andere rollen blijven
+  ongemoeid.
+- Er komt een knop "Alles opnieuw synchroniseren" in het ACP.
+- In het adminpaneel van Central kun je de rang van een forumaccount alleen nog bekijken.
+
+Door de hoofdchat (de gebruiker kan ze nog omgooien):
+
+- **Het forum rekent, Central voert uit.** De koppeling (groep → rang en rollen) staat alleen in
+  het forum. Per lid stuurt het forum het eindresultaat: de rang, de Discord-rollen die hij moet
+  hebben, en de lijst met alle rollen die de koppeling beheert. Central hoeft de forumgroepen dus
+  niet te kennen.
+- **Het forum geeft hoogstens ADMIN.** `OWNER` geeft toegang tot het adminpaneel van Central en
+  blijft daarom alleen in Central te zetten. De sync haalt `OWNER` ook nooit weg, net als `DEV`.
+  Zo kan een overgenomen forumbeheerder niet de baas van Central worden.
+- **Alleen forumaccounts.** De sync raakt alleen accounts met een `forum_user_id`. Oude accounts
+  zonder forumkoppeling blijven met de hand beheerd in het adminpaneel.
+- **Degradatie werkt meteen.** Gaat de rang van een speler omlaag terwijl hij online is, dan wordt
+  hij uit de game gezet, zodat hij bij de volgende login de lagere rang krijgt. Een promotie gaat
+  pas in bij de volgende login (geen kick).
+- **Hoogste rang wint.** Zit iemand in meerdere groepen, dan geldt de hoogste game-rang, en krijgt
+  hij de Discord-rollen van al die groepen samen.
+
+## API-contract (A bouwt, B gebruikt)
+
+Alle routes vallen onder de bestaande `RegistrationGuard` (zelfde secret, ondertekening, rate
+limits en https-eis). Antwoorden zijn JSON. Fouten: `{"error": "...", "code": "..."}`.
+
+### `GET /api/registration/discord/roles`
+
+De rollen van de Discord-server, voor de keuzelijst in het ACP.
+
+```json
+{"available": true, "roles": [
+  {"id": "123456789012345678", "name": "Moderator", "assignable": true},
+  {"id": "234567890123456789", "name": "Server Booster", "assignable": false}
+]}
+```
+
+- Gesorteerd van hoog naar laag zoals in Discord. Zonder `@everyone`.
+- `assignable` is `false` voor rollen die de bot niet mag geven: hoger dan of gelijk aan de
+  hoogste rol van de bot, of beheerd door een integratie (`isManaged`).
+- Discord-ID's zijn strings (64-bit getallen passen niet in een PHP- of JSON-int).
+- Staat de bot uit of is de server niet bereikbaar: `{"available": false, "roles": []}` met
+  status 200.
+
+### `POST /api/registration/accounts/by-forum/{forumUserId}/roles`
+
+```json
+{"rank": "MOD", "discordRoles": ["123456789012345678"],
+ "managedDiscordRoles": ["123456789012345678", "345678901234567890"]}
+```
+
+- `rank`: `NONE`, `MOD` of `ADMIN`. Iets anders (ook `OWNER`) geeft 400 `invalid_rank`.
+- `discordRoles` moet een deelverzameling zijn van `managedDiscordRoles`, anders 400
+  `invalid_roles`. Elk ID is een string van cijfers.
+- Onbekende `forumUserId`: 404 `unknown_account`.
+- Central zet `accounts.rights` met `rightsColumnFor`, maar laat `OWNER` en `DEV` altijd staan.
+  Is de nieuwe rang lager dan de oude en is de speler online, dan volgt een kick (zie Worker A).
+- Central bewaart de gewenste rollen (`discordRoles` en `managedDiscordRoles`) bij het account,
+  zodat hij ze later nog kan zetten (koppeling of binnenkomst in Discord, zie hieronder).
+- Antwoord 200:
+
+  ```json
+  {"rank": "MOD", "discord": "applied"}
+  ```
+
+  `discord` is `applied` (rollen bijgewerkt), `not_linked` (geen `discord_id`; wordt gezet zodra
+  hij koppelt), `not_in_guild` (gekoppeld, maar niet in de server; wordt gezet bij binnenkomst),
+  `bot_offline` (bot uit; wordt gezet bij de volgende start) of `failed` (Discord weigerde, bijv.
+  rol te hoog; staat in de log van Central).
+- Het verzoek is idempotent: twee keer hetzelfde sturen verandert niets.
+
+### `POST /api/registration/roles/batch`
+
+Voor "Alles opnieuw synchroniseren".
+
+```json
+{"managedDiscordRoles": ["..."],
+ "accounts": [{"forumUserId": 85, "rank": "NONE", "discordRoles": []}]}
+```
+
+- Hoogstens 100 accounts per verzoek; meer geeft 400 `batch_too_large`. Het forum stuurt in
+  pagina's.
+- Per account dezelfde regels als hierboven. Onbekende forum-ID's worden overgeslagen.
+- Antwoord: `{"updated": 12, "unknown": [99], "discordFailed": 0}`.
+- De Discord-wijzigingen gaan op een wachtrij en hoeven niet klaar te zijn voor het antwoord.
+
+## Worker A: Central (repo `Ub3rOn-Central-Server`)
+
+1. **Migratie `V37__forum_roles.sql`**: kolommen bij `accounts` (of een eigen tabel
+   `account_discord_roles`, keuze van A) voor de gewenste Discord-rollen en de beheerde rollen,
+   als tekst-arrays of JSON. Geen wijziging aan `rights`.
+2. **Rollen-service** (`central-app/.../roles/`): zet de rang, bewaart de gewenste rollen, en
+   vraagt de bot ze toe te passen. Pas `rightsColumnFor` aan of maak een variant die `OWNER`
+   bewaart als de nieuwe rang van het forum komt.
+3. **Bot: rollen toepassen.** Voor een lid in de server: huidige rollen min `managedDiscordRoles`,
+   plus `discordRoles`, in één `modifyMemberRoles`-aanroep. Rollen die niet in
+   `managedDiscordRoles` staan, blijven altijd. Wijzigingen lopen via een wachtrij, zodat de
+   rate limits van Discord (JDA regelt die al per route) niet tot verlies leiden.
+4. **Later toepassen.** Pas de bewaarde rollen toe wanneer:
+   - `discord_id` verandert (`AccountDiscordIdNotifyHandler`); bij ontkoppelen (leeg) worden de
+     beheerde rollen bij de oude Discord-gebruiker weggehaald;
+   - iemand de server binnenkomt (`onGuildMemberJoin`);
+   - de bot start (alle accounts met bewaarde rollen, via de wachtrij).
+5. **Kick bij degradatie.** Gebruik het bestaande kick-pad: `ServerKickPacket` naar
+   `broadcaster.worldsForAccount(accountId)`, zoals `PunishmentKickNotifyHandler` doet. Dat pakket
+   heeft geen eigen tekst; dat is goed genoeg.
+6. **Routes** uit het API-contract in `registration/http/`.
+7. **Adminpaneel:** voor een account met `forum_user_id` wordt de rang alleen getoond, met de
+   tekst "Managed on the forum". `OWNER` blijft daar wel te zetten. Accounts zonder forumkoppeling
+   werken zoals nu.
+8. **Logging:** elke rangwijziging via het forum één regel in de log (account, oude en nieuwe
+   rang). Geen secrets.
+9. **README:** de bot heeft in Discord de permissie "Manage Roles" nodig, en zijn eigen rol moet
+   boven alle rollen staan die hij moet geven.
+10. **Tests** (JUnit, zoals `RegistrationServiceTest`): rangberekening met `OWNER`/`DEV`
+    behouden; `invalid_rank` en `invalid_roles`; idempotentie; de rolberekening (huidig min
+    beheerd plus gewenst) met rollen buiten de koppeling die blijven; batch-limiet.
+
+## Worker B: phpBB-extensie (`../dodian-forum/ext/dodian/gamelink`)
+
+1. **Migratie `add_group_roles.php`**: tabel `gamelink_group_roles` (`group_id` PK, `rank`
+   `NONE|MOD|ADMIN`, `discord_roles` tekst met komma-gescheiden ID's). Afhankelijk van
+   `add_hidden_realms`.
+2. **ACP-pagina "Roles"** (nieuwe mode in `acp/main_module.php`, eigen template):
+   - een rij per forumgroep (ook de speciale groepen zoals "Global moderators" en
+     "Administrators", maar niet "Bots" en "Guests"): naam, keuzelijst game-rang, en vinkjes
+     voor de Discord-rollen;
+   - de Discord-rollen komen live van `GET /discord/roles`; rollen met `assignable: false` staan
+     grijs en uitgevinkt, met de uitleg dat de bot die niet mag geven;
+   - zonder bot (`available: false`) of zonder verbinding: de rangkeuze werkt, de rollen niet, met
+     een melding;
+   - opslaan bewaart de tabel en start daarna dezelfde volledige sync als de knop;
+   - knop "Resynchronise everyone", met het resultaat (aantal bijgewerkt, onbekend, mislukt).
+     Die stuurt in pagina's van 100 alle forumgebruikers behalve bots en de gastgebruiker, ook wie
+     in geen enkele gekoppelde groep zit (die krijgt `NONE` en geen rollen). Zo worden ook
+     vergeten degradaties rechtgezet.
+3. **Service `role_sync.php`**: rekent voor één forumgebruiker uit welke rang (hoogste) en welke
+   rollen (vereniging) hij krijgt, uit zijn goedgekeurde groepen (`user_pending = 0`).
+   `managedDiscordRoles` = alle rollen die in de tabel voorkomen.
+4. **Listener** (`event/listener.php`): na `core.group_add_user_after`,
+   `core.group_delete_user_after`, `core.user_set_group_attributes`,
+   `core.user_set_default_group` en `core.delete_group_after` de betrokken gebruikers syncen. Bij
+   `core.delete_user_after` rang `NONE` en geen rollen sturen (het game-account blijft bestaan).
+   Het forum weet zelf niet wie een game-account heeft (alleen Central kent `forum_user_id`): het
+   stuurt voor elke betrokken gebruiker, en 404 `unknown_account` is geen fout.
+5. **Storing:** is Central niet bereikbaar, dan mag de groepswijziging op het forum gewoon
+   doorgaan. Zet de gebruiker in config `gamelink_roles_dirty` (komma-lijst) en sync die bij de
+   volgende ACP-opslag, de knop, of via een phpBB-cron-taak (`cron/task/role_sync.php`, elke
+   15 minuten). Toon in het ACP hoeveel er nog wachten.
+6. **Taal** in `language/en/`, zoals de rest van de extensie.
+
+## Klaar als
+
+- `:central-app:test` slaagt met de nieuwe tests.
+- In het ACP koppel je een groep aan MOD en een Discord-rol; een lid in die groep wordt bij de
+  volgende login mod in de game en krijgt de rol in Discord.
+- Uit de groep halen: de rol verdwijnt in Discord, en een online speler wordt uit de game gezet en
+  is daarna geen mod meer.
+- Een rol die niet in de koppeling staat, blijft na elke sync staan.
+- `OWNER` en `DEV` blijven na elke sync staan.
+
+## Test (door de hoofdchat)
+
+Lokaal zoals bij TD4/TD5: test-phpBB, lokale Central, de client. Voor Discord een eigen
+testserver met een testbot (token in de testconfig, nooit in git). Te testen:
+
+1. Groep → MOD + rol: lid krijgt beide (rol meteen, rang bij login).
+2. Lid uit de groep terwijl hij online is: kick, rol weg, geen mod meer.
+3. Lid zonder Discord-koppeling: `not_linked`; daarna in de game koppelen → rol verschijnt.
+4. Lid verlaat de Discord-server en komt terug: rol verschijnt weer.
+5. Rol boven de bot: grijs in het ACP; via een handgemaakt verzoek → `failed` en een logregel.
+6. Central uit tijdens een groepswijziging: forum werkt door, "1 waiting" in het ACP, sync na
+   herstart.
+7. Account met `OWNER`: na sync nog steeds `OWNER`.
+
+## Open vragen voor de gebruiker
+
+- Geen: de keuzes hierboven onder "Door de hoofdchat" kun je bij het nalezen omgooien.
