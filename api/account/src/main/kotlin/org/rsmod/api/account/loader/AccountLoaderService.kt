@@ -21,6 +21,7 @@ import org.rsmod.api.account.loader.request.AccountLoadRequest
 import org.rsmod.api.account.loader.request.AccountLoadResponse
 import org.rsmod.api.db.DatabaseConnection
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.game.world.WorldType
 import org.rsmod.server.services.concurrent.ScheduledService
 
@@ -31,6 +32,7 @@ constructor(
     private val repository: CharacterAccountRepository,
     private val pipelines: Set<CharacterDataStage.Pipeline>,
     private val serverConfig: org.rsmod.api.server.config.ServerConfig,
+    private val saveSchemas: SaveSchemas,
 ) : ScheduledService {
     private val logger = InlineLogger()
 
@@ -197,7 +199,7 @@ constructor(
         val startedAt = System.nanoTime()
         val worldType = resolveWorldType(request)
         val response =
-            database.withSchemaTransaction(worldType.key) { connection ->
+            database.withSchemaTransaction(saveSchemas[worldType]) { connection ->
                 connection.handleRequest(request, worldType)
             }
         val elapsedMs = java.util.concurrent.TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt)

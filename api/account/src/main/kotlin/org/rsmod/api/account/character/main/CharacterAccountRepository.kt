@@ -17,9 +17,9 @@ import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 import org.rsmod.api.account.character.CharacterAccountLoginSegment
-import org.rsmod.api.account.saver.StaleSaveException
 import org.rsmod.api.account.character.CharacterMetadataList
 import org.rsmod.api.account.persistence.GamePersistenceRscmKeys
+import org.rsmod.api.account.saver.StaleSaveException
 import org.rsmod.api.db.DatabaseConnection
 import org.rsmod.api.db.util.getIntOrNull
 import org.rsmod.api.db.util.getLocalDateTime
@@ -483,6 +483,8 @@ constructor(
     /**
      * Returns true when another game world has a recent heartbeat for this character (duplicate
      * login guard). Same-world stale sessions are cleared at startup or overwritten on login.
+     *
+     * Reads every save schema, because the other world may belong to another realm.
      */
     public fun isActiveSessionOnOtherWorld(
         connection: DatabaseConnection,
@@ -490,20 +492,21 @@ constructor(
         thisWorldId: Int,
         staleAfterSeconds: Long,
     ): Boolean {
-        val sql = OpenRuneSql.text("game/character/characters_select_online_session.sql")
+        val sql =
+            "SELECT online_central_world_id, online_session_heartbeat " +
+                "FROM public.progress_all WHERE character_id = ?"
         return connection.prepareStatement(sql).use { ps ->
             ps.setInt(1, characterId)
             ps.executeQuery().use { rs ->
-                if (!rs.next()) {
-                    return@use false
+                while (rs.next()) {
+                    val onlineWorld = rs.getIntOrNull("online_central_world_id") ?: continue
+                    val heartbeat = rs.getLocalDateTime("online_session_heartbeat") ?: continue
+                    val ageSeconds = ChronoUnit.SECONDS.between(heartbeat, LocalDateTime.now())
+                    if (onlineWorld != thisWorldId && ageSeconds <= staleAfterSeconds) {
+                        return@use true
+                    }
                 }
-                val onlineWorld = rs.getIntOrNull("online_central_world_id") ?: return@use false
-                val heartbeat = rs.getLocalDateTime("online_session_heartbeat") ?: return@use false
-                val ageSeconds = ChronoUnit.SECONDS.between(heartbeat, LocalDateTime.now())
-                if (ageSeconds > staleAfterSeconds) {
-                    return@use false
-                }
-                onlineWorld != thisWorldId
+                false
             }
         }
     }

@@ -19,6 +19,7 @@ public class GameDatabase
 constructor(
     private val configProvider: Provider<DatabaseConfig>,
     private val serverConfigProvider: Provider<ServerConfig>,
+    private val saveSchemas: SaveSchemas,
 ) : Database {
     private val logger = InlineLogger()
 
@@ -32,7 +33,9 @@ constructor(
         val connection = connector.connect()
         try {
             FlywayMigrator.migrate(config.jdbcUrl, config.user, config.password)
-            migrateWorldTypeSchemas(config)
+            saveSchemas.load(connection, serverConfigProvider.get().world)
+            connection.commit()
+            migrateWorldTypeSchemas(config, connection)
             connection.commit()
         } catch (t: Throwable) {
             try {
@@ -50,15 +53,35 @@ constructor(
         this.connection.close()
     }
 
-    /** Central owns `public` and `main`; only this world knows which other modes it serves. */
-    private fun migrateWorldTypeSchemas(config: DatabaseConfig) {
+    /** Central owns `public` and `main`; only this world knows which other schemas it serves. */
+    private fun migrateWorldTypeSchemas(config: DatabaseConfig, connection: Connection) {
         val served = WorldType.supportedFrom(serverConfigProvider.get().worldTypes)
-        FlywayMigrator.migrateWorldTypes(
-            config.jdbcUrl,
-            config.user,
-            config.password,
-            served.map { it.key },
-        )
+        val schemas = served.map { saveSchemas[it] }
+        FlywayMigrator.migrateWorldTypes(config.jdbcUrl, config.user, config.password, schemas)
+        schemas.forEach { addMissingSaveColumns(connection, it) }
+    }
+
+    /**
+     * Central's public migrations V32 and V33 only alter the save schemas that already existed, so a
+     * schema created afterwards lacks their columns.
+     */
+    private fun addMissingSaveColumns(connection: Connection, schema: String) {
+        val columns =
+            listOf(
+                "save_version" to "BIGINT NOT NULL DEFAULT 0",
+                "last_online_save_at" to "TIMESTAMPTZ",
+            )
+        for ((column, type) in columns) {
+            if (connection.hasColumn(schema, "character_progress", column)) {
+                continue
+            }
+            connection.createStatement().use { statement ->
+                statement.execute(
+                    "ALTER TABLE \"$schema\".character_progress " +
+                        "ADD COLUMN IF NOT EXISTS $column $type"
+                )
+            }
+        }
     }
 
     override suspend fun <T> withTransaction(block: (DatabaseConnection) -> T): T =

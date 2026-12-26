@@ -22,7 +22,13 @@ can be wiped without touching accounts, names or social.
 
 > **World types are not realms.** A realm is a *world's* settings (xp rate, spawn coord, login
 > message, dev mode) and a world has exactly one. A world type is which *save* a character is
-> playing, and a world can serve several. Nothing here touches the `realms` table.
+> playing, and a world can serve several.
+
+> **Each realm has its own saves.** `realms.save_prefix` (Central migration V35) picks the schema:
+> a realm without a prefix uses `<key>` (realm 255, the main worlds), a realm with one uses
+> `<prefix>_<key>`, e.g. `realm2_main`. Central gives every new realm `realm<id>`. The game server
+> resolves its realm from `worlds.realm_id` once at startup (`SaveSchemas`), so moving a world to
+> another realm takes effect after a restart. Account, display name and social stay shared.
 
 ## The modes
 
@@ -158,7 +164,7 @@ The outgoing mode was written out before the load began, so nothing is lost.
 | `activity_logs`, `activity_log_items`, `online_samples` | audit and analytics |
 | `realms`, `worlds` | world definitions — unrelated to world types |
 
-**Per mode, in a schema named after the `key`** — created from one migration (`db/world_type/V1`),
+**Per mode, in a schema named after the `key`** (with the realm's save prefix, see above) — created from one migration (`db/world_type/V1`),
 so every mode has an identical set:
 
 ```

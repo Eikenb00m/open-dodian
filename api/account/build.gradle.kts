@@ -23,5 +23,6 @@ dependencies {
     implementation(projects.engine.map)
     implementation(projects.engine.module)
     implementation(projects.server.services)
+    testImplementation(libs.embedded.postgres)
     testImplementation(libs.mockk)
 }

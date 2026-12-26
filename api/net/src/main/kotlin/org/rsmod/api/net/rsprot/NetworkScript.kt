@@ -7,6 +7,7 @@ import net.rsprot.protocol.common.RSProtConstants
 import net.rsprot.protocol.common.client.OldSchoolClientType
 import org.rsmod.api.account.character.main.CharacterAccountRepository
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.game.process.GameLifecycle
 import org.rsmod.api.net.central.OpenRuneCentralWorldLink
 import org.rsmod.api.net.central.logging.CentralActivityLogWriter
@@ -38,6 +39,7 @@ constructor(
     private val openRuneCentral: OpenRuneCentralWorldLink,
     private val gameUpdate: GameUpdate,
     private val database: GameDatabase,
+    private val saveSchemas: SaveSchemas,
     private val characterRepository: CharacterAccountRepository,
     private val playerRegistry: PlayerRegistry,
     private val centralActivityLogWriter: CentralActivityLogWriter,
@@ -123,7 +125,7 @@ constructor(
         }
         for ((worldType, characterIds) in byWorldType) {
             try {
-                database.withTransactionBlocking(worldType.key) { connection ->
+                database.withTransactionBlocking(saveSchemas[worldType]) { connection ->
                     for (characterId in characterIds) {
                         characterRepository.setOnlineSession(connection, characterId, config.world)
                     }
@@ -163,7 +165,7 @@ constructor(
     private fun SessionStateEvent.Login.markDbOnlineSession() {
         val startedAt = System.nanoTime()
         try {
-            database.withTransactionBlocking(player.worldType.key) { connection ->
+            database.withTransactionBlocking(saveSchemas[player.worldType]) { connection ->
                 characterRepository.setOnlineSession(
                     connection,
                     player.characterId,
@@ -189,7 +191,7 @@ constructor(
 
     private fun finalizeCentralSession(player: Player) {
         try {
-            database.withTransactionBlocking(player.worldType.key) { connection ->
+            database.withTransactionBlocking(saveSchemas[player.worldType]) { connection ->
                 characterRepository.clearOnlineSession(connection, player.characterId)
             }
         } catch (e: Exception) {

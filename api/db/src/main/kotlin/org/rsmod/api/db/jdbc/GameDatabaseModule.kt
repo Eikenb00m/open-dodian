@@ -13,6 +13,7 @@ public object GameDatabaseModule : ExtendedModule() {
     override fun bind() {
         bind(DatabaseConfig::class.java).toProvider(DatabaseConfigProvider::class.java)
         bindInstance<GameConnection>()
+        bindInstance<SaveSchemas>()
         bindBaseAndImpl<Database>(GameDatabase::class.java)
         addSetBinding<Service>(GameDatabaseService::class.java)
     }

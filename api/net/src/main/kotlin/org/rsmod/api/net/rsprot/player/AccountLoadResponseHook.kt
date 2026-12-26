@@ -16,6 +16,7 @@ import org.rsmod.api.account.loader.request.AccountLoadResponse
 import org.rsmod.api.account.loader.request.isNewAccount
 import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.net.central.CentralAuthResult
 import org.rsmod.api.net.central.InflightCentralAuth
 import org.rsmod.api.net.central.OpenRuneCentralWorldLink
@@ -51,6 +52,7 @@ class AccountLoadResponseHook(
     private val resolveTotpSecret: (String) -> CharArray?,
     private val openRuneCentral: OpenRuneCentralWorldLink,
     private val database: GameDatabase,
+    private val saveSchemas: SaveSchemas,
     private val characterRepository: CharacterAccountRepository,
 ) : AccountLoadCallback {
     private var pendingCentralSessionToken: ByteArray? = null
@@ -381,7 +383,7 @@ class AccountLoadResponseHook(
         val characterId = loadResponse.account.characterData.characterId
         val duplicateCheckStart = System.nanoTime()
         val sessionHeldElsewhere =
-            database.withTransactionBlocking(loadResponse.worldType.key) { connection ->
+            database.withTransactionBlocking(saveSchemas[loadResponse.worldType]) { connection ->
                 characterRepository.isActiveSessionOnOtherWorld(
                     connection,
                     characterId,

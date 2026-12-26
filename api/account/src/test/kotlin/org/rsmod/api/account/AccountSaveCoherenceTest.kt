@@ -37,6 +37,7 @@ import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.attr.AttributeMap
 import org.rsmod.api.db.DatabaseConnection
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerPersistenceHints
@@ -171,7 +172,7 @@ class AccountSaveCoherenceTest {
             if (attempts.size == 1) error("retry this transaction")
             result
         }
-        val service = AccountSavingService(database, repository, config)
+        val service = AccountSavingService(database, repository, config, SaveSchemas().apply { use(null) })
         requests.forEach(service::queue)
         service.run()
         assertEquals(listOf("main", "main", "main"), schemas)
@@ -208,7 +209,7 @@ class AccountSaveCoherenceTest {
             saved += writes.varpValue()
             result
         }
-        val service = AccountSavingService(database, repository, config)
+        val service = AccountSavingService(database, repository, config, SaveSchemas().apply { use(null) })
         requests.take(2).forEach(service::queue)
         val worker = launch { service.run() }
         entered.await()

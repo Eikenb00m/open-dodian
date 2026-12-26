@@ -21,6 +21,7 @@ import org.rsmod.api.account.saver.request.AccountSaveRequest
 import org.rsmod.api.account.saver.request.AccountSaveResponse
 import org.rsmod.api.db.DatabaseConnection
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 import org.rsmod.game.world.WorldType
@@ -71,6 +72,8 @@ class SaveVersionTest {
         }
     }
 
+    private fun mainSchemas() = SaveSchemas().apply { use(null) }
+
     private fun player(version: Long) = Player().apply {
         accountId = 1
         characterId = 2
@@ -84,7 +87,7 @@ class SaveVersionTest {
             attempts += 1
             secondArg<(DatabaseConnection) -> Any?>()(db.connection)
         }
-        return AccountSavingService(database, repository, mockk<ServerConfig> { every { world } returns 1 })
+        return AccountSavingService(database, repository, mockk<ServerConfig> { every { world } returns 1 }, mainSchemas())
     }
 
     @Test

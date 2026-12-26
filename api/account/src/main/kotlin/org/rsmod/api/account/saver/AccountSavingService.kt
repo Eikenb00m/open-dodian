@@ -16,6 +16,7 @@ import org.rsmod.api.account.character.main.CharacterAccountRepository
 import org.rsmod.api.account.saver.request.AccountSaveRequest
 import org.rsmod.api.account.saver.request.AccountSaveResponse
 import org.rsmod.api.db.jdbc.GameDatabase
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.world.WorldType
 import org.rsmod.server.services.concurrent.ScheduledDrainService
@@ -28,6 +29,7 @@ constructor(
     private val database: GameDatabase,
     private val repository: CharacterAccountRepository,
     private val serverConfig: ServerConfig,
+    private val saveSchemas: SaveSchemas,
 ) : ScheduledDrainService {
     private val logger = InlineLogger()
 
@@ -105,7 +107,7 @@ constructor(
     private class Saved(val version: Long?)
 
     private suspend fun saveSegments(request: AccountSaveRequest): Saved =
-        database.withSchemaTransaction(request.worldType.key) { connection ->
+        database.withSchemaTransaction(saveSchemas[request.worldType]) { connection ->
             val version =
                 repository.save(
                     connection,

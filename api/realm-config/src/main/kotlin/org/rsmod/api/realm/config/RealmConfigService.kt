@@ -4,6 +4,7 @@ import com.github.michaelbull.logging.InlineLogger
 import dev.or2.sql.OpenRuneSql
 import jakarta.inject.Inject
 import org.rsmod.api.db.Database
+import org.rsmod.api.db.jdbc.SaveSchemas
 import org.rsmod.api.realm.Realm
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.world.WorldType
@@ -16,6 +17,7 @@ constructor(
     private val serverConfig: ServerConfig,
     private val loader: RealmConfigLoader,
     private val database: Database,
+    private val saveSchemas: SaveSchemas,
 ) : ListenerService {
     private val logger = InlineLogger()
 
@@ -42,7 +44,7 @@ constructor(
         val sql = OpenRuneSql.text("game/character/characters_clear_online_presence_on_world.sql")
         for (worldType in WorldType.supportedFrom(serverConfig.worldTypes)) {
             try {
-                database.withSchemaTransaction(worldType.key) { connection ->
+                database.withSchemaTransaction(saveSchemas[worldType]) { connection ->
                     connection.prepareStatement(sql).use { ps ->
                         ps.setInt(1, gameWorldId)
                         ps.executeUpdate()
