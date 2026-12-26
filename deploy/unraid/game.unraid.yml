@@ -1,0 +1,96 @@
+# Game server on Unraid; copy to config/game.yml there. Holds no secrets: the world key and the
+# database password come from .env through docker-compose.yml.
+name: "OpenRune"
+# Server banner (top of screen): "<server-name> <version> - N players online". server-name falls back to name.
+server-name: "Uber OSRS"
+version: "0.1"
+game-port: 49594
+revision: 242
+environment: "LIVE"
+world: 255
+
+# Every gameplay mode this world serves, each with its own player saves. Nothing is implied: list
+# exactly what you want playable. The first entry is the world's default, used when a player has no
+# stored choice. Omit the key entirely for a plain main-only world.
+#
+#   world-types: ["main"]                           normal world
+#   world-types: ["main", "raging_echoes_league"]   main players and leagues players together
+#   world-types: ["raging_echoes_league"]           dedicated leagues world, no normal play
+#   world-types: ["gridmaster", "raging_echoes_league"]
+#
+# Valid keys (org.rsmod.game.world.WorldType): main, twisted_league, trailblazer_league,
+# shattered_relics_league, trailblazer_reloaded_league, raging_echoes_league, gridmaster.
+world-types: ["main"]
+
+# OSRS quests are switched off on Dodian (docs/agent-tasks/T44-quests-uit.md).
+disabled-script-packages:
+  - org.rsmod.content.quest.area
+  - org.rsmod.content.areas.city.draynor.quest
+  - org.rsmod.content.areas.city.barbarianvillage.quest
+  - org.rsmod.content.areas.city.lumbridge.quest
+  - org.rsmod.content.areas.city.taverley.quest
+
+gameplay:
+  drop-rates:
+    # Server-wide multiplier for drops flagged `boosted` (2.0 turns 1/512 into 1/256). Stacks with
+    # each player's own multiplier (varp.drop_rate_multiplier, percent; 0 = unset).
+    multiplier: 1.0
+  drop-tables:
+    # true loads only the npc drop tables under drops/tables/overrides/ (Dodian's); every other
+    # npc then drops nothing from a table. Chests and minigames keep their own reward tables.
+    overrides-only: true
+  # Where new accounts start the "Level-up pop-up notifications" setting. false starts it at
+  # "Disabled": no level-up interface, but the message, fireworks and jingle still play. true starts
+  # it at "Show level only", as on live. Players can change it in the settings either way.
+  level-up-popups: false
+  # Log players out when their client reports them idle (its AFK timer, as on live). false keeps
+  # idle players logged in.
+  idle-logout: true
+  # Minutes between home teleport casts (Lumbridge, Edgeville, Arceuus), shared by all of them. 30
+  # as on live; 0 removes the cooldown.
+  home-teleport-cooldown: 30
+  # Random events (the Genie) appear during play, as on live. false turns the schedule off;
+  # `::randomevent` still summons one.
+  random-events: true
+  # Allow cosmetic bots, including manual spawns through ::bots.
+  bots-enabled: false
+  gravestones:
+    # Lost items go to a gravestone the player can reclaim; false drops them on the floor instead.
+    enabled: true
+  quest-requirements:
+    # Bypass quest gates by default. Use "respect-progress" for saved quest progress,
+    # or "virtual-completions" to unlock selected quests for league-style profiles.
+    # Sleeping Giants persists completion when either bypass policy completes it.
+    mode: "assume-completed"
+    virtual-completions: []
+    virtual-lines: []
+  run-energy:
+    # 2 makes run energy last twice as long, 3 three times, and so on.
+    drain-denominator: 1
+    # Run energy never drains while true.
+    infinite: false
+    # Run energy stays full everywhere except the Wilderness, where it drains and restores as in
+    # OSRS. Only matters while `infinite` is false.
+    full-outside-wilderness: true
+  death:
+    # Lose nothing on death outside the Wilderness (inventory and worn items are kept). false
+    # applies the OSRS rules there.
+    keep-items-outside-wilderness: true
+    # Lose nothing on death in the Wilderness either. false applies the OSRS rules there.
+    keep-items-in-wilderness: false
+    # Lost items in the Wilderness go to a gravestone. false drops them on the floor instead, as
+    # on live. Needs `gravestones.enabled`.
+    gravestones-in-wilderness: true
+    # The first death that loses items sends the player to Death's Office for the OSRS tutorial.
+    # false respawns the player as usual; Death's Office still works for choosing a gravestone.
+    deaths-office-tutorial: false
+
+# Pages opened by the player commands and the registration message; see game.example.yml.
+#links:
+#  rules: "https://example.com/rules"
+#  bug: "https://example.com/bug"
+#  register: "https://forum.example.com"
+
+# Host, port, world key and database are set by OPENRUNE_* variables in docker-compose.yml.
+central:
+  same-instance: false
