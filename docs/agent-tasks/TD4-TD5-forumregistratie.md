@@ -1,7 +1,7 @@
 # TD4 + TD5: accounts beheren via het phpBB-forum
 
-**Model:** Sonnet (twee workers: A, B) · **Status:** 📄 uitgewerkt. A wacht op een schone
-Central-repo (TD14, V34); de test met de client wacht op TD3 (forum) en het tunneldomein.
+**Model:** Sonnet (twee workers: A, B) · **Status:** 📄 uitgewerkt. A kan starten (Central is
+schoon); de test met de client wacht op TD3 (forum) en het tunneldomein.
 
 ## Doel
 
@@ -48,8 +48,8 @@ werkt door als het forum of de webhost plat ligt.
   de bezoeker (zie `AdminHttpSupport.setSessionCookie`). Audit via `AdminAuditRepository`. Tests
   met embedded Postgres: `AdminTestDb.kt`.
 - **Bereikbaarheid nu:** Central (10.0.0.46) is alleen in het LAN te bereiken, zonder https.
-- **Migraties:** de laatste is `V34__dodian_news_polls.sql` (TD14, nog niet gecommit). Deze taak
-  gebruikt **V35**.
+- **Migraties:** de laatste is `V35__realm_save_prefix.sql` (TD15). Deze taak
+  gebruikt **V36**.
 
 ## Besluiten
 
@@ -101,8 +101,8 @@ werkt door als het forum of de webhost plat ligt.
     Central geeft bij `check-name` en `POST /accounts` een `displayName` terug, en het forum slaat
     de gebruiker onder die naam op.
   - Wijkt de ingevulde naam alleen in hoofdletters af ("jeroen g"), dan neemt het forum stil
-    `displayName` over ("Jeroen G"). Haalt het opschonen er tekens uit ("jeroen_g!" → "jeroen
-    g") of verandert het spaties, dan weigert het forum de naam en stelt `displayName` voor.
+    `displayName` over ("Jeroen G"). Haalt het opschonen er tekens uit ("jeroen_g!" → "Jeroeng",
+    want `_` en `!` verdwijnen zonder spatie) of verandert het spaties, dan weigert het forum de naam en stelt `displayName` voor.
   - Naamwijziging op het forum mag niet (phpBB-recht "Can change username" uit voor alle
     groepen, ook beheerders in het ACP: de extensie weigert een gewijzigde naam).
   - Het beheerpaneel van Central mag de display name van een account met `forum_user_id` niet
@@ -165,6 +165,28 @@ Alle routes onder `/api/registration`, alleen JSON, alleen via https, elke aanvr
 - Alle aanroepen zijn veilig om te herhalen (een tweede `activate`, `password` of `email` met
   dezelfde waarde geeft gewoon 204), omdat een webhost een aanvraag na een timeout kan herhalen.
 
+### Afspraken uit de gebouwde extensie (26 december, bindend voor Worker A)
+
+De extensie in `../dodian-forum/ext/dodian/gamelink` is gebouwd. Central moet hierop aansluiten:
+
+- **HMAC-sleutel:** de bytes van het geheim zoals het is ingevoerd (UTF-8), niet hex- of
+  base64-gedecodeerd.
+- **Testvector** (`../dodian-forum/tools/signature_check.php`, ook met Python nagerekend): geheim
+  `test-secret-0123456789abcdef`, `POST`, pad `/api/registration/check-name`, tijdstempel
+  `1750000000`, nonce `000102030405060708090a0b0c0d0e0f`, body `{"username":"Jeroen G"}`.
+  SHA-256 van de body: `51e535375269d5feeabbbceca01dae96a020ca296cab4a3f29178c771aa20848`.
+  Handtekening: `31c188e8312a82a09555275fdf4145461648b448155cbc1829f432df13e46e07`. Neem deze
+  vector als test op.
+- **"Bestaat niet" is een JSON-404** met `code` (bijvoorbeeld `{"error":"Account not found",
+  "code":"not_found"}`) op alle `/accounts/by-forum/...`-routes. De extensie behandelt een kale
+  404 (zonder JSON) als een storing, niet als "niet gekoppeld", zodat een verkeerd ingestelde
+  URL geen gebruikers vrijlaat.
+- **`/api/highscores/player/{name}`:** `skills` begint met `overall` (rang, totaal level en
+  totaal XP), daarna de skills in volgorde.
+- **De Central-URL is een origin** (`https://host`, zonder pad), dus `/api/...` staat direct
+  onder de root van de tunnel.
+- `POST /accounts` geeft `displayName` terug, en het forum slaat de gebruiker onder die naam op.
+
 ### Beveiliging
 
 - **Handtekening.** Elke aanvraag heeft drie headers:
@@ -214,10 +236,10 @@ wachtwoord gewoon `LOGIN_FAIL_INVALID`, zodat niemand zo kan nagaan welke namen 
 
 ## Worker A: Central (repo `Ub3rOn-Central-Server`)
 
-Begin pas als TD14 (V34) in Central gecommit is: `git status` moet schoon zijn. Zo niet, stop dan
+Begin pas als `git status` in Central schoon is (TD14 en TD15 zijn gecommit). Zo niet, stop dan
 en meld het.
 
-1. `central-common/src/main/resources/db/migration/V35__forum_registration.sql`:
+1. `central-common/src/main/resources/db/migration/V36__forum_registration.sql`:
    `ALTER TABLE accounts ADD COLUMN IF NOT EXISTS registration_state TEXT` (check:
    `NULL`, `pending` of `active`), `forum_user_id INTEGER` met een unieke index waar het niet leeg
    is. Idempotent.
@@ -247,7 +269,7 @@ en meld het.
 6. Het opruimen van weesaccounts (24 uur), bij het starten en elk uur, met een regel in het
    logboek per verwijderd account.
 7. Tests met de embedded Postgres van `AdminTestDb`:
-   - V35 draait twee keer zonder fout.
+   - V36 draait twee keer zonder fout.
    - `check-name`: elke `code` (ook `cleaned`), plus een `collisionKey`-botsing; `displayName`
      van "jeroen g" is "Jeroen G", gelijk aan wat `toDisplayName` in de gameserver maakt.
    - `POST /accounts` → login met goed wachtwoord geweigerd (pending) → `link` → `activate` →
@@ -354,6 +376,8 @@ Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de
 - Een ranglijst per skill, plus een ranglijst "Overall" op totaal level.
 - Een aparte ranglijst voor **skillers**: characters met combat level 3, die geen combat
   trainen.
+- **Per realm een eigen lijst** (toegevoegd 26 december): elke realm heeft sinds TD15 eigen
+  saves, dus ook eigen highscores. Bovenaan de pagina kies je de realm.
 - Een spelerspagina met al zijn skills, en twee spelers naast elkaar. Daar verwijst
   `::highscores [naam] [naam2]` naar (T32: `?player1=naam&player2=naam`).
 
@@ -364,6 +388,10 @@ Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de
   `updated_at`. `FlywayMigrator.rebuildCrossWorldTypeViews` maakt de view `public.stats_all` met
   een kolom `world_type`. De naam staat in `account_characters.display_name`, het account in
   `account_characters.account_id`.
+- Realms (TD15): `public.realms` met `realm_id`, `name` en `save_prefix`. Het save-schema van een
+  realm is `SaveSchema.of(save_prefix, "main").name`: `main` voor realm 255 ("Dodian Alpha",
+  prefix NULL), `realm2_main` voor realm 2 ("Speed test"). In `stats_all.world_type` staat die
+  schemanaam.
 - De gameserver schrijft de stats bij elke save (periodiek en bij uitloggen). De highscores lopen
   dus hooguit een save-interval achter; dat is goed genoeg.
 - Stat-id's (`.data/gamevals/stat.rscm`): 0 attack, 1 defence, 2 strength, 3 hitpoints,
@@ -374,8 +402,14 @@ Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de
 
 ### Besluiten
 
-- **Alleen de hoofdmodus** (`world_type = 'main'`). Andere modi (leagues, ironman) krijgen later
-  eigen lijsten als dat nodig is.
+- **Per realm, alleen de hoofdmodus.** Een realm-lijst leest alleen het schema
+  `SaveSchema.of(save_prefix, "main").name` van die realm (gelijk vergelijken met
+  `stats_all.world_type`, geen patroon). Andere modi (leagues, ironman) krijgen later eigen
+  lijsten als dat nodig is. Een character staat dus alleen in de lijst van de realm waar hij
+  speelt; dezelfde naam kan in twee realms staan, met verschillende stats.
+- **Welke realms:** elke realm met minstens één character in zijn lijst, gesorteerd op
+  `realm_id`, met de standaardrealm (`highscores.defaultRealm`, standaard 255) voorop. Een
+  lege of nieuwe realm verschijnt pas als er iemand in staat. De naam is `realms.name`.
 - **Skills:** de 24 skills hierboven (0-23), sailing inbegrepen (besloten 26 december, ook al is
   sailing in de game nog op slot), in de volgorde van de OSRS-highscores. De lijst staat in de
   config van Central (`highscores.skills`).
@@ -391,8 +425,8 @@ Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de
 - **Wie er niet in staat:** accounts met een ban of lock die nu geldt, en accounts met de rechten
   uit `highscores.excludeRights` (standaard `ADMINISTRATOR` en `OWNER`). Moderators staan er wel
   in (besloten 26 december). Characters zonder display name ook niet.
-- **Central berekent de lijsten één keer per minuut** in het geheugen (alle `main`-stats in één
-  query) en beantwoordt aanvragen uit die momentopname. Bij een paar duizend characters is dat
+- **Central berekent de lijsten één keer per minuut** in het geheugen (de `main`-stats van alle
+  realms in één query, daarna per realm gesplitst) en beantwoordt aanvragen uit die momentopname. Bij een paar duizend characters is dat
   klein; er komt geen aparte tabel.
 - **Publiek en zonder handtekening:** highscores zijn openbaar. De routes onder
   `/api/highscores` zijn alleen-lezen, geven geen account-id's of andere gegevens dan naam, rang,
@@ -405,14 +439,17 @@ Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de
 ### API-contract
 
 Alle routes onder `/api/highscores`, `GET`, JSON. `mode` is `normal` (standaard) of `skiller`.
-Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
+`realm` is een `realm_id` (standaard `highscores.defaultRealm`). Een onbekende skill, mode of
+realm, of een realm zonder lijst: 404 met `code` (`unknown_skill`, `unknown_mode`,
+`unknown_realm`). Een combatskill met `mode=skiller`: 404.
 
 | Pad | Query | Antwoord |
 |---|---|---|
+| `/realms` | - | `[{ id, name, default }]` in de volgorde uit "Besluiten" |
 | `/skills` | - | `[{ id, key, name }]` in volgorde, beginnend met `{ id: -1, key: "overall", name: "Overall" }` |
-| `/table/{skill}` | `mode`, `page` (vanaf 1), `size` (max 50, standaard 25) | `{ skill, mode, page, size, total, generatedAt, rows: [{ rank, name, level, xp }] }` |
-| `/table/{skill}/rank` | `mode`, `name` | `{ rank, page }` of 404: de pagina waarop een speler staat |
-| `/player/{name}` | `mode` | `{ name, mode, skiller, generatedAt, skills: [{ key, rank, level, xp }] }`; rank `null` als hij niet in die lijst staat; 404 als het character niet bestaat of niet getoond wordt |
+| `/table/{skill}` | `realm`, `mode`, `page` (vanaf 1), `size` (max 50, standaard 25) | `{ realm, skill, mode, page, size, total, generatedAt, rows: [{ rank, name, level, xp }] }` |
+| `/table/{skill}/rank` | `realm`, `mode`, `name` | `{ rank, page }` of 404: de pagina waarop een speler staat |
+| `/player/{name}` | `realm`, `mode` | `{ realm, name, mode, skiller, generatedAt, skills: [{ key, rank, level, xp }] }`; rank `null` als hij niet in die lijst staat; 404 als het character niet bestaat of niet getoond wordt |
 
 - `{skill}` is de `key` (`overall`, `attack`, ...). `xp` is hele XP (`fine_xp / 10`), Overall
   geeft totaal XP.
@@ -426,7 +463,8 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
 1. `highscores/HighscoreService.kt`: de momentopname per minuut (bij het starten meteen één),
    met de regels uit "Besluiten". SQL in `central-common/src/main/resources/sql/central/
    highscores/`. Config-blok `highscores` in `CentralConfig.kt` (`enabled`, `skills`,
-   `excludeRights`, `refreshSeconds`).
+   `excludeRights`, `refreshSeconds`, `defaultRealm`). Het schema per realm komt uit
+   `SaveSchema.of`; zelf geen schemanamen bouwen.
 2. `highscores/http/HighscoreRoutes.kt` met het contract hierboven, ingehaakt naast de andere
    publieke routes (`CentralHttpRoutes.kt`).
 3. Tests met de embedded Postgres (characters en stats direct in een `main`-schema zetten):
@@ -435,8 +473,12 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
      ook niet.
    - Skiller: een character met alles op 1 en hitpoints 10 staat in de skillerlijst; na attack
      level 2 niet meer, maar wel in de normale lijst. `mode=skiller` voor attack geeft 404.
+   - Realms: een character in `realm2_main` staat in de lijst van realm 2 en niet in die van
+     255, en andersom. `/realms` geeft 255 eerst met `default: true`, en geen realm zonder
+     characters. `realm=999`: 404 `unknown_realm`. Zonder `realm`: de lijst van 255.
    - Uitgesloten: gebande en gelockte accounts, rechten uit `excludeRights`, geen display name,
-     een ander schema dan `main`, stat 24. Een `MOD`-account staat er wel in; sailing heeft een
+     een ander schema dan `<realm>_main`/`main` (bijv. `realm2_2_main` of een leagues-schema),
+     stat 24. Een `MOD`-account staat er wel in; sailing heeft een
      eigen lijst.
    - Paginering (`page`, `size`, `total`) en `/rank` geven de juiste pagina.
    - `/player/jeroen_g` vindt "Jeroen G"; een onbekende naam 404.
@@ -447,14 +489,18 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
 
 1. Een pagina `/app.php/highscores` (phpBB-controller, `config/routing.yml`), met een link in de
    navigatiebalk van het forum.
-2. Bovenaan een keuze Normal / Skiller, links de skills (Overall eerst; in skillermodus zonder de
+2. Bovenaan een keuze voor de realm (uit `/realms`; alleen tonen als er meer dan één is) en
+   Normal / Skiller. De realm gaat als `?realm=<id>` mee in elke link van de pagina (skills,
+   pagina's, zoeken, spelers); zonder `realm` de standaardrealm. De titel noemt de realm
+   ("Highscores - Speed test"). Daarnaast links de skills (Overall eerst; in skillermodus zonder de
    combatskills), in het midden de tabel met rang, naam, level en XP (XP met
    duizendtalscheiding), onderaan pagina's.
 3. Een zoekveld "Search player": naar de pagina waar die speler staat (`/rank`), met zijn rij
    gemarkeerd.
 4. `?player1=naam` toont de spelerspagina (alle skills met rang, level en XP). `?player1=a&player2=b`
    toont beide naast elkaar, met per skill de hoogste vetgedrukt. Underscores in de naam worden
-   spaties. Het profiel van een forumgebruiker krijgt een link naar zijn spelerspagina.
+   spaties. Beide spelers komen uit dezelfde realm. Het profiel van een forumgebruiker krijgt
+   een link naar zijn spelerspagina in de standaardrealm.
 5. Ophalen via `central_client` (zonder handtekening voor deze routes), resultaat 60 seconden in
    de phpBB-cache. Bij een fout de laatste lijst uit de cache, met "Last updated <tijd>"; zonder
    cache de melding "Highscores are temporarily unavailable."
@@ -487,8 +533,12 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
 2. Een nieuw character dat alleen niet-combatskills traint, staat in de skillerlijst; na één
    attack-level niet meer.
 3. `::highscores` en `::highscores naam naam2` in de game openen de goede pagina (T32: zet de
-   URL in `links.highscores` van `game.yml`).
+   URL in `links.highscores` van `game.yml`). De opdracht zet er `realm=<id>` bij, de realm van
+   de world waarop je speelt; op een world van realm 2 opent hij dus de lijst van realm 2. (De
+   linkopdrachten van T32 lezen `links` nog nergens uit; wie ze bouwt, neemt dit mee.)
 4. Een staffaccount (`claudetest`, eigenaar) staat er niet in; een gebande speler ook niet.
+5. Op een world van realm 2 XP verdienen: de speler staat in de lijst van realm 2, niet in die
+   van realm 255.
 
 ## Hoofdchat daarna
 
@@ -511,7 +561,7 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
 - [ ] De highscorespagina werkt op het forum, ook als Central even weg is (laatste lijst).
 - [ ] De extensie zet zich aan in phpBB 3.3 op PHP 7.4 en op PHP 8.3 zonder fouten of
       waarschuwingen in het foutenlog.
-- [ ] Na uitrol: Flyway meldt V35 toegepast, en "Test connection" in het ACP slaagt vanaf de
+- [ ] Na uitrol: Flyway meldt V36 toegepast, en "Test connection" in het ACP slaagt vanaf de
       webhost.
 
 ## Test (door de hoofdchat, met de client en het forum op de webhost)
@@ -532,7 +582,7 @@ Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
    logs van Central of de webhost staat een wachtwoord.
 9. Registreren als "jeroen g": het forum toont "Jeroen G", en in de game heet het character
    ook "Jeroen G" (boven het hoofd, in de vriendenlijst van een ander). "jeroen_g!" wordt
-   geweigerd met het voorstel "Jeroen G".
+   geweigerd met het voorstel "Jeroeng" (`_` wordt geen spatie).
 10. In het beheerpaneel de display name van dat account wijzigen: geweigerd.
 11. `claudetest` (account van voor de registratie) kan nog inloggen.
 
