@@ -8,6 +8,9 @@ Bronnen voor "wat Dodian heeft": de originele Dodian Ub3r-server in `../ub3r-mon
 (packages `net.dodian.uber.game.*`) en de eerdere poging in `../Dodian-OpenRune-Server`
 (`DODIAN.md`: kaarteditor, muziekregio's, patrouilles, zwaaideuren).
 
+De todo-lijst voor de eerste online test met spelers staat in [`livegang-todo.md`](livegang-todo.md),
+de uitrol van de gameserver in [`deploy/unraid`](../deploy/unraid/README.md).
+
 Houd dit bestand bij: vink dingen af zodra ze op `main` staan en voeg toe wat je tegenkomt.
 
 Stand van 16 december 2026. De takenlijst met status per taak staat in
@@ -183,5 +186,5 @@ moderator ziet geen logboek en kan alleen bekijken en straffen.
 - [ ] Saves via Central laten lopen, zodat een speler met dezelfde stats op een andere world kan
       inloggen (met de race bij uitloggen, TD13).
 - [ ] Gameserver-problemen die bij de overstap zijn gevonden: TD11 (geen nieuwe databaseverbinding na
-      een stille verbreking) en TD12 (`last_login` een uur verschoven), in
+      een stille verbreking; opgelost, nog testen op Unraid) en TD12 (`last_login` een uur verschoven), in
       `docs/agent-tasks/BUGS_TODO.md`.
