@@ -17,6 +17,7 @@ import org.rsmod.api.script.onOpLoc1
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
 import org.rsmod.game.entity.Player
+import org.rsmod.game.queue.WorldQueueList
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
@@ -28,10 +29,13 @@ private var Player.shouldVote: Int by intVarBit("varbit.poll_playershouldvote")
  * server runs and reports clicks back through if-script triggers. Polls come from the database
  * through [PollRepository].
  */
-internal class PollBoothScript @Inject constructor(private val polls: PollRepository) :
+internal class PollBoothScript
+@Inject
+constructor(private val polls: PollRepository, private val worldQueues: WorldQueueList) :
     PluginScript() {
     override fun ScriptContext.startup() {
         polls.refresh()
+        scheduleRefresh()
         for (booth in BOOTHS) {
             onOpLoc1(booth) { openBooth() }
         }
@@ -249,8 +253,16 @@ internal class PollBoothScript @Inject constructor(private val polls: PollReposi
 
     internal data class FilterArgs(val category: Int, val id: Int, val hidden: Int) : IfScriptArgs
 
+    private fun scheduleRefresh() {
+        worldQueues.add(REFRESH_CYCLES) {
+            polls.refresh()
+            scheduleRefresh()
+        }
+    }
+
     private companion object {
         const val INTERFACE = "interface.ballot"
+        const val REFRESH_CYCLES = 100
         const val VIEWING = "varp.dodian_poll_viewing"
         const val VOTE_STATUS = "varbit.poll_vote_status"
         const val VOTE_PAGE_ACTIVE = "varbit.poll_vote_page_active"

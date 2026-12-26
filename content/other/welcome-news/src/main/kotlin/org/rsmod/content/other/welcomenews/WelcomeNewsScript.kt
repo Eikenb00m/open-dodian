@@ -11,18 +11,29 @@ import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onIfOpen
 import org.rsmod.api.table.DidyouknowRow
 import org.rsmod.game.entity.Player
+import org.rsmod.game.queue.WorldQueueList
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
 
-class WelcomeNewsScript @Inject internal constructor(private val news: NewsRepository) :
+class WelcomeNewsScript
+@Inject
+internal constructor(private val news: NewsRepository, private val worldQueues: WorldQueueList) :
     PluginScript() {
     override fun ScriptContext.startup() {
         news.refresh()
+        scheduleRefresh()
         onIfOpen("interface.welcome_screen") { player.showBannerAndNews() }
         onIfModalButton(URL) {
             if (news.latest != null) {
                 mes("The full news post will be readable on our website soon.")
             }
+        }
+    }
+
+    private fun scheduleRefresh() {
+        worldQueues.add(REFRESH_CYCLES) {
+            news.refresh()
+            scheduleRefresh()
         }
     }
 
@@ -58,5 +69,6 @@ class WelcomeNewsScript @Inject internal constructor(private val news: NewsRepos
         const val EXCERPT_MAX_CHARS = 150
         const val TITLE_COLOUR = "7f0000"
         const val LINK_COLOUR = "0000a0"
+        const val REFRESH_CYCLES = 100
     }
 }

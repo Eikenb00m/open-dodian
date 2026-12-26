@@ -10,10 +10,11 @@ import org.rsmod.api.db.gateway.model.isOk
 import org.rsmod.game.entity.Player
 
 /**
- * Polls live in the `dodian` schema, managed by the Uber OSRS portal (uber-osrs-portal,
- * `server/migrations/001_polls.sql`). This keeps a game-thread copy of every non-draft poll with
- * its tallies, refreshed when a booth is used, and records votes through `dodian.cast_poll_vote`,
- * which allows one vote per account across all worlds.
+ * Polls live in the `dodian` schema, managed in the Central admin panel
+ * (Ub3rOn-Central-Server, migration `V34__dodian_news_polls.sql`). This keeps a game-thread copy
+ * of every non-draft poll with its tallies, refreshed every minute and when a booth is used, and
+ * records votes through `dodian.cast_poll_vote`, which allows one vote per account across all
+ * worlds.
  */
 @Singleton
 internal class PollRepository @Inject constructor(private val db: GameDbManager) {
@@ -56,7 +57,7 @@ internal class PollRepository @Inject constructor(private val db: GameDbManager)
                     loggedFailure = false
                 } else if (!loggedFailure) {
                     loggedFailure = true
-                    logger.warn { "Could not load polls (has the portal created schema dodian?): $result" }
+                    logger.warn { "Could not load polls (is Central V34 applied?): $result" }
                 }
             },
         )
