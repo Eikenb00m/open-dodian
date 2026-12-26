@@ -1,6 +1,6 @@
 # TD15: elke realm een eigen karakterdatabase
 
-**Model:** Sonnet (twee workers: A Central, B game-server) · **Status:** 📄 uitgewerkt, klaar voor agents
+**Model:** Sonnet (twee workers: A Central, B game-server) · **Status:** ✅ klaar (26-12-2026: live getest met realm 2 "Speed test", prefix `realm2`)
 
 ## Doel
 

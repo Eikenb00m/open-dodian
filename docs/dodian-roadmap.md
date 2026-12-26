@@ -162,6 +162,10 @@ Realm 255 (`realms`), na de overstap met een schone database:
 
 Een wijziging in `realms` werkt pas na een herstart van de gameserver.
 
+Elke realm heeft zijn eigen karakters (TD15). Realm 255 gebruikt de saves in schema `main`; een
+nieuwe realm krijgt in Central een eigen save-prefix (`realm<id>`) en dus een leeg karakter, bijvoorbeeld
+voor een speed-realm voor wedstrijden. Account, naam en vrienden blijven gedeeld.
+
 Getest op 16 december met `claudetest` en `claudetest2`: inloggen, spawn en welkomstbericht, de
 save (positie en inventaris na opnieuw inloggen), vrienden en ignore (opgeslagen in Central en na
 opnieuw inloggen terug in de lijst), `staff_command_log` (`::item`, `::kick`) en `abuse_reports`.
