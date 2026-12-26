@@ -277,3 +277,37 @@ herverbinding van de bot volgt geen volledige herhaling tot de volgende start; e
 Discord is verwijderd, blijft in de koppeling staan; een opgeslagen rol die de bot niet mag geven,
 staat in het ACP uitgevinkt maar blijft gekoppeld; een paar zeer smalle races bij herkoppelen
 tijdens een lopende taak.
+
+## Aanvulling: bijnamen gelijk aan de gamenaam (26 december)
+
+**Waarom:** op Discord moet je zien wie wie is in de game. Het forum is de plek voor namen (forumnaam
+= gamenaam), dus de bot neemt de naam over, net als de rollen.
+
+**Wat de gebruiker ziet:** een lid dat zijn game-account aan Discord koppelde, krijgt op de
+Discord-server als bijnaam zijn gamenaam. Verandert hij zelf zijn bijnaam, dan zet de bot hem binnen
+een paar seconden terug. Ontkoppelt hij, dan verdwijnt de bijnaam weer.
+
+**Regels**
+
+- Alleen accounts die de forumsync al kent (met een rij in `account_discord_roles`), net als de
+  rollen. Leden zonder koppeling en hun bijnamen blijven onaangeroerd.
+- De naam is de `display_name` van het character van het account (bij meerdere characters: het
+  laagste character-id). Zijn er meerdere accounts aan één Discord-gebruiker gekoppeld, dan telt het
+  account met de hoogste rang (`Rights.fromRightsColumn`), bij gelijke rang het laagste account-id.
+- Wanneer: in dezelfde taak per Discord-gebruiker als de rollen, dus bij koppelen, elke rollensync,
+  de start van de bot en iemand die op de server komt; daarnaast bij een wijziging van de gamenaam
+  (`character_display_name_events`) en wanneer iemand zijn bijnaam op Discord verandert.
+- Ontkoppelen of verhuizen naar een andere Discord-gebruiker: de bot haalt de bijnaam bij de oude
+  gebruiker alleen weg als die nog gelijk is aan de gamenaam van dat account (hoofdletters negeren).
+  Een bijnaam die iemand anders instelde blijft staan.
+- Is de bijnaam al goed, dan doet de bot niets (geen extra Discord-aanroep, geen eindeloze lus door
+  zijn eigen wijziging).
+- Overslaan met een logregel, zonder dat de rollen daardoor mislukken: de servereigenaar, leden met
+  een rol boven de bot, en wanneer de bot "Manage Nicknames" niet heeft. Een overgeslagen of
+  mislukte bijnaam maakt de taak niet `failed` (geen herhaling elk uur).
+- Discord-permissie voor de bot: naast "Manage Roles" ook "Manage Nicknames".
+- Alleen Central verandert; het forum niet.
+
+**Test (bij de live test):** koppelen → bijnaam gezet; zelf bijnaam veranderen → teruggezet;
+gamenaam veranderen in het adminpaneel → bijnaam volgt; ontkoppelen → bijnaam weg; servereigenaar
+→ overgeslagen met logregel.
