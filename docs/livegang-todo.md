@@ -71,12 +71,17 @@ Kan naast stap 1 tot en met 5 lopen. De phpBB-extensie (`../dodian-forum`) en de
 gebouwd en staan op `main`; het geheel is nog nooit samen op een echt forum getest. Uitleg:
 [TD4/TD5](agent-tasks/TD4-TD5-forumregistratie.md).
 
-- [x] Besloten: het forum komt op het hoofddomein, op PHP 8.3. De DNS staat bij Cloudflare.
+- [x] Besloten: het forum komt op het hoofddomein (`uberon.net`), op PHP 8.3. De DNS staat bij Cloudflare.
 - [ ] Op de webhost: PHP 8.3 met cURL, een lege MySQL-database en https voor het hoofddomein. Staat
       daar al een website, maak dan eerst een back-up. (J)
 - [ ] `www` doorsturen naar het hoofddomein, zodat het forum één adres heeft. (J)
 - [ ] Een subdomein voor de Cloudflare Tunnel naar Central, bijvoorbeeld `api.<domein>`. (J)
-- [ ] phpBB 3.3 installeren, met uitgaande mail en e-mailactivatie aan. (J)
+- [x] phpBB 3.3 geïnstalleerd, met het Dodian-thema. Registreren staat dicht tot de koppeling werkt.
+- [ ] Uitgaande mail via SMTP vanaf `noreply@uberon.net`, met een testmail. (J)
+- [ ] Always Use HTTPS aanzetten in Cloudflare. (J)
+- [ ] Het echte bezoekersadres laten doorgeven door de webhost (`CF-Connecting-IP`). De IP-controle
+      van phpBB staat uit omdat het forum nu alleen adressen van Cloudflare ziet. (J)
+- [ ] Vlak voor de extensie: accountactivatie op "By user (email verification)". (J)
 - [ ] Boards maken: nieuws, regels, bugs, suggesties, algemeen. (J)
 - [x] Central met de highscore-API draait al op Unraid (gecontroleerd 26 december).
 - [ ] In Central het geheim en het forumadres instellen (`OPENRUNE_REGISTRATION_SECRET` en
@@ -101,5 +106,6 @@ gebouwd en staan op `main`; het geheel is nog nooit samen op een echt forum gete
 
 - [ ] Eigen launcher ([TD8](agent-tasks/TD8-eigen-launcher.md)): het ontwerp wacht op akkoord.
 - [ ] Forum en registratie: stap 6.
+- [ ] 2FA op het forum en in de game, zelf gebouwd (TD17). Voor een open test in elk geval voor staff.
 - [ ] Melding als de server of Central plat ligt.
 - [ ] Belastingtest met veel spelers tegelijk.

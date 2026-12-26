@@ -45,6 +45,7 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | Empty containers (bank) | Ja, toevoegen | TD10 B2 |
 | Accountregistratie (26 december) | Spelers maken hun account op een phpBB-forum op een gewone webhost; daar ook wachtwoord en e-mail wijzigen. Forumnaam = inlognaam = display name. Bestaande accounts claimen geen forumaccount. E-mailactivatie aan. Nooit een wachtwoord in platte tekst over de lijn: het forum stuurt alleen een hash, in een ondertekende aanvraag via een Cloudflare Tunnel. De extensie krijgt een eigen repo `dodian-forum`. Tunneldomein: later. | TD4/TD5 |
 | Adres van het forum (26 december) | Het hoofddomein, geen `forum.`-subdomein; PHP 8.3. De tunnel naar Central komt op `api.` | TD3, `docs/livegang-todo.md` stap 6 |
+| 2FA (26 december) | Belangrijk, en zelf bouwen in onze forumextensie; niet de verouderde phpBB-extensie gebruiken. Later, na de koppeling van het forum | TD17 |
 | Highscores (26 december) | Op het forum: elke skill (sailing inbegrepen), Overall op totaal level, en een skillerlijst (combat level 3). Moderators staan erin, administrators en eigenaars niet. Iconen van de OSRS Wiki (Category:Skill_icons), lokaal in de extensie. | T42, deel 2 van TD4/TD5 |
 
 ## Ter info (geen vraag)
