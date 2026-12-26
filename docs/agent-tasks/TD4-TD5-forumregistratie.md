@@ -492,7 +492,11 @@ realm, of een realm zonder lijst: 404 met `code` (`unknown_skill`, `unknown_mode
 2. Bovenaan een keuze voor de realm (uit `/realms`; alleen tonen als er meer dan één is) en
    Normal / Skiller. De realm gaat als `?realm=<id>` mee in elke link van de pagina (skills,
    pagina's, zoeken, spelers); zonder `realm` de standaardrealm. De titel noemt de realm
-   ("Highscores - Speed test"). Daarnaast links de skills (Overall eerst; in skillermodus zonder de
+   ("Highscores - Speed test"). In het ACP ("Game link", blok "Highscores per realm") kan de
+   beheerder per realm "Hide" aanvinken (config `gamelink_hidden_realms`, besloten 26 december);
+   een verborgen realm staat niet in de keuze en `?realm=<id>` valt dan terug op de standaard of
+   de eerste zichtbare realm. Alleen het forum verbergt hem; Centrals API blijft hem tonen.
+   Daarnaast links de skills (Overall eerst; in skillermodus zonder de
    combatskills), in het midden de tabel met rang, naam, level en XP (XP met
    duizendtalscheiding), onderaan pagina's.
 3. Een zoekveld "Search player": naar de pagina waar die speler staat (`/rank`), met zijn rij
