@@ -90,7 +90,8 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 
 ### 4.7 Website, admin-portaal en central server
 
-- [ ] Polls beheren, nieuwsberichten, highscores-pagina, accountregistratie (T40-T43).
+- [x] Polls en nieuwsberichten beheren: in het beheerpaneel van Central (TD14, 26 december).
+- [ ] Highscores-pagina, accountregistratie (T40-T43).
 - [ ] Central cache server, central server en admintool samenvoegen (TD1-TD2).
 - [ ] phpBB-forum, website en de login-koppeling (TD3-TD6).
 - [ ] Webclient onderzoeken (TD7), eigen RSProx-build (TD8).
@@ -141,9 +142,12 @@ dan ook in `game.yml` moet.
 In `game.yml` (niet in git): `central.same-instance: false`, `host` 10.0.0.46, `link-port` 9071,
 een `world-key` en `central.postgres.jdbc-url` naar 10.0.0.46:5433. De world key staat als SHA-256
 in `worlds.world_key_sha256` van world 255; zolang die kolom leeg is, accepteert Central alleen een
-lege key en weigert hij de gameserver. Het schema `dodian` (polls en nieuws) maakt het portaal aan
-met zijn migraties; zonder dat schema blijft de database-gateway van de gameserver in zijn
-foutpauze hangen.
+lege key en weigert hij de gameserver. Het schema `dodian` (polls en nieuws) maakt Central aan met
+migratie V34; zonder dat schema blijft de database-gateway van de gameserver in zijn foutpauze
+hangen. Nieuws en polls beheer je op de tabbladen News en Polls van het beheerpaneel: moderators
+kijken, administrators en eigenaars bewerken, en elke wijziging staat in het Logboek. De gameserver
+leest ze elke minuut opnieuw in. Getest op 26 december: een post en een poll uit het paneel
+verschenen in de game, en een stem in de poll booth stond daarna in het paneel.
 
 Realm 255 (`realms`), na de overstap met een schone database:
 
@@ -168,7 +172,8 @@ in. Op 17 december zijn alle schermen in de browser doorgeklikt, als eigenaar en
 accounts, save, straffen, worlds (key maken, tonen, wissen op een test-world), realms en logboek. De
 moderator ziet geen logboek en kan alleen bekijken en straffen.
 
-- [ ] Het portaal (`uber-osrs-portal`) naar de nieuwe database laten wijzen.
+- [x] Het portaal (`uber-osrs-portal`) heeft geen database meer nodig: het bewerkt alleen de
+      TOML-bestanden in de checkout (TD14).
 - [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
 - [ ] Spelersregistratie via een API vanaf de website (bouwt op de admin-API en de rang-checks).
 - [ ] Saves via Central laten lopen, zodat een speler met dezelfde stats op een andere world kan

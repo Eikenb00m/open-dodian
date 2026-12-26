@@ -1,6 +1,6 @@
 # TD14: nieuws en polls beheren in Central
 
-**Model:** Sonnet (drie workers: A, B, C) · **Status:** 📄 uitgewerkt, klaar voor agents
+**Model:** Sonnet (drie workers: A, B, C) · **Status:** ✅ klaar (26 december 2026, uitgerold op 10.0.0.46)
 
 ## Doel
 
