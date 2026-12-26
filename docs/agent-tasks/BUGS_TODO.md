@@ -52,8 +52,8 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | TD1 | Central cache server | ⬜ |
 | TD2 | Central server en admintool samenvoegen tot een goede, niet-scratchy tool | ⬜ |
 | TD3 | phpBB forum opzetten met board / news / homepage / discord | ⬜ |
-| TD4 | Central server login koppelen aan phpBB login | ⬜ |
-| TD5 | Account creation koppelen aan phpBB en central server | ⬜ |
+| TD4 | Central server login koppelen aan phpBB login. Uitgewerkt samen met TD5: [forumregistratie](TD4-TD5-forumregistratie.md). | ⬜ |
+| TD5 | Account creation koppelen aan phpBB en central server ([forumregistratie](TD4-TD5-forumregistratie.md)) | ⬜ |
 | TD6 | Website met phpBB | ⬜ |
 | TD7 | Webclient? (onderzoeken) | ⬜ |
 | TD8 | RSPROX custom build voor Uberon | ⬜ |

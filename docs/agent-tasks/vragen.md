@@ -43,6 +43,7 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | GIM-opslag (bank) | Voorlopig overslaan; hoort bij een latere Group Ironman-modus (dan pas bouwen) | TD10 B2, later GIM |
 | Dizana's quiver in de bank | Ja, toevoegen | TD10 B2 |
 | Empty containers (bank) | Ja, toevoegen | TD10 B2 |
+| Accountregistratie (26 december) | Spelers maken hun account op een phpBB-forum op een gewone webhost; daar ook wachtwoord en e-mail wijzigen. Forumnaam = inlognaam = display name. Bestaande accounts claimen geen forumaccount. E-mailactivatie aan. Nooit een wachtwoord in platte tekst over de lijn: het forum stuurt alleen een hash, in een ondertekende aanvraag via een Cloudflare Tunnel. De extensie krijgt een eigen repo `dodian-forum`. Tunneldomein: later. | TD4/TD5 |
 
 ## Ter info (geen vraag)
 
