@@ -145,6 +145,7 @@ public data class LinksYaml(
     val bug: String? = null,
     val suggest: String? = null,
     val request: String? = null,
+    val register: String? = null,
 )
 
 /** Masks a secret for `toString()`; an empty value stays visible so "unset" is still obvious. */

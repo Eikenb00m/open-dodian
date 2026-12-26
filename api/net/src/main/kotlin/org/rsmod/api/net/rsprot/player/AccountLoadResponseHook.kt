@@ -54,6 +54,7 @@ class AccountLoadResponseHook(
     private val database: GameDatabase,
     private val saveSchemas: SaveSchemas,
     private val characterRepository: CharacterAccountRepository,
+    private val registerLink: String? = null,
 ) : AccountLoadCallback {
     private var pendingCentralSessionToken: ByteArray? = null
 
@@ -119,7 +120,17 @@ class AccountLoadResponseHook(
                 validateAndQueueLogin(response)
             }
             is AccountLoadResponse.Err.AccountNotFound -> {
-                writeErrorResponse(LoginResponse.InvalidUsernameOrPassword)
+                if (config.requireRegistration) {
+                    writeErrorResponse(
+                        LoginResponse.DisallowedByScript(
+                            NO_ACCOUNT_LINE,
+                            CREATE_ACCOUNT_LINE,
+                            registerLink?.takeIf { it.isNotBlank() } ?: "",
+                        ),
+                    )
+                } else {
+                    writeErrorResponse(LoginResponse.InvalidUsernameOrPassword)
+                }
             }
             is AccountLoadResponse.Err.Timeout -> {
                 writeErrorResponse(LoginResponse.Timeout)
@@ -563,6 +574,10 @@ class AccountLoadResponseHook(
         private const val GAME_LOGIN_TIMING_INFO_MS = 100L
 
         private const val GAME_LOGIN_TIMING_WARN_MS = 600L
+
+        private const val NO_ACCOUNT_LINE = "No account exists with that name."
+
+        private const val CREATE_ACCOUNT_LINE = "Create one on the forum first:"
 
         private val logger = InlineLogger()
 

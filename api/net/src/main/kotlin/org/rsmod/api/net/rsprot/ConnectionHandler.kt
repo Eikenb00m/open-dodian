@@ -144,7 +144,17 @@ private constructor(
                 database = gameDatabase,
                 saveSchemas = saveSchemas,
                 characterRepository = characterAccountRepository,
+                registerLink = config.links.register,
             )
+
+        // With registration required, unknown names must reach the "create an account" reply
+        // instead of getting a local account row that Central would then accept.
+        if (realmConfig.requireRegistration) {
+            if (!accountManager.load(loadAuth, username, responseHook)) {
+                responseHandler.writeFailedResponse(LoginResponse.LoginServerLoadError)
+            }
+            return
+        }
 
         // Central auth runs after the account row exists (see AccountLoadResponseHook) so character id
         // and password are available; do not kick off here with a null character id.

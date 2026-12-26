@@ -234,6 +234,13 @@ Als het account bestaat en `registration_state = 'pending'`: na een goed wachtwo
 `"Check your e-mail and activate your"` en `"forum account, then try again."`. Bij een fout
 wachtwoord gewoon `LOGIN_FAIL_INVALID`, zodat niemand zo kan nagaan welke namen in afwachting zijn.
 
+**De gameserver moet hetzelfde doen** (gevonden bij de lokale test op 26 december). De game
+maakt een onbekende naam zelf aan (`AccountManager.loadOrCreate`) voordat hij Central vraagt,
+waardoor Central het account al vindt. Met `RealmConfig.requireRegistration` aan laadt
+`ConnectionHandler` daarom alleen bestaande accounts (`AccountManager.load`), en een onbekende naam
+krijgt in `AccountLoadResponseHook` dezelfde drie regels, met de link uit `links.register` in
+`game.yml`. Die moet bij de uitrol op de forum-URL staan.
+
 ## Worker A: Central (repo `Ub3rOn-Central-Server`)
 
 Begin pas als `git status` in Central schoon is (TD14 en TD15 zijn gecommit). Zo niet, stop dan

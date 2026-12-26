@@ -46,6 +46,8 @@ disabled-script-packages: []
 #  bug: "https://example.com/bug"
 #  suggest: "https://example.com/suggest"
 #  request: "https://example.com/request"
+#  # Shown at login on a realm with "require registration" on, after "Create one on the forum first:".
+#  register: "https://forum.example.com"
 
 gameplay:
   drop-rates:
