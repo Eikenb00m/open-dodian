@@ -1,7 +1,7 @@
 # TD16: rollen toewijzen via het forum (game én Discord)
 
-**Model:** Sonnet (twee workers: A, B) · **Status:** 📄 uitgewerkt, wacht op akkoord van de
-gebruiker. Bouwt voort op TD4/TD5 ([forumregistratie](TD4-TD5-forumregistratie.md)).
+**Model:** Sonnet (twee workers: A, B) · **Status:** 🔨 gebouwd op branch `td16-forum-roles` (Central en
+dodian-forum), wacht op de live test. Bouwt voort op TD4/TD5 ([forumregistratie](TD4-TD5-forumregistratie.md)).
 
 ## Doel
 
@@ -231,3 +231,49 @@ testserver met een testbot (token in de testconfig, nooit in git). Te testen:
 ## Open vragen voor de gebruiker
 
 - Geen: de keuzes hierboven onder "Door de hoofdchat" kun je bij het nalezen omgooien.
+
+## Besluiten tijdens de bouw (26 december, hoofdchat)
+
+Deze gelden boven het bouwplan. Tussen haakjes: wat het kost als het besluit fout blijkt.
+
+1. Het forum rekent alleen een 404 met code `unknown_account` als klaar. Elke andere fout zet de
+   gebruiker op de wachtlijst (wat onnodige nieuwe pogingen).
+2. Een owner houdt altijd `ADMINISTRATOR`, wat het forum ook stuurt; anders verliest hij zijn
+   admin in de game (een owner is via het forum niet als gewone mod te tonen).
+3. Een kick volgt alleen als de rang in de game daalt (`Rights`-niveau), niet bij een wijziging
+   in het adminpaneel-niveau (geen bekend nadeel).
+4. Bij herkoppelen (111 → 222) haalt de bot de beheerde rollen ook bij de oude gebruiker weg
+   (geen).
+5. `applied_discord_id` verandert pas na een gelukte toepassing; bij een storing blijft de oude
+   staan, zodat die later nog wordt opgeruimd (soms één overbodige poging).
+6. De Discord-code gooit geen fouten naar boven; een fout wordt "failed" en Central gaat door met
+   de rest (geen).
+7. Discord-werk loopt per Discord-gebruiker op één thread en leest steeds de actuele database.
+   Zo kan een oude taak geen ingetrokken rol teruggeven, en krijgen twee game-accounts op één
+   Discord-gebruiker samen de vereniging van hun rollen (iets meer databasewerk).
+8. Een rol die de bot niet mag geven wordt overgeslagen (met een logregel); de rest komt wel aan
+   (stille gedeeltelijke toepassing, wel gelogd).
+9. Central houdt per account `strip_roles` bij: rollen die uit de koppeling verdwenen en nog
+   weggehaald moeten worden. Alleen voor accounts met een Discord-koppeling (één extra kolom).
+10. De wachtlijst van het forum staat in `config_text` (geen limiet van 255 tekens) (geen).
+11. Rollen die bij het opslaan uit de koppeling verdwijnen, stuurt het forum mee als beheerd tot
+    een volledige sync zonder fouten slaagt (ze blijven iets langer "beheerd").
+12. Een volledige sync die faalt, zet een vlag; de cron-taak probeert het elke 15 minuten opnieuw
+    (één snelle mislukte poging per cron-run zolang Central plat ligt).
+13. De controle op een echt testforum zit in de live test van de hoofdchat, omdat daar
+    testgeheimen voor nodig zijn (fouten in de groepsevents komen pas daar boven).
+14. Bij een groepswijziging of het verwijderen van leden: na de eerste mislukte aanroep, bij meer
+    dan 10 leden, of na 15 seconden gaat de rest naar de wachtlijst (grote wijzigingen kunnen tot
+    15 minuten later doorkomen).
+15. Na het koppelen van een nieuw account synct het forum meteen, zodat rollen op standaardgroepen
+    direct aankomen (één extra aanroep per registratie).
+16. Een mislukte Discord-wijziging probeert Central opnieuw na 1, 5, 15 en 60 minuten, daarna elk
+    uur. `set` wacht 2 seconden op Discord. Zonder de permissie "Manage Roles" is alles "failed"
+    en wordt het elk uur opnieuw geprobeerd.
+
+Bewust gelaten (kleine randgevallen, herstellen bij de volgende sync of zijn zichtbaar): een owner
+die in het adminpaneel lager wordt gezet, houdt die rang tot de volgende forum-sync; na een
+herverbinding van de bot volgt geen volledige herhaling tot de volgende start; een rol die in
+Discord is verwijderd, blijft in de koppeling staan; een opgeslagen rol die de bot niet mag geven,
+staat in het ACP uitgevinkt maar blijft gekoppeld; een paar zeer smalle races bij herkoppelen
+tijdens een lopende taak.
