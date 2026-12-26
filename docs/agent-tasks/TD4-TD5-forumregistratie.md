@@ -11,7 +11,8 @@ maken heeft:
 
 - een account maken (en de e-mail bevestigen);
 - het wachtwoord wijzigen, ook via "wachtwoord vergeten";
-- het e-mailadres wijzigen.
+- het e-mailadres wijzigen;
+- de highscores bekijken (deel 2, onderaan: elke skill, totaal level en een skillerlijst).
 
 Daarna logt hij met dezelfde naam en hetzelfde wachtwoord in de game in. Een onbekende naam in de
 game geeft een melding met de link naar het forum, en Central maakt dan niet meer zelf een
@@ -193,8 +194,9 @@ Alle routes onder `/api/registration`, alleen JSON, alleen via https, elke aanvr
     `http.trustProxy` aan staat;
   - totaal: 120 aanvragen per minuut, 30 `POST /accounts` per uur. Daarboven 429.
   - Spam bij registratie houdt phpBB zelf tegen (CAPTCHA/Q&A, e-mailactivatie).
-- De Cloudflare Tunnel stuurt alleen `/api/registration/*` door naar `dodian-central:8080`; al
-  het andere geeft daar 404. Dat staat in de README van Central (zie de hoofdchat).
+- De Cloudflare Tunnel stuurt alleen `/api/registration/*` en `/api/highscores/*` (deel 2) door
+  naar `dodian-central:8080`; al het andere geeft daar 404. Dat staat in de README van Central
+  (zie de hoofdchat).
 
 ### Login met registratie aan
 
@@ -343,6 +345,151 @@ opslaat.
 Niet doen: niets in `Ub3rOn-Central-Server` of `open-dodian`, phpBB-kernbestanden niet
 aanpassen, niet committen, niets op een server of webhost installeren.
 
+## Deel 2: highscores op het forum (T42)
+
+Toegevoegd 26 december. Dezelfde workers bouwen dit erbij: A in Central, B in de extensie.
+
+### Wat de gebruiker wil
+
+- Een ranglijst per skill, plus een ranglijst "Overall" op totaal level.
+- Een aparte ranglijst voor **skillers**: characters met combat level 3, die geen combat
+  trainen.
+- Een spelerspagina met al zijn skills, en twee spelers naast elkaar. Daar verwijst
+  `::highscores [naam] [naam2]` naar (T32: `?player1=naam&player2=naam`).
+
+### Wat er al is
+
+- De stats staan in de database van Central: tabel `stats` in elk save-schema (`main` en de andere
+  spelmodi), kolommen `character_id`, `stat_id`, `base_level`, `fine_xp` (XP × 10) en
+  `updated_at`. `FlywayMigrator.rebuildCrossWorldTypeViews` maakt de view `public.stats_all` met
+  een kolom `world_type`. De naam staat in `account_characters.display_name`, het account in
+  `account_characters.account_id`.
+- De gameserver schrijft de stats bij elke save (periodiek en bij uitloggen). De highscores lopen
+  dus hooguit een save-interval achter; dat is goed genoeg.
+- Stat-id's (`.data/gamevals/stat.rscm`): 0 attack, 1 defence, 2 strength, 3 hitpoints,
+  4 ranged, 5 prayer, 6 magic, 7 cooking, 8 woodcutting, 9 fletching, 10 fishing, 11 firemaking,
+  12 crafting, 13 smithing, 14 mining, 15 herblore, 16 agility, 17 thieving, 18 slayer,
+  19 farming, 20 runecrafting, 21 hunter, 22 construction, 23 sailing. 24 (`unreleased`) telt
+  niet mee.
+
+### Besluiten
+
+- **Alleen de hoofdmodus** (`world_type = 'main'`). Andere modi (leagues, ironman) krijgen later
+  eigen lijsten als dat nodig is.
+- **Skills:** de 24 skills hierboven (0-23), sailing inbegrepen (besloten 26 december, ook al is
+  sailing in de game nog op slot), in de volgorde van de OSRS-highscores. De lijst staat in de
+  config van Central (`highscores.skills`).
+- **Overall:** gerangschikt op totaal level (som van `base_level`), dan op totaal XP, dan op het
+  character dat het eerst is aangemaakt (`account_characters.created_at`).
+- **Per skill:** gerangschikt op XP, dan op `created_at`. Alleen characters met meer XP dan het
+  begin (hitpoints: meer dan 1154 XP, de rest: meer dan 0) staan in de lijst van die skill.
+- **Skiller:** combat level 3, dus `base_level` 1 voor attack, strength, defence, ranged, magic
+  en prayer, en 10 voor hitpoints. Wie één van die zeven omhoog krijgt, valt uit de skillerlijst
+  (en staat gewoon nog in de normale lijsten). De skillerlijst heeft een Overall en een lijst per
+  niet-combatskill; de zeven combatskills hebben geen skillerlijst. Een skiller staat ook in de
+  normale lijsten.
+- **Wie er niet in staat:** accounts met een ban of lock die nu geldt, en accounts met de rechten
+  uit `highscores.excludeRights` (standaard `ADMINISTRATOR` en `OWNER`). Moderators staan er wel
+  in (besloten 26 december). Characters zonder display name ook niet.
+- **Central berekent de lijsten één keer per minuut** in het geheugen (alle `main`-stats in één
+  query) en beantwoordt aanvragen uit die momentopname. Bij een paar duizend characters is dat
+  klein; er komt geen aparte tabel.
+- **Publiek en zonder handtekening:** highscores zijn openbaar. De routes onder
+  `/api/highscores` zijn alleen-lezen, geven geen account-id's of andere gegevens dan naam, rang,
+  level en XP, en hebben `Cache-Control: public, max-age=60`. De tunnel stuurt ook
+  `/api/highscores/*` door.
+- **Het forum haalt de lijsten op de server op** (PHP), niet in de browser, en bewaart ze 60
+  seconden in de cache van phpBB. Valt Central weg, dan toont de pagina de laatste lijst met de
+  tijd van ophalen erbij, en bezoekers belasten Central niet.
+
+### API-contract
+
+Alle routes onder `/api/highscores`, `GET`, JSON. `mode` is `normal` (standaard) of `skiller`.
+Een onbekende skill of mode: 404. Een combatskill met `mode=skiller`: 404.
+
+| Pad | Query | Antwoord |
+|---|---|---|
+| `/skills` | - | `[{ id, key, name }]` in volgorde, beginnend met `{ id: -1, key: "overall", name: "Overall" }` |
+| `/table/{skill}` | `mode`, `page` (vanaf 1), `size` (max 50, standaard 25) | `{ skill, mode, page, size, total, generatedAt, rows: [{ rank, name, level, xp }] }` |
+| `/table/{skill}/rank` | `mode`, `name` | `{ rank, page }` of 404: de pagina waarop een speler staat |
+| `/player/{name}` | `mode` | `{ name, mode, skiller, generatedAt, skills: [{ key, rank, level, xp }] }`; rank `null` als hij niet in die lijst staat; 404 als het character niet bestaat of niet getoond wordt |
+
+- `{skill}` is de `key` (`overall`, `attack`, ...). `xp` is hele XP (`fine_xp / 10`), Overall
+  geeft totaal XP.
+- `name` wordt opgezocht zoals bij inloggen: zonder verschil in hoofdletters en met
+  `AccountNameAuthPolicy.collisionKey`, zodat "jeroen_g" uit `::highscores` "Jeroen G" vindt.
+- Rate limit per IP-adres (`CF-Connecting-IP`): 120 aanvragen per minuut, daarboven 429. Het
+  forum komt hier ruim onder door zijn cache.
+
+### Worker A erbij (Central)
+
+1. `highscores/HighscoreService.kt`: de momentopname per minuut (bij het starten meteen één),
+   met de regels uit "Besluiten". SQL in `central-common/src/main/resources/sql/central/
+   highscores/`. Config-blok `highscores` in `CentralConfig.kt` (`enabled`, `skills`,
+   `excludeRights`, `refreshSeconds`).
+2. `highscores/http/HighscoreRoutes.kt` met het contract hierboven, ingehaakt naast de andere
+   publieke routes (`CentralHttpRoutes.kt`).
+3. Tests met de embedded Postgres (characters en stats direct in een `main`-schema zetten):
+   - Overall: volgorde op totaal level, gelijkspel op XP, daarna `created_at`.
+   - Per skill: volgorde op XP; een character met 0 XP staat er niet in; hitpoints met 1154 XP
+     ook niet.
+   - Skiller: een character met alles op 1 en hitpoints 10 staat in de skillerlijst; na attack
+     level 2 niet meer, maar wel in de normale lijst. `mode=skiller` voor attack geeft 404.
+   - Uitgesloten: gebande en gelockte accounts, rechten uit `excludeRights`, geen display name,
+     een ander schema dan `main`, stat 24. Een `MOD`-account staat er wel in; sailing heeft een
+     eigen lijst.
+   - Paginering (`page`, `size`, `total`) en `/rank` geven de juiste pagina.
+   - `/player/jeroen_g` vindt "Jeroen G"; een onbekende naam 404.
+   - Geen account-id of e-mail in een antwoord.
+   - Na een wijziging in de stats en een nieuwe momentopname kloppen de lijsten.
+
+### Worker B erbij (extensie)
+
+1. Een pagina `/app.php/highscores` (phpBB-controller, `config/routing.yml`), met een link in de
+   navigatiebalk van het forum.
+2. Bovenaan een keuze Normal / Skiller, links de skills (Overall eerst; in skillermodus zonder de
+   combatskills), in het midden de tabel met rang, naam, level en XP (XP met
+   duizendtalscheiding), onderaan pagina's.
+3. Een zoekveld "Search player": naar de pagina waar die speler staat (`/rank`), met zijn rij
+   gemarkeerd.
+4. `?player1=naam` toont de spelerspagina (alle skills met rang, level en XP). `?player1=a&player2=b`
+   toont beide naast elkaar, met per skill de hoogste vetgedrukt. Underscores in de naam worden
+   spaties. Het profiel van een forumgebruiker krijgt een link naar zijn spelerspagina.
+5. Ophalen via `central_client` (zonder handtekening voor deze routes), resultaat 60 seconden in
+   de phpBB-cache. Bij een fout de laatste lijst uit de cache, met "Last updated <tijd>"; zonder
+   cache de melding "Highscores are temporarily unavailable."
+6. Templates in de stijl van de standaard phpBB-stijl (prosilver), Engels, zonder eigen
+   JavaScript-bibliotheken.
+7. Skill-iconen van de OSRS Wiki
+   ([Category:Skill_icons](https://oldschool.runescape.wiki/w/Category:Skill_icons), gekozen
+   door de gebruiker): de kleine "`<Skill> icon.png`"-varianten, de iconen van de officiële
+   highscores. Bestanden: `Attack icon.png`, `Defence icon.png`, `Strength icon.png`,
+   `Hitpoints icon.png`, `Ranged icon.png`, `Prayer icon.png`, `Magic icon.png`,
+   `Cooking icon.png`, `Woodcutting icon.png`, `Fletching icon.png`, `Fishing icon.png`,
+   `Firemaking icon.png`, `Crafting icon.png`, `Smithing icon.png`, `Mining icon.png`,
+   `Herblore icon.png`, `Agility icon.png`, `Thieving icon.png`, `Slayer icon.png`,
+   `Farming icon.png`, `Runecraft icon.png`, `Hunter icon.png`, `Construction icon.png`.
+   Sailing heeft alleen `Sailing.png` (geen "icon"-variant); gebruik die, verkleind naar dezelfde
+   hoogte als de andere. Overall: `Stats icon.png` als die op de wiki bestaat, anders geen icoon.
+   - Eén keer downloaden via `https://oldschool.runescape.wiki/images/<naam met _ voor spaties>`
+     (bijvoorbeeld `Attack_icon.png`), met een eigen User-Agent zoals de wiki vraagt (geen
+     generieke "curl"), en opslaan in de extensie onder
+     `styles/all/theme/images/skills/<key>.png` (`attack.png`, ..., `sailing.png`,
+     `overall.png`). De pagina laadt ze nooit rechtstreeks van de wiki.
+   - Bron in de README van de extensie: iconen van de OSRS Wiki, © Jagex.
+   - Elk icoon in de lijst met skills, in de kop van de tabel en op de spelerspagina, met de
+     naam van de skill als `alt`.
+
+### Test erbij (hoofdchat)
+
+1. Met twee testcharacters: XP verdienen in de game, uitloggen, binnen twee minuten staat de
+   nieuwe XP op het forum.
+2. Een nieuw character dat alleen niet-combatskills traint, staat in de skillerlijst; na één
+   attack-level niet meer.
+3. `::highscores` en `::highscores naam naam2` in de game openen de goede pagina (T32: zet de
+   URL in `links.highscores` van `game.yml`).
+4. Een staffaccount (`claudetest`, eigenaar) staat er niet in; een gebande speler ook niet.
+
 ## Hoofdchat daarna
 
 - Vóór Worker B: de repo `dodian-forum` aanmaken (lokaal `../dodian-forum`, `git init`; een
@@ -360,7 +507,8 @@ aanpassen, niet committen, niets op een server of webhost installeren.
 
 ## Klaar als
 
-- [ ] `gradlew :central-app:test` groen, met de nieuwe tests.
+- [ ] `gradlew :central-app:test` groen, met de nieuwe tests (ook die van de highscores).
+- [ ] De highscorespagina werkt op het forum, ook als Central even weg is (laatste lijst).
 - [ ] De extensie zet zich aan in phpBB 3.3 op PHP 7.4 en op PHP 8.3 zonder fouten of
       waarschuwingen in het foutenlog.
 - [ ] Na uitrol: Flyway meldt V35 toegepast, en "Test connection" in het ACP slaagt vanaf de

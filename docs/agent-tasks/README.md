@@ -150,7 +150,7 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 |---|---|---|---|
 | T40 | Polls beheren | S | ⬜ |
 | T41 | Nieuwsberichten | S | ⬜ |
-| T42 | Highscores-pagina | S | ⬜ |
+| T42 | Highscores-pagina: uitgewerkt in [forumregistratie, deel 2](TD4-TD5-forumregistratie.md) | S | ⬜ |
 | T43 | Accountregistratie | S | ⬜ |
 
 ## Ronde 2 (7 december 2026): bugs uit BUGS_TODO.md

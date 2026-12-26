@@ -44,6 +44,7 @@ Verzameld door de hoofdchat terwijl de agents werken. Beantwoorde vragen gaan na
 | Dizana's quiver in de bank | Ja, toevoegen | TD10 B2 |
 | Empty containers (bank) | Ja, toevoegen | TD10 B2 |
 | Accountregistratie (26 december) | Spelers maken hun account op een phpBB-forum op een gewone webhost; daar ook wachtwoord en e-mail wijzigen. Forumnaam = inlognaam = display name. Bestaande accounts claimen geen forumaccount. E-mailactivatie aan. Nooit een wachtwoord in platte tekst over de lijn: het forum stuurt alleen een hash, in een ondertekende aanvraag via een Cloudflare Tunnel. De extensie krijgt een eigen repo `dodian-forum`. Tunneldomein: later. | TD4/TD5 |
+| Highscores (26 december) | Op het forum: elke skill (sailing inbegrepen), Overall op totaal level, en een skillerlijst (combat level 3). Moderators staan erin, administrators en eigenaars niet. Iconen van de OSRS Wiki (Category:Skill_icons), lokaal in de extensie. | T42, deel 2 van TD4/TD5 |
 
 ## Ter info (geen vraag)
 
