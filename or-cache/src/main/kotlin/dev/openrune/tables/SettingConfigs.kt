@@ -2177,23 +2177,6 @@ object SettingConfigs {
             columnRSCM(VARP, "varp.settings_farming_patch_overlay_colour")
         }
 
-        row("dbrow.setting_505") {
-            column(SETTING_ID, 505)
-            columnRSCM(VARBIT_ID, "varbit.settings_disable_quest_rating_prompts")
-        }
-
-        row("dbrow.setting_506") {
-            column(SETTING_ID, 506)
-            columnRSCM(VARBIT_ID, "varbit.fossil_driftnet_confirm_skip")
-        }
-
-        row("dbrow.setting_507") {
-            column(SETTING_ID, 507)
-            columnRSCM(VARBIT_ID, "varbit.settings_hardcore_broadcast_level")
-            column(MIN, 0)
-            column(MAX, 126)
-        }
-
         row("dbrow.setting_451") {
             column(SETTING_ID, 451)
             columnRSCM(VARBIT_ID, "varbit.option_hidey_holes_equipped")

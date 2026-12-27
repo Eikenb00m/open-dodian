@@ -7,7 +7,6 @@ import net.rsprot.protocol.game.outgoing.misc.client.PacketGroupStart
 import net.rsprot.protocol.game.outgoing.misc.client.ResetInteractionMode
 import net.rsprot.protocol.game.outgoing.misc.client.ServerTickEnd
 import net.rsprot.protocol.game.outgoing.misc.client.SetInteractionMode
-import net.rsprot.protocol.game.outgoing.misc.client.SetWebsiteToken
 import net.rsprot.protocol.game.outgoing.misc.client.UpdateRebootTimerV2
 import net.rsprot.protocol.game.outgoing.misc.player.AccountFlags
 import net.rsprot.protocol.game.outgoing.misc.player.SetPlayerOp
@@ -80,15 +79,6 @@ public object MiscOutput {
         zones: RebuildWorldEntityV4.RebuildWorldEntityZoneProvider,
     ) {
         player.client.write(RebuildWorldEntityV4(base.x, base.z, sizeX, sizeZ, zones))
-    }
-
-    /**
-     * Sends an issued website session [token] to the client for its display-name change flow.
-     *
-     * The caller supplies the token for the current player's website session.
-     */
-    public fun setWebsiteToken(player: Player, token: String) {
-        player.client.write(SetWebsiteToken(token))
     }
 
     /** @see [HintArrow] */

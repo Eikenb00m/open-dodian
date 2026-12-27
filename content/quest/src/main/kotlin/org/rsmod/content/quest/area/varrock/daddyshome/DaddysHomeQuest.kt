@@ -21,7 +21,7 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 class DaddysHomeQuest @Inject constructor(private val objRepo: ObjRepository) :
     QuestScript(
-        questKey = "quest_daddyshome",
+        questKey = "miniquest_daddyshome",
         questVarp = "varp.karam_dungeon_varbit",
         rewards = rewards {},
         completedQuestItemDisplay = ItemRewardDisplay(CRATE),

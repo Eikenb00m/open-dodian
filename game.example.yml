@@ -5,7 +5,7 @@ name: "OpenRune"
 # server-name: "OpenRune"
 # version: "1.0"
 game-port: 43594
-revision: 242
+revision: 241
 environment: "LIVE"
 world: 255
 

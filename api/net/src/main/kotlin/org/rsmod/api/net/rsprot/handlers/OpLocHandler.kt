@@ -4,7 +4,6 @@ import com.github.michaelbull.logging.InlineLogger
 import dev.openrune.ServerCacheManager
 import jakarta.inject.Inject
 import net.rsprot.protocol.game.incoming.locs.OpLocV2
-import net.rsprot.protocol.game.incoming.locs.OpLocV3
 import org.rsmod.api.player.interact.LocInteractions
 import org.rsmod.api.player.output.clearMapFlag
 import org.rsmod.api.player.protect.clearPendingAction
@@ -28,11 +27,6 @@ constructor(
     private val logger = InlineLogger()
 
     override fun handle(player: Player, message: OpLocV2) {
-        handle(player, message.id, message.x, message.z, message.controlKey, message.op)
-    }
-
-    /** Routes revision 242 clicks with three-byte loc ids through the standard loc action checks. */
-    val v3: MessageHandler<OpLocV3> = MessageHandler { player, message ->
         handle(player, message.id, message.x, message.z, message.controlKey, message.op)
     }
 
