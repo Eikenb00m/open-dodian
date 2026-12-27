@@ -86,17 +86,17 @@ gebouwd en staan op `main`; het geheel is nog nooit samen op een echt forum gete
 - [x] Central met de highscore-API draait al op Unraid (gecontroleerd 26 december).
 - [ ] In Central het geheim en het forumadres instellen (`OPENRUNE_REGISTRATION_SECRET` en
       `OPENRUNE_REGISTRATION_FORUM_URL`). (J vult het geheim in)
-- [ ] De tunnel maken die alleen de registratie- en highscore-API doorlaat
+- [x] De tunnel maken die alleen de registratie- en highscore-API doorlaat
       ([stappen](../deploy/unraid/tunnel/README.md)). Van buitenaf nagaan dat
       `/api/admin` en het beheerpaneel dicht zijn. (S)
-- [ ] De extensie uploaden en aanzetten; hetzelfde geheim invullen in Central en in het ACP, en
+- [x] De extensie uploaden en aanzetten; hetzelfde geheim invullen in Central en in het ACP, en
       "Test connection" laten slagen. (J vult het geheim in)
 - [ ] De elf teststappen onderaan TD4/TD5 doorlopen: registreren, e-mail bevestigen, inloggen,
       wachtwoord en e-mail wijzigen, Central even uit. (S)
 - [ ] Highscores op het forum nakijken; administrators en testrealms horen er niet in. (S)
 - [ ] Links in `config/game.yml` naar het forum: `register`, `rules`, `news`, `bug`, `suggest` en
       `highscores`. (C)
-- [ ] Pas daarna `require_registration` van realm 255 op 1 en de gameserver herstarten. Bestaande
+- [x] Pas daarna `require_registration` van realm 255 op 1 en de gameserver herstarten. Bestaande
       accounts kunnen blijven inloggen, maar krijgen geen forumaccount. (S)
 - [ ] Privacyverklaring en regels op het forum, want het bewaart e-mailadressen. (J)
 - [ ] Rangen en Discord-rollen via forumgroepen

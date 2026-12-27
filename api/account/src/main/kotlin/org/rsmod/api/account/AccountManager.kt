@@ -53,7 +53,7 @@ constructor(
         callback: AccountLoadCallback,
     ): Boolean {
         val loadRequest =
-            AccountLoadRequest.StrictSearch(auth, accountName, WorldType.DEFAULT, callback)
+            AccountLoadRequest.SearchRegistered(auth, accountName, WorldType.DEFAULT, callback)
         return loader.queue(loadRequest)
     }
 

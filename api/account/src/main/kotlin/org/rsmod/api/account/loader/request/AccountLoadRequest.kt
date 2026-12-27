@@ -20,13 +20,6 @@ public sealed class AccountLoadRequest {
      */
     public sealed class ReadOnly : AccountLoadRequest()
 
-    public data class StrictSearch(
-        override val auth: AccountLoadAuth,
-        override val accountName: String,
-        override val worldType: WorldType,
-        override val callback: AccountLoadCallback,
-    ) : ReadOnly()
-
     /** Loads [worldType] exactly, bypassing the stored preference and the world's default. */
     public data class WorldTypeSwitch(
         override val auth: AccountLoadAuth,
@@ -44,6 +37,17 @@ public sealed class AccountLoadRequest {
      * which benefit from concurrent reads but not concurrent writes on a single writer DB.
      */
     public sealed class WriteRequired : AccountLoadRequest()
+
+    /**
+     * Never creates an account. An account registered on the forum has no character until its first
+     * login, so that one is created here.
+     */
+    public data class SearchRegistered(
+        override val auth: AccountLoadAuth,
+        override val accountName: String,
+        override val worldType: WorldType,
+        override val callback: AccountLoadCallback,
+    ) : WriteRequired()
 
     public data class SearchOrCreateWithPassword(
         public val hashedPassword: () -> String,

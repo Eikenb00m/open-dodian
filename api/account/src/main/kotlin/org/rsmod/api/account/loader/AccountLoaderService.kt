@@ -288,19 +288,38 @@ constructor(
         worldType: WorldType,
     ) =
         when (request) {
-            is AccountLoadRequest.StrictSearch,
             is AccountLoadRequest.WorldTypeSwitch -> AccountLoadResponse.Err.AccountNotFound
+            is AccountLoadRequest.SearchRegistered -> firstLoginResponse(request, worldType)
             is AccountLoadRequest.SearchOrCreateWithPassword ->
                 createAccountResponse(request, worldType)
         }
+
+    private fun DatabaseConnection.firstLoginResponse(
+        request: AccountLoadRequest.SearchRegistered,
+        worldType: WorldType,
+    ): AccountLoadResponse {
+        val accountId =
+            repository.selectAccountId(this, request.accountName)
+                ?: return AccountLoadResponse.Err.AccountNotFound
+        return newAccountResponse(request, worldType) { accountId }
+    }
 
     private fun DatabaseConnection.createAccountResponse(
         request: AccountLoadRequest.SearchOrCreateWithPassword,
         worldType: WorldType,
     ): AccountLoadResponse =
+        newAccountResponse(request, worldType) {
+            repository.insertOrSelectAccountId(this, request.accountName, request.hashedPassword())
+        }
+
+    private fun DatabaseConnection.newAccountResponse(
+        request: AccountLoadRequest,
+        worldType: WorldType,
+        accountId: () -> Int?,
+    ): AccountLoadResponse =
         try {
             val metadataList =
-            createMetadataList(request.accountName, request.hashedPassword(), worldType == WorldType.MAIN)
+                createMetadataList(request.accountName, accountId(), worldType == WorldType.MAIN)
             AccountLoadResponse.Ok.NewAccount(
                 request.auth,
                 metadataList.accountData,
@@ -313,10 +332,9 @@ constructor(
 
     private fun DatabaseConnection.createMetadataList(
         accountName: String,
-        hashedPassword: String,
+        accountId: Int?,
         versionedSaves: Boolean,
     ): CharacterMetadataList {
-        val accountId = repository.insertOrSelectAccountId(this, accountName, hashedPassword)
         if (accountId == null) {
             throw IllegalStateException("Could not insert or select account id for: '$accountName'")
         }
