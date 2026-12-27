@@ -30,6 +30,12 @@ disabled-script-packages:
   - org.rsmod.content.areas.city.lumbridge.quest
   - org.rsmod.content.areas.city.taverley.quest
 
+# WebSocket entrance for browser clients (ClientLabs). It has no TLS of its own: put a proxy or
+# tunnel in front of it and never forward this port on the router.
+websocket:
+  enabled: true
+  port: 8091
+
 gameplay:
   drop-rates:
     # Server-wide multiplier for drops flagged `boosted` (2.0 turns 1/512 into 1/256). Stacks with

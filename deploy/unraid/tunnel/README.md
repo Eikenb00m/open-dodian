@@ -23,7 +23,7 @@ hoeft geen poort open op de router.
    | Service | `HTTP`, `dodian-central:8080` |
 
    ```text
-   ^/api/(registration|highscores)(/|$)
+   ^/(api/registration|api/highscores|jav_config\.ws|worldslist\.ws)(/|$)
    ```
 
    Laat Path nooit leeg: dan staat heel Central open, ook `/api/admin`.

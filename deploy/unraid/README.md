@@ -88,3 +88,22 @@ seconden duren. Gebruik dus `docker compose stop` of `restart`, nooit `docker ki
 
 Een nieuwe databasemigratie draait bij het starten en is met een oud pakket niet terug te draaien;
 daarvoor is de back-up.
+
+## Webclient (ClientLabs)
+
+De browser verbindt met `wss://web.uberon.net`. Cloudflare regelt het certificaat en de tunnel geeft
+de verbinding door aan de websocket van de gameserver, poort 8091 binnen het netwerk `dodian`. Er
+hoeft geen poort open op Unraid of de router.
+
+1. In `config/game.yml`:
+
+   ```yaml
+   websocket:
+     enabled: true
+     port: 8091
+   ```
+
+2. Extra route bij de tunnel: subdomain `web`, Path leeg, Service `HTTP`, `dodian-game:8091`.
+3. De route van `api` laat ook `/jav_config.ws` en `/worldslist.ws` door; zie `tunnel/README.md`.
+4. In `central-config.yaml` onder `javConfig`: `revision` gelijk aan de gameserver, en in
+   `configProps` de `codebase` en `param=17` op de publieke adressen.

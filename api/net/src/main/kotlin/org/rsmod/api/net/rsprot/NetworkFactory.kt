@@ -13,6 +13,7 @@ import net.rsprot.protocol.api.AbstractNetworkServiceFactory
 import net.rsprot.protocol.api.GameConnectionHandler
 import net.rsprot.protocol.api.bootstrap.BootstrapBuilder
 import net.rsprot.protocol.api.handlers.ExceptionHandlers
+import net.rsprot.protocol.api.handlers.INetAddressHandlers
 import net.rsprot.protocol.api.js5.Js5GroupProvider
 import net.rsprot.protocol.api.suppliers.NpcInfoSupplier
 import net.rsprot.protocol.api.suppliers.WorldEntityInfoSupplier
@@ -24,6 +25,7 @@ import org.rsmod.api.net.rsprot.provider.MessageConsumerProvider
 import org.rsmod.api.net.rsprot.provider.NpcSupplier
 import org.rsmod.api.net.rsprot.provider.RsaProvider
 import org.rsmod.api.net.rsprot.provider.WorldEntityProvider
+import org.rsmod.api.net.rsprot.websocket.BridgeAddressValidator
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 
@@ -43,6 +45,13 @@ constructor(
 
     override val supportedClientTypes: List<OldSchoolClientType> =
         listOf(OldSchoolClientType.DESKTOP)
+
+    override fun getINetAddressHandlers(): INetAddressHandlers =
+        if (config.webSocket.enabled) {
+            INetAddressHandlers(BridgeAddressValidator())
+        } else {
+            super.getINetAddressHandlers()
+        }
 
     override fun getExceptionHandlers(): ExceptionHandlers<Player> {
         return ExceptionHandlersProvider.provide()

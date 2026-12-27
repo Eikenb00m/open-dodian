@@ -49,6 +49,12 @@ disabled-script-packages: []
 #  # Shown at login on a realm with "require registration" on, after "Create one on the forum first:".
 #  register: "https://forum.example.com"
 
+# WebSocket entrance for browser clients (ClientLabs). It has no TLS of its own: put a proxy or
+# tunnel in front of it and never forward this port on the router.
+#websocket:
+#  enabled: true
+#  port: 8091
+
 gameplay:
   drop-rates:
     # Server-wide multiplier for drops flagged `boosted` (2.0 turns 1/512 into 1/256). Stacks with

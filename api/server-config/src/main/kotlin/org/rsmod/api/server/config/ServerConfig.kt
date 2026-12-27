@@ -133,6 +133,15 @@ public data class ServerConfig(
     @JsonProperty("login-timing-logs") val loginTimingLogs: Boolean = false,
     @JsonProperty("social-pm-trace-logs") val socialPmTraceLogs: Boolean = false,
     val links: LinksYaml = LinksYaml(),
+    @JsonProperty("websocket") val webSocket: WebSocketYaml = WebSocketYaml(),
+)
+
+/** Lets browser clients reach the game port; TLS belongs to the proxy in front of it. */
+@JsonIgnoreProperties(ignoreUnknown = true)
+public data class WebSocketYaml(
+    val enabled: Boolean = false,
+    val host: String = "0.0.0.0",
+    val port: Int = 8091,
 )
 
 /** Web pages the player commands open. A null or blank entry means the page is not set up yet. */
