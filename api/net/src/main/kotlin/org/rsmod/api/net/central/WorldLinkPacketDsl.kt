@@ -1,7 +1,6 @@
 package org.rsmod.api.net.central
 
 import dev.or2.central.worldlink.protocol.GameToCentralPackets
-import dev.or2.central.worldlink.protocol.discord.GameToCentralDiscordPackets
 import dev.or2.central.worldlink.protocol.social.GameToCentralSocialPackets
 
 /**
@@ -75,12 +74,6 @@ internal object WorldLinkPackets {
 
     fun pmRelay(payload: dev.or2.central.worldlink.protocol.social.SocialPackets.PmRelayPayload): ByteArray =
         GameToCentralSocialPackets.pmRelay(payload)
-
-    fun gameDiscordLinkPending(accountId: Int, discordUsername: String): ByteArray =
-        GameToCentralDiscordPackets.linkPending(accountId, discordUsername)
-
-    fun gameDiscordLinkInvalidate(accountId: Int): ByteArray =
-        GameToCentralDiscordPackets.linkInvalidate(accountId)
 }
 
 internal fun unexpectedCentralOp(actual: Int, expected: Collection<Int>): Nothing {

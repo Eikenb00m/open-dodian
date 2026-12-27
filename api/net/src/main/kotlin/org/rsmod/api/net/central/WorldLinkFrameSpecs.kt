@@ -53,29 +53,8 @@ public object WorldLinkFrameSpecs {
     public const val OP_WORLD_SOCIAL_SYNC_OK: Int = WorldOpcodes.OP_WORLD_SOCIAL_SYNC_OK
     public const val OP_WORLD_SOCIAL_SYNC_FAIL: Int = WorldOpcodes.OP_WORLD_SOCIAL_SYNC_FAIL
 
-    public const val OP_GAME_DISCORD_LINK_PENDING: Int = WorldOpcodes.OP_GAME_DISCORD_LINK_PENDING
-    public const val OP_GAME_DISCORD_LINK_PENDING_OK: Int = WorldOpcodes.OP_GAME_DISCORD_LINK_PENDING_OK
-    public const val OP_GAME_DISCORD_LINK_PENDING_FAIL: Int = WorldOpcodes.OP_GAME_DISCORD_LINK_PENDING_FAIL
-    public const val OP_GAME_DISCORD_LINK_INVALIDATE: Int = WorldOpcodes.OP_GAME_DISCORD_LINK_INVALIDATE
-    public const val OP_GAME_DISCORD_LINK_INVALIDATE_ACK: Int = WorldOpcodes.OP_GAME_DISCORD_LINK_INVALIDATE_ACK
-
-    public const val GAME_DISCORD_LINK_PENDING_FAIL_ALREADY_LINKED: Int =
-        WorldOpcodes.GAME_DISCORD_LINK_PENDING_FAIL_ALREADY_LINKED
-    public const val GAME_DISCORD_LINK_PENDING_FAIL_DISCORD_NOT_FOUND: Int =
-        WorldOpcodes.GAME_DISCORD_LINK_PENDING_FAIL_DISCORD_NOT_FOUND
-
     public fun decodeServerDiscordIdSync(frame: ByteArray): CentralPushPackets.DiscordIdSync =
         CentralPushPackets.decodeDiscordIdSync(frame)
-
-    public data class GameDiscordLinkPendingOkPayload(
-        val code: Int,
-        val dmSent: Boolean,
-    )
-
-    public fun decodeGameDiscordLinkPendingOk(frame: ByteArray): GameDiscordLinkPendingOkPayload {
-        val payload = dev.or2.central.worldlink.protocol.discord.GameDiscordLinkPendingOkPacket.decode(frame)
-        return GameDiscordLinkPendingOkPayload(code = payload.code, dmSent = payload.dmSent)
-    }
 
     public fun describeValidationFailure(reason: String): String = PacketCatalog.describeFailure(reason)
 
