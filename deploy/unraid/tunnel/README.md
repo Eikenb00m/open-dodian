@@ -1,7 +1,8 @@
 # Cloudflare Tunnel naar Central
 
-Brengt alleen `/api/registration` en `/api/highscores` van Central naar buiten, voor het forum. Er
-hoeft geen poort open op de router.
+Brengt alleen `/api/registration`, `/api/highscores`, `/worlds.js`, `/jav_config.ws` en
+`/worldslist.ws` van Central naar buiten, voor het forum en de client. Er hoeft geen poort open op
+de router.
 
 1. Cloudflare-dashboard, Zero Trust, Networks, Tunnels: maak een tunnel `dodian-central` van het
    type Cloudflared en kopieer het token. Het token is een geheim.
@@ -23,7 +24,7 @@ hoeft geen poort open op de router.
    | Service | `HTTP`, `dodian-central:8080` |
 
    ```text
-   ^/api/(registration|highscores)(/|$)
+   ^/(api/registration|api/highscores|jav_config\.ws|worldslist\.ws|worlds\.js)(/|$)
    ```
 
    Laat Path nooit leeg: dan staat heel Central open, ook `/api/admin`.
@@ -32,6 +33,7 @@ hoeft geen poort open op de router.
    | Adres | Verwacht |
    |---|---|
    | `/api/highscores/skills` | een lijst met skills |
+   | `/worlds.js` | de worlds met het aantal spelers |
    | `/api/admin` | 404 |
    | `/health` | 404 |
    | `/` | 404 |
