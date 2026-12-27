@@ -63,9 +63,9 @@ rollen weg en zet de bijnaam terug, zoals TD16b al doet.
 
 - **Nieuwe routes** onder `/api/registration` (ondertekend, zoals de andere):
   - `PUT by-forum/{forumId}/discord` met `{"discordUserId": "..."}`: koppelt.
-    Antwoorden: `200` gekoppeld (ook als het al zo was), `409 {"error":"discord_in_use"}`
+    Antwoorden: `204` gekoppeld (ook als het al zo was), `409 {"error":"discord_in_use"}`
     als een ander account dat Discord-id heeft, `404` onbekend forumaccount.
-  - `DELETE by-forum/{forumId}/discord`: ontkoppelt. `200`, ook als er niets gekoppeld
+  - `DELETE by-forum/{forumId}/discord`: ontkoppelt. `204`, ook als er niets gekoppeld
     was.
   - Discord-id is een snowflake: alleen cijfers, 17 tot 20 lang; anders `400`.
 - Beide schrijven `accounts.discord_id`. De bestaande `account_discord_id_events` notify
