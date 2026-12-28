@@ -1,6 +1,6 @@
 # TD19 - Bugtracker: Discord, Qwen en GitHub Issues
 
-Status: ontwerp van 28 december 2026, wacht op akkoord. Er is nog niets gebouwd.
+Status: ontwerp akkoord op 28 december 2026. Er is nog niets gebouwd; zie het [bouwplan](TD19-bouwplan.md).
 
 ## Waarom
 
