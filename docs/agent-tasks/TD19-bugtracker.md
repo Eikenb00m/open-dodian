@@ -46,7 +46,7 @@ Speler:  [Banker in Yanille does nothing]
          When I click bank on the banker nothing happens.
 Bot:     Thanks! Noted as bug #42.
          ...
-Bot:     Bug #42 is fixed. Thanks for reporting!
+Bot:     Bug #42 is fixed. Thanks for reporting! Still happening? Please make a new post.
 ```
 
 - Kan Qwen het onderdeel niet bepalen, dan stelt de bot één vaste vraag: "Does this happen in the
@@ -54,8 +54,9 @@ Bot:     Bug #42 is fixed. Thanks for reporting!
   vraagt nooit een tweede keer.
 - Latere berichten van de melder in de post komen als reactie bij het issue, hooguit 20 per bug.
   Berichten van anderen komen niet mee; de link naar de post staat in het issue.
-- De vastgezette uitleg in het kanaal zegt: meld een dupe of lek **niet** hier maar privé aan
-  staff, want iedereen kan `#bugs` lezen.
+- De Post Guidelines van het forumkanaal zeggen: meld een dupe of lek **niet** hier maar privé aan
+  staff, want iedereen kan `#bugs` lezen. Niet als vastgezette post: die zou de bot als bug
+  opnemen.
 
 ## Wat er in de lijst staat
 
@@ -84,7 +85,7 @@ De GitHub-status is de waarheid. Open is nog te doen. Sluiten geeft een bericht 
 
 | Issue gesloten als | Bericht van de bot |
 |---|---|
-| Completed | "Bug #42 is fixed." |
+| Completed | "Bug #42 is fixed. Thanks for reporting! Still happening? Please make a new post." |
 | Not planned, met label `duplicate` | "Bug #42 was already reported and is being tracked." |
 | Not planned | "Bug #42 was reviewed and closed." |
 | Weer geopend | "Bug #42 has been reopened." |

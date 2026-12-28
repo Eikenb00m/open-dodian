@@ -274,7 +274,7 @@ CREATE TABLE bug_messages (
 - Polling compares each known issue with `announced_state` (`open`, `fixed`, `duplicate`, `closed`); the
   new state and its message are one transaction. First poll after a start looks back 30 days, later ones
   to 5 minutes before the last successful poll.
-- Outbox messages wait until the issue exists. After 20 failed attempts: log the id and give up. Reports
+- Outbox messages wait until the issue exists. After 200 failed attempts: log the id and give up. Reports
   are never given up.
 
 **Exact texts** (`N` is the issue number):
@@ -283,7 +283,7 @@ CREATE TABLE bug_messages (
 |---|---|
 | Filed | `Thanks! Noted as bug #N.` |
 | Part unknown | `Does this happen in the game, on the website or in the launcher, and what exactly goes wrong?` |
-| Closed, completed | `Bug #N is fixed. Thanks for reporting!` |
+| Closed, completed | `Bug #N is fixed. Thanks for reporting! Still happening? Please make a new post.` |
 | Closed with label `duplicate` | `Bug #N was already reported and is being tracked.` |
 | Closed otherwise | `Bug #N was reviewed and closed.` |
 | Open again | `Bug #N has been reopened.` |
@@ -375,8 +375,9 @@ gh issue close 42 -R Eikenb00m/uberon-bugs --reason completed
 - [ ] **Step 1:** Create the private repo `Eikenb00m/uberon-bugs` with issues, a README and all labels.
   Check: `gh repo view Eikenb00m/uberon-bugs --json visibility` says `PRIVATE`.
 - [ ] **Step 2 (owner):** Turn on Message Content Intent **before** deploying. Make `#bugs` a forum
-  channel with the pinned text "Found a dupe or an exploit? Do not post it here, message staff
-  privately." Give the bot View Channel, Read Message History and Send Messages in Posts.
+  channel with the text "Found a dupe or an exploit? Do not post it here, message staff privately."
+  in its Post Guidelines, not in a pinned post: the bot would file that post as a bug. Give the bot
+  View Channel, Read Message History and Send Messages in Posts.
 - [ ] **Step 3 (owner):** Make a fine-grained GitHub token (only `uberon-bugs`, Issues read and write) and
   fill in the `bugs` section of `discord-settings.yml` on the server.
 - [ ] **Step 4:** Merge, deploy Central, and check in the log that the bot is logged in and roles still work.
