@@ -99,8 +99,8 @@ commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van
 
 - `docs/agent-tasks/TD8-*.md` (4) in open-dodian: van de launcher-sessie.
 
-De Play-pagina van het forum is gecommit in `dodian-forum`, maar staat nog niet online. De twee links bovenin
-`pages_play.html` moeten nog ingevuld worden; de stappen staan in de README daar.
+De Play-pagina van het forum is gecommit in `dodian-forum`, maar staat nog niet online. De webclient-link
+is ingevuld, de downloadlink van de launcher nog niet. De stappen staan in de README daar.
 
 ## Testen
 
@@ -121,6 +121,7 @@ in één van de drie.
 | `https://uberon.net/launcher/` | Instellingen en installers van de launcher | ja |
 | `https://api.uberon.net` | Central, alleen de paden in de [tunnel-README](../deploy/unraid/tunnel/README.md) | ja |
 | `wss://web.uberon.net` | WebSocket van de gameserver | ja |
+| `https://play.uberon.net` | De webclient, gehost door ClientLabs. Gebruik altijd `https`; via `http` klopt het gameadres niet | ja |
 
 ### Welk adres gebruiken de clients?
 
@@ -135,8 +136,8 @@ In de openbare worldlijst staat voor world 1 `10.0.0.46`. Dat is geen probleem (
 
 Laat `10.0.0.46` dus staan zolang je thuis met RSProx test.
 
-**Bekend punt bij ClientLabs** (`https://play.clientlabs.dev/uberon`): "Click to switch" op het inlogscherm doet
-niets en er staat "World 510". Hun client vraagt de lijst op bij `play.clientlabs.dev/worldlist`, en dat geeft 404,
+**Bekend punt bij ClientLabs** (`https://play.uberon.net`, ook `https://play.clientlabs.dev/uberon`): "Click to switch" op het inlogscherm doet
+niets en er staat "World 510". Hun client vraagt de lijst op bij `/worldlist` op hetzelfde adres, en dat geeft 404,
 omdat `worldListUrl` voor Uberon niet is ingevuld. Onze kant klopt: Central geeft de lijst en staat andere
 websites toe. Dit blijft voorlopig zo; de eigenaar van Uberon is betatester en overlegt zelf met ClientLabs.
 
