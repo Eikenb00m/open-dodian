@@ -78,6 +78,10 @@ tasks.register<JavaExec>("travelReport") {
 tasks.named<ShadowJar>("shadowJar") {
     archiveFileName.set("server.jar")
     mergeServiceFiles()
+    // Every module ships its own gamevals.toml; without the sources next to it, the server only has
+    // the ones in this jar.
+    append("gamevals.toml")
+    filesMatching("gamevals.toml") { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
     isZip64 = true
 }
 
