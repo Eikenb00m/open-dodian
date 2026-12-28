@@ -188,9 +188,9 @@ object CacheJs5GroupProvider {
                 )
                 .use { channel -> channel.map(FileChannel.MapMode.READ_WRITE, 0, fileSize) }
 
-        val store = Unpooled.wrappedBuffer(whole.slice(payloadOffset, total))
-        // Absolute writes into disjoint regions, so groups can be encoded in parallel without
-        // sharing the buffer's writer index.
+        val store = whole.slice(payloadOffset, total)
+        // Absolute ByteBuffer writes into disjoint regions, so groups can be encoded in parallel.
+        // Not a netty ByteBuf: without Unsafe its setBytes moves one shared internal buffer.
         pending.parallelStream().forEach { entry -> encodeInto(store, entry) }
 
         pending.forEachIndexed { slot, entry ->
@@ -215,10 +215,9 @@ object CacheJs5GroupProvider {
     }
 
     private fun encodeInMemory(pending: List<PendingGroup>, total: Int): ByteBuf {
-        val store = Unpooled.directBuffer(total, total)
+        val store = ByteBuffer.allocateDirect(total)
         pending.parallelStream().forEach { entry -> encodeInto(store, entry) }
-        store.writerIndex(total)
-        return Unpooled.unreleasableBuffer(store)
+        return readOnlyPayload(store, 0, total)
     }
 
     private fun populateIndex(pending: List<PendingGroup>) {
@@ -280,28 +279,29 @@ object CacheJs5GroupProvider {
         return BLOCK_HEADER_SIZE + remaining + trailingBlocks
     }
 
-    private fun encodeInto(store: ByteBuf, entry: PendingGroup) {
+    private fun encodeInto(store: ByteBuffer, entry: PendingGroup) {
         val data = entry.data
         var writeIndex = entry.offset
         var pos = 0
         val compression = data[pos++].toInt() and 0xFF
         var remaining = entry.payloadLength() - 1
 
-        store.setByte(writeIndex++, entry.archive)
-        store.setMedium(writeIndex, entry.group)
-        writeIndex += GROUP_SIZE
-        store.setByte(writeIndex++, compression)
+        store.put(writeIndex++, entry.archive.toByte())
+        store.put(writeIndex++, (entry.group shr 16).toByte())
+        store.putShort(writeIndex, entry.group.toShort())
+        writeIndex += Short.SIZE_BYTES
+        store.put(writeIndex++, compression.toByte())
 
         var chunk = min(remaining, BYTES_BEFORE_BLOCK)
-        store.setBytes(writeIndex, data, pos, chunk)
+        store.put(writeIndex, data, pos, chunk)
         writeIndex += chunk
         pos += chunk
         remaining -= chunk
 
         while (remaining > 0) {
-            store.setByte(writeIndex++, 0xFF)
+            store.put(writeIndex++, 0xFF.toByte())
             chunk = min(remaining, BYTES_AFTER_BLOCK)
-            store.setBytes(writeIndex, data, pos, chunk)
+            store.put(writeIndex, data, pos, chunk)
             writeIndex += chunk
             pos += chunk
             remaining -= chunk
