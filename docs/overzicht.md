@@ -54,8 +54,8 @@ publieke thuisadres in.
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
 | Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | ja |
-| Central | Ub3rOn-Central-Server `fix-whitelist-login` | `737a9fb` | ja |
-| Forum | dodian-forum `td16-forum-roles` | `29305b4` | ja |
+| Central | Ub3rOn-Central-Server `main` | `737a9fb` | ja |
+| Forum | dodian-forum `main` | `29305b4`, plus de Play-pagina | ja |
 | Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
 
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
@@ -79,21 +79,20 @@ De revisie staat op vier plekken, en die moeten gelijk zijn: `config/game.yml`, 
 van Central, `runeliteCommit` in de launcher-instellingen (RuneLite 1.13.4 is de laatste voor 241) en
 de gebouwde cache.
 
-## De branches van open-dodian
+## De branches
+
+In Central en het forum is er alleen `main`. open-dodian heeft er twee:
 
 | Branch | Wat |
 |---|---|
 | `main` | Hoofdlijn: revisie 241, WebSocket, back-ups en docs |
-| `rev-241-websocket` | De live versie, met werkmap `build/ws241`. Kan weg zodra een pakket van `main` live draait |
-| `opruimen-en-docs` | Zit in `main`; branch en werkmap `build/opruimen` kunnen weg |
-| `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
+| `rev-241-websocket` | De versie die nu live draait, met werkmap `build/ws241`. Kan weg zodra een pakket van `main` live draait |
 
-Bij Central zitten `fix-whitelist-login` (werkmap `build/central-fix`) en `td16-forum-roles` in `main`,
-bij het forum `td16-forum-roles`. Ze kunnen weg, ook op GitHub. Verwijder werkmappen met
-`git worktree remove`, niet met de Verkenner.
+De launcher werkt nog op `feature/uber-launcher`.
 
-De oude branches zijn op 28 december verwijderd. In `.claude/reservekopie-2026-12-28` op de pc staan hun
-commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van PR 262.
+Alle verwerkte branches zijn op 28 december verwijderd, ook op GitHub. In `.claude/reservekopie-2026-12-28` op de
+pc staan hun commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van PR 262.
+Verwijder werkmappen met `git worktree remove`, niet met de Verkenner.
 
 ### Nog niet gecommit
 
