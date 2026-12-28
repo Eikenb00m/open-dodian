@@ -6,6 +6,7 @@ draait. Werk dit bestand bij na elke merge of uitrol.
 Verder lezen:
 
 - [Extra world of een compleet nieuwe server](extra-world-en-nieuwe-server.md)
+- [Upgraden naar revisie 243](upgrade-revisie-243.md)
 - [Wat we aan OpenRune kunnen bijdragen](bijdragen-aan-openrune.md)
 - [Uitrol op Unraid](../deploy/unraid/README.md), [tunnel](../deploy/unraid/tunnel/README.md),
   [back-ups](../deploy/unraid/backup/README.md)
@@ -72,7 +73,8 @@ nodig hebben. Alleen die maken kan met de workflow "Publish Revision Gamevals".
 
 ### Waarom revisie 241
 
-De webclient (ClientLabs) gaat niet hoger. OpenRune staat al op 243. Haal OpenRune dus niet zomaar
+De webclient (ClientLabs) ging niet hoger. Op 28 december is besloten toch naar 243 te gaan; dat is nog
+niet uitgevoerd. Volg daarvoor [het stappenplan](upgrade-revisie-243.md). Haal OpenRune niet zomaar
 binnen: dat verhoogt de revisie en dan kan niemand meer inloggen. Kies losse commits.
 
 De revisie staat op vier plekken, en die moeten gelijk zijn: `config/game.yml`, `javConfig.revision`

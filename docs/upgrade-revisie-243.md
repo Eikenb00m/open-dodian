@@ -1,0 +1,171 @@
+# Upgraden van revisie 241 naar 243
+
+Stappenplan, geschreven op 28 december 2026. **Nog niet uitgevoerd.** De git-stappen zijn die dag
+gesimuleerd op `main` (`60c3c911c`); bouwen, testen en inloggen op 243 nog niet.
+
+Alleen `revision` in de yaml aanpassen is niet genoeg. De server praat dan nog steeds het
+241-protocol. Deze onderdelen moeten op dezelfde revisie staan:
+
+| Onderdeel | Waar |
+|---|---|
+| Netwerkcode van de gameserver | `rsprot-api` en `rsprot-shared` in `gradle/libs.versions.toml`, plus Kotlin |
+| Cache en gamevals | `.data/`, gebouwd met `freshCache` |
+| Gameserver | `game.yml` op de pc, `config/game.yml` op Unraid |
+| Central | `javConfig.revision` in `central-config.yaml` |
+| RuneLite in de launcher | `runeliteCommit` in `launcher.json` op uberon.net |
+
+**Gevolg:** de webclient (ClientLabs) werkt na de overstap niet, tot zij 243 ondersteunen. De eigenaar
+heeft besloten dat dit de upgrade niet tegenhoudt.
+
+## 1. Voorbereiden
+
+- [ ] Zoek uit welke RuneLite-versie op 243 zit. De nieuwste was op 28 december 1.13.10, commit
+      `3607010f98483ce274c7314324b2243233726bf2`. **Niet gecontroleerd of die al 243 is.** Is er geen
+      versie voor 243, stop dan hier: spelers kunnen dan niet inloggen via de launcher.
+- [ ] Bewaar het pakket dat nu live draait (`dodian-game.tar.gz` van 241). Daarmee ga je terug.
+- [ ] Werk in een eigen werkmap, zodat je 241 nog kunt repareren zolang die live is:
+
+```powershell
+git worktree add build/ws243 -b rev-243 main
+```
+
+- [ ] Kopieer `game.yml` en `.data/game.key` naar dezelfde plek in `build/ws243`. Ze staan niet in git.
+      Gebruik de bestaande sleutel; met een nieuwe kan niemand inloggen.
+
+## 2. De code naar 243
+
+Voer dit uit in `build/ws243`. Haal **niet** heel OpenRune binnen: dat zijn 132 commits en 118 conflicten.
+
+### 2a. Terug naar 242
+
+```powershell
+git revert 7eb394d85
+```
+
+Dit draait onze stap terug naar 241 terug. In de simulatie gaf dit geen conflicten.
+
+### 2b. De netwerkcode van 243
+
+```powershell
+git fetch upstream main
+```
+
+```powershell
+git cherry-pick d12349dac
+```
+
+Verwachte conflicten:
+
+| Bestand | Oplossen |
+|---|---|
+| `gradle/libs.versions.toml` | Neem `rsprot = "1.0.0-ALPHA-20261211"`, `or2 = "3.0.9"` en `osrs-243-api` / `osrs-243-shared`. Laat onze andere regels staan |
+| `.data/gamevals/dbrow.rscm`, `dbtable.rscm` | Houd onze eigen namen en neem de nieuwe van OSRS over |
+| `PrivateMapAnims.kt` | Onze versie, met de pakketwijziging van 243 erin |
+| `ObjExamineVisibilityTest.kt`, `WitchsPotionRatTailTest.kt` | Bestaan bij ons niet: `git rm` |
+
+Compileert het daarna niet, dan gebruikt onze eigen code nog een pakket dat in 243 anders heet. Kijk in
+`d12349dac` hoe OpenRune dat oploste.
+
+### 2c. De data van 243
+
+```powershell
+git cherry-pick 8151c2e97
+```
+
+Verwachte conflicten:
+
+| Bestand | Oplossen |
+|---|---|
+| `.data/gamevals-binary/max-ids.toml` | Neem de versie van OpenRune |
+| `README.md` | Zet de revisie op 243, houd verder onze tekst |
+| `auto_doors.toml`, `auto_ladders.toml`, `auto_travel.toml` | Met de hand: OpenRune haalt hier veel weg. Controleer daarna met `gradlew travelReport` |
+| `transports/COMMIT` | Neem de versie van OpenRune |
+
+Zet daarna `revision: 243` in `game.yml` van de werkmap. `game.example.yml` is door 2b al aangepast;
+controleer dat. Pas ook `AGENTS.md`, `deploy/unraid/game.unraid.yml` en
+`deploy/server/central-config.example.yaml` aan.
+
+## 3. De cache bouwen
+
+Sluit eerst de gameclient en de server.
+
+```powershell
+.\gradlew :or-cache:freshCache
+```
+
+```powershell
+.\gradlew :or-cache:checkGamevals
+```
+
+- [ ] Eigen id's mogen niet botsen met nieuwe id's van OSRS. Vergelijk de `gamevals.toml`-bestanden met
+      `.data/gamevals-binary/max-ids.toml`. Een botsing los je op met een hoger eigen id.
+- [ ] Let op: een ander **obj-** of **varp-id** raakt bestaande saves. Verander die alleen als het moet,
+      en regel dan eerst hoe de saves meegaan.
+
+## 4. Testen
+
+```powershell
+.\gradlew test integration --continue
+```
+
+- [ ] Start de server op de pc en log in met een 243-client.
+- [ ] Loop na: inloggen en uitloggen, examine op NPC, object en item, een spreuk op een NPC en een
+      object, items oppakken, rennen, bank, vechten, teleporteren, een ladder en een deur, en de instellingen.
+      De eerste vijf raken code die in 243 is veranderd.
+- [ ] Log in met een kopie van een bestaande save en controleer de bank en de skills. Gebruik hiervoor een
+      testdatabase, niet de live database.
+
+## 5. De launcher
+
+Opnieuw bouwen is **alleen** nodig als het patchen van de nieuwe RuneLite mislukt. Geïnstalleerde
+launchers lezen de RuneLite-versie bij elke start uit `https://uberon.net/launcher/launcher.json`.
+
+In `../uber-osrs-launcher`:
+
+- [ ] Zet in `build.gradle.kts` en `src/test/java/net/rsprox/patch/runelite/Fixtures.java` de versie
+      `1.13.4` op de nieuwe versie en draai de tests. Die bewijzen dat het patchen nog werkt.
+- [ ] Zet de nieuwe `runeliteCommit` in `config/launcher.home.json` en `web/launcher/launcher.json`.
+- [ ] Zet 241 op 243 in `packaging/ask-server.py` (alleen voor de Linux-controle).
+- [ ] Log met de **huidige, geïnstalleerde** versie of dezelfde code in op de 243-testserver.
+- [ ] Werkt het patchen niet: pas de patch aan, bouw nieuwe installers en verhoog `minLauncherVersion`.
+      Zie "Publishing a version" in de README van de launcher.
+
+Zet `launcher.json` nog **niet** online.
+
+## 6. Live zetten
+
+Doe dit in één keer: zolang de onderdelen verschillen, kan niemand inloggen. Meld het vooraf aan spelers.
+
+1. Maak het pakket in `build/ws243`, in Git Bash:
+
+   ```bash
+   ./gradlew :server:app:shadowJar
+   bash tools/scripts/package_unraid.sh
+   ```
+
+2. Maak op Unraid een back-up van de database en rol het pakket uit, volgens
+   [Bijwerken](../deploy/unraid/README.md#bijwerken). Zet vóór het starten `revision: 243` in
+   `config/game.yml`; dat bestand zit niet in het pakket.
+3. Zet `javConfig.revision` op 243 in `central-config.yaml` en herstart `dodian-central`.
+   Central haalt de rest van de jav_config per revisie op bij een externe bron. Controleer daarom op
+   `https://api.uberon.net/jav_config.ws` dat er `param=25=243` staat.
+4. Upload de nieuwe `launcher.json` naar `https://uberon.net/launcher/`.
+5. Log in met de geïnstalleerde launcher en controleer de log met `docker logs -f dodian-game`.
+
+### Terug naar 241
+
+Zet het oude pakket, `revision: 241` in beide configs en de oude `launcher.json` terug. Is er een nieuwe
+databasemigratie gedraaid, of hebben spelers items die alleen in 243 bestaan, zet dan ook de back-up van
+de database terug. Alles wat spelers sindsdien deden is dan weg.
+
+## 7. Afronden
+
+- [ ] Merge `rev-243` naar `main`. **Let op bij het pushen:** een andere revisie in `game.example.yml`
+      start op GitHub de workflow "Sync OSRS Revision". Die commit zelf op `main` en publiceert een
+      openbare serverrelease. Wil je dat niet, zet dan `[skip ci]` in het bericht van de laatste commit.
+- [ ] De controles op pull requests hebben de release `gamevals-243` nodig. Alleen die maak je met de
+      workflow "Publish Revision Gamevals".
+- [ ] Bouw daarna `game.yml` en de cache in de hoofdmap ook op 243.
+- [ ] Werk [overzicht.md](overzicht.md), [OVERDRACHT.md](agent-tasks/OVERDRACHT.md) en de
+      [roadmap](dodian-roadmap.md) bij: daar staat nog 241.
+- [ ] Verwijder de werkmap met `git worktree remove build/ws243`, niet met de Verkenner.
