@@ -12,6 +12,10 @@ bouwt.
 | 2 | `fix/keep-original-clientscripts` | [OpenRune/OpenRune-Server#696](https://github.com/OpenRune/OpenRune-Server/pull/696) |
 | 3 | `fix/database-reconnect` | [OpenRune/OpenRune-Server#697](https://github.com/OpenRune/OpenRune-Server/pull/697) |
 
+Na de review van 28 december zijn 1 en 3 aangepast. **Onze eigen server heeft de verbeterde versie van 3 nog niet:**
+is de database onbereikbaar, dan kan het spel daar seconden stilstaan. Neem de commits van `fix/database-reconnect`
+over in `main`.
+
 Aanpassingen na een reactie doe je in werkmap `build/pr-openrune`. Laat de branches staan tot de pull request is
 afgehandeld. De rest van de lijst is nog niet op 243 gebouwd.
 
@@ -21,7 +25,7 @@ Bij de eerste vier is nagekeken dat de oude code nog in OpenRune staat.
 
 | # | Wat | Commit | Past | Waarom nuttig |
 |---|---|---|---|---|
-| 1 | Item-examine doet niets: de argumenten van clientscript 6003 staan in de verkeerde volgorde | `c4c2b2747` | ja | Twee regels, zichtbaar voor elke speler. Script 6003 is op 243 gelijk; nu met test |
+| 1 | Item-examine doet niets: de marktprijs voor clientscript 6003 moet een lang getal (`long`) zijn | `c4c2b2747` | ja | Twee regels, zichtbaar voor elke speler. De volgorde hoeft niet te veranderen; onze eigen versie wijkt daarin nog af van live |
 | 2 | RuneLite-overlays (banktags, chattijden, vriendenlijst) vallen weg omdat elke cache-build alle clientscripts opnieuw compileert | `9afda9639` | ja | Twee regels. Op 243 wijken zonder de fix 10.344 van de 10.345 scripts af, met de fix 2. Een bestaande cache heeft één `freshCache` nodig |
 | 3 | De database wordt niet opnieuw verbonden na een verbroken verbinding; daarna kan niemand meer inloggen | `87c5c86e2` | ja | Met test. Belangrijk voor elke server die 's nachts leeg is |
 | 4 | Een web in Yanille doorsnijden teleporteert je naar de Wilderness: een transportregel geldt voor hetzelfde object overal | `7e5fb229c` | 1 bestand | Met test. Kleine aanpassing nodig |
