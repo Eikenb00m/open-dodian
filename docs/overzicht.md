@@ -98,7 +98,9 @@ commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van
 ### Nog niet gecommit
 
 - `docs/agent-tasks/TD8-*.md` (4) in open-dodian: van de launcher-sessie.
-- `README.md`, `pages_play.html` en `play.css` in `dodian-forum`: de Play-pagina.
+
+De Play-pagina van het forum is gecommit in `dodian-forum`, maar staat nog niet online. De twee links bovenin
+`pages_play.html` moeten nog ingevuld worden; de stappen staan in de README daar.
 
 ## Testen
 
