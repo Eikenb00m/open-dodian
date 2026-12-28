@@ -103,7 +103,7 @@ data class Quest(
                 mapElement = questRow.mapelement,
                 startCoord = questRow.startcoord,
                 maxSteps = questRow.endstate,
-                questPoints = questRow.questpoints,
+                questPoints = questRow.questpointsOverride,
                 questVarp = varp,
                 questVarbit = varbit,
                 itemDisplay = itemDisplay,
