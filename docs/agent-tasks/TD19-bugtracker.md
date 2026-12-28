@@ -54,7 +54,9 @@ Bot:     Bug #42 is fixed. Thanks for reporting! Still happening? Please make a 
   staat `needs info` op het issue.
 - Na elk antwoord deelt Qwen de bug opnieuw in en bevestigt de bot: "Thanks, noted! Bug #42 is now filed
   under: website." Dezelfde vraag komt nooit terug en na drie vragen stopt hij.
-- Latere berichten van de melder in de post komen als reactie bij het issue, hooguit 20 per bug.
+- Latere berichten van de melder komen letterlijk onder de melding in het issue, hooguit 20 per bug. Na
+  een antwoord op een vraag schrijft Qwen de samenvatting opnieuw als één verhaal. Is het issue gesloten
+  of te lang, dan wordt het bericht een reactie.
   Berichten van anderen komen niet mee; de link naar de post staat in het issue.
 - De Post Guidelines van het forumkanaal zeggen: meld een dupe of lek **niet** hier maar privé aan
   staff, want iedereen kan `#bugs` lezen. Niet als vastgezette post: die zou de bot als bug
