@@ -64,9 +64,7 @@ uitgelezen.
 **`main` op de pc heeft sinds 28 december dezelfde servercode als live.** Op GitHub loopt `main` nog
 achter; daar is `rev-241-websocket` de live versie.
 
-**Bouw in de hoofdmap eerst de cache opnieuw** voordat je er een pakket van maakt of de server start.
-De cache daar is nog van revisie 242. Sluit client en server, zet `revision` in `game.yml` op `241` en
-draai `gradlew :or-cache:freshCache`. De werkmap `build/ws241` heeft al een cache voor 241.
+De cache in de hoofdmap is op 28 december opnieuw gebouwd voor 241, en `game.yml` daar staat ook op 241.
 
 ### Waarom revisie 241
 
