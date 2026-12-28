@@ -61,8 +61,12 @@ publieke thuisadres in.
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
 
-**`main` is niet wat er live draait**, tot de samenvoeging hieronder klaar is. Een pakket dat je van
-`main` bouwt, is revisie 242 en werkt niet met de webclient en de launcher.
+**`main` op de pc heeft sinds 28 december dezelfde servercode als live.** Op GitHub loopt `main` nog
+achter; daar is `rev-241-websocket` de live versie.
+
+**Bouw in de hoofdmap eerst de cache opnieuw** voordat je er een pakket van maakt of de server start.
+De cache daar is nog van revisie 242. Sluit client en server, zet `revision` in `game.yml` op `241` en
+draai `gradlew :or-cache:freshCache`. De werkmap `build/ws241` heeft al een cache voor 241.
 
 ### Waarom revisie 241
 
@@ -75,31 +79,23 @@ de gebouwde cache.
 
 ## De branches van open-dodian
 
-| Branch | Wat | Advies |
-|---|---|---|
-| `main` | Hoofdlijn, revisie 242, 13 commits niet gepusht | Wordt na de samenvoeging de live versie |
-| `rev-241-websocket` | Live: 241, WebSocket, back-ups, TD16c | Zit in `opruimen-en-docs` |
-| `opruimen-en-docs` | `main` + `rev-241-websocket` + deze docs | Samenvoegen met `main` |
-| `rev-241`, `td16c-discord-forum` | Tussenstappen | Zitten helemaal in de live branch; kunnen weg |
-| `dodian-polls-db`, `dodian-spawn-facing`, `remove-npc-spawns` | Oud werk van november | Zitten in `main`; kunnen weg |
-| `worktree-agent-a7133992c66b00f9f` | Lege rest van een agent | Zit in `main`; kan weg |
-| `pr483/head`, `pr/262-fletching` | Kopieën van pull requests van OpenRune | Niet van ons; kunnen weg |
-| `origin/barbarianvillage` | Al opgenomen in OpenRune (PR 284) | Kan weg |
+| Branch | Wat |
+|---|---|
+| `main` | Hoofdlijn: revisie 241, WebSocket, back-ups en docs |
+| `rev-241-websocket` | De live versie, met werkmap `build/ws241`. Kan weg zodra `main` op GitHub staat en een pakket van `main` live draait |
+| `opruimen-en-docs` | Zit in `main`; branch en werkmap `build/opruimen` kunnen weg |
+| `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
 
-Extra werkmappen: `build/rev241`, `build/ws241`, `build/central-fix` (Central), `build/opruimen` en
-`.claude/worktrees/agent-…`. Verwijder ze met `git worktree remove`, niet met de Verkenner.
+Central heeft nog een werkmap in `build/central-fix`. Verwijder werkmappen met `git worktree remove`,
+niet met de Verkenner.
 
-### Niet-gecommitte wijzigingen in de hoofdmap
+De oude branches zijn op 28 december verwijderd. In `.claude/reservekopie-2026-12-28` op de pc staan hun
+commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van PR 262.
 
-| Bestanden | Wat het is | Advies |
-|---|---|---|
-| `api/net/.../websocket/`, `ServerConfig.kt`, `NetworkModule.kt`, `build.gradle.kts`, `libs.versions.toml`, `game.example.yml` | De WebSocket van OpenRune zelf, met eigen certificaat. De vier bronbestanden zijn gelijk aan OpenRune `main` | Niet nodig: live draait onze eigen versie achter de tunnel, die geen open poort of certificaat vraagt |
-| `deploy/unraid/*` | De bijbehorende poorten (8092, 8093) en Traefik-stappen | Niet nodig, zelfde reden |
-| `docs/agent-tasks/TD16-rollen-via-forum.md` | Verslag van de live test op 26 december | Bewaren |
-| `docs/agent-tasks/TD8-*.md` (4) | Ontwerp van de launcher, in gebruik door de launcher-sessie | Bewaren, door die sessie laten committen |
+### Nog niet gecommit
 
-In `dodian-forum` staan ook wijzigingen open: `README.md`, `pages_play.html` en `play.css` (de
-Play-pagina). Bewaren en committen.
+- `docs/agent-tasks/TD8-*.md` (4) in open-dodian: van de launcher-sessie.
+- `README.md`, `pages_play.html` en `play.css` in `dodian-forum`: de Play-pagina.
 
 ## Adressen en poorten
 
