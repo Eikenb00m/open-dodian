@@ -5,6 +5,9 @@
 set -euo pipefail
 umask 077
 
+SETTINGS_FILE="$(dirname "${BASH_SOURCE[0]}")/backup.env"
+[ ! -f "$SETTINGS_FILE" ] || . "$SETTINGS_FILE"
+
 CONTAINER="${CONTAINER:-dodian-postgres}"
 DB_USER="${DB_USER:-dodian}"
 DB_NAME="${DB_NAME:-dodian_central}"
@@ -12,13 +15,16 @@ DISK="${DISK:-/mnt/disk1}"
 TARGET="${TARGET:-$DISK/backups/dodian}"
 APPDATA="${APPDATA:-/mnt/user/appdata}"
 KEEP="${KEEP:-30}"
+KEEP_MONTHS="${KEEP_MONTHS:-24}"
+# Optional second disk, such as /mnt/disks/USB_DISK. The copy goes in its folder dodian-backups.
+COPY_DISK="${COPY_DISK:-}"
 TEST_DB="dodian_backup_test"
 NOTIFY="/usr/local/emhttp/webGui/scripts/notify"
 
 message="Back-up mislukt"
 finish() {
     local code=$?
-    rm -f "$TARGET"/*.partial 2>/dev/null || true
+    rm -f "$TARGET"/*.partial "$TARGET"/maandelijks/*.partial 2>/dev/null || true
     if [ "$code" -ne 0 ]; then
         echo "FOUT: $message" >&2
         [ -x "$NOTIFY" ] && "$NOTIFY" -i alert -s "Dodian back-up" -d "$message" || true
@@ -30,11 +36,27 @@ trap finish EXIT
 newest() { find "$TARGET" -maxdepth 1 -type f -name "$1" | sort | tail -n 1; }
 
 prune() {
-    find "$TARGET" -maxdepth 1 -type f -name "$1" | sort | head -n "-$KEEP" |
+    find "$1" -maxdepth 1 -type f -name "$2" | sort | head -n "-$3" |
         while IFS= read -r old; do rm -f -- "$old"; done
 }
 
 psql_run() { docker exec -e PGOPTIONS="-c client_min_messages=warning" "$CONTAINER" psql -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$1" -Atqc "$2"; }
+
+copy_file() {
+    local name
+    name="$(basename "$1")"
+    cp -- "$1" "$2/$name.partial" && cmp -s -- "$1" "$2/$name.partial" && mv -- "$2/$name.partial" "$2/$name"
+}
+
+# Keeps the first backup of every month in the subfolder "maandelijks".
+keep_monthly() {
+    local folder="$1/maandelijks" month="${stamp:0:7}"
+    mkdir -p "$folder"
+    compgen -G "$folder/$DB_NAME-$month-*.dump" >/dev/null || copy_file "$dump" "$folder" || return 1
+    compgen -G "$folder/settings-$month-*.tar.gz" >/dev/null || copy_file "$settings" "$folder" || return 1
+    prune "$folder" "$DB_NAME-*.dump" "$KEEP_MONTHS"
+    prune "$folder" "settings-*.tar.gz" "$KEEP_MONTHS"
+}
 
 COUNT_TABLES="select count(*) from pg_tables where schemaname not in ('pg_catalog','information_schema')"
 
@@ -88,7 +110,22 @@ find "${folders[@]}" -maxdepth 3 -type f -size -1024k \
 tar -tzf "$settings.partial" | grep . >/dev/null
 mv "$settings.partial" "$settings"
 
-prune "$DB_NAME-*.dump"
-prune "settings-*.tar.gz"
+message="De maandback-up kon niet worden bewaard"
+if ! keep_monthly "$TARGET"; then exit 1; fi
+prune "$TARGET" "$DB_NAME-*.dump" "$KEEP"
+prune "$TARGET" "settings-*.tar.gz" "$KEEP"
 
 echo "Back-up klaar: $dump ($(du -h "$dump" | cut -f1)) en $(basename "$settings")"
+
+if [ -n "$COPY_DISK" ]; then
+    copy="$COPY_DISK/dodian-backups"
+    message="De back-up op de server is gelukt, maar de tweede schijf $COPY_DISK is niet gekoppeld"
+    mountpoint -q "$COPY_DISK"
+    message="De back-up op de server is gelukt, maar de kopie naar $copy is mislukt"
+    mkdir -p "$copy"
+    rm -f "$copy"/*.partial "$copy"/maandelijks/*.partial
+    if ! copy_file "$dump" "$copy" || ! copy_file "$settings" "$copy" || ! keep_monthly "$copy"; then exit 1; fi
+    prune "$copy" "$DB_NAME-*.dump" "$KEEP"
+    prune "$copy" "settings-*.tar.gz" "$KEEP"
+    echo "Kopie klaar: $copy"
+fi

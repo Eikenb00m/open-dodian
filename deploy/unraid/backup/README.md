@@ -5,7 +5,8 @@
 - `dodian_central-<datum>.dump`: de hele database, met accounts, karakters en instellingen van Central;
 - `settings-<datum>.tar.gz`: de instellingen en sleutels uit de mappen `dodian-*` in appdata.
 
-De laatste 30 van elk blijven staan. Oude back-ups gaan pas weg als de nieuwe is gelukt. Mislukt er
+De laatste 30 van elk blijven staan. De eerste back-up van elke maand komt ook in de map `maandelijks`;
+daarvan blijven er 24 staan, dus twee jaar. Oude back-ups gaan pas weg als de nieuwe is gelukt. Mislukt er
 iets, dan geeft Unraid een melding. De database van het forum staat bij de webhost en zit hier niet
 bij.
 
@@ -31,8 +32,18 @@ bij.
 
    Kies Custom met `0 5 * * *` en klik op Apply. Dan draait hij elke nacht om 05:00.
 
-Kopieer de map regelmatig naar een plek buiten Unraid: een back-up op dezelfde server helpt niet als
-die server uitvalt.
+## Tweede kopie
+
+Maak naast `backup.sh` een bestand `backup.env` met de schijf waar ook een kopie op moet:
+
+```bash
+COPY_DISK=/mnt/disks/WD_Elements_DISK
+```
+
+Elke back-up komt dan ook in de map `dodian-backups` op die schijf, met dezelfde 30 stuks en
+maandback-ups. Is de schijf
+er niet, dan blijft de back-up op de server gewoon staan en geeft Unraid een melding. Een USB-schijf
+heeft vaak geen toegangsrechten: wie de schijf heeft, kan de geheimen lezen.
 
 ## Terugzetten
 
