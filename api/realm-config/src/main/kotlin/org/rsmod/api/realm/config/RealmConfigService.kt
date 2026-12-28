@@ -30,7 +30,7 @@ constructor(
         }
         realm.updateConfig(config)
         clearGhostOnlineSessions(worldId)
-        logger.info { "Loaded world $worldId configuration: $config" }
+        logger.debug { "Loaded world $worldId configuration: $config" }
     }
 
     /**

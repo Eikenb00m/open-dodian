@@ -14,8 +14,8 @@ import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onIfOpen
 import org.rsmod.content.interfaces.bank.QuantityMode
 import org.rsmod.content.interfaces.bank.lockMenuOp
-import org.rsmod.content.interfaces.bank.lockOpVisible
 import org.rsmod.content.interfaces.bank.scripts.BankInvScript
+import org.rsmod.content.interfaces.bank.slotLockOpReplacesExamine
 import org.rsmod.content.interfaces.bank.toggleSlotLock
 import org.rsmod.content.interfaces.depositbox.bankDepositInv
 import org.rsmod.content.interfaces.depositbox.bankDepositWorn
@@ -117,10 +117,10 @@ constructor(private val eventBus: EventBus, private val bankInv: BankInvScript) 
         )
     }
 
-    /** op1 = selected quantity (mirrors the left-click), op2-4 = 1/5/10, op5 = X prompt, op6 = All, op10 = Examine, or Lock-slot/Unlock-slot while the lock options are shown. */
+    /** op1 = selected quantity (mirrors the left-click), op2-4 = 1/5/10, op5 = X prompt, op6 = All, op10 = Examine or Lock-slot. */
     private suspend fun ProtectedAccess.itemOp(slot: Int, op: IfButtonOp) {
-        if (op == IfButtonOp.Op10 && player.lockOpVisible) {
-            player.toggleSlotLock(slot)
+        if (op == IfButtonOp.Op10 && slotLockOpReplacesExamine) {
+            toggleSlotLock(slot)
             return
         }
         if (inv[slot] == null) {
@@ -131,7 +131,7 @@ constructor(private val eventBus: EventBus, private val bankInv: BankInvScript) 
             IfButtonOp.Op2 -> depositInventoryItem(bankInv, slot, 1)
             IfButtonOp.Op3 -> depositInventoryItem(bankInv, slot, 5)
             IfButtonOp.Op4 -> depositInventoryItem(bankInv, slot, 10)
-            IfButtonOp.Op5 -> { // x quantity
+            IfButtonOp.Op5 -> {
                 val input = countDialog()
                 if (input > 0) {
                     depositInventoryItem(bankInv, slot, input)

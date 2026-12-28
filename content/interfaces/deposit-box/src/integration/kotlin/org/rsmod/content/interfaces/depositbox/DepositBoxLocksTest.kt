@@ -17,7 +17,7 @@ import org.rsmod.api.testing.scope.GameTestScope
 import org.rsmod.content.interfaces.bank.BankTab
 import org.rsmod.content.interfaces.bank.bankCapacity
 import org.rsmod.content.interfaces.bank.scripts.BankInvScript
-import org.rsmod.content.interfaces.bank.scripts.BankLocksScript
+import org.rsmod.content.interfaces.bank.scripts.BankSlotLockScript
 import org.rsmod.content.interfaces.depositbox.scripts.DepositBoxInterfaceScript
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.InvObj
@@ -159,7 +159,7 @@ class DepositBoxLocksTest {
     }
 
     private fun GameTestState.boxTest(body: GameTestScope.() -> Unit) =
-        runGameTest(BankInvScript::class, BankLocksScript::class, DepositBoxInterfaceScript::class) {
+        runGameTest(BankInvScript::class, BankSlotLockScript::class, DepositBoxInterfaceScript::class) {
             player.clearAllInvs()
             bank.fillNulls()
             player.bankCapacity = CAPACITY

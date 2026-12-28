@@ -17,6 +17,7 @@ constructor(
     private val npcList: NpcList,
     private val registry: NpcRegistry,
     private val facing: NpcFaceSquareProcessor,
+    private val direction: NpcDirectionProcessor,
     private val exceptionHandler: GameExceptionHandler,
 ) {
     public fun process() {
@@ -47,6 +48,7 @@ constructor(
         updateMovement()
         updateExactMove()
         updateFaceAngle()
+        direction.process(this)
         updateIdleSequence()
     }
 
@@ -155,7 +157,8 @@ constructor(
     private fun Npc.updateFaceAngle() {
         facing.process(this)
         if (pendingFaceAngle != EntityFaceAngle.NULL) {
-            infoProtocol.setFaceAngle(pendingFaceAngle.intValue, instant = false)
+            infoProtocol.setFaceAngle(pendingFaceAngle.intValue, instant = pendingFaceInstant)
+            pendingFaceInstant = false
             PathingEntityCommon.resetFaceEntity(this)
         }
     }

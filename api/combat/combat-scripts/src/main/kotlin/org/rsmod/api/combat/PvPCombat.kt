@@ -25,6 +25,7 @@ import org.rsmod.api.player.righthand
 import org.rsmod.api.specials.SpecialAttackRegistry
 import org.rsmod.api.specials.SpecialAttackType
 import org.rsmod.api.specials.energy.SpecialAttackEnergy
+import org.rsmod.api.spells.attack.SpellAttackManager
 import org.rsmod.api.spells.attack.SpellAttackRegistry
 import org.rsmod.api.spells.attack.attack
 import org.rsmod.api.weapons.WeaponRegistry
@@ -43,16 +44,19 @@ constructor(
     private val manager: PlayerAttackManager,
     private val ammunition: RangedAmmoManager,
     private val spellsReg: SpellAttackRegistry,
+    private val spellManager: SpellAttackManager,
     private val skullHooks: Set<PvPSkullHook>,
     private val specialAttackHooks: Set<PvPSpecialAttackHook>,
     private val pjTimer: WildernessPjTimer,
 ) {
     suspend fun attack(access: ProtectedAccess, target: Player, attack: CombatAttack.PlayerAttack) {
-        when (attack) {
-            is CombatAttack.Melee -> access.attackMelee(target, attack)
-            is CombatAttack.Ranged -> access.attackRanged(target, attack)
-            is CombatAttack.Spell -> access.attackMagicSpell(target, attack)
-            is CombatAttack.Staff -> access.attackMagicStaff(target, attack)
+        manager.recordingAttack(access, target, attack) {
+            when (attack) {
+                is CombatAttack.Melee -> access.attackMelee(target, attack)
+                is CombatAttack.Ranged -> access.attackRanged(target, attack)
+                is CombatAttack.Spell -> access.attackMagicSpell(target, attack)
+                is CombatAttack.Staff -> access.attackMagicStaff(target, attack)
+            }
         }
     }
 
@@ -143,7 +147,7 @@ constructor(
 
         // Set the next attack clock before executing any special attack, ensuring all attacks
         // default to the weapon's standard attack delay.
-        val attackRate = speeds.actual(player)
+        val attackRate = speeds.actualVsPlayer(player)
         manager.setNextAttackDelay(player, attackRate)
 
         // Important: Special attack handlers are responsible for explicitly calling `opplayer2`
@@ -239,10 +243,17 @@ constructor(
         // has no `proj_launch` param, a "null" (-1) spotanim will still be sent in the same slot
         // and height as usual.
         val launchSpotanim = weaponType.paramOrNull(params.proj_launch)?.id ?: NULL_SPOTANIM_ID
-        player.spotanim(RSCM.getReverseMapping(RSCMType.SPOTANIM, launchSpotanim), height = 96, slot = constants.spotanim_slot_combat)
+        val launchSpotanimName = launchSpotanim.takeUnless { it == NULL_SPOTANIM_ID }?.let { RSCM.getReverseMapping(RSCMType.SPOTANIM, it) }
+        spotanim(launchSpotanimName, height = 96, slot = constants.spotanim_slot_combat)
 
         val projanim = manager.spawnProjectile(player, target, travelSpotanim, projanimType)
         val (serverDelay, clientDelay) = projanim.durations
+
+        val damage = manager.rollRangedDamage(player, target, attack, clientDelay = clientDelay, ammo = quiverType.takeUnless { usingThrown })
+        manager.giveCombatXp(player, target, attack, damage)
+
+        val hitAmmoObj = if (usingThrown) null else quiverType
+        manager.queueRangedHit(player, target, hitAmmoObj, damage, clientDelay, serverDelay)
 
         if (usingThrown) {
             ammunition.useThrownWeapon(
@@ -254,12 +265,6 @@ constructor(
         } else if (quiverType != null) {
             ammunition.useQuiverAmmo(player, quiverType, target.coords, dropDelay = serverDelay)
         }
-
-        val damage = manager.rollRangedDamage(player, target, attack)
-        manager.giveCombatXp(player, target, attack, damage)
-
-        val hitAmmoObj = if (usingThrown) null else quiverType
-        manager.queueRangedHit(player, target, hitAmmoObj, damage, clientDelay, serverDelay)
 
         if (usingThrown && player.righthand == null) {
             mes("That was your last one!")
@@ -289,6 +294,7 @@ constructor(
         if (spell != null) {
             applyPkVars(target)
             spell.attack(this, target, attack)
+            spellManager.afterSpell(this, target, attack)
             return
         }
 

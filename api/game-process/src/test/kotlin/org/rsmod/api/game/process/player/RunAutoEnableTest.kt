@@ -1,8 +1,6 @@
 package org.rsmod.api.game.process.player
 
 import dev.openrune.ServerCacheManager
-import dev.openrune.rscm.RSCM.asRSCM
-import io.mockk.mockk
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.BeforeAll
@@ -11,10 +9,10 @@ import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
 import org.junit.jupiter.api.parallel.ResourceLock
 import org.rsmod.api.player.vars.VarPlayerIntMapSetter
-import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.player.vars.autoEnableRunOnMove
 import org.rsmod.api.player.vars.setActiveMoveSpeed
 import org.rsmod.api.player.vars.varMoveSpeed
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
 import org.rsmod.game.movement.MoveSpeed
@@ -22,7 +20,10 @@ import org.rsmod.game.movement.MoveSpeed
 @Execution(ExecutionMode.SAME_THREAD)
 @ResourceLock("ServerCacheManager")
 class RunAutoEnableTest {
-    private val processor = PlayerRunUpdateProcessor(mockk<ServerConfig>(relaxed = true))
+    private val processor =
+        PlayerRunUpdateProcessor(
+            ServerConfig(name = "test", gamePort = 0, revision = 240, environment = "TEST", world = 1)
+        )
 
     @Test
     fun `energy climbing past the threshold while standing leaves run off`() {
@@ -115,7 +116,7 @@ class RunAutoEnableTest {
 
     private fun player(threshold: Int): Player =
         Player().apply {
-            worn = Inventory(checkNotNull(ServerCacheManager.getInventory("inv.worn".asRSCM())), arrayOfNulls(14))
+            worn = Inventory("inv.worn", 14)
             VarPlayerIntMapSetter.set(this, "varbit.runenergy_autoenable", threshold)
         }
 

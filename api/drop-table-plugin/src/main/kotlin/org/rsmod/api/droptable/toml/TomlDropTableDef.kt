@@ -39,7 +39,7 @@ public data class TomlWeightedEntry(
     val nothing: Boolean = false,
     val shouldDropLootingBag: Boolean = false,
     val shouldDropBrimstoneKey: Boolean = false,
-    val clueScrollBox: Boolean = false,
+    val clue: String? = null,
     val quest: String? = null,
     val questMode: String? = null,
     /** Tells every player online when this drop is rolled. */
@@ -47,13 +47,13 @@ public data class TomlWeightedEntry(
 )
 
 public data class TomlGuaranteedEntry(
-    val obj: String,
+    val obj: String? = null,
     val count: String? = null,
     val countMin: Int? = null,
     val countMax: Int? = null,
     val shouldDropLootingBag: Boolean = false,
     val shouldDropBrimstoneKey: Boolean = false,
-    val clueScrollBox: Boolean = false,
+    val clue: String? = null,
     val quest: String? = null,
     val questMode: String? = null,
     /** Tells every player online when this drop is rolled. */
@@ -64,13 +64,13 @@ public data class TomlChanceEntry(
     val numerator: Int,
     val denominator: Int,
     val boosted: Boolean = false,
-    val obj: String,
+    val obj: String? = null,
     val count: String? = null,
     val countMin: Int? = null,
     val countMax: Int? = null,
     val shouldDropLootingBag: Boolean = false,
     val shouldDropBrimstoneKey: Boolean = false,
-    val clueScrollBox: Boolean = false,
+    val clue: String? = null,
     val requireRingOfWealth: Boolean = false,
     val excludeRingOfWealth: Boolean = false,
     val requireWilderness: Boolean = false,
@@ -83,7 +83,6 @@ public data class TomlChanceEntry(
 public data class TomlDropHooks(
     val shouldDropLootingBag: Boolean = false,
     val shouldDropBrimstoneKey: Boolean = false,
-    val clueScrollBox: Boolean = false,
     val requireRingOfWealth: Boolean = false,
     val excludeRingOfWealth: Boolean = false,
     val requireWilderness: Boolean = false,

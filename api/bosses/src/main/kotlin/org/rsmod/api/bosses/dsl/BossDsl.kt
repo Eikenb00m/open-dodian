@@ -29,9 +29,31 @@ class BossSpecBuilder(private val npcTypes: List<String>) {
     private val hitReactions = mutableListOf<HitReaction>()
     private val incomingRules = mutableListOf<IncomingRule>()
     private val timers = mutableListOf<TimerSpec>()
+    private var personalHp: PersonalHpSpec? = null
+    private var ambient = false
 
     fun stats(attackRate: Int = 4) {
         stats = BossStats(attackRate)
+    }
+
+    /**
+     * Runs the spec every tick from the npc's spawn instead of from its AI turn, with no player
+     * target: phases, timers and attacks advance whether or not anyone is near. The npc never
+     * targets or retaliates. Abilities, timers and phase entries run without a current target,
+     * so anything aimed at one must sit inside an `onEach(...)`; validation rejects the rest.
+     */
+    fun ambient() {
+        ambient = true
+    }
+
+    /** See [PersonalHpSpec]. */
+    fun personalHp(
+        maxHitpoints: Int,
+        hpVarbit: String? = null,
+        onDeath: AbilityRef? = null,
+        headbar: String? = null,
+    ) {
+        personalHp = PersonalHpSpec(maxHitpoints, hpVarbit, onDeath?.name, headbar)
     }
 
     fun ability(name: String, block: AbilityBuilder.() -> Unit): AbilityRef {
@@ -115,6 +137,8 @@ class BossSpecBuilder(private val npcTypes: List<String>) {
                 incomingRules,
                 abilityAttackDelays,
                 timers,
+                personalHp,
+                ambient,
             )
         val errors = SpecValidator.validate(spec)
         if (errors.isNotEmpty()) {
@@ -140,6 +164,9 @@ class HitBuilder internal constructor() {
     private var spotanimHeight: Int = 0
     private var spotanimDelay: Int? = null
     private var spotanimUnlessPraying: Boolean = false
+    private var spotanimOnAccuracy: Boolean = false
+    private var spotanimSoundSynth: String? = null
+    private var spotanimSoundRadius: Int = 1
     private var penetrationPercent: Int = 0
     private var penetrationWhen: Condition? = null
     private var hazardHit: Boolean = false
@@ -147,10 +174,12 @@ class HitBuilder internal constructor() {
     private var reactOnLandingFlag: Boolean = false
     private var reactFlag: Boolean = true
     private var missSpot: String? = null
+    private var missSpotHeight: Int? = null
     private var missSoundSynth: String? = null
     private var onHitEffect: Effect? = null
     private var onHitEvenOnMiss: Boolean = false
     private var lifestealPercent: Int = 0
+    private var lifestealSplat: Boolean = false
 
     fun damage(expr: DamageExpr) {
         damageExpr = expr
@@ -166,13 +195,26 @@ class HitBuilder internal constructor() {
     /**
      * Plays [spot] on the resolved target(s) when the hit lands, e.g. a magic impact graphic. By
      * default only on a non-zero hit; with [unlessPraying], whenever the target isn't praying
-     * against this hit's type.
+     * against this hit's type; with [onAccuracy], whenever the accuracy roll passes, even on a 0.
      */
-    fun spotanim(spot: String, height: Int = 0, delay: Int? = null, unlessPraying: Boolean = false) {
+    fun spotanim(
+        spot: String,
+        height: Int = 0,
+        delay: Int? = null,
+        unlessPraying: Boolean = false,
+        onAccuracy: Boolean = false,
+    ) {
         spotanimSpot = spot
         spotanimHeight = height
         spotanimDelay = delay
         spotanimUnlessPraying = unlessPraying
+        spotanimOnAccuracy = onAccuracy
+    }
+
+    /** Plays [synth] to everyone within [radius] of the target, together with [spotanim]. */
+    fun spotanimSound(synth: String, radius: Int = 1) {
+        spotanimSoundSynth = synth
+        spotanimSoundRadius = radius
     }
 
     /** Percentage (0-100) of a protection prayer's block this hit ignores, optionally only [whenever]. */
@@ -194,11 +236,16 @@ class HitBuilder internal constructor() {
         reactOnLandingFlag = true
     }
 
-    fun missSpotanim(spot: String) {
+    /**
+     * Plays [spot] when the hit rolls 0, or with `onAccuracy` when the accuracy roll fails;
+     * [height] defaults to the hit spotanim's height.
+     */
+    fun missSpotanim(spot: String, height: Int? = null) {
         missSpot = spot
+        missSpotHeight = height
     }
 
-    /** Plays [synth] to the target when the hit rolls 0, in time with the miss graphic. */
+    /** Plays [synth] to the target under the same condition as [missSpotanim]. */
     fun missSound(synth: String) {
         missSoundSynth = synth
     }
@@ -208,8 +255,9 @@ class HitBuilder internal constructor() {
         onHitEvenOnMiss = evenOnMiss
     }
 
-    fun lifesteal(percent: Int) {
+    fun lifesteal(percent: Int, showHitsplat: Boolean = false) {
         lifestealPercent = percent
+        lifestealSplat = showHitsplat
     }
 
     fun noReaction() {
@@ -234,11 +282,16 @@ class HitBuilder internal constructor() {
             spotanimDelay = spotanimDelay,
             penetration = penetrationPercent,
             missSpotanim = missSpot,
+            missSpotanimHeight = missSpotHeight,
             missSound = missSoundSynth,
             onHit = onHitEffect,
             onHitEvenOnMiss = onHitEvenOnMiss,
             lifesteal = lifestealPercent,
+            lifestealHitsplat = lifestealSplat,
             spotanimUnlessPraying = spotanimUnlessPraying,
+            spotanimOnAccuracy = spotanimOnAccuracy,
+            spotanimSound = spotanimSoundSynth,
+            spotanimSoundRadius = spotanimSoundRadius,
             penetrationWhen = penetrationWhen,
             hazard = hazardHit,
             resolveOnImpact = resolveOnImpactFlag,
@@ -306,8 +359,8 @@ class AbilityBuilder {
         effects += Effect.Say(text)
     }
 
-    fun sound(synth: String, radius: Int = 10) {
-        effects += Effect.Sound(synth, radius)
+    fun sound(synth: String, radius: Int = 10, loops: Int = 1) {
+        effects += Effect.Sound(synth, radius, loops = loops)
     }
 
     fun soundTo(synth: String, target: TargetExpr = TargetExpr.CurrentTarget, loops: Int = 1, delay: Int = 0) {
@@ -414,6 +467,14 @@ class AbilityBuilder {
         effects += Effect.Poison(damage, odds.chance, odds.outOf)
     }
 
+    fun venom(chance: Int = 1, outOf: Int = 1) {
+        effects += Effect.Venom(chance, outOf)
+    }
+
+    fun venom(odds: Odds) {
+        effects += Effect.Venom(odds.chance, odds.outOf)
+    }
+
     fun freeze(ticks: Int, chance: Int = 1, outOf: Int = 1) {
         effects += Effect.Freeze(ticks, chance, outOf)
     }
@@ -477,6 +538,9 @@ class AbilityBuilder {
         onImpact: Effect? = null,
         from: TargetExpr.Single? = null,
         impactRounding: ImpactRounding = ImpactRounding.Down,
+        landing: LandingFx? = null,
+        onImpactWithHit: Boolean = false,
+        launchSound: Effect.Sound? = null,
     ) {
         effects +=
             Effect.Projectile(
@@ -491,6 +555,9 @@ class AbilityBuilder {
                 onImpact,
                 from,
                 impactRounding,
+                landing,
+                onImpactWithHit,
+                launchSound,
             )
     }
 
@@ -515,6 +582,9 @@ class AbilityBuilder {
         var onImpact: Effect? = null
         var from: TargetExpr.Single? = null
         var impactRounding: ImpactRounding = ImpactRounding.Down
+        var landing: LandingFx? = null
+        var onImpactWithHit: Boolean = false
+        var launchSound: Effect.Sound? = null
         private var hitPayload: Effect.Hit? = null
 
         fun hit(
@@ -543,6 +613,9 @@ class AbilityBuilder {
                 onImpact = onImpact,
                 from = from,
                 impactRounding = impactRounding,
+                landing = landing,
+                onImpactWithHit = onImpactWithHit,
+                launchSound = launchSound,
             )
     }
 
@@ -712,6 +785,11 @@ class IncomingActionsBuilder internal constructor() {
 
     fun floorPercentOfMaxHit(percent: Int, style: HitType) {
         actions += IncomingAction.FloorPercentOfMaxHit(percent, style)
+    }
+
+    /** The hit takes everything the boss has left, e.g. a spell that always kills it. */
+    fun lethal(style: HitType? = null) {
+        actions += IncomingAction.Lethal(style)
     }
 
     fun run(ability: AbilityRef) {

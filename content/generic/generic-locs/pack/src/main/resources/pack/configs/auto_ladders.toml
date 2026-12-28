@@ -11,15 +11,6 @@ contentGroup = "content.dungeonladder_down"
 [object.params]
 "param.climb_anim" = "seq.human_pickupfloor"
 
-# Ladder - 4 placements
-[[object]]
-id = "loc.dragonshipladdertop"
-inherit = "loc.dragonshipladdertop"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
 # Ship's ladder - 6 placements
 [[object]]
 id = "loc.trawler_ladder"
@@ -644,21 +635,6 @@ contentGroup = "content.ladder_down"
 [object.params]
 "param.climb_anim" = "seq.human_pickupfloor"
 
-# Rope ladder - 4 placements
-[[object]]
-id = "loc.wcguild_redwood_ropebottom"
-inherit = "loc.wcguild_redwood_ropebottom"
-contentGroup = "content.ladder_up"
-
-# Rope ladder - 4 placements
-[[object]]
-id = "loc.wcguild_redwood_ropetop"
-inherit = "loc.wcguild_redwood_ropetop"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
 # Ladder - 6 placements
 [[object]]
 id = "loc.br_ladder"
@@ -739,21 +715,6 @@ contentGroup = "content.ladder_down"
 id = "loc.ds2_tomb_ladder_left"
 inherit = "loc.ds2_tomb_ladder_left"
 contentGroup = "content.ladder_up"
-
-# Rope ladder - 2 placements
-[[object]]
-id = "loc.kebos_farming_guild_redwood_ladder_bottom"
-inherit = "loc.kebos_farming_guild_redwood_ladder_bottom"
-contentGroup = "content.ladder_up"
-
-# Rope ladder - 2 placements
-[[object]]
-id = "loc.kebos_farming_guild_redwood_ladder_top"
-inherit = "loc.kebos_farming_guild_redwood_ladder_top"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
 
 # Ladder - 1 placements
 [[object]]
@@ -925,21 +886,6 @@ contentGroup = "content.dungeonladder_up"
 id = "loc.civitas_ladder_dungeon_outer_top"
 inherit = "loc.civitas_ladder_dungeon_outer_top"
 contentGroup = "content.dungeonladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
-# Ladder - 3 placements
-[[object]]
-id = "loc.blast_mining_ladder_up"
-inherit = "loc.blast_mining_ladder_up"
-contentGroup = "content.ladder_up"
-
-# Ladder - 6 placements
-[[object]]
-id = "loc.blast_mining_ladder_down"
-inherit = "loc.blast_mining_ladder_down"
-contentGroup = "content.ladder_down"
 
 [object.params]
 "param.climb_anim" = "seq.human_pickupfloor"

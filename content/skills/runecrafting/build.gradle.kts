@@ -1,6 +1,8 @@
 plugins {
     id("base-conventions")
     id("integration-test-suite")
+    id("game-cache-test-conventions")
+
 }
 
 dependencies {
@@ -9,7 +11,6 @@ dependencies {
     implementation(projects.api.invStorage)
     implementation(projects.api.invtx)
     implementation(projects.api.player)
-    implementation(projects.api.pluginCommons)
     implementation(projects.api.registry)
     implementation(projects.api.script)
     implementation(projects.api.scriptAdvanced)

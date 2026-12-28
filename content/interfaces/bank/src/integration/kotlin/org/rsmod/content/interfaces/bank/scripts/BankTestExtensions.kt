@@ -6,6 +6,10 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import dev.openrune.types.aconverted.interf.IfButtonOp
+import com.google.inject.AbstractModule
+import com.google.inject.Scopes
+import org.rsmod.api.combat.weapon.scripts.WeaponAttackStylesScript
+import org.rsmod.api.combat.weapon.styles.AttackStyles
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.enumVarBit
 import org.rsmod.api.player.vars.intVarBit
@@ -15,6 +19,8 @@ import org.rsmod.content.interfaces.bank.BankFillerMode
 import org.rsmod.content.interfaces.bank.BankTab
 import org.rsmod.content.interfaces.bank.QuantityMode
 import org.rsmod.content.interfaces.bank.TabDisplayMode
+import org.rsmod.content.interfaces.bank.bankCapacity
+import org.rsmod.content.interfaces.bank.configs.BankConstants
 import org.rsmod.content.interfaces.bank.configs.BankSubComponents
 import org.rsmod.content.interfaces.bank.openBank
 import org.rsmod.game.entity.Player
@@ -74,6 +80,9 @@ val BANK_FILLER_RELEASE = IfButtonOp.Op7
 val BANK_FILLER_CLEAR_ALL = IfButtonOp.Op8
 val BANK_TAB_COLLAPSE = IfButtonOp.Op6
 val BANK_TAB_RELEASE_PLACEHOLDERS = IfButtonOp.Op7
+val MAIN_INV_CONFIGURE_CHARGES = IfButtonOp.Op9
+val MAIN_INV_PLACEHOLDER = IfButtonOp.Op10
+val MAIN_INV_EXAMINE = IfButtonOp.Op11
 
 var Player.bankTabSizeMain by intVarBit(BankTab.Main.sizeVarBit)
 var Player.bankTabSize1 by intVarBit(BankTab.Tab1.sizeVarBit)
@@ -96,8 +105,26 @@ fun GameTestScope.firstItemServerType(predicate: (ItemServerType) -> Boolean): I
 
 fun GameTestState.bank(player: Player): Inventory = player.invMap.getOrPut("inv.bank")
 
-fun GameTestState.openBank(player: Player): Inventory {
+fun GameTestState.runBankTest(testBody: GameTestScope.() -> Unit) {
+    runInjectedGameTest(
+        AttackStyles::class,
+        object : AbstractModule() {
+            override fun configure() {
+                bind(AttackStyles::class.java).`in`(Scopes.SINGLETON)
+            }
+        },
+        BankInvScript::class,
+        BankOpenScript::class,
+        BankSettingsScript::class,
+        WeaponAttackStylesScript::class,
+    ) { testBody() }
+}
+
+fun GameTestScope.bank(player: Player): Inventory = player.invMap.getOrPut("inv.bank")
+
+fun GameTestScope.openBank(player: Player): Inventory {
     val bank = bank(player)
+    player.bankCapacity = BankConstants.default_capacity
     player.openBank(eventBus)
     return bank
 }

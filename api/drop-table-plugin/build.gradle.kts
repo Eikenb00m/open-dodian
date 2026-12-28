@@ -7,7 +7,6 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.guice)
     implementation(libs.jackson.dataformat.toml)
     implementation(libs.jackson.module.kotlin)
     implementation(libs.kotlin.inline.logger)
@@ -16,6 +15,7 @@ dependencies {
     implementation(projects.api.dropTable)
     implementation(projects.api.random)
     implementation(projects.api.serverConfig)
+    implementation(projects.engine.events)
     implementation(projects.engine.game)
     implementation(projects.engine.plugin)
 }

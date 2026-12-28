@@ -4,6 +4,10 @@ Stappenplan van 28 december 2026. **Stap 2, 3 en het bouwen van het pakket zijn 
 `rev-243` (werkmap `build/ws243`): alle tests slagen en de server start. **Nog niet gedaan:** inloggen met een
 client, de launcher, live zetten en de merge naar `main`.
 
+Daarna is op branch `merge-openrune` heel OpenRune samengevoegd (stand `bace2cee3`, 137 commits). Die branch
+bevat `rev-243` en is de branch die live gaat. `rev-243` blijft staan als terugvalpunt zonder die merge. Wat er
+bij de merge is gekozen staat in [Heel OpenRune samengevoegd](#heel-openrune-samengevoegd).
+
 Alleen `revision` in de yaml aanpassen is niet genoeg. De server praat dan nog steeds het
 241-protocol. Deze onderdelen moeten op dezelfde revisie staan:
 
@@ -36,7 +40,7 @@ git worktree add build/ws243 -b rev-243 main
 
 ## 2. De code naar 243
 
-Voer dit uit in `build/ws243`. Haal **niet** heel OpenRune binnen: dat zijn 132 commits en 118 conflicten.
+Voer dit uit in `build/ws243`. Dit is de weg naar alleen 243, zonder de rest van OpenRune.
 
 ### 2a. Terug naar 242
 
@@ -172,7 +176,7 @@ de database terug. Alles wat spelers sindsdien deden is dan weg.
 
 ## 7. Afronden
 
-- [ ] Merge `rev-243` naar `main`. **Let op bij het pushen:** een andere revisie in `game.example.yml`
+- [ ] Merge `merge-openrune` naar `main`. **Let op bij het pushen:** een andere revisie in `game.example.yml`
       start op GitHub de workflow "Sync OSRS Revision". Die commit zelf op `main` en publiceert een
       openbare serverrelease. Wil je dat niet, zet dan `[skip ci]` in het bericht van de laatste commit.
 - [ ] De controles op pull requests hebben de release `gamevals-243` nodig. Alleen die maak je met de
@@ -181,3 +185,22 @@ de database terug. Alles wat spelers sindsdien deden is dan weg.
 - [ ] Werk [overzicht.md](overzicht.md), [OVERDRACHT.md](agent-tasks/OVERDRACHT.md) en de
       [roadmap](dodian-roadmap.md) bij: daar staat nog 241.
 - [ ] Verwijder de werkmap met `git worktree remove build/ws243`, niet met de Verkenner.
+
+## Heel OpenRune samengevoegd
+
+Uitgangspunt: wat Dodian bewust anders doet, blijft. De rest volgt OpenRune.
+
+- **Spawns:** OSRS-spawns die Dodian weghaalde blijven weg, en nieuwe spawnbestanden van OpenRune zijn niet
+  overgenomen. Nieuwe OSRS-bazen en -quests zitten dus in de code, maar staan niet in de wereld.
+- **Symbolen:** Dodian-nummers zijn gelijk gebleven. Nieuwe OpenRune-nummers die al in gebruik waren kregen
+  een ander nummer. Saves bewaren variabelen op naam en merken daar niets van.
+- **Drops:** de verdeling van buit loopt via `LootDelivery` van OpenRune. De Dodian-meldingen voor zeldzame
+  drops en eigen buit staan in `LootAnnouncer`. Met `overrides-only: true` laadt de server de OSRS-tabellen
+  van NPC's nog steeds niet, maar wel die van kraampjes, kisten en zakkenrollen: thieving kan niet zonder.
+- **Thieving:** het systeem van OpenRune, met de levels, XP, wachttijden en buit van Dodian voor de vijf
+  kraampjes in Ardougne en de kooien.
+- **Bank:** het vastzetten van vakjes komt van OpenRune. De pincode, de looting bag en "containers legen" zijn
+  van ons.
+- **Fletching:** helemaal van OpenRune; onze versie was daar een eerdere kopie van.
+- **Nieuwe instellingen** in `game.yml`, allemaal optioneel: `farming-growth-rate`, `auto-pickpocket`,
+  `auto-stall-theft`, `clue-scrolls.base-capacity` en `level-up-popup-interval`. Zie `game.example.yml`.

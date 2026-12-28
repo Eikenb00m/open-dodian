@@ -259,18 +259,6 @@ id = "loc.doti_villa_stairs"
 inherit = "loc.doti_villa_stairs"
 contentGroup = "content.auto_travel_up"
 
-# 1 placements
-[[object]]
-id = "loc.dragonshipgangplank_off"
-inherit = "loc.dragonshipgangplank_off"
-contentGroup = "content.auto_travel_cross"
-
-# 1 placements
-[[object]]
-id = "loc.dragonshipgangplank_on"
-inherit = "loc.dragonshipgangplank_on"
-contentGroup = "content.auto_travel_cross"
-
 # 3 placements
 [[object]]
 id = "loc.ds2_corsair_cove_stairs"

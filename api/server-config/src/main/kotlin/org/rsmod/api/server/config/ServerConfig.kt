@@ -53,8 +53,12 @@ public data class GameplayConfig(
     val dropRates: DropRatesYaml = DropRatesYaml(),
     @JsonProperty("drop-tables")
     val dropTables: DropTablesYaml = DropTablesYaml(),
+    @JsonProperty("clue-scrolls")
+    val clueScrolls: ClueScrollsYaml = ClueScrollsYaml(),
     @JsonProperty("level-up-popups")
     val levelUpPopups: Boolean = false,
+    @JsonProperty("level-up-popup-interval")
+    val levelUpPopupInterval: Int = 30,
     @JsonProperty("idle-logout")
     val idleLogout: Boolean = true,
     @JsonProperty("home-teleport-cooldown")
@@ -65,6 +69,11 @@ public data class GameplayConfig(
     @JsonProperty("bots-enabled")
     val botsEnabled: Boolean = true,
     @JsonProperty("run-energy") val runEnergy: RunEnergyYaml = RunEnergyYaml(),
+    @JsonProperty("farming-growth-rate") val farmingGrowthRate: Int = 1,
+    @JsonProperty("auto-pickpocket")
+    val autoPickpocket: Boolean = false,
+    @JsonProperty("auto-stall-theft")
+    val autoStallTheft: Boolean = false,
     val death: DeathYaml = DeathYaml(),
 )
 
@@ -79,6 +88,12 @@ public data class DeathYaml(
 @JsonIgnoreProperties(ignoreUnknown = true)
 public data class GravestonesYaml(
     val enabled: Boolean = true,
+)
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public data class ClueScrollsYaml(
+    @JsonProperty("base-capacity")
+    val baseCapacity: Int = 2,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -111,10 +126,6 @@ public data class QuestRequirementsYaml(
 @JsonIgnoreProperties(ignoreUnknown = true)
 public data class ServerConfig(
     val name: String,
-    /** Name shown in the server banner at the top of the screen; falls back to [name]. */
-    @JsonProperty("server-name") val serverName: String? = null,
-    /** Version shown after [serverName] in the server banner. */
-    val version: String? = null,
     @JsonProperty("game-port") val gamePort: Int,
     val revision: Int,
     val environment: String,
@@ -134,6 +145,10 @@ public data class ServerConfig(
     @JsonProperty("social-pm-trace-logs") val socialPmTraceLogs: Boolean = false,
     val links: LinksYaml = LinksYaml(),
     @JsonProperty("websocket") val webSocket: WebSocketBridgeConfig = WebSocketBridgeConfig(),
+    /** Name shown in the server banner at the top of the screen; falls back to [name]. */
+    @JsonProperty("server-name") val serverName: String? = null,
+    /** Version shown after [serverName] in the server banner. */
+    val version: String? = null,
 )
 
 /**

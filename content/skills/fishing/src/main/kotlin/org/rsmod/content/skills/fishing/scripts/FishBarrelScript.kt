@@ -7,7 +7,6 @@ import dev.openrune.rscm.RSCMType
 import jakarta.inject.Inject
 import org.rsmod.api.attr.AttributeKey
 import org.rsmod.api.config.refs.params
-import org.rsmod.api.invtx.invAdd
 import org.rsmod.api.invtx.invDel
 import org.rsmod.api.player.events.bank.BankEmptyContainers
 import org.rsmod.api.player.events.interact.HeldBanksideEvents
@@ -25,6 +24,7 @@ import org.rsmod.api.script.onOpHeld4
 import org.rsmod.api.script.onOpHeld5
 import org.rsmod.api.script.onOpHeldU
 import org.rsmod.api.table.fishing.FishingSpotRow
+import org.rsmod.content.interfaces.bank.bankAdd
 import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scripts.PluginScript
 import org.rsmod.plugin.scripts.ScriptContext
@@ -53,7 +53,7 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
 
         onEvent<SkillingActionCompleteEvent> {
             val ctx = context
-            if (ctx is SkillingActionContext.Product && ctx.source is SkillingProductSource.Fishing) {
+            if (ctx is SkillingActionContext.Product && ctx.source is SkillingProductSource.Fishing && ctx.count > 0) {
                 tryAutoDeposit(player, ctx.item)
             }
         }
@@ -89,17 +89,23 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
             player.mes("The fish barrel is empty.")
             return
         }
-        val bank = player.invMap.getOrPut("inv.bank")
         val iterator = store.entries.iterator()
+        var full = false
         while (iterator.hasNext()) {
             val entry = iterator.next()
-            if (player.invAdd(bank, entry.key, entry.value).success) {
+            val type = checkNotNull(ServerCacheManager.getItem(entry.key))
+            val added = player.bankAdd(type, entry.value)
+            if (added >= entry.value) {
                 iterator.remove()
+            } else {
+                entry.setValue(entry.value - added)
+                full = true
             }
         }
+        // UNVERIFIED: Bank capacity message (guess).
         player.mes(
-            if (store.isEmpty()) "You empty the fish barrel into your bank."
-            else "Your bank cannot hold all of the fish."
+            if (full) "You don't have enough space in your bank account."
+            else "You empty the fish barrel into your bank."
         )
     }
 
@@ -148,8 +154,8 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
         val iterator = store.entries.iterator()
         while (iterator.hasNext()) {
             val entry = iterator.next()
-            val result = invAdd(inv, entry.key, entry.value)
-            val added = if (result.success) entry.value else 0
+            val added =
+                invAdd(inv, entry.key, entry.value, strict = false, ignoreVirtualStorage = true).completed()
             if (added >= entry.value) {
                 iterator.remove()
             } else {
@@ -164,7 +170,7 @@ class FishBarrelScript @Inject constructor() : PluginScript() {
     private suspend fun ProtectedAccess.check(barrel: String) {
         val entries =
             contents().map { (name, count) ->
-                val display = ServerCacheManager.getItem(name.asRSCM(RSCMType.OBJ))?.name ?: name
+                val display = ServerCacheManager.getItem(name)?.name ?: name
                 display to count
             }
         for (text in FishBarrelMessages.checkTexts(entries)) {

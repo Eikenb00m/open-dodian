@@ -66,3 +66,27 @@ id = "npc.varrock_shopkeeper"
 inherit = "npc.generalshopkeeper1"
 moveRestrict = "NoMove"
 wanderRange = 0
+
+[[npc]]
+isServerOnly = true
+id = "npc.vm_info_booth_lady"
+inherit = "npc.vm_info_booth_lady"
+respawnDir = "East"
+wanderRange = 0
+moveRestrict = "NoMove"
+
+[[npc]]
+isServerOnly = true
+id = "npc.vm_museum_guard"
+inherit = "npc.vm_museum_guard"
+respawnDir = "South"
+wanderRange = 0
+moveRestrict = "NoMove"
+
+[[npc]]
+isServerOnly = true
+id = "npc.vm_museum_guard3"
+inherit = "npc.vm_museum_guard3"
+respawnDir = "West"
+wanderRange = 0
+moveRestrict = "NoMove"

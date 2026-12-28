@@ -1,5 +1,7 @@
 package org.rsmod.api.droptable
 
+import dtx.core.RollResult
+import dtx.core.flatten
 import org.rsmod.api.area.checker.AreaChecker
 import org.rsmod.api.random.GameRandom
 import org.rsmod.game.entity.Npc
@@ -16,6 +18,11 @@ public data class DropRollItem(
     public val isNothing: Boolean = false,
     /** A rare drop, announced to every player online. */
     public val broadcast: Boolean = false,
+    public val clue: ClueTier? = null,
+    /** Ticks on the ground, when the item does not follow the usual drop duration. */
+    public val duration: Int? = null,
+    /** Only ever visible to the receiver, instead of turning public after a minute. */
+    public val keepPrivate: Boolean = false,
 ) {
     public constructor(
         obj: String,
@@ -67,6 +74,13 @@ public fun DropRollItem.rollCount(random: GameRandom): Int {
     }
     return random.of(count.first, count.last)
 }
+
+public fun RollResult<DropRollItem>.toDropList(): List<DropRollItem> =
+    when (val result = flatten()) {
+        is RollResult.Nothing -> emptyList()
+        is RollResult.Single -> listOf(result.result)
+        is RollResult.ListOf -> result.results
+    }
 
 public fun nothingDrop(
     includeWhen: (Player) -> Boolean = { player -> !player.wearingRingOfWealth() },

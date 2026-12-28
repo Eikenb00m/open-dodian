@@ -26,7 +26,7 @@ class CoalBagScript : PluginScript() {
     }
 
     private fun BankEmptyContainers.emptyIntoBank() {
-        if ("obj.coal_bag" !in player.inv && !CoalBag.isOpenInInventory(player)) {
+        if (!CoalBag.isInInventory(player)) {
             return
         }
         val stored = CoalBag.storedAmount(player)
@@ -44,14 +44,14 @@ class CoalBagScript : PluginScript() {
             return
         }
 
-        val coalInInv = inv.count("obj.coal")
+        val coalInInv = inv.physicalCount("obj.coal")
         if (coalInInv <= 0) {
             mes("You don't have any coal to fill your coal bag with.")
             return
         }
 
         val toDeposit = minOf(coalInInv, freeSpace)
-        if (invDel(inv, "obj.coal", toDeposit).success) {
+        if (invDel(inv, "obj.coal", toDeposit, ignoreVirtualStorage = true).success) {
             CoalBag.addStored(player, toDeposit)
             mes("You fill the coal bag with $toDeposit coal.")
         }

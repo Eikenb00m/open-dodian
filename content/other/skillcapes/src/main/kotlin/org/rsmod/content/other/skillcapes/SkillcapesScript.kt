@@ -21,6 +21,7 @@ import org.rsmod.api.shops.currency.InvObjShopCurrency
 import org.rsmod.api.shops.operation.ShopOperationMap
 import org.rsmod.api.shops.operation.StandardCurrencyShopOperations
 import org.rsmod.api.shops.restock.ShopRestockProcess
+import org.rsmod.events.EventBus
 import org.rsmod.game.entity.Npc
 import org.rsmod.game.entity.Player
 import org.rsmod.plugin.scripts.PluginScript
@@ -38,6 +39,7 @@ constructor(
     private val shopOps: ShopOperationMap,
     private val restockProcess: ShopRestockProcess,
     private val marketPrices: MarketPrices,
+    private val eventBus: EventBus,
 ) : PluginScript() {
     override fun ScriptContext.startup() {
         registerShopOperations()
@@ -73,6 +75,7 @@ constructor(
                 currency = InvObjShopCurrency("obj.coins", "coin"),
                 restockProcess = restockProcess,
                 marketPrices = marketPrices,
+                eventBus = eventBus,
                 costOf = { type -> prices[type.id] ?: type.cost },
             )
         val rules = SkillcapeShopRules { type -> trimmedXp[type.id] }

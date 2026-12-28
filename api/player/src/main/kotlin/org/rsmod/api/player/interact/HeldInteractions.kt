@@ -3,7 +3,6 @@ package org.rsmod.api.player.interact
 import com.github.michaelbull.logging.InlineLogger
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM
-import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import dev.or2.central.account.Rights
@@ -17,6 +16,10 @@ import org.rsmod.api.player.dialogue.Dialogue
 import org.rsmod.api.player.events.interact.HeldContentEvents
 import org.rsmod.api.player.events.interact.HeldDropEvents
 import org.rsmod.api.player.events.interact.HeldObjEvents
+import org.rsmod.api.player.events.interact.ObservedAction
+import org.rsmod.api.player.events.interact.ObservedTarget
+import org.rsmod.api.player.events.interact.PlayerInteractionEvent
+import org.rsmod.api.player.events.interact.observeInteraction
 import org.rsmod.api.player.hook.GroundItemDropContext
 import org.rsmod.api.player.hook.GroundItemDropResolver
 import org.rsmod.api.player.hook.GroundItemDropSource
@@ -52,6 +55,19 @@ private constructor(
     private val equipOp: HeldEquipOp,
 ) {
     private val logger = InlineLogger()
+
+    private suspend fun observed(
+        access: ProtectedAccess,
+        type: ItemServerType,
+        slot: Int,
+        op: HeldOp,
+        block: suspend () -> Unit,
+    ) {
+        eventBus.observeInteraction(
+            { PlayerInteractionEvent(access.player, ObservedTarget.Held(type, slot), ObservedAction.Option(op.slot)) },
+            block,
+        )
+    }
 
     public suspend fun interact(
         access: ProtectedAccess,
@@ -134,11 +150,11 @@ private constructor(
             return
         }
         when (op) {
-            HeldOp.Op1 -> access.opHeld1(obj, type, inventory, invSlot)
-            HeldOp.Op2 -> access.opHeld2(obj, type, inventory, invSlot)
-            HeldOp.Op3 -> access.opHeld3(obj, type, inventory, invSlot)
-            HeldOp.Op4 -> access.opHeld4(obj, type, inventory, invSlot)
-            HeldOp.Op5 -> access.opHeld5(obj, type, inventory, invSlot)
+            HeldOp.Op1 -> observed(access, type, invSlot, op) { access.opHeld1(obj, type, inventory, invSlot) }
+            HeldOp.Op2 -> observed(access, type, invSlot, op) { access.opHeld2(obj, type, inventory, invSlot) }
+            HeldOp.Op3 -> observed(access, type, invSlot, op) { access.opHeld3(obj, type, inventory, invSlot) }
+            HeldOp.Op4 -> observed(access, type, invSlot, op) { access.opHeld4(obj, type, inventory, invSlot) }
+            HeldOp.Op5 -> observed(access, type, invSlot, op) { access.opHeld5(obj, type, inventory, invSlot) }
         }
     }
 
@@ -405,7 +421,7 @@ constructor(
             val event = HeldDropEvents.Release(player, dropSlot, obj, internal)
             eventBus.publish(event)
 
-            val type = ServerCacheManager.getItem(internal.asRSCM(RSCMType.OBJ)) ?: return
+            val type = ServerCacheManager.getItem(internal) ?: return
 
             val message = type.paramOrNull(params.release_note_message)
             message?.let(player::mes)
@@ -439,7 +455,7 @@ constructor(
         val thresholdWarning = player.vars["varbit.option_dropwarning_on"] == 1
         if (thresholdWarning) {
             val threshold = player.vars["varbit.option_dropwarning_value"]
-            val cost = (marketPrices[type] ?: 0) * obj.count
+            val cost = (marketPrices[type] ?: 0).toLong() * obj.count
             if (cost >= threshold) {
                 access.dropWithWarning(inventory, dropSlot, obj, type)
                 return

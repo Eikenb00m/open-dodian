@@ -30,6 +30,8 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
 
     private val tablesByNpc: MutableMap<String, MutableList<RSDropTable<Player, DropRollItem>>> = hashMapOf()
     private val tablesByLoc: MutableMap<String, RSDropTable<Player, DropRollItem>> = hashMapOf()
+    private val tablesByPickpocket: MutableMap<String, RSDropTable<Player, DropRollItem>> =
+        hashMapOf()
     private val tomlTablesByNpc: MutableMap<String, MutableSet<String>> = hashMapOf()
 
     /** Npcs owned by a table under [OVERRIDE_DIR]; every other table skips them. */
@@ -41,13 +43,14 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
         val scan = PluginClasspathScan.scan
         val (tomlCount, tomlDuration) = measureTimedValue { loadTomlTables(scan, tomlResolver) }
         val (annotatedCount, annotatedDuration) = measureTimedValue { loadAnnotatedTables(scan) }
-        logger.info {
+        logger.debug {
             "DropTableRegistry: $tomlCount toml table(s) loaded in $tomlDuration; " +
                 "$annotatedCount annotated table(s) loaded in $annotatedDuration"
         }
     }
 
-    public fun forNpc(npc: Npc): RSDropTable<Player, DropRollItem>? = forNpc(npc, areaChecker = null)
+    public fun forNpc(npc: Npc): RSDropTable<Player, DropRollItem>? =
+        forNpc(npc, areaChecker = null)
 
     public fun forNpc(
         npc: Npc,
@@ -83,6 +86,9 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
 
     public fun forLoc(loc: String): RSDropTable<Player, DropRollItem>? = tablesByLoc[loc]
 
+    public fun forPickpocket(key: String): RSDropTable<Player, DropRollItem>? =
+        tablesByPickpocket[key]
+
     /**
      * Parsing (file I/O + Jackson decode) runs in parallel since each resource is independent;
      * [register] mutates shared maps, so it's applied back on the calling thread afterward.
@@ -97,7 +103,8 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
             tomlResources
                 .parallelStream()
                 .map { resource ->
-                    val raw = DropTableTomlTextFixer.hoistTableLevelKeys(resource.getContentAsString())
+                    val raw =
+                        DropTableTomlTextFixer.hoistTableLevelKeys(resource.getContentAsString())
                     val def = mapper.readValue<TomlDropTableDef>(raw)
                     val table = DropTableTomlParser.parse(def, resolver, sourcePath = resource.path)
                     table to resource.path.contains(OVERRIDE_DIR)
@@ -122,12 +129,9 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
      */
     private fun loadAnnotatedTables(scan: ScanResult): Int {
         val candidates = scan.getClassesWithFieldAnnotation(RegisterDropTable::class.java.name)
-        val kept =
-            if (overridesOnly) candidates.filterNot { it.name.startsWith(DROPS_PACKAGE) }
-            else candidates
-        val loaded = kept.parallelStream().map { classInfo -> classInfo.loadClass() }.toList()
+        val loaded = candidates.parallelStream().map { classInfo -> classInfo.loadClass() }.toList()
         loaded.forEach { clazz -> registerAnnotatedFields(clazz) }
-        return kept.size
+        return candidates.size
     }
 
     private fun registerAnnotatedFields(clazz: Class<*>) {
@@ -146,7 +150,8 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
                 field.isAccessible = true
                 @Suppress("UNCHECKED_CAST")
                 val table = field.get(null) as RSDropTable<Player, DropRollItem>
-                register(table, DropTableSource.Annotation)
+                val skipNpcs = overridesOnly && clazz.name.startsWith(DROPS_PACKAGE)
+                register(table, DropTableSource.Annotation, skipNpcs)
             } catch (exception: Exception) {
                 throw IllegalStateException(
                     "Failed to register drop table from ${clazz.name}.${field.name}",
@@ -156,13 +161,18 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
         }
     }
 
-    private fun register(table: RSDropTable<Player, DropRollItem>, source: DropTableSource) {
-        check(table.npcs.isNotEmpty() || table.locs.isNotEmpty()) {
-            "Drop table '${table.tableIdentifier}' must define at least one npc or loc."
+    /** [skipNpcs] leaves out the npcs of a table but keeps its locs and pickpockets. */
+    private fun register(
+        table: RSDropTable<Player, DropRollItem>,
+        source: DropTableSource,
+        skipNpcs: Boolean = false,
+    ) {
+        check(table.npcs.isNotEmpty() || table.locs.isNotEmpty() || table.pickpockets.isNotEmpty()) {
+            "Drop table '${table.tableIdentifier}' must define at least one npc, loc or pickpocket."
         }
 
         table.npcs.forEach { npc ->
-            if (npc in overriddenNpcs) {
+            if (skipNpcs || npc in overriddenNpcs) {
                 return@forEach
             }
             val existing = tablesByNpc.getOrPut(npc) { mutableListOf() }
@@ -178,6 +188,14 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
                 "Duplicate drop table for loc '$loc': '${tablesByLoc[loc]?.tableIdentifier}' and '${table.tableIdentifier}'."
             }
             tablesByLoc[loc] = table
+        }
+
+        table.pickpockets.forEach { key ->
+            check(!tablesByPickpocket.containsKey(key)) {
+                "Duplicate pickpocket drop table for '$key': " +
+                    "'${tablesByPickpocket[key]?.tableIdentifier}' and '${table.tableIdentifier}'."
+            }
+            tablesByPickpocket[key] = table
         }
     }
 
@@ -214,8 +232,10 @@ constructor(tomlResolver: DropTableTomlResolver, config: ServerConfig) {
             when {
                 source == DropTableSource.Annotation && tomlLoaded ->
                     " Remove the @RegisterDropTable Kotlin definition or the TOML file under drops/tables/."
+
                 source == DropTableSource.Toml ->
                     " Duplicate TOML drop tables cannot target the same npc."
+
                 else ->
                     " Remove duplicate @RegisterDropTable definitions."
             }

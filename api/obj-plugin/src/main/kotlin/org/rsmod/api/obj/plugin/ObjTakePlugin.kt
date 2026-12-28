@@ -35,27 +35,28 @@ constructor(
             mes(denial)
             return
         }
-        if (!takeStorer.canStore(player, type, obj.count) && !player.hasInvSpace(obj)) {
+        val internal = type.gameval
+        if (!takeStorer.canStore(player, type, obj.count) && !player.hasInvSpace(obj, internal)) {
             player.mes(Constants.dm_take_invspace)
             return
         }
         player.resetAnim()
         if (player.coords != obj.coords) {
-            takeFar(obj)
+            takeFar(obj, internal)
         } else {
             soundSynth("synth.pick2")
-            player.takeClose(obj)
+            player.takeClose(obj, internal)
         }
     }
 
-    private suspend fun ProtectedAccess.takeFar(obj: Obj) {
+    private suspend fun ProtectedAccess.takeFar(obj: Obj, internal: String) {
         delay(1)
         anim("seq.human_pickuptable")
         soundSynth("synth.pick2")
-        player.takeClose(obj)
+        player.takeClose(obj, internal)
     }
 
-    private fun Player.takeClose(obj: Obj) {
+    private fun Player.takeClose(obj: Obj, internal: String) {
         val type = ServerCacheManager.getItem(obj.type)
         if (type != null && takeStorer.canStore(this, type, obj.count)) {
             if (!repo.del(obj)) {
@@ -67,7 +68,7 @@ constructor(
             }
             return
         }
-        val take = transaction(obj)
+        val take = transaction(obj, internal)
         if (take.failure) {
             mes(Constants.dm_take_invspace)
             return
@@ -79,10 +80,11 @@ constructor(
         take.commitAll()
     }
 
-    private fun Player.hasInvSpace(obj: Obj): Boolean = transaction(obj).success
+    private fun Player.hasInvSpace(obj: Obj, internal: String): Boolean =
+        transaction(obj, internal).success
 
-    private fun Player.transaction(obj: Obj): TransactionResultList<InvObj> =
-        invAdd(inv, obj.type, obj.count, autoCommit = false)
+    private fun Player.transaction(obj: Obj, internal: String): TransactionResultList<InvObj> =
+        invAdd(inv, internal, obj.count, autoCommit = false)
 
     private companion object {
         const val FALLBACK_DURATION = 200

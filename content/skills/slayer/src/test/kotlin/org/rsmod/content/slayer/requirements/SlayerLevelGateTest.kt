@@ -1,8 +1,6 @@
 package org.rsmod.content.slayer.requirements
 
 import dev.openrune.ServerCacheManager
-import dev.openrune.rscm.RSCM.asRSCM
-import dev.openrune.rscm.RSCMType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -16,7 +14,7 @@ import org.rsmod.content.slayer.core.DodianTask
 @ResourceLock("ServerCacheManager")
 class SlayerLevelGateTest {
     private fun required(symbol: String) =
-        SlayerLevelGate.required(ServerCacheManager.getNpc(symbol.asRSCM(RSCMType.NPC))!!)
+        SlayerLevelGate.required(ServerCacheManager.getNpc(symbol)!!)
 
     @Test
     fun `a gargoyle needs the level Dodian hands the task out at`() {

@@ -2,7 +2,6 @@ package org.rsmod.content.skills.magic.spell.teleports
 
 import dev.openrune.ServerCacheManager
 import dev.openrune.rscm.RSCM
-import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.aconverted.interf.IfButtonOp
 import jakarta.inject.Inject
@@ -11,6 +10,8 @@ import org.rsmod.api.combat.commons.magic.MagicSpell
 import org.rsmod.api.combat.manager.MagicRuneManager
 import org.rsmod.api.combat.manager.MagicRuneManager.Companion.isFailure
 import org.rsmod.api.config.refs.params
+import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
+import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.hook.PlayerTeleportValidator
 import org.rsmod.api.player.hook.TeleportType
 import org.rsmod.api.player.output.ChatType
@@ -49,7 +50,7 @@ constructor(
     }
 
     private fun SpellTeleport.resolveSpell(): MagicSpell? {
-        val spellObj = ServerCacheManager.getItem(spellObj.asRSCM(RSCMType.OBJ)) ?: return null
+        val spellObj = ServerCacheManager.getItem(spellObj) ?: return null
         return spells.getObjSpell(spellObj)
     }
 
@@ -160,6 +161,10 @@ constructor(
         val allowed = canTeleport()
         vars[Busy] = 0
         if (allowed) {
+            task.teleport.resolveSpell()?.let { spell ->
+                val cast = SkillingActionContext.SpellCast(spell.obj)
+                publish(SkillingActionCompleteEvent(player, cast))
+            }
             telejump(landingSquare(CoordGrid(task.destination), task.teleport.landingRadius))
         }
         resetAnim()
@@ -179,7 +184,12 @@ constructor(
 
     private fun ProtectedAccess.consumeRequirements(spell: MagicSpell): Boolean {
         if (spell.objReqs.isEmpty()) {
-            return runes.canCastSpell(player, spell)
+            val allowed = runes.canCastSpell(player, spell)
+            if (allowed) {
+                val cast = SkillingActionContext.SpellCast(spell.obj)
+                publish(SkillingActionCompleteEvent(player, cast))
+            }
+            return allowed
         }
         return !runes.attemptCast(player, spell).isFailure()
     }

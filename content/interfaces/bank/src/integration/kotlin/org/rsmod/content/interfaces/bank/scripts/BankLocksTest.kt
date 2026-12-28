@@ -337,7 +337,7 @@ class BankLocksTest {
     }
 
     private fun GameTestState.locksTest(body: GameTestScope.() -> Unit) =
-        runGameTest(BankInvScript::class, BankLocksScript::class) {
+        runGameTest(BankInvScript::class, BankSlotLockScript::class) {
             player.clearAllInvs()
             bank.fillNulls()
             player.bankCapacity = CAPACITY

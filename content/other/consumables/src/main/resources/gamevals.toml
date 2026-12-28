@@ -5,6 +5,7 @@ potion_effect=65508
 
 [gamevals.dbrow]
 shrimp=64590
+araxyte_venom_sac=50102
 anchovies=64589
 sardine=64588
 herring=64587
@@ -237,6 +238,8 @@ bowl_of_sweetcorn=64368
 cooked_giant_crab_meat=64367
 cooked_sunlight_antelope=64366
 cooked_moonlight_antelope=64365
+neypotzli_bream=50242
+neypotzli_moss_lizard=50243
 bowl_of_onion=64364
 bowl_of_tomato=64363
 bowl_of_chilli=64362

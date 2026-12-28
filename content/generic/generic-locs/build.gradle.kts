@@ -5,15 +5,16 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.api.pluginCommons)
     implementation(projects.content.interfaces.bank)
     implementation(projects.api.combat.combatWeapon)
     implementation(projects.api.combat.combatCommons)
+    testImplementation(projects.api.invPlugin)
+    testImplementation(projects.api.invStorage)
+    testImplementation(projects.api.registry)
     integrationImplementation(projects.content.interfaces.bank)
     integrationImplementation(projects.content.interfaces.equipment)
     integrationImplementation(projects.api.combat.combatWeapon)
     integrationImplementation(projects.api.death)
     integrationImplementation(projects.api.deathPlugin)
     integrationImplementation(projects.api.hitPlugin)
-    testImplementation(projects.api.invStorage)
 }

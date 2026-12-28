@@ -41,6 +41,8 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 var Player.gameframeTopLevel by intVarBit("varbit.gameframe_toplevel")
 private var Player.stoneArrangements by boolVarBit("varbit.resizable_stone_arrangement")
+private var Player.simulateMobile by boolVarBit("varbit.osm_simulate")
+private var Player.hideMobileHotkeys by boolVarBit("varbit.osm_hide_hotkeys")
 lateinit var gameframes: Map<Int, Gameframe>
 
 private val STONE_EVENTS = listOf(IfEvent.Op1, IfEvent.Op2, IfEvent.Op3, IfEvent.Op4, IfEvent.Op5, IfEvent.Op6)
@@ -58,6 +60,7 @@ internal constructor(
     private lateinit var stoneOps: Map<String, Int>
     private lateinit var default: Gameframe
     private lateinit var fullscreen: Gameframe
+    private var mobile: Gameframe? = null
     private var Player.orbsMinimized by boolVarBit("varbit.minimap_toggle")
     private val Player.newAccount by boolVarBit("varbit.new_player_account")
     private var Player.welcomeLastLogin by intVarp("varp.if1")
@@ -90,9 +93,28 @@ internal constructor(
     }
 
     private fun Player.openLoginGameframe() {
+        simulateMobile = ui.clientPlatform.isMobile
+        if (ui.clientPlatform.isMobile) {
+            hideMobileHotkeys = false
+        }
+        val mobileFrame = mobile.takeIf { ui.clientPlatform.isMobile }
+        if (mobileFrame != null) {
+            openAndTrackGameframe(mobileFrame)
+            sendAllStoneEvents()
+            return
+        }
+
         val gameframe = gameframes[gameframeTopLevel]
         val target =
-            if (gameframe != null && gameframe.isGameplay && gameframe.resizable == ui.frameResizable) {
+            if (
+                gameframe != null &&
+                    !gameframe.mobile &&
+                    gameframe.isGameplay &&
+                    gameframe.resizable == ui.frameResizable
+            ) {
+                if (gameframe.resizable) {
+                    stoneArrangements = gameframe.stoneArrangement
+                }
                 gameframe
             } else {
                 val fallback = selectFallback(ui.frameResizable, stoneArrangements) ?: default
@@ -138,6 +160,14 @@ internal constructor(
         changeGameframe(resolveGameframeMove(from = fullscreen, dest = dest))
     }
 
+    private fun Player.openAndTrackGameframe(gameframe: Gameframe) {
+        ui.frameResizable = gameframe.resizable
+        gameframeTopLevel = gameframe.topLevel.asRSCM(RSCMType.INTERFACE)
+        stoneArrangements = gameframe.stoneArrangement
+        ifOpenTop(gameframe.topLevel)
+        openGameframe(gameframe, eventBus)
+    }
+
     public fun Player.queueGameframeMove(gameframe: Gameframe) {
         val settingsClientMode = ui.frameResizable != gameframe.resizable
         if (settingsClientMode) {
@@ -163,8 +193,17 @@ internal constructor(
         ifSetEvents(stone, -1..-1, *STONE_EVENTS.take(ops).toTypedArray())
     }
 
+    /** Mobile has its own orb layout, and a separate variant again for the minimised minimap. */
+    private fun Player.orbsInterface(minimized: Boolean): String =
+        when {
+            ui.clientPlatform.isMobile && minimized -> "interface.orbs_osm_nomap"
+            ui.clientPlatform.isMobile -> "interface.orbs_osm"
+            minimized -> "interface.orbs_nomap"
+            else -> "interface.orbs"
+        }
+
     private fun Player.moveXpDrops() {
-        ifOpenOverlay("interface.orbs", "component.toplevel_osrs_stretch:orbs", eventBus)
+        ifOpenOverlay(orbsInterface(minimized = false), "component.toplevel_osrs_stretch:orbs", eventBus)
     }
 
     companion object {
@@ -188,7 +227,9 @@ internal constructor(
             if (!requiresIntermediate) {
                 return null
             }
-            return gameframes.values.first { it.hasFlags(resizable = true, stoneArrangements) }
+            return gameframes.values.first {
+                !it.mobile && it.hasFlags(resizable = true, stoneArrangements)
+            }
         }
 
         private fun Gameframe.hasFlags(resizable: Boolean, stoneArrangements: Boolean): Boolean {
@@ -220,16 +261,17 @@ internal constructor(
             }
         }
 
-        this.ifOpenOverlay(if (orbsMinimized && dest.resizable) "interface.orbs_nomap" else "interface.orbs", "component.toplevel_osrs_stretch:orbs", eventBus)
+        this.ifOpenOverlay(orbsInterface(orbsMinimized && dest.resizable), "component.toplevel_osrs_stretch:orbs", eventBus)
         Cinematic.syncMinimapState(this)
     }
 
     private fun selectFallback(resizable: Boolean, stoneArrangements: Boolean): Gameframe? {
-        val priority = gameframes.values.firstOrNull { it.hasFlags(resizable, stoneArrangements) }
+        val desktop = gameframes.values.filterNot(Gameframe::mobile)
+        val priority = desktop.firstOrNull { it.hasFlags(resizable, stoneArrangements) }
         if (priority != null) {
             return priority
         }
-        return gameframes.values.firstOrNull { it.isGameplay && it.resizable == resizable }
+        return desktop.firstOrNull { it.isGameplay && it.resizable == resizable }
     }
 
     private fun loadAll() {
@@ -237,7 +279,8 @@ internal constructor(
         moveEvents = loader.loadMoveEvents().mapMoveEvents()
         stoneOps = loader.loadStoneOps()
         default = selectDefault(gameframes.values)
-        fullscreen = gameframes.values.single { !it.isGameplay }
+        fullscreen = gameframes.values.single { !it.isGameplay && !it.mobile }
+        mobile = gameframes.values.firstOrNull(Gameframe::mobile)
     }
 
     private fun Map<String, String>.mapMoveEvents(): List<MoveEvent> {

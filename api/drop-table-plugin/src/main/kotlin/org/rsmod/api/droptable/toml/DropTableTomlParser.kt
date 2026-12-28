@@ -5,6 +5,7 @@ import dtx.rs.RSGuaranteedTable
 import dtx.rs.RSPreRollTable
 import dtx.rs.RSWeightedTable
 import org.rsmod.api.droptable.ChanceRollStyle
+import org.rsmod.api.droptable.ClueTier
 import org.rsmod.api.droptable.DropChanceTableScope
 import org.rsmod.api.droptable.DropRollItem
 import org.rsmod.api.droptable.DropWeightedTableScope
@@ -52,6 +53,7 @@ public object DropTableTomlParser {
                 val item =
                     buildItem(
                         entry.obj,
+                        entry.clue,
                         parseCount(entry),
                         entry.toHooks(),
                         resolver,
@@ -106,10 +108,11 @@ public object DropTableTomlParser {
             entry.shared != null -> {
                 entry.weight weight resolver.sharedTable(entry.shared)
             }
-            entry.obj != null -> {
+            entry.obj != null || entry.clue != null -> {
                 val item =
                     buildItem(
                         entry.obj,
+                        entry.clue,
                         parseCount(entry),
                         entry.toHooks(),
                         resolver,
@@ -124,7 +127,7 @@ public object DropTableTomlParser {
             else ->
                 error(
                     "Main entry in '$sourcePath' with weight ${entry.weight} " +
-                        "must define obj, shared, or nothing = true.",
+                        "must define obj, clue, shared, or nothing = true.",
                 )
         }
     }
@@ -190,6 +193,7 @@ public object DropTableTomlParser {
         val item =
             buildItem(
                 entry.obj,
+                entry.clue,
                 parseCount(entry),
                 entry.toHooks(),
                 resolver,
@@ -219,13 +223,17 @@ public object DropTableTomlParser {
     }
 
     private fun buildItem(
-        obj: String,
+        obj: String?,
+        clue: String?,
         count: ParsedCount,
         hooks: TomlDropHooks,
         resolver: DropTableTomlResolver,
         broadcast: Boolean,
     ): DropRollItem {
-        val config = PendingDropItemConfig(obj, count.range)
+        val tier = clue?.let(ClueTier::parse)
+        val key = tier?.boxObj ?: obj ?: error("Drop entry must define obj or clue.")
+        val config = PendingDropItemConfig(key, count.range)
+        config.clue = tier
         config.countChoices = count.choices
         resolver.applyHooks(config, hooks)
         return config.toItem().copy(broadcast = broadcast)
@@ -275,7 +283,6 @@ public object DropTableTomlParser {
         TomlDropHooks(
             shouldDropLootingBag = shouldDropLootingBag,
             shouldDropBrimstoneKey = shouldDropBrimstoneKey,
-            clueScrollBox = clueScrollBox,
             quest = quest,
             questMode = questMode,
         )
@@ -284,7 +291,6 @@ public object DropTableTomlParser {
         TomlDropHooks(
             shouldDropLootingBag = shouldDropLootingBag,
             shouldDropBrimstoneKey = shouldDropBrimstoneKey,
-            clueScrollBox = clueScrollBox,
             quest = quest,
             questMode = questMode,
         )
@@ -293,7 +299,6 @@ public object DropTableTomlParser {
         TomlDropHooks(
             shouldDropLootingBag = shouldDropLootingBag,
             shouldDropBrimstoneKey = shouldDropBrimstoneKey,
-            clueScrollBox = clueScrollBox,
             requireRingOfWealth = requireRingOfWealth,
             excludeRingOfWealth = excludeRingOfWealth,
             requireWilderness = requireWilderness,

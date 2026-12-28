@@ -1,6 +1,8 @@
 package org.rsmod.api.account.character.main
 
 import dev.or2.central.account.Rights
+import dev.openrune.ServerCacheManager
+import dev.openrune.types.varp.VarpLifetime
 import jakarta.inject.Inject
 import java.time.LocalDateTime
 import java.time.ZoneOffset
@@ -43,7 +45,11 @@ public class CharacterAccountApplier @Inject constructor() :
         player.xpRate = c.xpRate
         player.previousLogin = c.lastLogin
         player.lastLogin = LocalDateTime.now()
-        player.vars.backing.putAll(c.varps)
+        for ((id, value) in c.varps) {
+            if (ServerCacheManager.getVarp(id)?.scope != VarpLifetime.Temp) {
+                player.vars.backing.put(id, value)
+            }
+        }
         if (c.attrs.isNotEmpty()) {
             player.attr.putAllFromPersistence(c.attrs)
         }

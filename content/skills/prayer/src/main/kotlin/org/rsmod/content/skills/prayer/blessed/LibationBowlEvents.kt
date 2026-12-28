@@ -1,8 +1,12 @@
 package org.rsmod.content.skills.prayer.blessed
 
+import org.rsmod.api.player.events.prayer.PrayerSkillAction
+import org.rsmod.api.player.events.skilling.SkillingActionCompleteEvent
+import org.rsmod.api.player.events.skilling.SkillingActionContext
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.stat.basePrayerLvl
 import org.rsmod.api.player.stat.prayerLvl
+import org.rsmod.api.player.stat.skillCycles
 import org.rsmod.api.player.stat.statSub
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.script.onOpLoc1
@@ -86,42 +90,39 @@ class LibationBowlEvents : PluginScript() {
         val wineXpPerShard = if (libationSunfire == 1) 6.0 else 5.0
         val availableShards = inv.count("obj.blessed_bone_shard")
         val wineCharges = libationWineCharges
-        val prayerShardCapacity = player.prayerLvl / 2
-        val count = minOf(100, availableShards, wineCharges, prayerShardCapacity)
-        if (count <= 0) {
-            return
-        }
+        val count = minOf(100, availableShards, wineCharges)
         val consumedCount = player.countConsumed(count)
 
         player.anim("seq.human_pray_blessed_bone_shards_01")
         if (consumedCount > 0) {
             invDel(inv, "obj.blessed_bone_shard", consumedCount)
         }
-        libationWineCharges = (wineCharges - count).coerceAtLeast(0)
+        if (consumedCount < availableShards) {
+            libationWineCharges = wineCharges - count
+        }
         statSub("stat.prayer", constant = 2, percent = 0)
-        statAdvance("stat.prayer", count * wineXpPerShard)
+        val xp = count * wineXpPerShard
+        statAdvance("stat.prayer", xp)
+        val offered = PrayerSkillAction.Offered("obj.blessed_bone_shard", count, xp)
+        publish(SkillingActionCompleteEvent(player, SkillingActionContext.Prayer(offered)))
 
-        if (libationWineCharges <= 0) {
-            if (!tryAutoRefillLibationBowl()) {
-                mes("The libation bowl runs dry.")
-                return
-            }
+        if (!canContinueLibationSacrifice(task)) {
+            return
         }
-
-        if (canLibationSacrifice(task)) {
-            weakQueue("queue.prayer_libation_sacrifice", 4, task)
+        if (libationWineCharges == 0 && !tryAutoRefillLibationBowl()) {
+            mes("The libation bowl runs dry.")
+            return
         }
+        weakQueue("queue.prayer_libation_sacrifice", player.skillCycles("stat.prayer", 4), task)
     }
 
-    private fun ProtectedAccess.canLibationSacrifice(task: LibationTask): Boolean {
-        return when {
-            !isWithinDistance(task.loc, 1) -> false
-            libationWineCharges <= 0 -> false
-            inv.count("obj.blessed_bone_shard") <= 0 -> false
-            player.prayerLvl < 2 -> false
-            else -> true
-        }
-    }
+    private fun ProtectedAccess.canLibationSacrifice(task: LibationTask): Boolean =
+        libationWineCharges > 0 && canContinueLibationSacrifice(task)
+
+    private fun ProtectedAccess.canContinueLibationSacrifice(task: LibationTask): Boolean =
+        isWithinDistance(task.loc, 1) &&
+            player.prayerLvl >= 2 &&
+            inv.contains("obj.blessed_bone_shard")
 
     private fun ProtectedAccess.tryAutoRefillLibationBowl(): Boolean {
         val preferredSunfire = libationSunfire == 1
@@ -148,5 +149,4 @@ class LibationBowlEvents : PluginScript() {
 
     private var ProtectedAccess.libationWineCharges by intVarBit("varbit.varlamore_prayer_winequant")
     private var ProtectedAccess.libationSunfire by intVarBit("varbit.varlamore_prayer_winetype")
-
 }
