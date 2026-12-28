@@ -27,10 +27,10 @@ De eigenaar koos op 28 december 2026 voor de eerste, met een losse extensie en e
 
 ```text
 Speler:       [Highscores show the wrong level]
-Uberon Bugs:  Thanks! Noted as bug #11.
-Uberon Bugs:  What did you do right before it happened?
+Uberon:       Thanks! Noted as bug #11.
+Uberon:       What did you do right before it happened?
 Speler:       I searched my own name.
-Uberon Bugs:  Thanks, noted! Bug #11 is now filed under: website.
+Uberon:       Thanks, noted! Bug #11 is now filed under: website.
 ```
 
 - Het eerste antwoord komt meestal binnen twee minuten.
@@ -63,7 +63,8 @@ de extensie.
 - Alles wat al bekend is slaat hij over, zoals nu bij Discord.
 - Twee nieuwe instellingen in het blok `bugs`: het adres van het forum en het geheim. Leeg betekent
   uit; Discord werkt dan gewoon door.
-- Is het forum onbereikbaar, dan blijven antwoorden staan en probeert hij het later opnieuw.
+- Is het forum onbereikbaar, wacht het onderwerp op goedkeuring of staat het in een ander forumdeel, dan
+  probeert hij het later opnieuw, ongeveer een week lang. Bij een verwijderd onderwerp vervalt het antwoord.
 - De tekst "see the Discord post" bij bijlagen wordt "see the post".
 
 ## Testen
@@ -75,7 +76,7 @@ de extensie.
 
 ## Wat de eigenaar doet
 
-1. De gebruiker `Uberon Bugs` aanmaken op het forum.
+1. De gebruiker `Uberon` aanmaken op het forum.
 2. De extensie uploaden en aanzetten, en daar de drie instellingen invullen.
 3. Hetzelfde geheim en het adres in de instellingen van Central zetten.
 4. In de omschrijving van het forumdeel zetten dat een dupe of lek privé naar staff moet.
