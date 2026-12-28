@@ -61,13 +61,8 @@ publieke thuisadres in.
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
 
-**Werk voortaan vanuit `main`.** Die heeft sinds 28 december in alle drie de repo's dezelfde code als live:
-
-| Repo | `main` op de pc | `main` op GitHub |
-|---|---|---|
-| open-dodian | gelijk aan live | gelijk aan live |
-| Ub3rOn-Central-Server | gelijk aan live, plus een testreparatie | loopt achter, nog niet gepusht |
-| dodian-forum | gelijk aan live | loopt achter, nog niet gepusht |
+**Werk voortaan vanuit `main`.** Die heeft sinds 28 december in alle drie de repo's dezelfde programmacode als
+live, op de pc en op GitHub. Central heeft in `main` ook een herstelde test.
 
 In de hoofdmap van open-dodian staan `game.yml` en de cache op 241. Je kunt daar dus een pakket maken.
 
@@ -94,7 +89,7 @@ de gebouwde cache.
 | `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
 
 Bij Central zitten `fix-whitelist-login` (werkmap `build/central-fix`) en `td16-forum-roles` in `main`,
-bij het forum `td16-forum-roles`. Ze kunnen weg zodra `main` daar gepusht is. Verwijder werkmappen met
+bij het forum `td16-forum-roles`. Ze kunnen weg, ook op GitHub. Verwijder werkmappen met
 `git worktree remove`, niet met de Verkenner.
 
 De oude branches zijn op 28 december verwijderd. In `.claude/reservekopie-2026-12-28` op de pc staan hun
