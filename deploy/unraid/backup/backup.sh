@@ -16,7 +16,7 @@ TARGET="${TARGET:-$DISK/backups/dodian}"
 APPDATA="${APPDATA:-/mnt/user/appdata}"
 KEEP="${KEEP:-30}"
 KEEP_MONTHS="${KEEP_MONTHS:-24}"
-# Optional second disk, such as /mnt/disks/USB_DISK. The copy goes in its folder dodian-backups.
+# Optional second disk, such as /mnt/disks/USB_DISK. The copy goes in its folder dodian.
 COPY_DISK="${COPY_DISK:-}"
 TEST_DB="dodian_backup_test"
 NOTIFY="/usr/local/emhttp/webGui/scripts/notify"
@@ -118,7 +118,7 @@ prune "$TARGET" "settings-*.tar.gz" "$KEEP"
 echo "Back-up klaar: $dump ($(du -h "$dump" | cut -f1)) en $(basename "$settings")"
 
 if [ -n "$COPY_DISK" ]; then
-    copy="$COPY_DISK/dodian-backups"
+    copy="$COPY_DISK/dodian"
     message="De back-up op de server is gelukt, maar de tweede schijf $COPY_DISK is niet gekoppeld"
     mountpoint -q "$COPY_DISK"
     message="De back-up op de server is gelukt, maar de kopie naar $copy is mislukt"

@@ -40,7 +40,7 @@ Maak naast `backup.sh` een bestand `backup.env` met de schijf waar ook een kopie
 COPY_DISK=/mnt/disks/WD_Elements_DISK
 ```
 
-Elke back-up komt dan ook in de map `dodian-backups` op die schijf, met dezelfde 30 stuks en
+Elke back-up komt dan ook in de map `dodian` op die schijf, met dezelfde 30 stuks en
 maandback-ups. Is de schijf
 er niet, dan blijft de back-up op de server gewoon staan en geeft Unraid een melding. Een USB-schijf
 heeft vaak geen toegangsrechten: wie de schijf heeft, kan de geheimen lezen.
