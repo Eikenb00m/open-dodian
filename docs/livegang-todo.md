@@ -38,9 +38,9 @@ Wie: **C** = Claude, **J** = Jeroen, **S** = samen.
   - Een kleine VPS die TCP doorstuurt via WireGuard. Kost een paar euro per maand en verbergt het
     thuisadres.
 - [x] Een (sub)domein voor de game: `web.uberon.net`. (J)
-- [ ] World 255 in het beheerpaneel op dat adres zetten. Nu staat er
-      `10.0.0.46`; dat is van buiten niet bereikbaar en staat zo in de openbare worldlijst. Nagaan of de
-      clients dat adres gebruiken. (S)
+- [x] Het worldadres in het beheerpaneel mag `10.0.0.46` blijven: de launcher en de webclient gebruiken het
+      niet, zie het [overzicht](overzicht.md#welk-adres-gebruiken-de-clients). (C)
+- [ ] Iemand buiten het thuisnetwerk laten inloggen, met de launcher en met de webclient. (S)
 - [x] In `central-config.yaml` de jav_config aangepast: `codebase` (nu `https://web.uberon.net/`) en
       `param=17` (de wereldlijst) naar het publieke adres. (S)
 - [x] Van Central alleen de toegestane paden naar buiten brengen, zie de

@@ -110,3 +110,6 @@ hoeft geen poort open op Unraid of de router.
 3. De route van `api` laat ook `/jav_config.ws` en `/worldslist.ws` door; zie `tunnel/README.md`.
 4. In `central-config.yaml` onder `javConfig`: `revision` gelijk aan de gameserver, en in
    `configProps` de `codebase` en `param=17` op de publieke adressen.
+
+De worldlijst in de webclient werkt nog niet; dat ligt bij ClientLabs. Zie het
+[overzicht](../../docs/overzicht.md#welk-adres-gebruiken-de-clients).

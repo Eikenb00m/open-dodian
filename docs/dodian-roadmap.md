@@ -185,7 +185,7 @@ moderator ziet geen logboek en kan alleen bekijken en straffen.
 
 - [x] Het portaal (`uber-osrs-portal`) heeft geen database meer nodig: het bewerkt alleen de
       TOML-bestanden in de checkout (TD14).
-- [ ] De jav_config van Central (`param=17`, worldlist) instellen zodra spelers van buiten inloggen.
+- [x] De jav_config van Central (`param=17`, worldlist) staat op `api.uberon.net` (28 december).
 - [ ] Spelersregistratie via een API vanaf de website (bouwt op de admin-API en de rang-checks).
 - [ ] Saves via Central laten lopen, zodat een speler met dezelfde stats op een andere world kan
       inloggen (met de race bij uitloggen, TD13).

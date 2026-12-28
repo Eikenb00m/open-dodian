@@ -26,7 +26,9 @@ De server kan meerdere worlds aan, de clients nog niet:
 
 - **Launcher:** stuurt elke world naar één adres, `gameUrl`. Kiest een speler world 2 in de lijst, dan
   komt hij toch op world 1.
-- **ClientLabs:** neemt de host uit `codebase` in de jav_config, en Central heeft er daar één van.
+- **ClientLabs:** verbindt altijd met één vast adres uit hun eigen instellingen, wat de speler ook kiest. De
+  worldlijst werkt daar nu ook niet; zie het
+  [overzicht](overzicht.md#welk-adres-gebruiken-de-clients). Dit kan alleen ClientLabs oplossen.
 
 World 2 is dus nu te gebruiken als aparte test- of eventworld, met een eigen instellingenbestand voor
 de launcher (stap 6). Echt wisselen tussen worlds vraagt eerst een aanpassing van de launcher.

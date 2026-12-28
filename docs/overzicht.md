@@ -125,6 +125,24 @@ in één van de drie.
 | `https://api.uberon.net` | Central, alleen de paden in de [tunnel-README](../deploy/unraid/tunnel/README.md) | ja |
 | `wss://web.uberon.net` | WebSocket van de gameserver | ja |
 
+### Welk adres gebruiken de clients?
+
+In de openbare worldlijst staat voor world 1 `10.0.0.46`. Dat is geen probleem (nagegaan in de code op
+28 december 2026):
+
+| Client | Verbindt met | Worldlijst |
+|---|---|---|
+| Uberon-launcher | `gameUrl` uit `launcher.json`: `wss://web.uberon.net/` | Van Central; de launcher vervangt het adres van elke world |
+| ClientLabs | vast adres uit hun instellingen: `wss://web.uberon.net:443/game` | **Werkt niet**, zie hieronder |
+| RSProx, thuis | gebruikt mogelijk wel het worldadres (niet nagegaan) | Van Central |
+
+Laat `10.0.0.46` dus staan zolang je thuis met RSProx test.
+
+**Bekend punt bij ClientLabs** (`https://play.clientlabs.dev/uberon`): "Click to switch" op het inlogscherm doet
+niets en er staat "World 510". Hun client vraagt de lijst op bij `play.clientlabs.dev/worldlist`, en dat geeft 404,
+omdat `worldListUrl` voor Uberon niet is ingevuld. Onze kant klopt: Central geeft de lijst en staat andere
+websites toe. Dit blijft voorlopig zo; de eigenaar van Uberon is betatester en overlegt zelf met ClientLabs.
+
 | Container | Poort in het netwerk | Poort op Unraid | Van buiten |
 |---|---|---|---|
 | `dodian-game` | 49594 (game), 8091 (WebSocket) | 49594 | alleen de WebSocket, via de tunnel |
