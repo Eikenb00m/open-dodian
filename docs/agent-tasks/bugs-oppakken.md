@@ -25,15 +25,15 @@ aan:
 gh issue edit 42 -R Eikenb00m/uberon-bugs --remove-label "game" --add-label "website"
 ```
 
-Staat `needs triage` er nog op, haal dat label dan in dezelfde opdracht weg. Anders kan het model
-jouw label overschrijven. Bij een issue met `unknown` haal je `unknown` weg:
+Staat `needs triage` of `needs info` er nog op, haal dat label dan in dezelfde opdracht weg. Anders kan
+het model jouw label overschrijven. Bij een issue met `unknown` haal je `unknown` weg:
 
 ```bash
 gh issue edit 42 -R Eikenb00m/uberon-bugs --remove-label "unknown" --remove-label "needs triage" --add-label "website"
 ```
 
 Ernst: `severity: critical`, `severity: high`, `severity: normal`, `severity: low`. Met
-`needs triage` is de melding nog niet ingedeeld.
+`needs triage` is de melding nog niet ingedeeld. Met `needs info` wacht de bot op antwoord van de melder.
 
 ## Zes regels
 

@@ -49,9 +49,11 @@ Bot:     Thanks! Noted as bug #42.
 Bot:     Bug #42 is fixed. Thanks for reporting! Still happening? Please make a new post.
 ```
 
-- Kan Qwen het onderdeel niet bepalen, dan stelt de bot één vaste vraag: "Does this happen in the
-  game, on the website or in the launcher, and what exactly goes wrong?" Antwoordt de melder, dan deelt Qwen de bug opnieuw in. De bot
-  vraagt nooit een tweede keer.
+- Ontbreekt er informatie, dan stelt de bot één vaste vraag tegelijk: welk onderdeel, waar precies, wat
+  deed je, of wat ging er mis. Qwen kiest alleen welke vraag; de tekst staat vast. Zolang de bot wacht,
+  staat `needs info` op het issue.
+- Na elk antwoord deelt Qwen de bug opnieuw in en bevestigt de bot: "Thanks, noted! Bug #42 is now filed
+  under: website." Dezelfde vraag komt nooit terug en na drie vragen stopt hij.
 - Latere berichten van de melder in de post komen als reactie bij het issue, hooguit 20 per bug.
   Berichten van anderen komen niet mee; de link naar de post staat in het issue.
 - De Post Guidelines van het forumkanaal zeggen: meld een dupe of lek **niet** hier maar privé aan
@@ -78,7 +80,7 @@ Original report:
 |---|---|
 | Onderdeel | `game`, `website`, `central`, `launcher`, `unknown` |
 | Ernst | `severity: critical` (server plat, items of accounts kwijt, dupe), `severity: high` (functie onbruikbaar), `severity: normal`, `severity: low` (tekst, uiterlijk) |
-| Voortgang | `needs triage` (Qwen moet nog), `in progress`, `awaiting test` |
+| Voortgang | `needs triage` (Qwen moet nog), `needs info` (de bot wacht op de melder), `in progress`, `awaiting test` |
 | Overig | `source: discord`, `duplicate` |
 
 De GitHub-status is de waarheid. Open is nog te doen. Sluiten geeft een bericht in Discord:
@@ -180,7 +182,7 @@ Automatisch, met een nagemaakte GitHub en Qwen:
 - een onbekend label of een verzonnen issuenummer van Qwen wordt geweigerd;
 - een codeblok, `@everyone` of het kenmerk zelf in de tekst van een speler breekt niets;
 - elke statuswijziging geeft precies één bericht, ook na een herstart;
-- de grens van 5 per uur stelt uit en gooit niets weg;
+- de grens van 20 per uur stelt uit en gooit niets weg;
 - met de bugtracker uit vraagt de bot geen extra rechten.
 
 Op 28 december 2026 deelde Qwen tien verzonnen meldingen (Nederlands en Engels) allemaal in zoals
