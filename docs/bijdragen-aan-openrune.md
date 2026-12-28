@@ -1,7 +1,13 @@
 # Wat we aan OpenRune kunnen bijdragen
 
 Onderzocht op 28 december 2026 tegen OpenRune `main` op `fe87af638` (revisie 243). "Past" betekent dat
-git de commit zonder conflict op die versie kan zetten. **Er is nog niets op 243 gebouwd of getest.**
+git de commit zonder conflict op die versie kan zetten. Dat zegt nog niet dat hij ook
+bouwt.
+
+**Fix 1, 2 en 3 zijn op 28 december gebouwd en getest op 243** (`296516eb7`), maar nog niet verstuurd. De branches
+heten `fix/examine-item`, `fix/keep-original-clientscripts` en `fix/database-reconnect` en staan alleen op de pc,
+met werkmap `build/pr-openrune`. De teksten voor de pull requests staan in `build/pr-teksten.md`. De rest is nog
+niet op 243 gebouwd.
 
 ## Eerst: kleine fixes die iedereen raken
 
@@ -9,8 +15,8 @@ Bij de eerste vier is nagekeken dat de oude code nog in OpenRune staat.
 
 | # | Wat | Commit | Past | Waarom nuttig |
 |---|---|---|---|---|
-| 1 | Item-examine doet niets: de argumenten van clientscript 6003 staan in de verkeerde volgorde | `c4c2b2747` | ja | Twee regels, zichtbaar voor elke speler. Controleer eerst of 6003 op 243 gelijk is |
-| 2 | RuneLite-overlays (banktags, chattijden, vriendenlijst) vallen weg omdat elke cache-build alle clientscripts opnieuw compileert | `9afda9639` | ja | Twee regels, raakt elke server met RuneLite |
+| 1 | Item-examine doet niets: de argumenten van clientscript 6003 staan in de verkeerde volgorde | `c4c2b2747` | ja | Twee regels, zichtbaar voor elke speler. Script 6003 is op 243 gelijk; nu met test |
+| 2 | RuneLite-overlays (banktags, chattijden, vriendenlijst) vallen weg omdat elke cache-build alle clientscripts opnieuw compileert | `9afda9639` | ja | Twee regels. Op 243 wijken zonder de fix 10.344 van de 10.345 scripts af, met de fix 2. Een bestaande cache heeft één `freshCache` nodig |
 | 3 | De database wordt niet opnieuw verbonden na een verbroken verbinding; daarna kan niemand meer inloggen | `87c5c86e2` | ja | Met test. Belangrijk voor elke server die 's nachts leeg is |
 | 4 | Een web in Yanille doorsnijden teleporteert je naar de Wilderness: een transportregel geldt voor hetzelfde object overal | `7e5fb229c` | 1 bestand | Met test. Kleine aanpassing nodig |
 | 5 | Schuifbalken in de instellingen, en geen fout meer bij een onbekend clienttype | `fd169d8a4` | ja | Klein. Nakijken of het op 243 nog speelt |
