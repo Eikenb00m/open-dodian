@@ -18,7 +18,7 @@ openrune:
 
   javConfig:
     # The same revision as the game server.
-    revision: 241
+    revision: 243
     configProps:
       title: Mijn server
       codebase: https://web.example.com/

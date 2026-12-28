@@ -185,21 +185,6 @@ contentGroup = "content.ladder_down"
 [object.params]
 "param.climb_anim" = "seq.human_pickupfloor"
 
-# Ladder - 2 placements
-[[object]]
-id = "loc.deal_ladder_up"
-inherit = "loc.deal_ladder_up"
-contentGroup = "content.ladder_up"
-
-# Ladder - 2 placements
-[[object]]
-id = "loc.deal_laddertop"
-inherit = "loc.deal_laddertop"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
 # Ladder - 1 placements
 [[object]]
 id = "loc.dagexp_ladder1"
@@ -755,21 +740,6 @@ id = "loc.ds2_tomb_ladder_left"
 inherit = "loc.ds2_tomb_ladder_left"
 contentGroup = "content.ladder_up"
 
-# Ladder - 1 placements
-[[object]]
-id = "loc.lovaquest_tower_ladder_down"
-inherit = "loc.lovaquest_tower_ladder_down"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
-# Ladder - 1 placements
-[[object]]
-id = "loc.lovaquest_tower_ladder_up"
-inherit = "loc.lovaquest_tower_ladder_up"
-contentGroup = "content.ladder_up"
-
 # Rope ladder - 2 placements
 [[object]]
 id = "loc.kebos_farming_guild_redwood_ladder_bottom"
@@ -845,15 +815,6 @@ id = "loc.shayzien_wooden_ladder"
 inherit = "loc.shayzien_wooden_ladder"
 contentGroup = "content.ladder_up"
 
-# Ladder - 1 placements
-[[object]]
-id = "loc.barbarian_laddertop_norim"
-inherit = "loc.barbarian_laddertop_norim"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
 # Ladder - 3 placements
 [[object]]
 id = "loc.elid_ladder_bottom"
@@ -891,21 +852,6 @@ contentGroup = "content.ladder_option"
 [[object]]
 id = "loc.lassar_laddertop"
 inherit = "loc.lassar_laddertop"
-contentGroup = "content.ladder_down"
-
-[object.params]
-"param.climb_anim" = "seq.human_pickupfloor"
-
-# Ladder - 2 placements
-[[object]]
-id = "loc.dt2_lassar_church_ladder"
-inherit = "loc.dt2_lassar_church_ladder"
-contentGroup = "content.ladder_up"
-
-# Ladder - 2 placements
-[[object]]
-id = "loc.dt2_lassar_church_ladder_top"
-inherit = "loc.dt2_lassar_church_ladder_top"
 contentGroup = "content.ladder_down"
 
 [object.params]

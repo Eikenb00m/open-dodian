@@ -1715,22 +1715,6 @@ contentGroup = "content.opened_single_door"
 "param.next_loc_stage" = "loc.ogreguardgate2right"
 
 [[object]]
-id = "loc.olaf2_rusty_gate_puzzle"
-inherit = "loc.olaf2_rusty_gate_puzzle"
-contentGroup = "content.closed_single_door"
-
-[object.params]
-"param.next_loc_stage" = "loc.olaf2_rusty_gate_puzzle_open"
-
-[[object]]
-id = "loc.olaf2_rusty_gate_puzzle_open"
-inherit = "loc.olaf2_rusty_gate_puzzle_open"
-contentGroup = "content.opened_single_door"
-
-[object.params]
-"param.next_loc_stage" = "loc.olaf2_rusty_gate_puzzle"
-
-[[object]]
 id = "loc.pandemonium_door_reverse"
 inherit = "loc.pandemonium_door_reverse"
 contentGroup = "content.closed_single_door"
@@ -2241,22 +2225,6 @@ contentGroup = "content.opened_single_door"
 
 [object.params]
 "param.next_loc_stage" = "loc.twilight_temple_door_closed"
-
-[[object]]
-id = "loc.vc_elfdoor"
-inherit = "loc.vc_elfdoor"
-contentGroup = "content.closed_single_door"
-
-[object.params]
-"param.next_loc_stage" = "loc.vc_elfdooropen"
-
-[[object]]
-id = "loc.vc_elfdooropen"
-inherit = "loc.vc_elfdooropen"
-contentGroup = "content.opened_single_door"
-
-[object.params]
-"param.next_loc_stage" = "loc.vc_elfdoor"
 
 [[object]]
 id = "loc.viking_abode_door"

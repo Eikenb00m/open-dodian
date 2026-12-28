@@ -5,7 +5,7 @@ name: "OpenRune"
 server-name: "Uberon"
 version: "0.1"
 game-port: 49594
-revision: 241
+revision: 243
 environment: "LIVE"
 world: 1
 
