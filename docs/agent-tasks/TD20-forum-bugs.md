@@ -7,7 +7,7 @@ Ontwerp. Bouwt voort op [TD19](TD19-bugtracker.md): dezelfde lijst, dezelfde Qwe
 Een onderwerp in Bug Reports (`https://uberon.net/viewforum.php?f=12`) komt vanzelf in de privérepo
 `Eikenb00m/uberon-bugs`, en de melder krijgt antwoord in zijn onderwerp, net als in Discord.
 
-**Hoort er niet bij:** onderwerpen sluiten of verplaatsen, afbeeldingen kopiëren, de oude
+**Hoort er niet bij:** onderwerpen verplaatsen, afbeeldingen kopiëren, de oude
 Discord-kanalen overzetten, en andere delen van het forum lezen.
 
 **Mag niet gebeuren:** een melding of antwoord dat stil verdwijnt, twee keer hetzelfde bericht van de
@@ -35,6 +35,8 @@ Uberon:       Thanks, noted! Bug #11 is now filed under: website.
 
 - Het eerste antwoord komt meestal binnen twee minuten.
 - Vragen, bevestigen en de berichten bij sluiten en heropenen zijn gelijk aan Discord.
+- Sluit de eigenaar de bug op GitHub, dan gaat het onderwerp na het bericht op slot. Heropenen haalt het
+  slot er weer af. In Discord blijft de post open (besluit van de eigenaar, 29 december 2026).
 - Het issue krijgt het label `source: forum` en een link naar het onderwerp.
 - Alleen berichten van de melder zelf tellen mee.
 - Berichten die op goedkeuring wachten tellen pas mee als ze zijn goedgekeurd. Vastgezette onderwerpen

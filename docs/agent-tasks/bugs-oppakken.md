@@ -96,8 +96,8 @@ gh issue edit 42 -R Eikenb00m/uberon-bugs --remove-label "in progress" --add-lab
 
 ### 5. Sluit pas na akkoord en als het live staat
 
-Sluiten stuurt de speler een bericht in Discord dat de bug verholpen is. Sluit dus pas als de eigenaar
-akkoord is **en** de oplossing live staat.
+Sluiten stuurt de speler een bericht dat de bug verholpen is. Een onderwerp op het forum
+gaat dan ook op slot. Sluit dus pas als de eigenaar akkoord is **en** de oplossing live staat.
 
 ```bash
 gh issue close 42 -R Eikenb00m/uberon-bugs --reason completed
