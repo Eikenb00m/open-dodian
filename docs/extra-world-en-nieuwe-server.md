@@ -158,8 +158,7 @@ cd nieuwe-server
 ./gradlew install
 ```
 
-Neem de branch die [live draait](overzicht.md#wat-live-draait-en-uit-welke-branch), zolang `main` op
-GitHub achterloopt. `install` haalt de cache op en maakt `.data/game.key` (geheim, voor de server) en
+Neem `main`; zie [wat er live draait](overzicht.md#wat-live-draait-en-uit-welke-branch). `install` haalt de cache op en maakt `.data/game.key` (geheim, voor de server) en
 `.data/client.key` (publiek, voor de clients). Ontbreken alleen de sleutels, dan maakt
 `./gradlew generateRsa` ze.
 

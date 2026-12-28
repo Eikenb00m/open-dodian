@@ -61,8 +61,11 @@ publieke thuisadres in.
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
 
-**`main` op de pc heeft sinds 28 december dezelfde servercode als live.** Op GitHub loopt `main` nog
-achter; daar is `rev-241-websocket` de live versie.
+**`main` heeft sinds 28 december dezelfde servercode als live**, op de pc en op GitHub.
+
+De workflow "Sync OSRS Revision" is voor 241 overgeslagen: die commit zelf op `main` en publiceert een
+openbare serverrelease. Daardoor ontbreekt de release `gamevals-241`, die de controles op pull requests
+nodig hebben. Alleen die maken kan met de workflow "Publish Revision Gamevals".
 
 De cache in de hoofdmap is op 28 december opnieuw gebouwd voor 241, en `game.yml` daar staat ook op 241.
 
@@ -80,7 +83,7 @@ de gebouwde cache.
 | Branch | Wat |
 |---|---|
 | `main` | Hoofdlijn: revisie 241, WebSocket, back-ups en docs |
-| `rev-241-websocket` | De live versie, met werkmap `build/ws241`. Kan weg zodra `main` op GitHub staat en een pakket van `main` live draait |
+| `rev-241-websocket` | De live versie, met werkmap `build/ws241`. Kan weg zodra een pakket van `main` live draait |
 | `opruimen-en-docs` | Zit in `main`; branch en werkmap `build/opruimen` kunnen weg |
 | `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
 
