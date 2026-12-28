@@ -184,6 +184,7 @@ buiten de pc.
 | Central | `./gradlew :central-app:shadowJar`, jar vervangen in `dodian-central`, container herstarten |
 | Beheerpaneel | Broncode vervangen in `dodian-admin-web`, image opnieuw bouwen |
 | Een realm of world in het paneel | De gameserver herstarten |
+| Dubbel XP aan of uit | In het paneel bij de realm "Event XP multiplier" op 2 (uit: 1), daarna de gameserver herstarten |
 | Forum | Bestanden uploaden en de cache legen in het ACP |
 | Launcher | Zie "Publishing a version" in de README van de launcher |
 

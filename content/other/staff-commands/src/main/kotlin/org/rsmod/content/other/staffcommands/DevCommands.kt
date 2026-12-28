@@ -145,7 +145,13 @@ constructor(
             reply("The xp must be above zero.")
             return
         }
-        player.statAdvance(stat.internal, xp.toDouble(), rate = 1.0, source = XpSource.Manual)
+        player.statAdvance(
+            stat.internal,
+            xp.toDouble(),
+            rate = 1.0,
+            globalRate = 1.0,
+            source = XpSource.Manual,
+        )
         reply("Added $xp xp to ${stat.name}.")
     }
 

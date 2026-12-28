@@ -750,7 +750,13 @@ constructor(
         }
         val xpDelta = xp - statMap.getXP(statInternal)
         statMap.setCurrentLevel(statInternal, level.toByte())
-        statAdvance(statInternal, xpDelta.toDouble(), rate = 1.0, source = XpSource.Manual)
+        statAdvance(
+            statInternal,
+            xpDelta.toDouble(),
+            rate = 1.0,
+            globalRate = 1.0,
+            source = XpSource.Manual,
+        )
     }
 
     private fun setLevel(cheat: Cheat) =
