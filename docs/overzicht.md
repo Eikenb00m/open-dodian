@@ -42,6 +42,7 @@ Er staat geen poort open op de router. De game gaat via de WebSocket door de tun
 | `dodian-forum` | `Eikenb00m/dodian-forum` | privé | phpBB-extensies en de forumstijl |
 | `uber-osrs-launcher` | `Eikenb00m/uber-osrs-launcher` | privé | De Uberon-launcher (fork van de RSProx-launcher) |
 | `uber-osrs-portal` | `Eikenb00m/uber-osrs-portal` | privé | Lokaal hulpmiddel voor spawns, drops, gebieden en branding |
+| - (alleen op GitHub) | `Eikenb00m/uberon-bugs` | privé, **nog aan te maken** | De buglijst: alleen issues. Zie [bugs oppakken](agent-tasks/bugs-oppakken.md) |
 
 Alleen om in te kijken, niet in gebruik voor onze server: `OpenRune-Server`, `OpenRune-Central-Server`
 (schone forks voor bijdragen), `Dodian-OpenRune-Server` (eerdere poging) en `ub3r-monorepo` (de
@@ -168,6 +169,7 @@ Alleen de plek, nooit de waarde.
 | Tunneltoken | `dodian-tunnel/.env` op Unraid |
 | Registratiegeheim | Central (`OPENRUNE_REGISTRATION_SECRET`) en het ACP van het forum |
 | Discord-bot en OAuth2 | Instellingen van Central en het ACP van het forum |
+| GitHub-sleutel en model-sleutel van de bugtracker | Het deel `bugs` van `discord-settings.yml` op de server |
 | Privésleutel voor launcher-updates | Bij de eigenaar; zie de README van de launcher |
 
 Raakt `game.key` kwijt, dan moeten alle clients een nieuwe publieke sleutel krijgen. Raakt de
