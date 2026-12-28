@@ -223,7 +223,8 @@ testserver met een testbot (token in de testconfig, nooit in git). Te testen:
 2. Lid uit de groep terwijl hij online is: kick, rol weg, geen mod meer.
 3. Lid zonder Discord-koppeling: `not_linked`; daarna in de game koppelen → rol verschijnt.
 4. Lid verlaat de Discord-server en komt terug: rol verschijnt weer.
-5. Rol boven de bot: grijs in het ACP; via een handgemaakt verzoek → `failed` en een logregel.
+5. Rol boven de bot: grijs in het ACP; via een handgemaakt verzoek wordt hij overgeslagen met een
+   logregel en komt de rest wel aan (besluit 8).
 6. Central uit tijdens een groepswijziging: forum werkt door, "1 waiting" in het ACP, sync na
    herstart.
 7. Account met `OWNER`: na sync nog steeds `OWNER`.
@@ -311,3 +312,21 @@ een paar seconden terug. Ontkoppelt hij, dan verdwijnt de bijnaam weer.
 **Test (bij de live test):** koppelen → bijnaam gezet; zelf bijnaam veranderen → teruggezet;
 gamenaam veranderen in het adminpaneel → bijnaam volgt; ontkoppelen → bijnaam weg; servereigenaar
 → overgeslagen met logregel.
+
+**Kleine keuzes bij de bouw:** een account zonder character telt niet mee voor de naam, ook niet
+als het de hoogste rang heeft. Wordt de gamenaam gewijzigd terwijl het account tegelijk naar een
+andere Discord-gebruiker verhuist, dan houdt de oude gebruiker zijn oude bijnaam. Om de melding van
+een zelf gewijzigde bijnaam te krijgen houdt de bot alle leden in zijn geheugen
+(`MemberCachePolicy.ALL`).
+
+## Live test (26 december, lokaal met de testbot)
+
+Geslaagd: 1 (groep → MOD en Discord-rol Moderator), 2 (uit de groep → NONE, rol weg, kick),
+3 (eerst niet gekoppeld, na koppelen komt de rol), 5 (Owner/Administrator grijs, handgemaakt
+verzoek → overgeslagen met logregel), 6 (Central uit → wachtrij, sync na herstart), 7 (OWNER blijft).
+Bijnamen: servereigenaar overgeslagen met logregel; een wijziging van de gamenaam en een zelf
+gewijzigde bijnaam starten allebei de taak.
+
+Niet getest, omdat alleen het eigenaarsaccount beschikbaar was: 4 (server verlaten en terugkomen)
+en een bijnaam die echt verandert of wordt teruggezet. Koppelen ging voor de test direct in de
+database; koppelen via het forum (OAuth2) is een vervolgtaak.
