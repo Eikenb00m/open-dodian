@@ -7,7 +7,7 @@ version: "0.1"
 game-port: 49594
 revision: 241
 environment: "LIVE"
-world: 255
+world: 1
 
 # Every gameplay mode this world serves, each with its own player saves. Nothing is implied: list
 # exactly what you want playable. The first entry is the world's default, used when a player has no

@@ -1,0 +1,32 @@
+# Copy to central/central-config.yaml and replace example.com. Secrets come from .env.
+openrune:
+  serverName: Mijn server
+
+  database:
+    host: postgres
+    port: 5432
+    name: dodian_central
+    user: dodian
+
+  http:
+    port: 8080
+    # Central only sees the tunnel and the admin panel, so it needs the visitor's address from them.
+    trustProxy: true
+
+  worldLink:
+    port: 9091
+
+  javConfig:
+    # The same revision as the game server.
+    revision: 241
+    configProps:
+      title: Mijn server
+      codebase: https://web.example.com/
+      param=17: https://api.example.com/worldslist.ws
+
+  # Worlds and realms are made in the admin panel.
+  devWorld:
+    autoCreate: false
+
+  highscores:
+    defaultRealm: 1

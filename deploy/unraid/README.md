@@ -59,7 +59,7 @@ Dat geeft `build/unraid/dodian-game.tar.gz`.
    chmod 600 .env config/game.key
    ```
 
-5. **Stop de gameserver op de pc.** Twee servers met world 255 tegelijk geeft problemen met
+5. **Stop de gameserver op de pc.** Twee servers met hetzelfde worldnummer tegelijk geeft problemen met
    sessies en saves.
 6. Start en kijk mee tot er "Server ready in ..." staat:
 
@@ -68,7 +68,7 @@ Dat geeft `build/unraid/dodian-game.tar.gz`.
    docker logs -f dodian-game
    ```
 
-7. Zet in het beheerpaneel bij world 255 de host op het adres waar spelers verbinden (nu staat daar
+7. Zet in het beheerpaneel bij world 1 de host op het adres waar spelers verbinden (nu staat daar
    het adres van de pc) en herstart de gameserver.
 
 ## Bijwerken
@@ -89,6 +89,8 @@ seconden duren. Gebruik dus `docker compose stop` of `restart`, nooit `docker ki
 
 Een nieuwe databasemigratie draait bij het starten en is met een oud pakket niet terug te draaien;
 daarvoor is de back-up.
+
+Een tweede world op dezelfde Unraid: [handleiding](../../docs/extra-world-en-nieuwe-server.md).
 
 ## Webclient (ClientLabs)
 

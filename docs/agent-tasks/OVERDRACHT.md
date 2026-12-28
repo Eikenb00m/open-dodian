@@ -4,11 +4,13 @@ Voor elke AI-agent (of mens) die hier instapt, van welke aanbieder ook. Lees dit
 [`AGENTS.md`](../../AGENTS.md) in de root. Die gaat over de engine en de code-regels. Dit bestand gaat
 over het project, de werkwijze en waar het werk nu staat.
 
-Stand van zaken: **5 december 2026**, `main` op `527504dca`.
+**Waar staat welke code, en wat draait er live?** Dat staat in [`docs/overzicht.md`](../overzicht.md),
+bijgewerkt op 28 december 2026. Lees dat eerst; het gaat boven de stand hieronder, die van
+**5 december 2026** is (`main` op `527504dca`).
 
 ## 1. Het doel
 
-open-dodian wordt een **kloon van Dodian** (de oude Ub3r-server), gebouwd op OpenRune: rev 242,
+open-dodian wordt een **kloon van Dodian** (de oude Ub3r-server), gebouwd op OpenRune: rev 241 (bewust, zie het overzicht),
 Kotlin, plugins in `content/`.
 
 - Dodian-inhoud: Yanille als thuis, gratis teleports, de Dodian-bosses, -sleutels, -slayer en -capes.
@@ -22,7 +24,8 @@ Bronnen om tegen te vergelijken (zusterrepo's naast deze map):
 | `../ub3r-monorepo/game-server` | De originele Dodian-server (`net.dodian.uber.game.*`). Dit is de waarheid voor Dodian-gedrag. |
 | `../Dodian-OpenRune-Server` | Een eerdere poging tot een port, met tooling (zie `DODIAN.md` daar). |
 | `../uber-osrs-portal` | Website en admin-portaal (Node). Heeft nu niet-gecommit werk van de gebruiker; commit daar niets zonder te vragen. |
-| `../OpenRune-Central-Server` | Komt later. Realm-instellingen (XP-rate, dev-modus, registratie) horen daar, niet in de embedded database. |
+| `../Ub3rOn-Central-Server` | Central, in gebruik sinds 16 december. Realm-instellingen (XP-rate, dev-modus, registratie) horen daar. |
+| `../dodian-forum`, `../uber-osrs-launcher` | Het forum en de Uberon-launcher. |
 
 ## 2. Waar alles staat
 

@@ -1,10 +1,11 @@
 # Separate project from "dodian" (Central, Postgres, admin web), so an update here never touches it.
-name: dodian-game
+# A second world is a copy of this folder with its own INSTANCE and GAME_PORT in .env.
+name: ${INSTANCE:-dodian-game}
 
 services:
   game:
-    container_name: dodian-game
-    image: dodian-game:latest
+    container_name: ${INSTANCE:-dodian-game}
+    image: ${INSTANCE:-dodian-game}:latest
     build: .
     restart: unless-stopped
     # The server saves every player on SIGTERM and kills itself after 20 seconds.

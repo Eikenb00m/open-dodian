@@ -1,0 +1,80 @@
+# Complete server on one Linux machine: Postgres, Central, admin panel, game and Cloudflare Tunnel.
+# Steps: docs/extra-world-en-nieuwe-server.md. The Unraid server uses deploy/unraid instead.
+name: ${PROJECT:-dodian}
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dodian_central
+      POSTGRES_USER: dodian
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - ./postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dodian -d dodian_central"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  central:
+    image: eclipse-temurin:21-jre
+    restart: unless-stopped
+    working_dir: /app
+    command: ["java", "-Xmx512m", "-jar", "/app/openrune-central-server.jar"]
+    environment:
+      OPENRUNE_CONFIG: /app/central-config.yaml
+      OPENRUNE_DB_PASSWORD: ${DB_PASSWORD}
+      OPENRUNE_REGISTRATION_SECRET: ${REGISTRATION_SECRET:-}
+    volumes:
+      - ./central:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin-web:
+    build: ./admin-web
+    restart: unless-stopped
+    environment:
+      CENTRAL_URL: http://central:8080
+    # Only on this machine; reach it through an SSH tunnel. Docker ignores ufw for open ports.
+    ports:
+      - "127.0.0.1:8071:80"
+    depends_on:
+      - central
+
+  # Both need a value that only exists after Central runs, so they start with --profile live.
+  game:
+    build: ./game
+    profiles: [live]
+    restart: unless-stopped
+    # The server saves every player on SIGTERM and kills itself after 20 seconds.
+    stop_grace_period: 40s
+    mem_limit: 6g
+    environment:
+      TZ: UTC
+      OPENRUNE_CENTRAL_HOST: central
+      OPENRUNE_CENTRAL_PORT: 9091
+      OPENRUNE_WORLD_KEY: ${WORLD_KEY:-}
+      OPENRUNE_JDBC_URL: jdbc:postgresql://postgres:5432/dodian_central
+      OPENRUNE_DB_USER: dodian
+      OPENRUNE_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./game-config/game.yml:/app/game.yml:ro
+      - ./game-config/game.key:/app/.data/game.key:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "5"
+    depends_on:
+      - central
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [live]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
