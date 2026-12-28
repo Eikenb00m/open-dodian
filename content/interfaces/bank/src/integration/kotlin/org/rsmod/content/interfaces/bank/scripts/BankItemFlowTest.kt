@@ -27,7 +27,7 @@ import org.rsmod.game.type.placeholder
 class BankItemFlowTest {
     @Test
     fun GameTestState.`withdraw all with always placehold leaves exactly one placeholder`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 5), InvObj(RUNE, 100))
             player.alwaysPlacehold = true
@@ -47,7 +47,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw placeholder op creates one placeholder without the setting`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100), InvObj(HELM, 2))
             check(!player.alwaysPlacehold)
@@ -64,7 +64,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`partial withdraw with placehold keeps the stack and makes no placeholder`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             player.alwaysPlacehold = true
@@ -80,7 +80,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw with placehold into a capped stack moves only what fits`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             player.alwaysPlacehold = true
@@ -97,7 +97,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`clicking a placeholder removes only the placeholder`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 3), InvObj(RUNE, 100))
             player.alwaysPlacehold = true
@@ -119,7 +119,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`release all placeholders leaves real objs in the bank`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 3), InvObj(RUNE, 100), InvObj(BEER, 4))
             player.alwaysPlacehold = true
@@ -145,7 +145,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`cancelling release all keeps the placeholders`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 3), InvObj(RUNE, 100))
             player.alwaysPlacehold = true
@@ -162,7 +162,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`left click withdraws the amount of the selected quantity mode`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val expected =
                 listOf(
                     QuantityMode.One to 1,
@@ -187,7 +187,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`explicit withdraw ops move the fixed amounts`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val expected =
                 listOf(
                     MAIN_INV_WITHDRAW_1 to 1,
@@ -210,7 +210,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw last x without a stored amount takes one`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             player.lastQuantity = 0
@@ -223,7 +223,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw all but one leaves exactly one`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             val rune = total(RUNE)
@@ -237,7 +237,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw all but one of a single obj moves nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 1))
             val rune = total(RUNE)
@@ -251,7 +251,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw x with a chosen amount moves exactly that amount`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             val rune = total(RUNE)
@@ -267,7 +267,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw x with the minimum amount never creates objs`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100), InvObj(HELM, 10))
             val rune = total(RUNE)
@@ -286,7 +286,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw with a full inventory rolls back completely`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 10), InvObj(RUNE, 100))
             player.fillInv(InvObj(BEER, 1))
@@ -309,7 +309,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw into a nearly full inventory moves only what fits`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 10))
             repeat(27) { player.inv[it] = InvObj(BEER, 1) }
@@ -324,7 +324,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw into a stack near the int limit conserves the total`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             player.inv[0] = InvObj(RUNE, Int.MAX_VALUE - 10)
@@ -339,7 +339,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`withdraw from an emptied slot does nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             val rune = total(RUNE)
@@ -353,7 +353,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`slot emptied while the x dialog is open does not create objs`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
 
@@ -369,7 +369,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`slot replaced while the x dialog is open only moves the new obj`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
 
@@ -386,7 +386,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`repeated withdraw clicks in one tick conserve the total`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 3), InvObj(RUNE, 100))
             val helm = total(HELM)
@@ -403,7 +403,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`quantity x with an unset amount falls back to one`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 100))
             player.lastQuantity = 0
@@ -426,7 +426,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`unknown tab display selection is ignored`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 1))
 
@@ -442,7 +442,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`unknown tab op is ignored`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 1), InvObj(HELM, 1))
             player.bankTabSize1 = 1
@@ -461,7 +461,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag one deposit moves only the chosen amount`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             bag[0] = InvObj(RUNE, 500)
@@ -479,7 +479,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag deposit all of a stack empties the slot`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             bag[0] = InvObj(RUNE, 500)
@@ -494,7 +494,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag deposit with zero or minimum amount moves nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             bag[0] = InvObj(RUNE, 500)
@@ -513,7 +513,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag deposit into a full bank keeps every obj in the bag`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             fillBankWithFillers()
@@ -531,7 +531,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag deposit into a capped bank stack conserves the total`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, Int.MAX_VALUE - 5))
             bag[0] = InvObj(RUNE, 100)
@@ -546,7 +546,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag deposit from an emptied slot does nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             val before = total(RUNE)
@@ -559,7 +559,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag bank all with an empty bag says so`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
 
@@ -572,7 +572,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag bank all keeps unbankable objs in the bag`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val unbankable = firstItemServerType { it.param(params.no_bank) != 0 && !it.isStackable }
             openBank(player)
             loadBank(InvObj(RUNE, 10))
@@ -598,7 +598,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`lootingbag bank all into a full bank loses nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             fillBankWithFillers()
@@ -617,7 +617,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill one adds a single filler to the main tab`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             val rune = total(RUNE)
@@ -636,7 +636,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill all stops at the bank capacity`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             val capacity = player.bankCapacity
@@ -653,7 +653,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill x above the free space only fills the free space`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             val capacity = player.bankCapacity
@@ -670,7 +670,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill x with a zero or minimum amount adds nothing`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
 
@@ -684,7 +684,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill on a full bank adds nothing`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank()
             fillBankWithFillers()
@@ -700,7 +700,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`filler fill leaves other tabs untouched`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2), InvObj(BEER, 3))
             player.bankTabSize1 = 2
@@ -724,7 +724,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`clicking a filler never gives an obj`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
             fillFillers(BankFillerMode.Ten)
@@ -742,7 +742,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`releasing one filler removes only that filler`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
             fillFillers(BankFillerMode.Ten)
@@ -758,7 +758,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`clear all fillers keeps every real obj`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             player.alwaysPlacehold = true
@@ -782,7 +782,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`cancelling clear all fillers keeps them`() =
-        runGameTest(BankInvScript::class, BankSettingsScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
             fillFillers(BankFillerMode.Ten)
@@ -797,7 +797,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`incinerator removes the obj and publishes dispose`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             val disposed = collectDisposed()
@@ -816,7 +816,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`incinerator ignores an obj that does not match the slot`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             val disposed = collectDisposed()
@@ -833,7 +833,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`incinerator ignores an empty slot`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
             val disposed = collectDisposed()
@@ -847,7 +847,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`incinerator never burns a placeholder`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(HELM, 2), InvObj(RUNE, 5))
             player.alwaysPlacehold = true
@@ -866,7 +866,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`incinerator without an obj does nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5))
             val disposed = collectDisposed()
@@ -880,7 +880,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`repeated incinerator clicks in one tick burn the obj once`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 5), InvObj(HELM, 2))
             val disposed = collectDisposed()
@@ -898,7 +898,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`collapse tab moves every obj into the main tab`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val (a, b, c, d, e) = distinctObjs(5)
             openBank(player)
             loadBank(InvObj(a, 1), InvObj(b, 4), InvObj(c, 1), InvObj(d, 1), InvObj(e, 1))
@@ -919,7 +919,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`collapse tab with a gap in the main tab fills the gap first`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val (a, b, c, d) = distinctObjs(4)
             openBank(player)
             loadBank(InvObj(a, 1), InvObj(b, 1), InvObj(c, 1), null, InvObj(d, 1))
@@ -937,7 +937,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`collapse the last tab resets the selected tab`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val (a, b) = distinctObjs(2)
             openBank(player)
             loadBank(InvObj(a, 3), InvObj(b, 1))
@@ -957,7 +957,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`collapse an empty tab changes nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 3))
             val rune = total(RUNE)
@@ -972,7 +972,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`release placeholders of one tab leaves other tabs alone`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val (a, b, c, d, e) = distinctObjs(5)
             openBank(player)
             loadBank(InvObj(a, 1), InvObj(b, 1), InvObj(c, 1), InvObj(d, 1), InvObj(e, 1))
@@ -999,7 +999,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`release placeholders of the main tab leaves the other tabs alone`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             val (a, b, c, d) = distinctObjs(4)
             openBank(player)
             loadBank(InvObj(a, 1), InvObj(b, 1), InvObj(c, 1), InvObj(d, 1))
@@ -1027,7 +1027,7 @@ class BankItemFlowTest {
 
     @Test
     fun GameTestState.`release placeholders without any placeholder changes nothing`() =
-        runGameTest(BankInvScript::class) {
+        runBankTest {
             openBank(player)
             loadBank(InvObj(RUNE, 3), InvObj(HELM, 1))
             player.bankTabSize1 = 1

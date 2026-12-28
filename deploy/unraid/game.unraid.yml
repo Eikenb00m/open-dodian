@@ -25,6 +25,7 @@ world-types: ["main"]
 # OSRS quests are switched off on Dodian (docs/agent-tasks/T44-quests-uit.md).
 disabled-script-packages:
   - org.rsmod.content.quest.area
+  - org.rsmod.content.quest.mudfoot
   - org.rsmod.content.areas.city.draynor.quest
   - org.rsmod.content.areas.city.barbarianvillage.quest
   - org.rsmod.content.areas.city.lumbridge.quest

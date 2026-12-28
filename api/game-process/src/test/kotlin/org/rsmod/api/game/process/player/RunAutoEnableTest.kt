@@ -12,6 +12,8 @@ import org.rsmod.api.player.vars.VarPlayerIntMapSetter
 import org.rsmod.api.player.vars.autoEnableRunOnMove
 import org.rsmod.api.player.vars.setActiveMoveSpeed
 import org.rsmod.api.player.vars.varMoveSpeed
+import org.rsmod.api.server.config.GameplayConfig
+import org.rsmod.api.server.config.RunEnergyYaml
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
@@ -22,7 +24,14 @@ import org.rsmod.game.movement.MoveSpeed
 class RunAutoEnableTest {
     private val processor =
         PlayerRunUpdateProcessor(
-            ServerConfig(name = "test", gamePort = 0, revision = 240, environment = "TEST", world = 1)
+            ServerConfig(
+                name = "test",
+                gamePort = 0,
+                revision = 240,
+                environment = "TEST",
+                world = 1,
+                gameplay = GameplayConfig(runEnergy = RunEnergyYaml(fullOutsideWilderness = false)),
+            )
         )
 
     @Test

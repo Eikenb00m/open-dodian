@@ -23,7 +23,7 @@ class SlayerTaskEligibilityTest {
     @OptIn(InternalApi::class)
     @Test
     fun `abyssal demons enter the assignment pool at 85 Slayer`() {
-        val master = checkNotNull(SlayerTaskManager.findMasterByNpc("npc.slayer_master_3"))
+        val master = checkNotNull(SlayerTaskManager.findMasterByNpc("npc.slayer_master_nieve"))
         val abyssalDemons = SlayerTaskRow.getRow("dbrow.slayer_target_abyssaldemons")
         val count = SlayerTaskManager.tasks.getValue(master).size
         val player = Player().apply { appearance.combatLevel = 100 }

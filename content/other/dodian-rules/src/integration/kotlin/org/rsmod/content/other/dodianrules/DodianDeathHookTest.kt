@@ -9,6 +9,7 @@ import org.junit.jupiter.api.parallel.ExecutionMode
 import org.rsmod.api.death.PlayerDeathCleanupHook
 import org.rsmod.api.death.PlayerDeathHook
 import org.rsmod.api.death.PlayerDeathOverrideHook
+import org.rsmod.api.death.PlayerDeathPlacementHook
 import org.rsmod.api.death.PlayerDeathPreDropHook
 import org.rsmod.api.death.PlayerDeathStorageHook
 import org.rsmod.api.death.PlayerGraveHook
@@ -165,6 +166,7 @@ class DodianDeathHookTest {
             hooks.addBinding().to(StandardPvmDeathHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerGraveHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerDeathCleanupHook::class.java)
+            Multibinder.newSetBinder(binder(), PlayerDeathPlacementHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerDeathPreDropHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerDeathOverrideHook::class.java)
             Multibinder.newSetBinder(binder(), PlayerRespawnHook::class.java)

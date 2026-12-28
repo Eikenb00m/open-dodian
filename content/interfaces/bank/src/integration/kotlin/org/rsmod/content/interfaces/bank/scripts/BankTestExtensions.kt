@@ -8,6 +8,7 @@ import dev.openrune.types.ItemServerType
 import dev.openrune.types.aconverted.interf.IfButtonOp
 import com.google.inject.AbstractModule
 import com.google.inject.Scopes
+import kotlin.reflect.KClass
 import org.rsmod.api.combat.weapon.scripts.WeaponAttackStylesScript
 import org.rsmod.api.combat.weapon.styles.AttackStyles
 import org.rsmod.api.player.vars.boolVarBit
@@ -25,6 +26,7 @@ import org.rsmod.content.interfaces.bank.configs.BankSubComponents
 import org.rsmod.content.interfaces.bank.openBank
 import org.rsmod.game.entity.Player
 import org.rsmod.game.inv.Inventory
+import org.rsmod.plugin.scripts.PluginScript
 
 typealias bank_comsubs = BankSubComponents
 
@@ -105,7 +107,10 @@ fun GameTestScope.firstItemServerType(predicate: (ItemServerType) -> Boolean): I
 
 fun GameTestState.bank(player: Player): Inventory = player.invMap.getOrPut("inv.bank")
 
-fun GameTestState.runBankTest(testBody: GameTestScope.() -> Unit) {
+fun GameTestState.runBankTest(
+    vararg extraScripts: KClass<out PluginScript>,
+    testBody: GameTestScope.() -> Unit,
+) {
     runInjectedGameTest(
         AttackStyles::class,
         object : AbstractModule() {
@@ -117,6 +122,7 @@ fun GameTestState.runBankTest(testBody: GameTestScope.() -> Unit) {
         BankOpenScript::class,
         BankSettingsScript::class,
         WeaponAttackStylesScript::class,
+        *extraScripts,
     ) { testBody() }
 }
 

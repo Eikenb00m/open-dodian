@@ -115,7 +115,7 @@ class BankLocksTest {
         assertEquals(0, bank.occupiedSpace())
         assertCount(rune, total(RUNE))
         assertCount(helm, total(HELM))
-        assertMessageSent("You have nothing to deposit.")
+        assertMessageSent("Items in locked slots are not deposited")
     }
 
     @Test
@@ -178,7 +178,7 @@ class BankLocksTest {
     }
 
     @Test
-    fun GameTestState.`single deposit still works on a locked slot`() = locksTest {
+    fun GameTestState.`single deposit refuses a locked slot`() = locksTest {
         player.inv[0] = InvObj(RUNE, 50)
         lock(0)
         val rune = total(RUNE)
@@ -186,8 +186,8 @@ class BankLocksTest {
         player.ifButton(bank_components.side_inventory, comsub = 0, op = SIDE_INV_DEPOSIT_ALL)
         advance()
 
-        assertEquals(0, player.inv.occupiedSpace())
-        assertCount(50, bank.sum(RUNE))
+        assertEquals(InvObj(RUNE, 50), player.inv[0])
+        assertCount(0, bank.sum(RUNE))
         assertCount(rune, total(RUNE))
     }
 
@@ -337,7 +337,7 @@ class BankLocksTest {
     }
 
     private fun GameTestState.locksTest(body: GameTestScope.() -> Unit) =
-        runGameTest(BankInvScript::class, BankSlotLockScript::class) {
+        runBankTest(BankSlotLockScript::class) {
             player.clearAllInvs()
             bank.fillNulls()
             player.bankCapacity = CAPACITY

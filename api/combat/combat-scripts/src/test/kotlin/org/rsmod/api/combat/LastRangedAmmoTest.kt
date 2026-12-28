@@ -107,6 +107,7 @@ class LastRangedAmmoTest {
         val random = mockk<GameRandom> {
             every { of(any<IntRange>()) } answers { firstArg<IntRange>().last }
             every { of(maxExclusive = 100) } returns 0
+            every { of(maxExclusive = 3) } returns 1
         }
         val manager = spyk(PlayerAttackManager(
             random = random,

@@ -162,6 +162,14 @@ Doe dit in één keer: zolang de onderdelen verschillen, kan niemand inloggen. M
    ```
 
    Laat `allowed-origins` leeg: de launcher gebruikt dezelfde ingang en is geen browser.
+
+   Zet in hetzelfde bestand onder `disabled-script-packages:` deze regel erbij, anders staat de nieuwe
+   OpenRune-quest aan:
+
+   ```yaml
+     - org.rsmod.content.quest.mudfoot
+   ```
+
 3. Zet `javConfig.revision` op 243 in `central-config.yaml` en herstart `dodian-central`.
    Central haalt de rest van de jav_config per revisie op bij een externe bron. Controleer daarom op
    `https://api.uberon.net/jav_config.ws` dat er `param=25=243` staat.
@@ -200,7 +208,9 @@ Uitgangspunt: wat Dodian bewust anders doet, blijft. De rest volgt OpenRune.
 - **Thieving:** het systeem van OpenRune, met de levels, XP, wachttijden en buit van Dodian voor de vijf
   kraampjes in Ardougne en de kooien.
 - **Bank:** het vastzetten van vakjes komt van OpenRune. De pincode, de looting bag en "containers legen" zijn
-  van ons.
+  van ons. Nieuw: een vastgezet vakje blijft ook staan als je er los op klikt. Eerst gold dat alleen voor
+  "alles storten".
+- **Quests:** de nieuwe quest Mudfoot's Big Adventure staat uit via `disabled-script-packages`.
 - **Fletching:** helemaal van OpenRune; onze versie was daar een eerdere kopie van.
 - **Nieuwe instellingen** in `game.yml`, allemaal optioneel: `farming-growth-rate`, `auto-pickpocket`,
   `auto-stall-theft`, `clue-scrolls.base-capacity` en `level-up-popup-interval`. Zie `game.example.yml`.

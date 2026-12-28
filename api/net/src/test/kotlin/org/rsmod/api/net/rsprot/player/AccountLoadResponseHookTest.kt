@@ -54,7 +54,7 @@ class AccountLoadResponseHookTest {
     private fun hook(writer: GameLoginResponseHandler<Player>, password: CharArray) =
         AccountLoadResponseHook(
             world = 1,
-            config = mockk(),
+            config = mockk { every { requireRegistration } returns false },
             loginTimingLogs = false,
             update = mockk(),
             mapClock = mockk(),

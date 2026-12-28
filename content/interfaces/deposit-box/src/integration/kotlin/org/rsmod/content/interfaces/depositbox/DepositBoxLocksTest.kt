@@ -95,15 +95,15 @@ class DepositBoxLocksTest {
     }
 
     @Test
-    fun GameTestState.`single item deposit works on a locked slot`() = boxTest {
+    fun GameTestState.`single item deposit refuses a locked slot`() = boxTest {
         player.inv[0] = InvObj(RUNE, 100)
         player.lockBits = 1
         val rune = total(RUNE)
 
         itemOp(0, IfButtonOp.Op6)
 
-        assertEquals(0, player.inv.occupiedSpace())
-        assertCount(100, bank.sum(RUNE))
+        assertEquals(InvObj(RUNE, 100), player.inv[0])
+        assertCount(0, bank.sum(RUNE))
         assertCount(rune, total(RUNE))
     }
 
