@@ -99,8 +99,9 @@ commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van
 
 - `docs/agent-tasks/TD8-*.md` (4) in open-dodian: van de launcher-sessie.
 
-De Play-pagina van het forum is gecommit in `dodian-forum`, maar staat nog niet online. De webclient-link
-is ingevuld, de downloadlink van de launcher nog niet. De stappen staan in de README daar.
+De Play-pagina van het forum staat online op `https://uberon.net/app.php/play`, met opzet **alleen voor
+ingelogde leden**; een gast krijgt "not available". De downloadlink van de launcher is nog niet ingevuld. De
+stappen staan in de README van `dodian-forum`.
 
 ## Testen
 
