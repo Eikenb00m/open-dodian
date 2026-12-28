@@ -39,7 +39,7 @@ Er staat geen poort open op de router. De game gaat via de WebSocket door de tun
 | `open-dodian` | `Eikenb00m/open-dodian` | openbaar | De gameserver (fork van OpenRune-Server) en alle projectdocs |
 | `Ub3rOn-Central-Server` | `Ub3rOn/OpenRune-Central-Server` | openbaar | Central: accounts, worlds, realms, beheerpaneel, forum-API, Discord-bot |
 | `dodian-forum` | `Eikenb00m/dodian-forum` | privé | phpBB-extensies en de forumstijl |
-| `uber-osrs-launcher` | **geen** | alleen op de pc | De Uberon-launcher (fork van de RSProx-launcher) |
+| `uber-osrs-launcher` | `Eikenb00m/uber-osrs-launcher` | privé | De Uberon-launcher (fork van de RSProx-launcher) |
 | `uber-osrs-portal` | `Eikenb00m/uber-osrs-portal` | privé | Lokaal hulpmiddel voor spawns, drops, gebieden en branding |
 
 Alleen om in te kijken, niet in gebruik voor onze server: `OpenRune-Server`, `OpenRune-Central-Server`
@@ -53,10 +53,10 @@ publieke thuisadres in.
 
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
-| Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | **Nee** |
-| Central | Ub3rOn-Central-Server `fix-whitelist-login` | `737a9fb` | **Nee** (`td16-forum-roles` eronder wel) |
-| Forum | dodian-forum `td16-forum-roles` | `29305b4` | Vijf commits niet |
-| Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | **Nee**, deze repo heeft geen GitHub |
+| Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | ja |
+| Central | Ub3rOn-Central-Server `fix-whitelist-login` | `737a9fb` | ja |
+| Forum | dodian-forum `td16-forum-roles` | `29305b4` | ja |
+| Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
 
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
