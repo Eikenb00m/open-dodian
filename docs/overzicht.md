@@ -63,6 +63,12 @@ uitgelezen.
 
 **`main` heeft sinds 28 december dezelfde servercode als live**, op de pc en op GitHub.
 
+Bij Central en het forum is `main` op de pc ook gelijk aan live, maar nog **niet gepusht**. Op GitHub staat
+de live code in de branches uit de tabel. Werk voortaan vanuit `main`.
+
+De tests van Central hebben Java 21 nodig: zet `JAVA_HOME` daarop, want Gradle 8.14 start niet op Java 25.
+`RightsTest` compileert niet. Dat is een oude fout van OpenRune: de test zegt `MODERATOR`, de code `MOD`.
+
 De workflow "Sync OSRS Revision" is voor 241 overgeslagen: die commit zelf op `main` en publiceert een
 openbare serverrelease. Daardoor ontbreekt de release `gamevals-241`, die de controles op pull requests
 nodig hebben. Alleen die maken kan met de workflow "Publish Revision Gamevals".
@@ -87,7 +93,8 @@ de gebouwde cache.
 | `opruimen-en-docs` | Zit in `main`; branch en werkmap `build/opruimen` kunnen weg |
 | `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
 
-Central heeft nog een werkmap in `build/central-fix`. Verwijder werkmappen met `git worktree remove`,
+Bij Central zitten `fix-whitelist-login` (werkmap `build/central-fix`) en `td16-forum-roles` in `main`, bij het
+forum `td16-forum-roles`. Ze kunnen weg zodra `main` daar gepusht is. Verwijder werkmappen met `git worktree remove`,
 niet met de Verkenner.
 
 De oude branches zijn op 28 december verwijderd. In `.claude/reservekopie-2026-12-28` op de pc staan hun

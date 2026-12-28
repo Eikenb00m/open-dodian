@@ -57,7 +57,7 @@ Onder Worlds:
 
 Maak daarna een **key** voor world 2 en bewaar die voor stap 4. Elke world heeft zijn eigen key.
 
-De whitelist werkt alleen met Central uit `fix-whitelist-login`; oudere versies verbreken de
+De whitelist werkt alleen met Central vanaf commit `737a9fb` (28 december in `main`); oudere versies verbreken de
 verbinding bij elke inlogpoging op een world met beperkingen.
 
 ### 3. Zet de server neer
