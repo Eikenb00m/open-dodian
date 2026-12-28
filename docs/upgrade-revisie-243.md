@@ -1,7 +1,8 @@
 # Upgraden van revisie 241 naar 243
 
-Stappenplan, geschreven op 28 december 2026. **Nog niet uitgevoerd.** De git-stappen zijn die dag
-gesimuleerd op `main` (`60c3c911c`); bouwen, testen en inloggen op 243 nog niet.
+Stappenplan van 28 december 2026. **Stap 2, 3 en het bouwen van het pakket zijn die dag gedaan** op branch
+`rev-243` (werkmap `build/ws243`): alle tests slagen en de server start. **Nog niet gedaan:** inloggen met een
+client, de launcher, live zetten en de merge naar `main`.
 
 Alleen `revision` in de yaml aanpassen is niet genoeg. De server praat dan nog steeds het
 241-protocol. Deze onderdelen moeten op dezelfde revisie staan:
@@ -19,9 +20,8 @@ heeft besloten dat dit de upgrade niet tegenhoudt.
 
 ## 1. Voorbereiden
 
-- [ ] Zoek uit welke RuneLite-versie op 243 zit. De nieuwste was op 28 december 1.13.10, commit
-      `3607010f98483ce274c7314324b2243233726bf2`. **Niet gecontroleerd of die al 243 is.** Is er geen
-      versie voor 243, stop dan hier: spelers kunnen dan niet inloggen via de launcher.
+- [ ] Zoek uit welke RuneLite-versie op 243 zit. Volgens de commits van RuneLite is dat vanaf 1.13.8. Neem 1.13.10,
+      commit `3607010f98483ce274c7314324b2243233726bf2`. Nog niet getest met onze launcher.
 - [ ] Bewaar het pakket dat nu live draait (`dodian-game.tar.gz` van 241). Daarmee ga je terug.
 - [ ] Werk in een eigen werkmap, zodat je 241 nog kunt repareren zolang die live is:
 
@@ -31,6 +31,8 @@ git worktree add build/ws243 -b rev-243 main
 
 - [ ] Kopieer `game.yml` en `.data/game.key` naar dezelfde plek in `build/ws243`. Ze staan niet in git.
       Gebruik de bestaande sleutel; met een nieuwe kan niemand inloggen.
+      **Let op:** de `game.yml` in de hoofdmap wijst naar de live database en Central. Gebruik voor een proefstart
+      een kopie van `game.example.yml`; die heeft een eigen database.
 
 ## 2. De code naar 243
 
@@ -59,7 +61,7 @@ Verwachte conflicten:
 | Bestand | Oplossen |
 |---|---|
 | `gradle/libs.versions.toml` | Neem `rsprot = "1.0.0-ALPHA-20261211"`, `or2 = "3.0.9"` en `osrs-243-api` / `osrs-243-shared`. Laat onze andere regels staan |
-| `.data/gamevals/dbrow.rscm`, `dbtable.rscm` | Houd onze eigen namen en neem de nieuwe van OSRS over |
+| `.data/gamevals/dbrow.rscm`, `dbtable.rscm` | Houd onze eigen namen en voeg de nieuwe `didyouknow_*`, `comborune_recipe` en altaarregels toe: onze code gebruikt ze. Vijftien id's botsten met onze agility- en instellingen-rijen; die kregen 62700-62714 |
 | `PrivateMapAnims.kt` | Onze versie, met de pakketwijziging van 243 erin |
 | `ObjExamineVisibilityTest.kt`, `WitchsPotionRatTailTest.kt` | Bestaan bij ons niet: `git rm` |
 
@@ -78,7 +80,7 @@ Verwachte conflicten:
 |---|---|
 | `.data/gamevals-binary/max-ids.toml` | Neem de versie van OpenRune |
 | `README.md` | Zet de revisie op 243, houd verder onze tekst |
-| `auto_doors.toml`, `auto_ladders.toml`, `auto_travel.toml` | Met de hand: OpenRune haalt hier veel weg. Controleer daarna met `gradlew travelReport` |
+| `auto_doors.toml`, `auto_ladders.toml`, `auto_travel.toml` | Neem onze versie en genereer ze opnieuw: bestanden weghalen, `freshCache`, `:server:app:travelReport`, de drie bestanden uit `build/reports/travel-coverage` terugkopiëren en weer `freshCache`. Met `buildCache` verdwijnen er locs en start de server niet |
 | `transports/COMMIT` | Neem de versie van OpenRune |
 
 Zet daarna `revision: 243` in `game.yml` van de werkmap. `game.example.yml` is door 2b al aangepast;
