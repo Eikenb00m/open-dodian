@@ -74,6 +74,7 @@ Dat geeft `build/unraid/dodian-game.tar.gz`.
 ## Bijwerken
 
 Maak eerst een back-up van de database. Bewaar het oude pakket: daarmee ga je terug.
+Automatische back-ups en terugzetten staan in [backup/README.md](backup/README.md).
 
 ```bash
 cd /mnt/user/appdata
