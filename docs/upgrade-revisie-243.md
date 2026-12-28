@@ -140,47 +140,68 @@ Zet `launcher.json` nog **niet** online.
 
 ## 6. Live zetten
 
-Doe dit in één keer: zolang de onderdelen verschillen, kan niemand inloggen. Meld het vooraf aan spelers.
+Stand 28 december 2026, gecontroleerd via de openbare adressen: Central geeft al 243 door
+(`param=25=243`) en `launcher.json` wijst al naar RuneLite 1.13.10, de versie voor 243. Alleen de gameserver
+moet nog. Zolang die op 241 staat, kan niemand inloggen met de launcher.
 
-1. Maak het pakket in `build/ws243`, in Git Bash:
+1. Kopieer `build/ws243/build/unraid/dodian-game.tar.gz` van de pc naar `/mnt/user/appdata` op Unraid.
+   Hernoem een oud pakket dat daar nog staat eerst.
+2. Bewaar de draaiende versie en de instellingen, en bouw de nieuwe. De oude server blijft hierbij draaien:
 
    ```bash
-   ./gradlew :server:app:shadowJar
-   bash tools/scripts/package_unraid.sh
+   cd /mnt/user/appdata
+   docker tag dodian-game:latest dodian-game:voor-243
+   cp dodian-game/config/game.yml dodian-game/config/game.yml.voor-243
+   rm -rf dodian-game/data
+   tar xzf dodian-game.tar.gz
+   cd dodian-game
+   docker compose build
    ```
 
-2. Maak op Unraid een back-up van de database en rol het pakket uit, volgens
-   [Bijwerken](../deploy/unraid/README.md#bijwerken). Zet vóór het starten `revision: 243` in
-   `config/game.yml`; dat bestand zit niet in het pakket. Zet in hetzelfde bestand onder `websocket:`
-   ook deze regel, anders delen alle webspelers en launcherspelers samen 10 verbindingen:
+3. Pas de instellingen aan. Regels die er al staan blijven zoals ze zijn:
 
-   ```yaml
-   websocket:
-     enabled: true
-     port: 8091
-     trusted-proxies: ["172.16.0.0/12", "192.168.0.0/16"]
+   ```bash
+   sed -i 's/^revision:.*/revision: 243/' config/game.yml
+   grep -q 'content.quest.mudfoot' config/game.yml || sed -i 's/^\( *\)- org\.rsmod\.content\.quest\.area *$/&\n\1- org.rsmod.content.quest.mudfoot/' config/game.yml
+   grep -q '^ *trusted-proxies:' config/game.yml || sed -i 's/^\( *\)port: 8091.*/&\n\1trusted-proxies: ["172.16.0.0\/12", "192.168.0.0\/16"]/' config/game.yml
+   chown 99:100 config/game.yml
+   diff config/game.yml.voor-243 config/game.yml
    ```
 
-   Laat `allowed-origins` leeg: de launcher gebruikt dezelfde ingang en is geen browser.
+   `diff` hoort `revision: 243`, de regel met `mudfoot` en eventueel `trusted-proxies` te tonen. Zonder
+   `mudfoot` staat een nieuwe OSRS-quest aan; zonder `trusted-proxies` delen alle webspelers en
+   launcherspelers samen 10 verbindingen. Laat `allowed-origins` leeg: de launcher is geen browser.
+4. Stop de server (die slaat alle spelers op), maak de back-up en start de nieuwe versie:
 
-   Zet in hetzelfde bestand onder `disabled-script-packages:` deze regel erbij, anders staat de nieuwe
-   OpenRune-quest aan:
-
-   ```yaml
-     - org.rsmod.content.quest.mudfoot
+   ```bash
+   docker compose stop
+   docker exec dodian-postgres pg_dump -U dodian -Fc dodian_central > ../dodian_central-voor-243.dump && ls -lh ../dodian_central-voor-243.dump
    ```
 
-3. Zet `javConfig.revision` op 243 in `central-config.yaml` en herstart `dodian-central`.
-   Central haalt de rest van de jav_config per revisie op bij een externe bron. Controleer daarom op
-   `https://api.uberon.net/jav_config.ws` dat er `param=25=243` staat.
-4. Upload de nieuwe `launcher.json` naar `https://uberon.net/launcher/`.
-5. Log in met de geïnstalleerde launcher en controleer de log met `docker logs -f dodian-game`.
+   Ga alleen verder als het back-upbestand niet leeg is:
 
-### Terug naar 241
+   ```bash
+   docker compose up -d
+   docker logs -f dodian-game
+   ```
 
-Zet het oude pakket, `revision: 241` in beide configs en de oude `launcher.json` terug. Is er een nieuwe
-databasemigratie gedraaid, of hebben spelers items die alleen in 243 bestaan, zet dan ook de back-up van
-de database terug. Alles wat spelers sindsdien deden is dan weg.
+   Goed is: `Server ready in ... | revision 243`.
+5. Log in met de geïnstalleerde launcher. Controleer bank, vechten, stelen en een teleport.
+
+### Terug naar de vorige versie
+
+```bash
+cd /mnt/user/appdata/dodian-game
+docker compose stop
+docker tag dodian-game:voor-243 dodian-game:latest
+cp config/game.yml.voor-243 config/game.yml
+docker compose up -d
+```
+
+Gebruik hier geen `--build`: dan wordt de nieuwe versie opnieuw gebouwd. Zet daarna ook Central
+(`javConfig.revision`) en `launcher.json` terug naar 241. De gameserver heeft geen nieuwe databasemigratie, dus
+de back-up is alleen nodig als saves beschadigd zijn of spelers items hebben die alleen in 243 bestaan. Alles
+wat spelers sinds de back-up deden is dan weg.
 
 ## 7. Afronden
 
