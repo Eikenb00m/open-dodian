@@ -5,6 +5,7 @@ plugins {
 }
 
 dependencies {
+    implementation(libs.acme4j.client)
     implementation(libs.openrune.central)
     implementation(libs.openrune.central.common)
     implementation(libs.openrune.central.worldlink)
@@ -17,6 +18,7 @@ dependencies {
     implementation(libs.kotlin.coroutines.core)
     implementation(libs.netty.buffer)
     implementation(libs.netty.codec)
+    implementation(libs.netty.codec.haproxy)
     implementation(libs.netty.codec.http)
     implementation(libs.netty.handler)
     implementation(libs.netty.transport)

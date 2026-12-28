@@ -62,7 +62,7 @@ Vraag eerst op hun Discord of in een issue of ze het willen.
 
 | Wat | Reden |
 |---|---|
-| WebSocket | OpenRune heeft een eigen versie, met certificaten (`d54918bff`) |
+| WebSocket | `rev-243` gebruikt de versie van OpenRune (`d54918bff` en `b27154639`) |
 | Fletching en extra vergrendelde bankvakken | Staan al in OpenRune (262, 624) |
 | Dizana's quiver | Er ligt al een pull request (569). Daar kunnen we op reageren |
 | Handel tussen spelers | Er ligt al een pull request (632). Onze duels kunnen daar later op aansluiten |

@@ -13,19 +13,19 @@ import net.rsprot.protocol.api.AbstractNetworkServiceFactory
 import net.rsprot.protocol.api.GameConnectionHandler
 import net.rsprot.protocol.api.bootstrap.BootstrapBuilder
 import net.rsprot.protocol.api.handlers.ExceptionHandlers
-import net.rsprot.protocol.api.handlers.INetAddressHandlers
 import net.rsprot.protocol.api.js5.Js5GroupProvider
 import net.rsprot.protocol.api.suppliers.NpcInfoSupplier
 import net.rsprot.protocol.api.suppliers.WorldEntityInfoSupplier
 import net.rsprot.protocol.common.client.OldSchoolClientType
 import net.rsprot.protocol.message.codec.incoming.provider.GameMessageConsumerRepositoryProvider
+import org.jire.netty.haproxy.HAProxyMode
+import org.jire.netty.haproxy.HAProxyTrustPredicate
 import org.rsmod.api.net.rsprot.provider.ExceptionHandlersProvider
 import org.rsmod.api.net.rsprot.provider.Js5GroupResponseProvider
 import org.rsmod.api.net.rsprot.provider.MessageConsumerProvider
 import org.rsmod.api.net.rsprot.provider.NpcSupplier
 import org.rsmod.api.net.rsprot.provider.RsaProvider
 import org.rsmod.api.net.rsprot.provider.WorldEntityProvider
-import org.rsmod.api.net.rsprot.websocket.BridgeAddressValidator
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.entity.Player
 
@@ -45,13 +45,6 @@ constructor(
 
     override val supportedClientTypes: List<OldSchoolClientType> =
         listOf(OldSchoolClientType.DESKTOP)
-
-    override fun getINetAddressHandlers(): INetAddressHandlers =
-        if (config.webSocket.enabled) {
-            INetAddressHandlers(BridgeAddressValidator())
-        } else {
-            super.getINetAddressHandlers()
-        }
 
     override fun getExceptionHandlers(): ExceptionHandlers<Player> {
         return ExceptionHandlersProvider.provide()
@@ -87,6 +80,16 @@ constructor(
     override fun getWorldEntityInfoSupplier(): WorldEntityInfoSupplier {
         return WorldEntityProvider.provide()
     }
+
+    override val haproxyMode: HAProxyMode
+        get() {
+            val bridge = config.webSocket
+            val relaying = bridge.enabled && !bridge.directPipeline && bridge.proxyProtocol
+            return if (relaying) HAProxyMode.AUTO else HAProxyMode.OFF
+        }
+
+    override val haproxyTrustPredicate: HAProxyTrustPredicate
+        get() = HAProxyTrustPredicate.LOOPBACK_ONLY
 
     // start adv: disable netty backends to use rsprot off central
     override fun getBootstrapBuilder() = BootstrapBuilder().eventLoopGroupTypes(BootstrapBuilder.EventLoopGroupType.NIO)

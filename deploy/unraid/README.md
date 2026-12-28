@@ -104,7 +104,12 @@ hoeft geen poort open op Unraid of de router.
    websocket:
      enabled: true
      port: 8091
+     trusted-proxies: ["172.16.0.0/12", "192.168.0.0/16"]
    ```
+
+   `trusted-proxies` is verplicht achter de tunnel. Zonder die regel ziet de server alle webspelers
+   als één adres, en delen ze samen de limiet van 10 verbindingen. Controleer of het netwerk in dit
+   bereik valt met `docker network inspect dodian | grep Subnet`.
 
 2. Extra route bij de tunnel: subdomain `web`, Path leeg, Service `HTTP`, `dodian-game:8091`.
 3. De route van `api` laat ook `/jav_config.ws` en `/worldslist.ws` door; zie `tunnel/README.md`.

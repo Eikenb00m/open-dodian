@@ -147,7 +147,17 @@ Doe dit in één keer: zolang de onderdelen verschillen, kan niemand inloggen. M
 
 2. Maak op Unraid een back-up van de database en rol het pakket uit, volgens
    [Bijwerken](../deploy/unraid/README.md#bijwerken). Zet vóór het starten `revision: 243` in
-   `config/game.yml`; dat bestand zit niet in het pakket.
+   `config/game.yml`; dat bestand zit niet in het pakket. Zet in hetzelfde bestand onder `websocket:`
+   ook deze regel, anders delen alle webspelers en launcherspelers samen 10 verbindingen:
+
+   ```yaml
+   websocket:
+     enabled: true
+     port: 8091
+     trusted-proxies: ["172.16.0.0/12", "192.168.0.0/16"]
+   ```
+
+   Laat `allowed-origins` leeg: de launcher gebruikt dezelfde ingang en is geen browser.
 3. Zet `javConfig.revision` op 243 in `central-config.yaml` en herstart `dodian-central`.
    Central haalt de rest van de jav_config per revisie op bij een externe bron. Controleer daarom op
    `https://api.uberon.net/jav_config.ws` dat er `param=25=243` staat.

@@ -35,6 +35,9 @@ disabled-script-packages:
 websocket:
   enabled: true
   port: 8091
+  # The tunnel reaches this port over the Docker network. Without this every web player counts as
+  # the tunnel's own address and they share one connection limit.
+  trusted-proxies: ["172.16.0.0/12", "192.168.0.0/16"]
 
 gameplay:
   drop-rates:
