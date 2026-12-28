@@ -12,9 +12,8 @@ bouwt.
 | 2 | `fix/keep-original-clientscripts` | [OpenRune/OpenRune-Server#696](https://github.com/OpenRune/OpenRune-Server/pull/696) |
 | 3 | `fix/database-reconnect` | [OpenRune/OpenRune-Server#697](https://github.com/OpenRune/OpenRune-Server/pull/697) |
 
-Na de review van 28 december zijn 1 en 3 aangepast. **Onze eigen server heeft de verbeterde versie van 3 nog niet:**
-is de database onbereikbaar, dan kan het spel daar seconden stilstaan. Neem de commits van `fix/database-reconnect`
-over in `main`.
+Na de review van 28 december zijn 1 en 3 aangepast. De verbeterde versie van 3 zit ook in onze eigen `main`, maar
+draait pas live na een nieuw serverpakket.
 
 Aanpassingen na een reactie doe je in werkmap `build/pr-openrune`. Laat de branches staan tot de pull request is
 afgehandeld. De rest van de lijst is nog niet op 243 gebouwd.
