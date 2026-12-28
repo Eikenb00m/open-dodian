@@ -30,11 +30,18 @@ Bij de eerste vier is nagekeken dat de oude code nog in OpenRune staat.
 | 4 | Een web in Yanille doorsnijden teleporteert je naar de Wilderness: een transportregel geldt voor hetzelfde object overal | `7e5fb229c` | 1 bestand | Met test. Kleine aanpassing nodig |
 | 5 | Schuifbalken in de instellingen, en geen fout meer bij een onbekend clienttype | `fd169d8a4` | ja | Klein. Nakijken of het op 243 nog speelt |
 
-Voor Central (`OpenRune/OpenRune-Central-Server`):
+Voor Central (`OpenRune/OpenRune-Central-Server`) staan er vier pull requests open:
 
-| # | Wat | Commit | Waarom nuttig |
-|---|---|---|---|
-| 6 | Elke login op een world met een inlogbeperking verbreekt de verbinding met Central | `737a9fb` | De fout staat nog in hun `main`. De test leunt op ons beheerpaneel en moet los herschreven worden |
+| Pull request | Wat het oplost |
+|---|---|
+| [OpenRune/OpenRune-Central-Server#5](https://github.com/OpenRune/OpenRune-Central-Server/pull/5) | Rechten uit het beheerpaneel werken niet |
+| [OpenRune/OpenRune-Central-Server#7](https://github.com/OpenRune/OpenRune-Central-Server/pull/7) | Inloggen mislukt op een world met een inlogbeperking (`737a9fb`) |
+| [OpenRune/OpenRune-Central-Server#8](https://github.com/OpenRune/OpenRune-Central-Server/pull/8) | `OPENRUNE_*`-variabelen worden genegeerd |
+| [OpenRune/OpenRune-Central-Server#9](https://github.com/OpenRune/OpenRune-Central-Server/pull/9) | Argon2id-wachtwoorden worden geweigerd |
+
+Laat de branches en de werkmappen `build/pr-…` in de Central-repo staan tot OpenRune ze heeft afgehandeld.
+Beheerpaneel, highscores, spelersopslag per realm, verplichte registratie en één Discord-account per spelaccount
+bieden we niet aan (besluit van 28 december 2026).
 
 ## Daarna: losse functies
 
@@ -61,7 +68,7 @@ Vraag eerst op hun Discord of in een issue of ze het willen.
 | Handel tussen spelers | Er ligt al een pull request (632). Onze duels kunnen daar later op aansluiten |
 | Terug naar revisie 241 | Alleen voor onze webclient |
 | Yanille-start, Dodian-bosses, -winkels, -sleutels, -slayer, -capes, -teleports en droptabellen | Dodian |
-| Forumkoppeling, Discord-rollen, highscores en beheerpaneel | Voor onze opzet gemaakt. Het beheerpaneel kan interessant zijn, maar is te groot zonder overleg |
+| Forumkoppeling, Discord-rollen, highscores en beheerpaneel | Voor onze opzet gemaakt |
 | `deploy/`, `docs/agent-tasks/` | Onze eigen server |
 
 ## Zo maak je een bijdrage
@@ -86,4 +93,4 @@ git cherry-pick c4c2b2747
 
 4. Beschrijf wat je ziet zonder de fix en hoe je hem hebt getest.
 
-Voorgestelde volgorde: 1, 2, 3, 6, 4, 5. De eerste drie zijn klein en los te beoordelen.
+Nog te doen van de eerste lijst: 4 en 5.
