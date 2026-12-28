@@ -1,7 +1,7 @@
 # TD16c - Discord koppelen alleen via het forum
 
-Aanvulling op TD16 (rollen via het forum) en TD16b (bijnamen). Bouwt verder op branch
-`td16-forum-roles` in `Ub3rOn-Central-Server` en `dodian-forum`.
+Aanvulling op TD16 (rollen via het forum) en TD16b (bijnamen). Zit sinds
+28 december 2026 in `main` van `Ub3rOn-Central-Server`, `dodian-forum` en open-dodian.
 
 ## Waarom
 

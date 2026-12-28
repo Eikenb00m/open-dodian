@@ -61,19 +61,19 @@ publieke thuisadres in.
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
 
-**`main` heeft sinds 28 december dezelfde servercode als live**, op de pc en op GitHub.
+**Werk voortaan vanuit `main`.** Die heeft sinds 28 december in alle drie de repo's dezelfde code als live:
 
-Bij Central en het forum is `main` op de pc ook gelijk aan live, maar nog **niet gepusht**. Op GitHub staat
-de live code in de branches uit de tabel. Werk voortaan vanuit `main`.
+| Repo | `main` op de pc | `main` op GitHub |
+|---|---|---|
+| open-dodian | gelijk aan live | gelijk aan live |
+| Ub3rOn-Central-Server | gelijk aan live, plus een testreparatie | loopt achter, nog niet gepusht |
+| dodian-forum | gelijk aan live | loopt achter, nog niet gepusht |
 
-De tests van Central hebben Java 21 nodig: zet `JAVA_HOME` daarop, want Gradle 8.14 start niet op Java 25.
-`RightsTest` compileert niet. Dat is een oude fout van OpenRune: de test zegt `MODERATOR`, de code `MOD`.
+In de hoofdmap van open-dodian staan `game.yml` en de cache op 241. Je kunt daar dus een pakket maken.
 
 De workflow "Sync OSRS Revision" is voor 241 overgeslagen: die commit zelf op `main` en publiceert een
 openbare serverrelease. Daardoor ontbreekt de release `gamevals-241`, die de controles op pull requests
 nodig hebben. Alleen die maken kan met de workflow "Publish Revision Gamevals".
-
-De cache in de hoofdmap is op 28 december opnieuw gebouwd voor 241, en `game.yml` daar staat ook op 241.
 
 ### Waarom revisie 241
 
@@ -93,9 +93,9 @@ de gebouwde cache.
 | `opruimen-en-docs` | Zit in `main`; branch en werkmap `build/opruimen` kunnen weg |
 | `origin/td16c-discord-forum`, `origin/barbarianvillage` | Alleen nog op GitHub, al verwerkt; kunnen weg |
 
-Bij Central zitten `fix-whitelist-login` (werkmap `build/central-fix`) en `td16-forum-roles` in `main`, bij het
-forum `td16-forum-roles`. Ze kunnen weg zodra `main` daar gepusht is. Verwijder werkmappen met `git worktree remove`,
-niet met de Verkenner.
+Bij Central zitten `fix-whitelist-login` (werkmap `build/central-fix`) en `td16-forum-roles` in `main`,
+bij het forum `td16-forum-roles`. Ze kunnen weg zodra `main` daar gepusht is. Verwijder werkmappen met
+`git worktree remove`, niet met de Verkenner.
 
 De oude branches zijn op 28 december verwijderd. In `.claude/reservekopie-2026-12-28` op de pc staan hun
 commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van PR 262.
@@ -104,6 +104,17 @@ commitnummers, de verwijderde WebSocket-code van OpenRune en de lokale kopie van
 
 - `docs/agent-tasks/TD8-*.md` (4) in open-dodian: van de launcher-sessie.
 - `README.md`, `pages_play.html` en `play.css` in `dodian-forum`: de Play-pagina.
+
+## Testen
+
+| Repo | Commando | Let op |
+|---|---|---|
+| open-dodian | `gradlew test integration --continue` en `gradlew :or-cache:checkGamevals` | Java 21 |
+| Central | `gradlew test` | Zet `JAVA_HOME` op Java 21; Gradle 8.14 start niet op Java 25 |
+| dodian-forum | `php tools/<naam>_check.php` (vier scripts) | Gebruikt alleen testgegevens |
+
+De rang van een moderator heet overal `MOD`: in Central, de gameserver en het forum. Verander die naam niet
+in één van de drie.
 
 ## Adressen en poorten
 

@@ -5,8 +5,7 @@ Voor elke AI-agent (of mens) die hier instapt, van welke aanbieder ook. Lees dit
 over het project, de werkwijze en waar het werk nu staat.
 
 **Waar staat welke code, en wat draait er live?** Dat staat in [`docs/overzicht.md`](../overzicht.md),
-bijgewerkt op 28 december 2026. Lees dat eerst; het gaat boven de stand hieronder, die van
-**5 december 2026** is (`main` op `527504dca`).
+bijgewerkt op 28 december 2026. Lees dat eerst; het gaat boven dit bestand.
 
 ## 1. Het doel
 
@@ -24,7 +23,7 @@ Bronnen om tegen te vergelijken (zusterrepo's naast deze map):
 | `../ub3r-monorepo/game-server` | De originele Dodian-server (`net.dodian.uber.game.*`). Dit is de waarheid voor Dodian-gedrag. |
 | `../Dodian-OpenRune-Server` | Een eerdere poging tot een port, met tooling (zie `DODIAN.md` daar). |
 | `../uber-osrs-portal` | Website en admin-portaal (Node). Heeft nu niet-gecommit werk van de gebruiker; commit daar niets zonder te vragen. |
-| `../Ub3rOn-Central-Server` | Central, in gebruik sinds 16 december. Realm-instellingen (XP-rate, dev-modus, registratie) horen daar. |
+| `../Ub3rOn-Central-Server` | Central, in gebruik sinds 16 december. Realm-instellingen (XP-rate, dev-modus, registratie) horen daar. Tests draaien op Java 21. |
 | `../dodian-forum`, `../uber-osrs-launcher` | Het forum en de Uberon-launcher. |
 
 ## 2. Waar alles staat
@@ -32,7 +31,7 @@ Bronnen om tegen te vergelijken (zusterrepo's naast deze map):
 | Bestand | Inhoud |
 |---|---|
 | [`docs/dodian-roadmap.md`](../dodian-roadmap.md) | Het grote overzicht: wat klaar is, wat getest moet worden, wat nog moet. |
-| [`docs/agent-tasks/README.md`](README.md) | De takenlijst (T01-T44) met status per taak. |
+| [`docs/agent-tasks/README.md`](README.md) | De takenlijst (T01-T50) met status per taak. De server- en forumtaken (TD) staan in [`BUGS_TODO.md`](BUGS_TODO.md). |
 | `docs/agent-tasks/Txx-*.md` | Eén spec per taak, volgens [`_sjabloon.md`](_sjabloon.md). |
 | [`docs/agent-tasks/vragen.md`](vragen.md) | Open vragen aan de gebruiker, en alle besluiten met datum. **Een besluit daar gaat boven een spec.** |
 | `docs/*.md` | Hoe systemen werken: `instances.md`, `drops.md`, `doors.md`, `gates.md`, `boss-dsl.md` enz. |
@@ -115,22 +114,9 @@ Werk je alleen? Doe dan beide rollen na elkaar: eerst de spec, dan de code, dan 
 
 ## 5. Waar het werk nu staat
 
-Alles hieronder staat op `main`, compileert en de volledige suite is groen. **Nog niets is in de
-client getest.** Taken met 🧪 in [README.md](README.md) wachten daarop.
-
-Testlijst voor de client (de stappen staan onderaan elke spec):
-
-| Taak | Wat testen |
-|---|---|
-| T24-A | Dragon Dungeon. Kost de poort 5 dragon bones (los of noted, uit de inventaris) en is terug gratis? Kom je er niet langs zonder te betalen? Staan er draken vast? |
-| T22-F, T22-H | Venenatis (3220, 9933), Kalphite Queen (3483, 9492) en Jad (2396, 5084). Staan ze op een goede tegel? Kloppen de gfx en de schade? |
-| T22-D, T22-E | Kloppen de speciale aanvallen en boosts van de bosses? |
-| T34, T34-B | `::randomevent <naam>` per event. Ga je naar de kamer, krijg je de beloning één keer, en ga je terug naar je oude tegel? Kom je bij negeren op het plein van Yanille? |
-| T38 | Kies They/them in de character designer. Blijft de keuze staan na opnieuw openen en na opnieuw inloggen? |
-| T20-B | De Cape Shop in de Legends' Guild, Mac (2735, 3370) en Dori in Edgeville. |
-| T37-B | Shiny key: craft uit de vier sleutels (90 Crafting). Crystal key: kristalhelften 2382 en 2383, 60 Crafting. Strange floor (70 Agility). De deur op 2907, 9698 moet dicht blijven. |
-| T17-B | Kun je een slayer-monster aanvallen op het Dodian-taaklevel? |
-| T12 | De zwarte strook boven het inlogscherm. De portal-kant is nog niet gecommit, zie hieronder. |
+De content van taak T01 tot en met T50 staat op `main` en is in de client getest, behalve wat in
+[README.md](README.md) op ⬜, ⏸️ of 🧪 staat. De server draait online op Unraid, met Central, het forum en
+de webclient. Wat nog moet voor een test met spelers staat in [`livegang-todo.md`](../livegang-todo.md).
 
 Nog open, maar geen spoed:
 
@@ -146,7 +132,6 @@ Geparkeerd door de gebruiker (niet aan beginnen zonder te vragen):
 
 - T24 (de andere "coming soon"-teleports) en T25-T27 (reizen).
 - T28 (Party Room) en T39.
-- T40-T43 (portal), samen met de Central Server.
 
 Bewust nooit:
 

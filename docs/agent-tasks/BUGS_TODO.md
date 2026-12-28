@@ -51,12 +51,12 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 |---|--------------|--------|
 | TD1 | Central cache server | ⬜ |
 | TD2 | Central server en admintool samenvoegen tot een goede, niet-scratchy tool | ⬜ |
-| TD3 | phpBB forum opzetten met board / news / homepage / discord | ⬜ |
-| TD4 | Central server login koppelen aan phpBB login. Uitgewerkt samen met TD5: [forumregistratie](TD4-TD5-forumregistratie.md). | ⬜ |
-| TD5 | Account creation koppelen aan phpBB en central server ([forumregistratie](TD4-TD5-forumregistratie.md)) | ⬜ |
-| TD6 | Website met phpBB | ⬜ |
-| TD7 | Webclient? (onderzoeken) | ⬜ |
-| TD8 | RSPROX custom build voor Uberon | ⬜ |
+| TD3 | phpBB forum opzetten met board / news / homepage / discord. Draait op `uberon.net` (28 december) | ✅ |
+| TD4 | Central server login koppelen aan phpBB login. Uitgewerkt samen met TD5: [forumregistratie](TD4-TD5-forumregistratie.md). Gebouwd; de teststappen nog doorlopen. | 🧪 |
+| TD5 | Account creation koppelen aan phpBB en central server ([forumregistratie](TD4-TD5-forumregistratie.md)); gebouwd, de teststappen nog doorlopen | 🧪 |
+| TD6 | Website met phpBB (forum en portal op `uberon.net`) | 🧪 |
+| TD7 | Webclient: ClientLabs, via `web.uberon.net` | ✅ |
+| TD8 | RSPROX custom build voor Uberon; wordt gebouwd in `../uber-osrs-launcher` | 🔧 |
 | TD9 | [Settings-menu's](TD9-settings-menus.md) van de client volledig werkend maken. Nagelopen op 16 december met een script dat elke instelling aanklikt en de var controleert: alle ~150 checkboxen en ~20 dropdowns zetten hun waarde en weer terug, sliders slepen werkt, en de knoppen "Enable/Disable tablet warnings" en "Enable/Disable Wilderness teleport warnings" zijn gebouwd. Over: B31. | ✅ |
 | TD10 | [Bank-interface](TD10-bank-interface.md) volledig werkend maken: alle knoppen, tabs, instellingen (bank settings-menu, placeholders, noted/item, quantity, rearrange, zoeken, inventory/equipment storen, worn items, PIN-instellingen) doen wat ze in OSRS doen. Keuzes gemaakt. Gebouwd en getest 12 december: bank-PIN (instellen, bevestigen, vragen na inloggen), Empty containers, quiver (Dizana's). Potion storage en GIM verborgen (GIM komt bij de Group Ironman-modus). Bank tags werken sinds 12 december (RuneLite-scripts blijven byte-gelijk aan Jagex). De andere knoppen zijn 12 december in de client nagelopen en werken, ook "Deposit Lock Settings" (13 december gebouwd). | ✅ |
 | TD11 | Gameserver: `GameDatabase` maakt geen nieuwe databaseverbinding als Postgres een stille verbinding verbreekt. Na ruim 8 uur zonder spelers geeft inloggen "Connection is closed" en helpt alleen een herstart. De verbinding moet gecontroleerd en zo nodig opnieuw geopend worden. Gezien 17 december. Opgelost 26 december: `GameDatabase` controleert de verbinding vóór elke transactie en verbindt zo nodig opnieuw (`GameDatabaseReconnectTest`); nog een nacht laten staan op Unraid. | 🧪 |

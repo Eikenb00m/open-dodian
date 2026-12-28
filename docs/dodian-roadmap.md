@@ -1,7 +1,7 @@
 # Dodian-roadmap: een Dodian-kloon met OSRS-XP
 
 Het doel: de wereld, content en het gevoel van Dodian (thuis in Yanille, gratis teleports,
-Dodian-NPC's, drops, bosses en activiteiten) op deze OSRS rev 242-server, met **OSRS-XP**
+Dodian-NPC's, drops, bosses en activiteiten) op deze OSRS rev 241-server, met **OSRS-XP**
 in plaats van de verhoogde XP van Dodian.
 
 Bronnen voor "wat Dodian heeft": de originele Dodian Ub3r-server in `../ub3r-monorepo/game-server`
@@ -13,7 +13,7 @@ de uitrol van de gameserver in [`deploy/unraid`](../deploy/unraid/README.md).
 
 Houd dit bestand bij: vink dingen af zodra ze op `main` staan en voeg toe wat je tegenkomt.
 
-Stand van 16 december 2026. De takenlijst met status per taak staat in
+Stand van 28 december 2026. Waar welke code staat en wat er live draait: [`overzicht.md`](overzicht.md). De takenlijst met status per taak staat in
 [`agent-tasks/README.md`](agent-tasks/README.md), losse bugs en to-do's in
 [`agent-tasks/BUGS_TODO.md`](agent-tasks/BUGS_TODO.md).
 
@@ -94,10 +94,11 @@ Nog open: Final Boss en Ogre Chieftain (eerst laten zien in de client).
 ### 4.7 Website, admin-portaal en central server
 
 - [x] Polls en nieuwsberichten beheren: in het beheerpaneel van Central (TD14, 26 december).
-- [ ] Highscores-pagina, accountregistratie (T40-T43).
+- [ ] Highscores-pagina en accountregistratie op het forum: gebouwd, de teststappen nog doorlopen (T42, T43).
 - [ ] Central cache server, central server en admintool samenvoegen (TD1-TD2).
 - [ ] phpBB-forum, website en de login-koppeling (TD3-TD6).
-- [ ] Webclient onderzoeken (TD7), eigen RSProx-build (TD8).
+- [x] Webclient (TD7): ClientLabs, via `web.uberon.net`. Daarom blijft de server op revisie 241.
+- [ ] Eigen launcher (TD8): wordt gebouwd in `../uber-osrs-launcher`.
 
 ## 5. OpenRune Central Server (los, sinds 16 december)
 
@@ -151,6 +152,9 @@ hangen. Nieuws en polls beheer je op de tabbladen News en Polls van het beheerpa
 kijken, administrators en eigenaars bewerken, en elke wijziging staat in het Logboek. De gameserver
 leest ze elke minuut opnieuw in. Getest op 26 december: een post en een poll uit het paneel
 verschenen in de game, en een stem in de poll booth stond daarna in het paneel.
+
+**Let op:** hieronder staat de stand van 16 december. De live world en realm zijn nu nummer 1, en de
+instellingen kunnen veranderd zijn; het beheerpaneel is leidend.
 
 Realm 255 (`realms`), na de overstap met een schone database:
 

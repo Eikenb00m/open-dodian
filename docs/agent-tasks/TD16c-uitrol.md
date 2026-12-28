@@ -1,6 +1,9 @@
 # Uitrol TD16 + TD16b + TD16c (rollen, bijnamen, Discord via het forum)
 
-Alles staat lokaal gecommit en is nog niet gepusht. Lokaal getest: TD16 en TD16b (rollen, triggers).
+> **Stand 28 december 2026:** alles zit in `main` van de drie repo's; zie het [overzicht](../overzicht.md)
+> voor wat er gepusht is. De branches in de tabel zijn de oude namen.
+
+Lokaal getest: TD16 en TD16b (rollen, triggers).
 TD16c (koppelen via het forum) is alleen met unit-tests en controlescripts getest; de echte test
 gebeurt live met een tweede persoon.
 

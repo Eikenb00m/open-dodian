@@ -43,5 +43,5 @@ Het blok komt in `dodian/gamelink`, omdat die extensie de verbinding met Central
 
 ## Nodig voor livegang
 
-`https://api.uberon.net/worlds.js` geeft nu 404 (gemeten 27 december 2026). De tunnel moet precies
-dit pad doorgeven. Dat doet de gebruiker, of de hoofdchat na akkoord.
+De tunnel moet precies het pad `/worlds.js` doorgeven. Dat werkt: `https://api.uberon.net/worlds.js`
+antwoordt met de worldlijst (gemeten 28 december 2026).

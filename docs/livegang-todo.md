@@ -1,6 +1,7 @@
 # Todo: eerste online test met echte spelers
 
-Opgesteld op 26 december 2026. Uitgangspunt: een **besloten test met 3 tot 10 bekende spelers**. Een
+Opgesteld op 26 december 2026, bijgewerkt op 28 december. De live world en realm zijn nu nummer **1**; waar
+hieronder 255 staat, geldt dat voor 1. Uitgangspunt: een **besloten test met 3 tot 10 bekende spelers**. Een
 open test vraagt ook het forum en de launcher (stap 6 en de lijst onderaan).
 
 Wie: **C** = Claude, **J** = Jeroen, **S** = samen.
@@ -11,7 +12,7 @@ Wie: **C** = Claude, **J** = Jeroen, **S** = samen.
 - [x] De server maakt zelf een nieuwe databaseverbinding als de oude wegvalt (TD11). Zonder dit kon
       na een rustige nacht niemand meer inloggen. (C)
 - [x] Volledige testsuite groen en alles gecommit (26 december). (C)
-- [ ] Uitrollen op Unraid volgens de README. (S; de sleutel en het wachtwoord zet J zelf neer)
+- [x] Uitrollen op Unraid volgens de README. (S; de sleutel en het wachtwoord zet J zelf neer)
 - [ ] Inloggen vanaf het thuisnetwerk, iets doen, uitloggen, container herstarten, en controleren
       dat alles bewaard is. (S)
 - [ ] De server een nacht laten staan en 's ochtends inloggen. (J)
@@ -30,20 +31,22 @@ Wie: **C** = Claude, **J** = Jeroen, **S** = samen.
 
 ## 3. Bereikbaar van buiten
 
-- [ ] Kiezen hoe de game naar buiten gaat. (J)
+- [x] Gekozen: via een WebSocket door de Cloudflare Tunnel, op `web.uberon.net`. Er staat geen poort open op de
+      router. Afgevallen: (J)
   - Port-forward op de router: TCP 49594 naar `10.0.0.46`. Het snelst; spelers zien het
     thuisadres, en een aanval raakt de thuisverbinding.
   - Een kleine VPS die TCP doorstuurt via WireGuard. Kost een paar euro per maand en verbergt het
     thuisadres.
-  - De Cloudflare Tunnel die voor het forum is gekozen, werkt hier niet: die geeft spelers geen
-    gewone TCP-poort.
-- [ ] Een (sub)domein voor de game, zodat het adres later kan wijzigen. (J)
-- [ ] World 255 in het beheerpaneel op dat adres zetten. Nu staat er `192.168.226.4`, de pc. (S)
-- [ ] In `central-config.yaml` de jav_config aanpassen: `codebase` (nu `http://127.0.0.1/`) en
+- [x] Een (sub)domein voor de game: `web.uberon.net`. (J)
+- [ ] World 255 in het beheerpaneel op dat adres zetten. Nu staat er
+      `10.0.0.46`; dat is van buiten niet bereikbaar en staat zo in de openbare worldlijst. Nagaan of de
+      clients dat adres gebruiken. (S)
+- [x] In `central-config.yaml` de jav_config aangepast: `codebase` (nu `https://web.uberon.net/`) en
       `param=17` (de wereldlijst) naar het publieke adres. (S)
-- [ ] Van Central alleen `/jav_config.ws` en `/worldslist.ws` naar buiten brengen. (S)
-- [ ] Van buitenaf nagaan dat 5433 (Postgres), 9071 (world-link), 8071 (beheerpaneel) en
-      `/api/admin` dicht zijn. (C)
+- [x] Van Central alleen de toegestane paden naar buiten brengen, zie de
+      [tunnel-README](../deploy/unraid/tunnel/README.md). (S)
+- [x] `/api/admin` is dicht via `api.uberon.net` (gecontroleerd 28 december). (C)
+- [ ] Van buitenaf nagaan dat 5433 (Postgres), 9071 (world-link) en 8071 (beheerpaneel) dicht zijn. (C)
 
 ## 4. Wat de testers nodig hebben
 
@@ -74,11 +77,12 @@ gebouwd en staan op `main`; het geheel is nog nooit samen op een echt forum gete
 - [x] Besloten: het forum komt op het hoofddomein (`uberon.net`), op PHP 8.3. De DNS staat bij Cloudflare.
 - [ ] Op de webhost: PHP 8.3 met cURL, een lege MySQL-database en https voor het hoofddomein. Staat
       daar al een website, maak dan eerst een back-up. (J)
-- [ ] `www` doorsturen naar het hoofddomein, zodat het forum één adres heeft. (J)
-- [ ] Een subdomein voor de Cloudflare Tunnel naar Central, bijvoorbeeld `api.<domein>`. (J)
+- [ ] `www` doorsturen naar het hoofddomein, zodat het forum één adres heeft. Nu blijft `www` op zijn eigen
+      adres staan. (J)
+- [x] Een subdomein voor de Cloudflare Tunnel naar Central: `api.uberon.net`. (J)
 - [x] phpBB 3.3 geïnstalleerd, met het Dodian-thema. Registreren staat dicht tot de koppeling werkt.
 - [ ] Uitgaande mail via SMTP vanaf `noreply@uberon.net`, met een testmail. (J)
-- [ ] Always Use HTTPS aanzetten in Cloudflare. (J)
+- [x] Always Use HTTPS aanzetten in Cloudflare (gecontroleerd 28 december). (J)
 - [ ] Het echte bezoekersadres laten doorgeven door de webhost (`CF-Connecting-IP`). De IP-controle
       van phpBB staat uit omdat het forum nu alleen adressen van Cloudflare ziet. (J)
 - [ ] Vlak voor de extensie: accountactivatie op "By user (email verification)". (J)
@@ -100,11 +104,11 @@ gebouwd en staan op `main`; het geheel is nog nooit samen op een echt forum gete
       accounts kunnen blijven inloggen, maar krijgen geen forumaccount. (S)
 - [ ] Privacyverklaring en regels op het forum, want het bewaart e-mailadressen. (J)
 - [ ] Rangen en Discord-rollen via forumgroepen
-      ([TD16](agent-tasks/TD16-rollen-via-forum.md)): wordt nu gebouwd, uitrollen kan later. (C)
+      ([TD16](agent-tasks/TD16-rollen-via-forum.md)): gebouwd en in `main`; met een tweede persoon testen. (C)
 
 ## Niet nodig voor deze test, wel voor een open test
 
-- [ ] Eigen launcher ([TD8](agent-tasks/TD8-eigen-launcher.md)): het ontwerp wacht op akkoord.
+- [ ] Eigen launcher ([TD8](agent-tasks/TD8-eigen-launcher.md)): wordt gebouwd.
 - [ ] Forum en registratie: stap 6.
 - [ ] 2FA op het forum en in de game, zelf gebouwd (TD17). Voor een open test in elk geval voor staff.
 - [ ] Melding als de server of Central plat ligt.

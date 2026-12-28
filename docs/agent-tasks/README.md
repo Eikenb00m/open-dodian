@@ -148,10 +148,10 @@ skillnaam met hoofdletter). Alles wacht nu op de test in de client (🧪) en op 
 
 | # | Taak | Model | Status |
 |---|---|---|---|
-| T40 | Polls beheren | S | ⬜ |
-| T41 | Nieuwsberichten | S | ⬜ |
-| T42 | Highscores-pagina: uitgewerkt in [forumregistratie, deel 2](TD4-TD5-forumregistratie.md) | S | ⬜ |
-| T43 | Accountregistratie | S | ⬜ |
+| T40 | Polls beheren: in het beheerpaneel van Central ([TD14](TD14-nieuws-en-polls-naar-central.md)) | S | ✅ |
+| T41 | Nieuwsberichten: in het beheerpaneel van Central ([TD14](TD14-nieuws-en-polls-naar-central.md)) | S | ✅ |
+| T42 | Highscores-pagina: gebouwd op het forum, zie [forumregistratie, deel 2](TD4-TD5-forumregistratie.md); nog nakijken | S | 🧪 |
+| T43 | Accountregistratie: via het forum, zie [forumregistratie](TD4-TD5-forumregistratie.md); teststappen nog doorlopen | S | 🧪 |
 
 ## Ronde 2 (7 december 2026): bugs uit BUGS_TODO.md
 

@@ -1,7 +1,7 @@
 # TD16: rollen toewijzen via het forum (game én Discord)
 
-**Model:** Sonnet (twee workers: A, B) · **Status:** 🔨 gebouwd op branch `td16-forum-roles` (Central en
-dodian-forum), wacht op de live test. Bouwt voort op TD4/TD5 ([forumregistratie](TD4-TD5-forumregistratie.md)).
+**Model:** Sonnet (twee workers: A, B) · **Status:** 🧪 gebouwd en in `main` (Central en
+dodian-forum); lokaal getest, stap 4 en het terugzetten van een bijnaam nog niet. Bouwt voort op TD4/TD5 ([forumregistratie](TD4-TD5-forumregistratie.md)).
 
 ## Doel
 
