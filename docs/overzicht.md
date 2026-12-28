@@ -88,6 +88,9 @@ In Central en het forum is er alleen `main`. open-dodian heeft er twee:
 | `main` | Hoofdlijn: revisie 241, WebSocket, back-ups en docs |
 | `rev-241-websocket` | De versie die nu live draait, met werkmap `build/ws241`. Kan weg zodra een pakket van `main` live draait |
 
+Daarnaast staan er drie `fix/`-branches voor de pull requests bij OpenRune; zie
+[bijdragen-aan-openrune.md](bijdragen-aan-openrune.md).
+
 De launcher werkt nog op `feature/uber-launcher`.
 
 Alle verwerkte branches zijn op 28 december verwijderd, ook op GitHub. In `.claude/reservekopie-2026-12-28` op de

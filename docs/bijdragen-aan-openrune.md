@@ -4,10 +4,16 @@ Onderzocht op 28 december 2026 tegen OpenRune `main` op `fe87af638` (revisie 243
 git de commit zonder conflict op die versie kan zetten. Dat zegt nog niet dat hij ook
 bouwt.
 
-**Fix 1, 2 en 3 zijn op 28 december gebouwd en getest op 243** (`296516eb7`), maar nog niet verstuurd. De branches
-heten `fix/examine-item`, `fix/keep-original-clientscripts` en `fix/database-reconnect` en staan alleen op de pc,
-met werkmap `build/pr-openrune`. De teksten voor de pull requests staan in `build/pr-teksten.md`. De rest is nog
-niet op 243 gebouwd.
+**Fix 1, 2 en 3 zijn op 28 december getest op 243 en als pull request verstuurd:**
+
+| # | Branch | Pull request |
+|---|---|---|
+| 1 | `fix/examine-item` | [OpenRune/OpenRune-Server#695](https://github.com/OpenRune/OpenRune-Server/pull/695) |
+| 2 | `fix/keep-original-clientscripts` | [OpenRune/OpenRune-Server#696](https://github.com/OpenRune/OpenRune-Server/pull/696) |
+| 3 | `fix/database-reconnect` | [OpenRune/OpenRune-Server#697](https://github.com/OpenRune/OpenRune-Server/pull/697) |
+
+Aanpassingen na een reactie doe je in werkmap `build/pr-openrune`. Laat de branches staan tot de pull request is
+afgehandeld. De rest van de lijst is nog niet op 243 gebouwd.
 
 ## Eerst: kleine fixes die iedereen raken
 
@@ -69,10 +75,10 @@ git cherry-pick c4c2b2747
 
 1. Bouw en test op 243, met de cache van die versie. Onze eigen server blijft op 241.
 2. Haal verwijzingen naar onze taken (`TD11`) en naar Dodian uit de code en het commitbericht.
-3. Push naar je fork `Eikenb00m/OpenRune-Server` en open daar de pull request:
+3. Push naar je fork en open daar de pull request. Die fork is open-dodian zelf (`origin`):
 
    ```bash
-   git push https://github.com/Eikenb00m/OpenRune-Server.git fix/examine-item
+   git push origin fix/examine-item
    ```
 
 4. Beschrijf wat je ziet zonder de fix en hoe je hem hebt getest.
