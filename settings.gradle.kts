@@ -11,7 +11,14 @@ plugins {
 
 val centralServerBuild = providers.gradleProperty("openrune.central.includeBuild")
 if (centralServerBuild.isPresent) {
-    includeBuild(centralServerBuild.get())
+    includeBuild(centralServerBuild.get()) {
+        // central-app is published under another name, which Gradle does not substitute by itself.
+        dependencySubstitution {
+            substitute(module("dev.or2:openrune-central")).using(project(":central-app"))
+            substitute(module("dev.or2:central-common")).using(project(":central-common"))
+            substitute(module("dev.or2:central-worldlink")).using(project(":central-worldlink"))
+        }
+    }
 }
 
 @Suppress("UnstableApiUsage")

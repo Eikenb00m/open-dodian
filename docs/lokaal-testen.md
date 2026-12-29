@@ -22,7 +22,7 @@ Een eigen server op de pc, volledig los van Unraid. Getest op 29 december 2026.
    ```
 
    ```powershell
-   .\gradlew run
+   .\gradlew run "-Popenrune.central.includeBuild=../Ub3rOn-Central-Server"
    ```
 
 2. Wacht op `Server ready in ... | world 255 | revision 243 | port 43594`. Dat duurt ongeveer een halve
@@ -40,7 +40,7 @@ Log uit en druk in de terminal op `Ctrl+C`. `::reboot` logt alleen iedereen uit;
 
 ## Na een wijziging
 
-- Kotlin: server stoppen en opnieuw `.\gradlew run`.
+- Kotlin: server stoppen en opnieuw `.\gradlew run "-Popenrune.central.includeBuild=../Ub3rOn-Central-Server"`.
 - Iets in een `-pack`, spawns of gamevals: sluit eerst de client en de server, draai
   `.\gradlew :or-cache:buildCache` (`freshCache` als er iets weggaat) en start opnieuw.
 
@@ -52,9 +52,12 @@ daarmee niet vergeleken.
 
 Bewust anders: iedereen die inlogt is administrator (`dev_mode` 1) en registreren is niet nodig.
 
-Werkt lokaal niet: nieuws en polls. De ingebouwde Central is die van OpenRune en mist onze tabellen, dus in de
-log staat steeds `relation "dodian.news" does not exist`. Dat kun je negeren. Ook aparte saves per realm
-kent hij niet.
+Start altijd met `-Popenrune.central.includeBuild`: de lokale server gebruikt dan onze eigen Central uit
+`../Ub3rOn-Central-Server`, en de database staat op die versie (V43). De Central van OpenRune (2.0.2) kent die
+versie niet. Een kopie van vóór de overstap staat in `.data/postgres-lokaal-backup-20261229` (V28).
+
+Lokaal verliezen admins gewoon items bij een dood (`admins-keep-items: false` in `game.yml`), anders is dat op een
+dev-realm niet te testen. Op live staat dit op `true`.
 
 De startplek, de XP-rate en het welkomstbericht staan in de tabel `realms` van de lokale database. Een lege
 `.data/postgres-lokaal` begint weer in Lumbridge met 150x XP; zet dan `spawn_coord` en `respawn_coord` op
