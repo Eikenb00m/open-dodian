@@ -19,6 +19,7 @@ import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.resetPrayersAndTimersOnDeath
 import org.rsmod.api.player.vars.boolVarBit
 import org.rsmod.api.player.vars.intVarp
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.game.MapClock
 import org.rsmod.game.entity.Player
 import org.rsmod.map.CoordGrid
@@ -37,7 +38,9 @@ constructor(
     private val deathOverrideHooks: Set<PlayerDeathOverrideHook>,
     private val areaChecker: AreaChecker,
     private val burn: Burn,
+    config: ServerConfig,
 ) {
+    private val adminsKeepItems = config.gameplay.death.adminsKeepItems
     private var Player.specialAttackType by intVarp("varp.sa_attack")
     private var Player.inInstance by boolVarBit("varbit.player_in_instance")
     private var Player.deaths by intVarp("varp.tracking_deaths")
@@ -97,7 +100,12 @@ constructor(
 
         val bypassAdmin = player.deathDropsBypassAdmin()
         player.attr.remove(DEATH_DROPS_BYPASS_ADMIN_ATTR)
-        if (player.modLevel.isAtLeast(Rights.ADMINISTRATOR) && !bypassAdmin) return
+        val isAdmin = player.modLevel.isAtLeast(Rights.ADMINISTRATOR)
+        if (isAdmin && adminsKeepItems && !bypassAdmin) {
+            player.attr.remove(DEATH_KILLER_ATTR)
+            player.attr.remove(DEATH_CAUSE_ATTR)
+            return
+        }
 
         val killer = when (val cause = player.attr[DEATH_CAUSE_ATTR]) {
             is DeathCause.ByPlayer -> cause.killer

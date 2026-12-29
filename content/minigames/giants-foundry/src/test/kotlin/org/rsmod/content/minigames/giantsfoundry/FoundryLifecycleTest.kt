@@ -62,12 +62,13 @@ class FoundryLifecycleTest {
         every { prices[any<dev.openrune.types.ItemServerType>()] } returns null
         val config = mockk<ServerConfig>(relaxed = true)
         every { config.gameplay.gravestones.enabled } returns false
+        every { config.gameplay.death.adminsKeepItems } returns true
         val drops = PlayerDeathDrops(MapClock(), repo, prices, GroundItemDropResolver(emptySet()), emptySet(), config)
         val death = PlayerDeath(
             MapClock(), drops, PlayerDeathHandlingResolver(emptySet(), emptySet()),
             setOf(FoundryDeathPreDropHook(f.events)), emptySet(), emptySet(),
             mockk<PlayerRespawnPoint>(relaxed = true), emptySet(),
-            mockk<AreaChecker>(relaxed = true), mockk<org.rsmod.api.mechanics.burn.Burn>(relaxed = true),
+            mockk<AreaChecker>(relaxed = true), mockk<org.rsmod.api.mechanics.burn.Burn>(relaxed = true), config,
         )
         // Exercise the actual mutation pipeline, not the preview or a manually ordered hook.
         val handle = PlayerDeath::class.java.declaredMethods.single { it.name.startsWith("handleDeathDrops") }

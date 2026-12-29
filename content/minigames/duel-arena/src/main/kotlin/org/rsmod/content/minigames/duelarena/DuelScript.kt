@@ -5,6 +5,7 @@ import jakarta.inject.Inject
 import org.rsmod.api.player.events.PlayerHitpointsChangedEvent
 import org.rsmod.api.player.protect.ProtectedAccess
 import org.rsmod.api.player.worn.EquipRestrictions
+import org.rsmod.api.script.advanced.onOpPlayer1
 import org.rsmod.api.script.onCommand
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.script.onIfClose
@@ -16,9 +17,14 @@ import org.rsmod.plugin.scripts.ScriptContext
 
 class DuelScript
 @Inject
-constructor(private val manager: DuelManager, private val postTick: DuelPostTickHook) :
-    PluginScript() {
+constructor(private val manager: DuelManager) : PluginScript() {
     override fun ScriptContext.startup() {
+        // The client sends player op 1 for "Accept challenge" on a chat request.
+        onOpPlayer1 {
+            player.clearInteraction()
+            spam(manager.challenge(player, it.target, player.currentMapClock))
+        }
+
         registerRulesButtons()
         registerStakeButtons()
 
@@ -33,10 +39,7 @@ constructor(private val manager: DuelManager, private val postTick: DuelPostTick
         }
         onPlayerSoftTimer("timer.duel_countdown") { manager.countdownTick(player) }
         onEvent<SessionStateEvent.Login> { manager.onLogin(player) }
-        onEvent<SessionStateEvent.Logout> {
-            manager.onLogout(player)
-            postTick.forget(player)
-        }
+        onEvent<SessionStateEvent.Logout> { manager.onLogout(player) }
 
         onCommand("forfeit") {
             desc = "Give up your current duel"

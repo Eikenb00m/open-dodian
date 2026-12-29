@@ -4,6 +4,7 @@ import com.github.michaelbull.logging.InlineLogger
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import org.rsmod.api.invtx.invTransfer
+import org.rsmod.api.player.clearPvpHistory
 import org.rsmod.api.player.disablePrayers
 import org.rsmod.api.player.ironman.isSoloIronman
 import org.rsmod.api.player.isInCombat
@@ -89,7 +90,11 @@ constructor(
             return "Duel request accepted."
         }
         challenges[from] = Challenge(target, now)
-        GameMessage.requestMes(target, "wishes to duel with you.", from.displayName)
+        GameMessage.requestMes(
+            target,
+            "${from.displayName} wishes to duel with you.",
+            from.displayName,
+        )
         return "Sending duel request..."
     }
 
@@ -320,7 +325,6 @@ constructor(
             p.disablePrayers()
             p.statRestore("stat.hitpoints")
             session.anchors[session.indexOf(p)] = p.coords
-            org.rsmod.api.player.output.MiscOutput.setPlayerOp(p, slot = 1, op = "Fight", priority = true)
             p.mes("Duel with ${session.other(p).displayName}: ${session.rules.describe()}.")
             DuelCountdown.lineAt(0)?.let(p::say)
             p.softTimer(COUNTDOWN_TIMER, 1)
@@ -442,7 +446,6 @@ constructor(
             sessions.remove(p)
             DuelStakes.deliver(p, p.stakeInv)
             screens.resetRulesVars(p)
-            clearFightOp(p)
             if (p !== by) {
                 screens.close(p)
                 if (by != null) {
@@ -476,8 +479,8 @@ constructor(
         PlayerPersistenceHints.notify(loser)
         for (p in session.players) {
             screens.resetRulesVars(p)
-            clearFightOp(p)
             p.clearInteraction()
+            p.clearPvpHistory()
             p.resetFaceEntity()
             if (p.hitpoints > 0) {
                 p.statRestoreAll(ALL_STATS)
@@ -492,10 +495,6 @@ constructor(
             },
         )
         write(session, winner, reason)
-    }
-
-    private fun clearFightOp(player: Player) {
-        org.rsmod.api.player.output.MiscOutput.clearPlayerOp(player, 1, "Fight")
     }
 
     private fun write(session: DuelSession, winner: Player?, reason: DuelEndReason) {

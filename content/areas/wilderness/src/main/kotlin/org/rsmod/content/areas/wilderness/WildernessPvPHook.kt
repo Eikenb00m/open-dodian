@@ -109,9 +109,11 @@ public class WildernessPvPHook @Inject constructor(private val areaChecker: Area
         val playerPacked = player.uid.packed
 
         // Retaliating against a player who already attacked you does not skull.
-        if (player.vars["varp.pk_predator1"] == targetPacked) return false
-        if (player.vars["varp.pk_predator2"] == targetPacked) return false
-        if (player.vars["varp.pk_predator3"] == targetPacked) return false
+        if (player.wasRecentlyAttacked()) {
+            if (player.vars["varp.pk_predator1"] == targetPacked) return false
+            if (player.vars["varp.pk_predator2"] == targetPacked) return false
+            if (player.vars["varp.pk_predator3"] == targetPacked) return false
+        }
 
         if (!player.isInPvpCombat()) {
             return true
@@ -124,5 +126,12 @@ public class WildernessPvPHook @Inject constructor(private val areaChecker: Area
         if (target.vars["varp.pk_predator2"] == playerPacked) return false
 
         return true
+    }
+
+    private fun Player.wasRecentlyAttacked(): Boolean =
+        vars["varp.lastcombat_pvp"] + RETALIATION_TICKS >= currentMapClock
+
+    private companion object {
+        private const val RETALIATION_TICKS = 2000
     }
 }

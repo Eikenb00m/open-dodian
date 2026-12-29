@@ -12,9 +12,17 @@ import org.rsmod.api.player.vars.enabledPrayers
 import org.rsmod.api.player.vars.intVarBit
 import org.rsmod.api.player.vars.intVarp
 import org.rsmod.api.player.vars.prayerDrainCounter
+import org.rsmod.api.player.vars.typePlayerUidVarp
 import org.rsmod.api.player.vars.usingQuickPrayers
 import org.rsmod.game.entity.Player
+import org.rsmod.game.entity.player.PlayerUid
 import org.rsmod.game.inv.Inventory
+
+private var Player.pkPrey1: PlayerUid? by typePlayerUidVarp("varp.pk_prey1")
+private var Player.pkPrey2: PlayerUid? by typePlayerUidVarp("varp.pk_prey2")
+private var Player.pkPredator1: PlayerUid? by typePlayerUidVarp("varp.pk_predator1")
+private var Player.pkPredator2: PlayerUid? by typePlayerUidVarp("varp.pk_predator2")
+private var Player.pkPredator3: PlayerUid? by typePlayerUidVarp("varp.pk_predator3")
 
 public fun Player.forceDisconnect() {
     forceDisconnect = true
@@ -156,6 +164,15 @@ public fun Player.isInCombat(): Boolean = isInPvpCombat() || isInPvnCombat()
 
 public fun Player.isInPvpCombat(): Boolean {
     return vars["varp.lastcombat_pvp"] + constants.combat_activecombat_delay >= currentMapClock
+}
+
+/** Forgets who attacked whom, so that an earlier fight no longer counts as retaliation. */
+public fun Player.clearPvpHistory() {
+    pkPrey1 = null
+    pkPrey2 = null
+    pkPredator1 = null
+    pkPredator2 = null
+    pkPredator3 = null
 }
 
 public fun Player.isInPvnCombat(): Boolean {

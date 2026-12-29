@@ -181,6 +181,9 @@ gameplay:
     # The first death that loses items sends the player to Death's Office for the OSRS tutorial.
     # false respawns the player as usual; Death's Office still works for choosing a gravestone.
     deaths-office-tutorial: false
+    # Administrators lose nothing on death. A dev realm makes everyone administrator, so false is
+    # needed there to test the rules above.
+    admins-keep-items: true
 
 central:
   same-instance: true

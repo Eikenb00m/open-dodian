@@ -1,7 +1,8 @@
 # Game server on Unraid; copy to config/game.yml there. Holds no secrets: the world key and the
 # database password come from .env through docker-compose.yml.
-name: "OpenRune"
-# Server banner (top of screen): "<server-name> <version> - N players online". server-name falls back to name.
+name: "Uberon"
+# Name players see: welcome screen, friends list and the banner at the top of the screen
+# ("<server-name> <version> - N players online"). Falls back to name.
 server-name: "Uberon"
 version: "0.1"
 game-port: 49594
@@ -94,6 +95,9 @@ gameplay:
     # The first death that loses items sends the player to Death's Office for the OSRS tutorial.
     # false respawns the player as usual; Death's Office still works for choosing a gravestone.
     deaths-office-tutorial: false
+    # Administrators lose nothing on death. A dev realm makes everyone administrator, so false is
+    # needed there to test the rules above.
+    admins-keep-items: true
 
 # Pages opened by the player commands and the registration message; see game.example.yml.
 links:

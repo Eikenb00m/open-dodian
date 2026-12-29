@@ -1,12 +1,19 @@
 package org.rsmod.content.other.dodianrules
 
 import com.google.inject.AbstractModule
+import com.google.inject.Provides
 import com.google.inject.multibindings.Multibinder
+import dev.or2.central.account.Rights
+import jakarta.inject.Singleton
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.parallel.Execution
 import org.junit.jupiter.api.parallel.ExecutionMode
+import org.rsmod.api.area.checker.AreaChecker
+import org.rsmod.api.death.PlayerDeath
 import org.rsmod.api.death.PlayerDeathCleanupHook
+import org.rsmod.api.death.PlayerDeathDrops
+import org.rsmod.api.death.PlayerDeathHandlingResolver
 import org.rsmod.api.death.PlayerDeathHook
 import org.rsmod.api.death.PlayerDeathOverrideHook
 import org.rsmod.api.death.PlayerDeathPlacementHook
@@ -14,14 +21,17 @@ import org.rsmod.api.death.PlayerDeathPreDropHook
 import org.rsmod.api.death.PlayerDeathStorageHook
 import org.rsmod.api.death.PlayerGraveHook
 import org.rsmod.api.death.PlayerRespawnHook
+import org.rsmod.api.death.PlayerRespawnPoint
 import org.rsmod.api.death.plugin.PlayerDeathScript
 import org.rsmod.api.death.plugin.StandardPvmDeathHook
+import org.rsmod.api.mechanics.burn.Burn
 import org.rsmod.api.player.queueDeath
 import org.rsmod.api.server.config.DeathYaml
 import org.rsmod.api.server.config.GameplayConfig
 import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.testing.GameTestState
 import org.rsmod.api.testing.scope.GameTestScope
+import org.rsmod.game.MapClock
 import org.rsmod.game.inv.InvObj
 import org.rsmod.map.CoordGrid
 
@@ -123,6 +133,31 @@ class DodianDeathHookTest {
             assertEquals(total, carriedCount())
         }
 
+    @Test
+    fun GameTestState.`an administrator keeps every item in the wilderness by default`() =
+        runDeathTest(DeathYaml()) {
+            fillCarried()
+            val total = carriedCount()
+            player.modLevel = Rights.ADMINISTRATOR
+            player.setVarBit("varbit.inside_wilderness", 1)
+
+            die()
+
+            assertEquals(total, carriedCount())
+        }
+
+    @Test
+    fun GameTestState.`an administrator follows the wilderness rules with the setting off`() =
+        runDeathTest(DeathYaml(adminsKeepItems = false)) {
+            fillCarried()
+            player.modLevel = Rights.ADMINISTRATOR
+            player.setVarBit("varbit.inside_wilderness", 1)
+
+            die()
+
+            assertEquals(OSRS_KEEP_COUNT, carriedCount())
+        }
+
     private fun GameTestScope.die() {
         player.queueDeath()
         advance(ticks = 12)
@@ -151,16 +186,42 @@ class DodianDeathHookTest {
         }
 
     private class DeathHooks(private val death: DeathYaml) : AbstractModule() {
+        private val config =
+            ServerConfig(
+                name = "test",
+                gamePort = 0,
+                revision = 0,
+                environment = "test",
+                world = 1,
+                gameplay = GameplayConfig(death = death),
+            )
+
+        // The injected ServerConfig comes from the developer's own game.yml.
+        @Provides
+        @Singleton
+        fun playerDeath(
+            mapClock: MapClock,
+            drops: PlayerDeathDrops,
+            handlingResolver: PlayerDeathHandlingResolver,
+            respawnPoint: PlayerRespawnPoint,
+            areaChecker: AreaChecker,
+            burn: Burn,
+        ): PlayerDeath =
+            PlayerDeath(
+                mapClock = mapClock,
+                drops = drops,
+                handlingResolver = handlingResolver,
+                preDropHooks = emptySet(),
+                cleanupHooks = emptySet(),
+                storageHooks = emptySet(),
+                respawnPoint = respawnPoint,
+                deathOverrideHooks = emptySet(),
+                areaChecker = areaChecker,
+                burn = burn,
+                config = config,
+            )
+
         override fun configure() {
-            val config =
-                ServerConfig(
-                    name = "test",
-                    gamePort = 0,
-                    revision = 0,
-                    environment = "test",
-                    world = 1,
-                    gameplay = GameplayConfig(death = death),
-                )
             val hooks = Multibinder.newSetBinder(binder(), PlayerDeathHook::class.java)
             hooks.addBinding().toInstance(DodianDeathHook(config))
             hooks.addBinding().to(StandardPvmDeathHook::class.java)

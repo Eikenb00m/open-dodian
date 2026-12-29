@@ -161,12 +161,8 @@ class DuelPostTickHook
 @Inject
 constructor(private val manager: DuelManager, private val collision: CollisionFlagMap) :
     PlayerPostTickHook {
-    private val opsSent = HashSet<Player>()
-
     override fun onPostTick(player: Player) {
-        if (opsSent.add(player)) {
-            MiscOutput.setPlayerOp(player, slot = 2, op = "Challenge", priority = false)
-        }
+        refreshPlayerOp(player)
         val session = manager.sessionOf(player)
         if (session == null) {
             if (player.currentMapClock % PENDING_INTERVAL == 0) {
@@ -193,11 +189,21 @@ constructor(private val manager: DuelManager, private val collision: CollisionFl
         }
     }
 
-    fun forget(player: Player) {
-        opsSent.remove(player)
+    private fun refreshPlayerOp(player: Player) {
+        val current = player.options.getOrNull(COMBAT_OP_SLOT)
+        val fighting = manager.activeSession(player) != null
+        val op = if (fighting) FIGHT_OP else CHALLENGE_OP
+        if (current == op || current == WILDERNESS_ATTACK_OP) {
+            return
+        }
+        MiscOutput.setPlayerOp(player, COMBAT_OP_SLOT, op, priority = fighting)
     }
 
     private companion object {
         const val PENDING_INTERVAL = 25
+        const val COMBAT_OP_SLOT = 2
+        const val FIGHT_OP = "Fight"
+        const val CHALLENGE_OP = "Challenge"
+        const val WILDERNESS_ATTACK_OP = "Attack"
     }
 }
