@@ -6,6 +6,7 @@ draait. Werk dit bestand bij na elke merge of uitrol.
 Verder lezen:
 
 - [Extra world of een compleet nieuwe server](extra-world-en-nieuwe-server.md)
+- [Lokaal testen met RSProx](lokaal-testen.md)
 - [Upgraden naar revisie 243](upgrade-revisie-243.md)
 - [Wat we aan OpenRune kunnen bijdragen](bijdragen-aan-openrune.md)
 - [Uitrol op Unraid](../deploy/unraid/README.md), [tunnel](../deploy/unraid/tunnel/README.md),
@@ -55,7 +56,7 @@ publieke thuisadres in.
 
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
-| Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | ja |
+| Gameserver (revisie 243) | open-dodian `merge-openrune`, sinds 29 december ook in `main` | `12bcd4886` (pakket van 28 december) | ja, in `main` |
 | Central | Ub3rOn-Central-Server `main` | `7ae8075` | ja |
 | Forum | dodian-forum `main` | extensie `bugtracker` uit `50104d4`; de rest `29305b4`, plus de Play-pagina | ja |
 | Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
@@ -63,20 +64,21 @@ publieke thuisadres in.
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
 uitgelezen.
 
-**Werk voortaan vanuit `main`.** Die heeft sinds 28 december in alle drie de repo's dezelfde programmacode als
-live, op de pc en op GitHub. Central heeft in `main` ook een herstelde test.
+**Werk voortaan vanuit `main`.** Die heeft in alle drie de repo's dezelfde programmacode als live, op de pc en op
+GitHub. Central heeft in `main` ook een herstelde test.
 
-In de hoofdmap van open-dodian staan `game.yml` en de cache op 241. Je kunt daar dus een pakket maken.
+In de hoofdmap van open-dodian staan de cache en `game.yml` op 243. Die `game.yml` is voor
+[lokaal testen](lokaal-testen.md) en raakt de live database niet.
 
 De workflow "Sync OSRS Revision" is voor 241 overgeslagen: die commit zelf op `main` en publiceert een
 openbare serverrelease. Daardoor ontbreekt de release `gamevals-241`, die de controles op pull requests
 nodig hebben. Alleen die maken kan met de workflow "Publish Revision Gamevals".
 
-### Waarom revisie 241
+### Revisie 243
 
-De webclient (ClientLabs) ging niet hoger. Op 28 december is besloten toch naar 243 te gaan; dat is nog
-niet uitgevoerd. Volg daarvoor [het stappenplan](upgrade-revisie-243.md). Haal OpenRune niet zomaar
-binnen: dat verhoogt de revisie en dan kan niemand meer inloggen. Kies losse commits.
+Uberon draait sinds ongeveer 29 december op 243; heel OpenRune is daarvoor samengevoegd. Zie
+[het stappenplan](upgrade-revisie-243.md). Haal OpenRune daarna niet zomaar weer binnen: dat kan de revisie
+verhogen en dan kan niemand meer inloggen.
 
 De revisie staat op vier plekken, en die moeten gelijk zijn: `config/game.yml`, `javConfig.revision`
 van Central, `runeliteCommit` in de launcher-instellingen (RuneLite 1.13.4 is de laatste voor 241) en
@@ -84,12 +86,13 @@ de gebouwde cache.
 
 ## De branches
 
-In Central en het forum is er alleen `main`. open-dodian heeft er twee:
+In Central en het forum is er alleen `main`. open-dodian heeft deze:
 
 | Branch | Wat |
 |---|---|
-| `main` | Hoofdlijn: revisie 241, WebSocket, back-ups en docs |
-| `rev-241-websocket` | De versie die nu live draait, met werkmap `build/ws241`. Kan weg zodra een pakket van `main` live draait |
+| `main` | Hoofdlijn: revisie 243 |
+| `merge-openrune` | De branch waaruit 243 live ging, met werkmap `build/ws243`. Zit helemaal in `main` en kan weg |
+| `rev-241-websocket` | De oude 241-versie. De werkmap is op 29 december verwijderd; de branch staat nog op GitHub |
 
 Daarnaast staan er drie `fix/`-branches voor de pull requests bij OpenRune; zie
 [bijdragen-aan-openrune.md](bijdragen-aan-openrune.md).
