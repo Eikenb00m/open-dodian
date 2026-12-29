@@ -1,6 +1,6 @@
 # TD23: Droplijst op het forum
 
-**Status:** ✏️ ontwerp goedgekeurd op 29 december 2026 · [bouwplan](TD23-bouwplan.md)
+**Status:** ✅ live sinds 29 december 2026 · [bouwplan](TD23-bouwplan.md)
 
 ## Doel
 

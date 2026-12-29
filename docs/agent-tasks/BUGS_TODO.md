@@ -64,6 +64,7 @@ de gestructureerde taken in `README.md` (T01-T44) en de roadmap in `docs/dodian-
 | TD13 | Gameserver: race bij uitloggen. `PlayerLogoutProcessor` meldt het uitloggen aan Central voordat de save is weggeschreven, dus een snelle login op een andere world kan een oude save laden. Opgelost: Central hoort het uitloggen pas na de laatste save (`SessionStateEvent.LogoutSaved`), en een save die ouder is dan een bewerking in het beheerpaneel wordt geweigerd (`save_version`). | ✅ |
 | TD17 | 2FA voor spelers en staff, zelf gebouwd in de forumextensie (`dodian/gamelink`): aanzetten op het forum met een authenticator-app en herstelcodes, code vragen bij de forumlogin en bij het inloggen in de game. De gameserver en Central hebben al kolommen voor het geheim en de herstelcodes (V20, V24) en een TOTP-controle bij het inloggen. Bestaande phpBB-extensie (`paul999/phpbb_2fa`) is sinds 2020 niet bijgewerkt. Eerst een spec. | ⬜ |
 | TD19 | [Bugtracker](TD19-bugtracker.md): bugs uit Discord, ingedeeld door Qwen, in een privélijst op GitHub die Claude Code kan oppakken. Ook vanaf het forum ([TD20](TD20-forum-bugs.md)). Ontwerp akkoord; [bouwplan](TD19-bouwplan.md) ligt klaar. | ✅ |
+| TD23 | [Droplijst op het forum](TD23-droplijst.md): Dodian-drops met plaatjes uit de cache, eigen container en forumplugin. Live sinds 29 december 2026. | ✅ |
 
 ---
 

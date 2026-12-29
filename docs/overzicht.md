@@ -129,6 +129,7 @@ in één van de drie.
 | `https://uberon.net` | Forum bij de webhost | ja |
 | `https://uberon.net/launcher/` | Instellingen en installers van de launcher | ja |
 | `https://api.uberon.net` | Central, alleen de paden in de [tunnel-README](../deploy/unraid/tunnel/README.md) | ja |
+| `https://api.uberon.net/droplist/` | `dodian-droplist`: de droplijst en de plaatjes voor het forum ([README](../deploy/unraid/droplist/README.md)) | ja |
 | `wss://web.uberon.net` | WebSocket van de gameserver | ja |
 | `https://play.uberon.net` | De webclient, gehost door ClientLabs. Gebruik altijd `https`; via `http` klopt het gameadres niet | ja |
 
@@ -158,6 +159,7 @@ websites toe. Dit blijft voorlopig zo; de eigenaar van Uberon is betatester en o
 | `dodian-postgres` | 5432 | 5433 | **nooit** |
 | `dodian-tunnel` | - | - | maakt zelf verbinding met Cloudflare |
 | `dodian-bugs` (bugbord, eigen netwerk) | 8072 | 8072 | **nooit**, er zit geen inlog op |
+| `dodian-droplist` (eigen netwerk met de tunnel; start hem vóór de tunnel) | 80 | - | alleen `/droplist/`, via de tunnel |
 
 Op dezelfde Unraid draait ook een oudere server, `openrune`. Die staat los van Uberon; blijf ervan af.
 
@@ -188,6 +190,7 @@ buiten de pc.
 |---|---|
 | Kotlin in open-dodian | `shadowJar`, `package_unraid.sh`, uitrollen ([Unraid](../deploy/unraid/README.md#bijwerken)) |
 | Iets in een `-pack`, spawns of gamevals | Eerst client en server uit en `buildCache` (`freshCache` als er iets weggaat), daarna als hierboven |
+| Dodian-drops, of een nieuwe cache | Ook de droplijst: `package_unraid.sh droplist`, map op Unraid wisselen ([README](../deploy/unraid/droplist/README.md#bijwerken)), daarna **Refresh now** in ACP > Extensions > Drop list |
 | `config/game.yml` op Unraid | `docker compose restart` in `dodian-game` |
 | Central | `./gradlew :central-app:shadowJar`, jar vervangen in `dodian-central`, container herstarten |
 | Beheerpaneel | Broncode vervangen in `dodian-admin-web`, image opnieuw bouwen |
