@@ -56,8 +56,8 @@ publieke thuisadres in.
 
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
-| Gameserver (revisie 243) | open-dodian `merge-openrune`, sinds 29 december ook in `main` | `12bcd4886` (pakket van 28 december) | ja, in `main` |
-| Central | Ub3rOn-Central-Server `main` | `7ae8075` | ja |
+| Gameserver (revisie 243) | open-dodian `main` | `79cd0e5c9` (pakket van 29 december: `build/unraid/dodian-game.tar.gz`) | ja, in `main` |
+| Central | Ub3rOn-Central-Server `main` | `b94d441` | ja |
 | Forum | dodian-forum `main` | extensie `bugtracker` uit `50104d4`; de rest `29305b4`, plus de Play-pagina | ja |
 | Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
 
