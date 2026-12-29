@@ -77,7 +77,7 @@ import dev.openrune.tools.ShortestPathTransports
 import dev.openrune.tools.SlayerBossKeys
 import dev.openrune.tools.SlayerTargetMonsterLoader
 import dev.openrune.tools.VarbitVarpRangeCheck
-import dev.openrune.tools.droplist.writeIcons
+import dev.openrune.tools.droplist.DropListExport
 import dev.openrune.types.SlayerNpcData
 import java.io.File
 import java.nio.channels.FileChannel
@@ -133,20 +133,12 @@ fun main(args: Array<String>) {
 
     if (command == "EXPORT_DROP_LIST") {
         GameValProvider.load("../")
-        val items =
-            listOf(
-                "obj.dragon_bones",
-                "obj.coins",
-                "obj.dragon_2h_sword",
-                "obj.hundred_gauntlets_level_10",
-                "obj.adamant_pickaxe",
-                "obj.league_clue_box_elite",
-            )
-        writeIcons(
-            Cache.load(File(getCacheLocation()).toPath()),
-            revision.first,
-            items.map { it.asRSCM(RSCMType.OBJ) }.toSet(),
-            File(args.getOrNull(1) ?: "build/droplist", "icons"),
+        DropListExport.export(
+            liveCache = Cache.load(File(getCacheLocation()).toPath()),
+            serverCache = Cache.load(File(getServerCacheLocation()).toPath()),
+            revision = revision.first,
+            tables = File("../content/drops/src/main/resources/drops/tables/overrides"),
+            output = File(args.getOrNull(1) ?: "build/droplist"),
         )
         return
     }

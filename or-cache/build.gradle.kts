@@ -101,7 +101,7 @@ tasks {
 
     register<JavaExec>("exportDropList") {
         group = "tools"
-        description = "Writes the item icons for the forum drop list to -Pout"
+        description = "Writes the forum drop list and its item icons to -Pout"
         classpath = sourceSets["main"].runtimeClasspath
         mainClass.set("dev.openrune.CacheToolsKt")
         args = listOf("EXPORT_DROP_LIST", (project.findProperty("out") ?: "build/droplist").toString())

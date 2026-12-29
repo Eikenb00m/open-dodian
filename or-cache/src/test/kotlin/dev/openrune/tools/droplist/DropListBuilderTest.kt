@@ -366,6 +366,23 @@ class DropListBuilderTest {
     }
 
     @Test
+    fun `a rate that cannot be read fails`() {
+        val coins = "obj = \"obj.coins\""
+        val broken =
+            listOf(
+                "[[tertiary]]\ndenominator = 5\n$coins",
+                "[[tertiary]]\nnumerator = 1\ndenominator = 0\n$coins",
+                "[main]\n[[main.entries]]\n$coins",
+                "[main]\ntotal = 0\n[[main.entries]]\nweight = 1\n$coins",
+                "[main]\n[[main.entries]]\nweight = 0\n$coins",
+            )
+
+        for (body in broken) {
+            assertThrows(IllegalStateException::class.java, { drops(body) }, body)
+        }
+    }
+
+    @Test
     fun `an unknown shared table fails`() {
         assertThrows(IllegalStateException::class.java) {
             drops("[main]\n[[main.entries]]\nweight = 1\nshared = \"gemDrop\"")

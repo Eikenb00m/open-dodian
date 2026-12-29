@@ -97,14 +97,14 @@ internal class DropListBuilder(
 
         val main = table.path("main")
         val entries = main.path("entries")
-        val total = main.path("total").takeIf { it.isNumber }?.asInt() ?: weightOf(entries)
+        val total = totalOf(main, entries)
         for (entry in entries) {
             addWeighted(entry, total, rollChance = 1.0)
         }
 
         for (roll in main.path("separate_rolls") + table.path("pre_roll_separate_rolls")) {
             val rollEntries = roll.path("entries")
-            val weight = weightOf(rollEntries)
+            val weight = totalOf(roll, rollEntries)
             for (entry in rollEntries) {
                 addWeighted(entry, weight, chanceOf(roll))
             }
@@ -117,7 +117,7 @@ internal class DropListBuilder(
     }
 
     private fun MutableList<Roll>.addWeighted(entry: JsonNode, total: Int, rollChance: Double) {
-        val weight = entry.path("weight").asInt()
+        val weight = weightOf(entry)
         if (weight > 0) {
             addRoll(entry, rollChance * weight / total)
         }
@@ -150,9 +150,30 @@ internal class DropListBuilder(
     }
 
     private fun chanceOf(entry: JsonNode): Double =
-        entry.path("numerator").asDouble() / entry.path("denominator").asDouble()
+        positive(entry, "numerator") / positive(entry, "denominator")
 
-    private fun weightOf(entries: JsonNode): Int = entries.sumOf { it.path("weight").asInt() }
+    private fun positive(node: JsonNode, field: String): Double {
+        val value = node.path(field).asDouble()
+        check(value > 0) { "Missing or non-positive '$field': $node" }
+        return value
+    }
+
+    private fun weightOf(entry: JsonNode): Int {
+        val weight = entry.path("weight")
+        check(weight.isNumber && weight.asInt() >= 0) { "Missing or negative 'weight': $entry" }
+        return weight.asInt()
+    }
+
+    private fun totalOf(table: JsonNode, entries: JsonNode): Int {
+        val total =
+            if (table.has("total")) {
+                positive(table, "total").toInt()
+            } else {
+                entries.sumOf { weightOf(it) }
+            }
+        check(entries.isEmpty || total > 0) { "Weights add up to nothing: $entries" }
+        return total
+    }
 
     private fun conditionOf(entry: JsonNode): String? {
         val conditions =
