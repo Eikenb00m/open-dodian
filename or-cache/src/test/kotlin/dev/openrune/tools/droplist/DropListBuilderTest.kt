@@ -60,6 +60,13 @@ class DropListBuilderTest {
     }
 
     @Test
+    fun `the total of the main table sets the chance`() {
+        val drops = drops("[main]\ntotal = 2000\n[[main.entries]]\nweight = 1\nobj = \"obj.coins\"")
+
+        assertEquals(listOf(line("Coins", Rarity.VeryRare)), drops)
+    }
+
+    @Test
     fun `equal lines merge and add their chances`() {
         val drops =
             drops(
