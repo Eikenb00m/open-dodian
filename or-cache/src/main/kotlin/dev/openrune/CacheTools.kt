@@ -37,6 +37,8 @@ import dev.openrune.impl.GameframeTable
 import dev.openrune.impl.Music
 import dev.openrune.map.packing.MapPackers
 import dev.openrune.pack.PluginPacks
+import dev.openrune.rscm.RSCM.asRSCM
+import dev.openrune.rscm.RSCMType
 import dev.openrune.tables.CollectionLogCategoriesTable
 import dev.openrune.tables.DidYouKnow
 import dev.openrune.tables.EnchantedBoltsTable
@@ -75,6 +77,7 @@ import dev.openrune.tools.ShortestPathTransports
 import dev.openrune.tools.SlayerBossKeys
 import dev.openrune.tools.SlayerTargetMonsterLoader
 import dev.openrune.tools.VarbitVarpRangeCheck
+import dev.openrune.tools.droplist.writeIcons
 import dev.openrune.types.SlayerNpcData
 import java.io.File
 import java.nio.channels.FileChannel
@@ -124,6 +127,26 @@ fun main(args: Array<String>) {
             Cache.load(File(getServerCacheLocation()).toPath()),
             revision.first,
             File(args.getOrNull(1) ?: "build/reports/save-catalog.json"),
+        )
+        return
+    }
+
+    if (command == "EXPORT_DROP_LIST") {
+        GameValProvider.load("../")
+        val items =
+            listOf(
+                "obj.dragon_bones",
+                "obj.coins",
+                "obj.dragon_2h_sword",
+                "obj.hundred_gauntlets_level_10",
+                "obj.adamant_pickaxe",
+                "obj.league_clue_box_elite",
+            )
+        writeIcons(
+            Cache.load(File(getCacheLocation()).toPath()),
+            revision.first,
+            items.map { it.asRSCM(RSCMType.OBJ) }.toSet(),
+            File(args.getOrNull(1) ?: "build/droplist", "icons"),
         )
         return
     }
