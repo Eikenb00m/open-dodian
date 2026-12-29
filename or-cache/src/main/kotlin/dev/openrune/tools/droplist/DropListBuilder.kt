@@ -25,6 +25,7 @@ internal data class DropLine(
 
 internal data class Monster(
     val key: String,
+    val npc: String,
     val name: String,
     val level: Int?,
     val drops: List<DropLine>,
@@ -112,10 +113,12 @@ internal class DropListBuilder(
     fun monster(key: String, toml: String): Monster {
         val table = mapper.readTree(toml)
         checkFields(table)
-        val npcs = table.path("npcs").map { npc(it.asText()) }
-        check(npcs.isNotEmpty()) { "Drop table '$key' names no npc." }
+        val symbols = table.path("npcs").map { it.asText() }
+        check(symbols.isNotEmpty()) { "Drop table '$key' names no npc." }
+        val npcs = symbols.map(npc)
         return Monster(
             key = key,
+            npc = symbols.first(),
             name = npcs.map { it.name }.distinct().joinToString(" / "),
             level = npcs.firstNotNullOfOrNull { info -> info.level?.takeIf { it > 0 } },
             drops = merge(rolls(table)),
@@ -154,6 +157,22 @@ internal class DropListBuilder(
         checkKeys(main, MAIN_KEYS, "main")
         main.path("entries").forEach { checkKeys(it, WEIGHTED_ENTRY_KEYS, "main.entries") }
         checkSeparateRolls(main.path("separate_rolls"), "main.separate_rolls")
+        checkRingPairs(table.path("pre_roll") + table.path("tertiary"))
+    }
+
+    /** Ring of wealth drops come in pairs, and the list shows the one without the ring. */
+    private fun checkRingPairs(entries: List<JsonNode>) {
+        val (withRing, others) =
+            entries.partition { it.path("require_ring_of_wealth").asBoolean() }
+        val withoutRing =
+            others
+                .filter { it.path("exclude_ring_of_wealth").asBoolean() }
+                .map { it.get("obj") to it.get("clue") }
+        for (entry in withRing) {
+            check((entry.get("obj") to entry.get("clue")) in withoutRing) {
+                "This drop needs a ring of wealth and has no version without one: $entry"
+            }
+        }
     }
 
     private fun checkSeparateRolls(rolls: JsonNode, section: String) {
@@ -204,7 +223,6 @@ internal class DropListBuilder(
     }
 
     private fun MutableList<Roll>.addRoll(entry: JsonNode, chance: Double?) {
-        // Ring of wealth drops come in pairs, and the list shows the one without the ring.
         val needsRing = entry.path("require_ring_of_wealth").asBoolean()
         if (needsRing || entry.path("nothing").asBoolean()) {
             return

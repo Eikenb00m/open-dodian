@@ -309,6 +309,15 @@ class DropListBuilderTest {
     }
 
     @Test
+    fun `a ring of wealth drop without its pair fails`() {
+        val entry = "[[tertiary]]\nnumerator = 1\ndenominator = 10\n"
+        val shark = entry + "obj = \"obj.shark\"\nrequire_ring_of_wealth = true\n"
+        val apple = entry + "obj = \"obj.apple\"\nexclude_ring_of_wealth = true\n"
+
+        assertThrows(IllegalStateException::class.java) { drops(shark + apple) }
+    }
+
+    @Test
     fun `a brimstone key roll gives no line`() {
         val drops =
             drops(
@@ -401,7 +410,8 @@ class DropListBuilderTest {
                     .trimIndent(),
             )
 
-        assertEquals(Monster("queen", "Queen / Drone", 333, emptyList()), monster)
+        val expected = Monster("queen", "npc.queen_crawling", "Queen / Drone", 333, emptyList())
+        assertEquals(expected, monster)
     }
 
     @Test

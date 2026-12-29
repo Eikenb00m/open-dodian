@@ -1,8 +1,9 @@
 # Droplijst voor het forum
 
-Een nginx-container die alleen `/droplist/drops.json` en `/droplist/icons/<id>.png` uitdeelt. De
-gameserver en Central doen hier niets voor. Er hoeft geen poort open op de router: de Cloudflare
-Tunnel (zie `../tunnel/README.md`) brengt de twee adressen naar buiten.
+Een nginx-container die alleen `/droplist/drops.json`, de iconen `/droplist/icons/<id>.png` en de
+plaatjes van de monsters `/droplist/monsters/<naam>.png` uitdeelt. De gameserver en Central doen hier
+niets voor. Er hoeft geen poort open op de router: de Cloudflare Tunnel (zie `../tunnel/README.md`)
+brengt deze adressen naar buiten.
 
 De forumextensie `ext/dodian/droplist` in dodian-forum toont de lijst; zet die pas aan als de
 container live is.
@@ -57,6 +58,7 @@ zonder dat netwerk start de tunnel niet.
    |---|---|
    | `/droplist/drops.json` | 200, de lijst |
    | `/droplist/icons/536.png` | 200, een icoon |
+   | `/droplist/monsters/cow.png` | 200, een koe |
    | `/droplist/` | 404 |
    | `/api/admin` | nog steeds 404 |
 

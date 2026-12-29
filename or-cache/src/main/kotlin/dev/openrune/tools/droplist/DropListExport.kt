@@ -16,8 +16,9 @@ import javax.imageio.ImageIO
 
 private const val VERSION_LENGTH = 12
 private const val LIST_FILE = "drops.json"
+private val MONSTER_KEY = Regex("[a-z0-9_]+")
 
-/** Writes the folder the drop list container serves: `drops.json` and one PNG per item. */
+/** Writes the folder the drop list container serves: `drops.json` and the item and monster PNGs. */
 public object DropListExport {
     public fun export(
         liveCache: Cache,
@@ -28,23 +29,32 @@ public object DropListExport {
     ) {
         val monsters = monsters(serverCache, revision, tables)
         val items = monsters.flatMap { it.drops }.mapNotNull { it.item }.toSortedSet()
-        val icons = drawIcons(liveCache, revision, items)
+        val npcs = monsters.associate { it.key to it.npc }.toSortedMap()
+        val renderer = ModelRenderer(liveCache, revision)
+        val icons = drawIcons(ItemIconRenderer(liveCache, revision, renderer), items)
+        val pictures = drawMonsters(MonsterRenderer(liveCache, revision, renderer), npcs)
 
         val mapper = ObjectMapper()
         val json = monsters.map(::toJson)
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update(mapper.writeValueAsBytes(json))
         icons.values.forEach(digest::update)
+        pictures.values.forEach(digest::update)
         val hash = digest.digest().joinToString("") { "%02x".format(it) }
 
         val list = linkedMapOf("version" to hash.take(VERSION_LENGTH), "monsters" to json)
         clear(output)
-        val iconFolder = File(output, "icons").apply { mkdirs() }
-        for ((id, png) in icons) {
-            File(iconFolder, "$id.png").writeBytes(png)
-        }
+        writePictures(File(output, "icons"), icons)
+        writePictures(File(output, "monsters"), pictures)
         File(output, LIST_FILE).writeBytes(mapper.writeValueAsBytes(list))
         println("Wrote ${monsters.size} monsters and ${items.size} icons to ${output.absolutePath}")
+    }
+
+    private fun writePictures(folder: File, pictures: Map<*, ByteArray>) {
+        folder.mkdirs()
+        for ((name, png) in pictures) {
+            File(folder, "$name.png").writeBytes(png)
+        }
     }
 
     private fun monsters(serverCache: Cache, revision: Int, tables: File): List<Monster> {
@@ -62,6 +72,8 @@ public object DropListExport {
         check(files.isNotEmpty()) { "No drop tables in ${tables.absolutePath}" }
         val repeated = files.groupBy { it.nameWithoutExtension }.filterValues { it.size > 1 }
         check(repeated.isEmpty()) { "Drop tables share a file name: ${repeated.values}" }
+        val unusable = files.filterNot { MONSTER_KEY.matches(it.nameWithoutExtension) }
+        check(unusable.isEmpty()) { "Drop table names may only hold a-z, 0-9 and _: $unusable" }
 
         val monsters =
             files.map { file ->
@@ -129,34 +141,44 @@ public object DropListExport {
         )
 }
 
-/** The PNG of every item, or one failure that names all the items that cannot be drawn. */
-internal fun drawIcons(liveCache: Cache, revision: Int, items: Set<Int>): Map<Int, ByteArray> {
-    val renderer = ItemIconRenderer(liveCache, revision)
-    val icons = LinkedHashMap<Int, ByteArray>()
-    val failures = LinkedHashMap<Int, Exception>()
-    for (id in items.sorted()) {
+private fun drawIcons(renderer: ItemIconRenderer, items: Set<Int>): Map<Int, ByteArray> =
+    drawAll("icons of items", items.associateWith { it }.toSortedMap(), renderer::draw)
+
+private fun drawMonsters(
+    renderer: MonsterRenderer,
+    npcs: Map<String, String>,
+): Map<String, ByteArray> = drawAll("pictures of monsters", npcs, renderer::draw)
+
+/** The PNG of every subject, or one failure that names all that cannot be drawn. */
+private fun <K, V> drawAll(
+    what: String,
+    subjects: Map<K, V>,
+    draw: (V) -> BufferedImage,
+): Map<K, ByteArray> {
+    val pictures = LinkedHashMap<K, ByteArray>()
+    val failures = LinkedHashMap<K, Exception>()
+    for ((name, subject) in subjects) {
         try {
-            val icon = renderer.draw(id)
-            check(!isBlank(icon)) { "The icon is fully transparent." }
+            val picture = draw(subject)
+            check(!isBlank(picture)) { "The picture is fully transparent." }
             val png = ByteArrayOutputStream()
-            check(ImageIO.write(icon, "png", png)) { "No PNG writer." }
-            icons[id] = png.toByteArray()
+            check(ImageIO.write(picture, "png", png)) { "No PNG writer." }
+            pictures[name] = png.toByteArray()
         } catch (e: Exception) {
-            failures[id] = e
+            failures[name] = e
         }
     }
     if (failures.isNotEmpty()) {
         val reasons = failures.entries.joinToString { "${it.key} (${it.value.message})" }
         val error =
-            IllegalStateException(
-                "Could not draw the icons of items: $reasons",
-                failures.values.first(),
-            )
+            IllegalStateException("Could not draw the $what: $reasons", failures.values.first())
         failures.values.drop(1).forEach(error::addSuppressed)
         throw error
     }
-    return icons
+    return pictures
 }
 
-private fun isBlank(icon: BufferedImage): Boolean =
-    icon.getRGB(0, 0, icon.width, icon.height, null, 0, icon.width).all { it ushr 24 == 0 }
+private fun isBlank(picture: BufferedImage): Boolean {
+    val pixels = picture.getRGB(0, 0, picture.width, picture.height, null, 0, picture.width)
+    return pixels.all { it ushr 24 == 0 }
+}
