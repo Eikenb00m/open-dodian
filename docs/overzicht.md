@@ -42,6 +42,7 @@ Er staat geen poort open op de router. De game gaat via de WebSocket door de tun
 | `dodian-forum` | `Eikenb00m/dodian-forum` | privé | phpBB-extensies en de forumstijl |
 | `uber-osrs-launcher` | `Eikenb00m/uber-osrs-launcher` | privé | De Uberon-launcher (fork van de RSProx-launcher) |
 | `uber-osrs-portal` | `Eikenb00m/uber-osrs-portal` | privé | Lokaal hulpmiddel voor spawns, drops, gebieden en branding |
+| - (alleen op GitHub) | `Eikenb00m/uberon-bugs` | privé | De buglijst uit Discord en van het forum: alleen issues. Zie [bugs oppakken](agent-tasks/bugs-oppakken.md) |
 
 Alleen om in te kijken, niet in gebruik voor onze server: `OpenRune-Server`, `OpenRune-Central-Server`
 (schone forks voor bijdragen), `Dodian-OpenRune-Server` (eerdere poging) en `ub3r-monorepo` (de
@@ -55,8 +56,8 @@ publieke thuisadres in.
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
 | Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | ja |
-| Central | Ub3rOn-Central-Server `main` | `737a9fb` | ja |
-| Forum | dodian-forum `main` | `29305b4`, plus de Play-pagina | ja |
+| Central | Ub3rOn-Central-Server `main` | `7ae8075` | ja |
+| Forum | dodian-forum `main` | extensie `bugtracker` uit `50104d4`; de rest `29305b4`, plus de Play-pagina | ja |
 | Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
 
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
@@ -153,6 +154,7 @@ websites toe. Dit blijft voorlopig zo; de eigenaar van Uberon is betatester en o
 | `dodian-admin-web` | 80 | 8071 | **nooit** |
 | `dodian-postgres` | 5432 | 5433 | **nooit** |
 | `dodian-tunnel` | - | - | maakt zelf verbinding met Cloudflare |
+| `dodian-bugs` (bugbord, eigen netwerk) | 8072 | 8072 | **nooit**, er zit geen inlog op |
 
 Op dezelfde Unraid draait ook een oudere server, `openrune`. Die staat los van Uberon; blijf ervan af.
 
@@ -168,6 +170,9 @@ Alleen de plek, nooit de waarde.
 | Tunneltoken | `dodian-tunnel/.env` op Unraid |
 | Registratiegeheim | Central (`OPENRUNE_REGISTRATION_SECRET`) en het ACP van het forum |
 | Discord-bot en OAuth2 | Instellingen van Central en het ACP van het forum |
+| GitHub-sleutel en model-sleutel van de bugtracker | Het deel `bugs` van `discord-settings.yml` op de server |
+| GitHub-sleutel en model-sleutel van het bugbord | `dodian-bugs/.env` op Unraid |
+| Geheim tussen het forum en de bugtracker | `forum-secret` in `discord-settings.yml` en het ACP van het forum |
 | Privésleutel voor launcher-updates | Bij de eigenaar; zie de README van de launcher |
 
 Raakt `game.key` kwijt, dan moeten alle clients een nieuwe publieke sleutel krijgen. Raakt de
