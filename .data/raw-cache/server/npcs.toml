@@ -4030,7 +4030,7 @@ inherit = "npc.slayer_nechryael"
 [npc.params]
 "param.demon" = 1
 "param.killcount_varp" = "varp.kc_nechryael"
-"param.killcount_notify" = false
+"param.killcount_notify" = true
 "param.attack_anim" = "seq.demons_attack"
 "param.death_anim" = "seq.demons_death"
 "param.defend_anim" = "seq.demons_parry"
