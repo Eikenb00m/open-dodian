@@ -7,6 +7,7 @@ import dev.openrune.cache.tools.cs2.UnpackDefaultCs2
 import dev.openrune.cache.tools.iftype.PackIfType
 import dev.openrune.cache.tools.tasks.CacheTask
 import dev.openrune.cache.tools.tasks.impl.PackDBTables
+import dev.openrune.cache.tools.tasks.impl.PackMaps
 import dev.openrune.cache.tools.tasks.impl.PackModels
 import dev.openrune.cache.tools.tasks.impl.PackSprites
 import dev.openrune.cache.tools.tasks.impl.PackWorldMap
@@ -52,6 +53,7 @@ class PluginPacks(val projectRoot: File, val all: List<PluginPack>) {
         val tasks = mutableListOf(
             PackModels(File("../.data/raw-cache/models")),
             PackConfig(File("../.data/raw-cache/")),
+            PackMaps(File("../.data/raw-cache/map")),
         )
 
         configDirectories().forEach { tasks += PackConfig(it) }

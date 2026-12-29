@@ -64,3 +64,4 @@ logs/
 # Python bytecode from tools/scripts
 __pycache__/
 *.pyc
+/.data/raw-cache/map
