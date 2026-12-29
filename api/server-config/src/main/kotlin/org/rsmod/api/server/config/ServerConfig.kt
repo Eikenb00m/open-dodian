@@ -83,6 +83,7 @@ public data class DeathYaml(
     @JsonProperty("keep-items-in-wilderness") val keepItemsInWilderness: Boolean = false,
     @JsonProperty("gravestones-in-wilderness") val gravestonesInWilderness: Boolean = true,
     @JsonProperty("deaths-office-tutorial") val deathsOfficeTutorial: Boolean = false,
+    @JsonProperty("admins-keep-items") val adminsKeepItems: Boolean = true,
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -145,11 +146,15 @@ public data class ServerConfig(
     @JsonProperty("social-pm-trace-logs") val socialPmTraceLogs: Boolean = false,
     val links: LinksYaml = LinksYaml(),
     @JsonProperty("websocket") val webSocket: WebSocketBridgeConfig = WebSocketBridgeConfig(),
-    /** Name shown in the server banner at the top of the screen; falls back to [name]. */
+    /** Name shown to players, e.g. in the banner and welcome screen; falls back to [name]. */
     @JsonProperty("server-name") val serverName: String? = null,
     /** Version shown after [serverName] in the server banner. */
     val version: String? = null,
 )
+
+/** The name players see. */
+public val ServerConfig.publicName: String
+    get() = serverName ?: name
 
 /**
  * Bridge that lets a browser webclient (which only speaks WebSocket) reach this server's

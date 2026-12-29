@@ -31,6 +31,7 @@ import org.rsmod.api.player.vars.resyncAllVars
 import org.rsmod.api.realm.Realm
 import org.rsmod.api.script.onEvent
 import org.rsmod.api.server.config.ServerConfig
+import org.rsmod.api.server.config.publicName
 import org.rsmod.api.stats.levelmod.InvisibleLevels
 import org.rsmod.api.table.DidyouknowRow
 import org.rsmod.game.MapClock
@@ -69,9 +70,7 @@ constructor(
         sendOpVisibility()
         sendWelcomeMessage()
         val validDidYouKnow = DidyouknowRow.all().filter { it.mobileonly != true }.random()
-        // Live truncates the entire message, even when that cuts the closing tag.
-        val message = "Did you know? ${validDidYouKnow.tip}</col>"
-        mes(message.take(DID_YOU_KNOW_LIMIT), ChatType.DidYouKnow)
+        mes(validDidYouKnow.tip, ChatType.DidYouKnow)
         sendVars()
     }
 
@@ -92,7 +91,7 @@ constructor(
 
         when (val result = openRuneCentral.socialSnapshot(characterId)) {
             is OpenRuneCentralWorldLink.CentralSocialSnapshotResult.Ok -> {
-                writeCentralSocialSnapshot(result.snapshot)
+                writeCentralSocialSnapshot(result.snapshot, config)
             }
 
             is OpenRuneCentralWorldLink.CentralSocialSnapshotResult.Failed -> {
@@ -111,7 +110,7 @@ constructor(
     private fun Player.sendWelcomeMessage() {
         val message = realm.config.loginMessage
         message?.let {
-            mes(it.replace("RS Mod", config.name), ChatType.Welcome)
+            mes(it.replace("RS Mod", config.publicName), ChatType.Welcome)
         }
 
         val broadcast = realm.config.loginBroadcast
@@ -180,7 +179,6 @@ constructor(
         }
 
     private companion object {
-        const val DID_YOU_KNOW_LIMIT = 200
         const val TUTORIAL_DEFAULT_SETTINGS = "clientscript.[clientscript,tutorial_default_settings]"
     }
 }

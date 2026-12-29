@@ -38,6 +38,9 @@ public object PlayerInterfaceUpdates {
     }
 
     public fun updateCombatLevel(player: Player) {
+        if (player.combatLvlWhole != player.combatLevel) {
+            ClientScripts.summaryCombatLevel(player, player.combatLevel)
+        }
         player.combatLvlWhole = player.combatLevel
         player.combatLvlDecimal = player.combatLevelDecimal
     }

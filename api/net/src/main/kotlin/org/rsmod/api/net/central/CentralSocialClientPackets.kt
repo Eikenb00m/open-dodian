@@ -11,6 +11,7 @@ import net.rsprot.protocol.game.outgoing.social.MessagePrivate
 import net.rsprot.protocol.game.outgoing.social.UpdateFriendList
 import net.rsprot.protocol.game.outgoing.social.UpdateIgnoreList
 import org.rsmod.api.server.config.ServerConfig
+import org.rsmod.api.server.config.publicName
 import org.rsmod.game.entity.Player
 
 private val socialPacketLogger = InlineLogger()
@@ -39,7 +40,10 @@ private fun nextPrivateMessageCounter(worldId: Int): Int {
  * Packet order matches the original OpenRune-Central integration (commit bbf8e6a31):
  * [FriendListLoaded] first, then private chat filter, then bulk friend/ignore lists.
  */
-fun Player.writeCentralSocialSnapshot(snapshot: WorldLinkFrameSpecs.CentralSocialSnapshot) {
+fun Player.writeCentralSocialSnapshot(
+    snapshot: WorldLinkFrameSpecs.CentralSocialSnapshot,
+    serverConfig: ServerConfig,
+) {
     client.write(FriendListLoaded)
     client.write(ChatFilterSettingsPrivateChat(snapshot.privateChat))
 
@@ -54,7 +58,7 @@ fun Player.writeCentralSocialSnapshot(snapshot: WorldLinkFrameSpecs.CentralSocia
                     rank = 0,
                     properties = 0,
                     notes = "",
-                    worldName = "OpenRune",
+                    worldName = formatWorldName(friend.worldId, serverConfig),
                     platform = OSRS_PLATFORM,
                     worldFlags = 0,
                 )
@@ -152,11 +156,10 @@ fun Player.writeCentralPrivateMessage(
 
 private fun formatWorldName(
     worldId: Int,
-    serverConfig: ServerConfig? = null,
+    serverConfig: ServerConfig,
 ): String {
     val label = if (worldId > 300) worldId - 300 else worldId
-    val prefix = serverConfig?.name ?: "OpenRune"
-    return "$prefix $label"
+    return "${serverConfig.publicName} $label"
 }
 
 private const val OSRS_PLATFORM: Int = 8

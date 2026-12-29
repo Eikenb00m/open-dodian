@@ -33,6 +33,7 @@ private var Player.pronounSetting: Int by intVarBit("varbit.settings_transmit_pr
 class PlayerDesignScript : PluginScript() {
     override fun ScriptContext.startup() {
         onPlayerLogin {
+            player.restoreAppearance()
             if (player.pronounSetting == 0) {
                 player.pronounSetting = player.appearance.pronoun.coerceIn(PRONOUNS)
             } else {
@@ -82,12 +83,14 @@ class PlayerDesignScript : PluginScript() {
         val index = kits.indexOf(appearance.identKitSnapshot()[slot].toInt())
         val next = if (index == -1) 0 else Math.floorMod(index + step, kits.size)
         appearance.setIdentKit(slot, kits[next])
+        player.saveAppearance()
     }
 
     private fun ProtectedAccess.cycleColour(slot: Int, step: Int) {
         val appearance = player.appearance
         val current = appearance.coloursSnapshot()[slot].toInt()
         appearance.setColour(slot, Math.floorMod(current + step, COLOUR_COUNTS[slot]))
+        player.saveAppearance()
     }
 
     private fun ProtectedAccess.selectBodyType(bodyType: Int) {
@@ -104,6 +107,7 @@ class PlayerDesignScript : PluginScript() {
                 appearance.setIdentKit(slot, if (toTypeB) style.second else style.first)
             }
             appearance.bodyType = bodyType
+            player.saveAppearance()
         }
         player.designBodyType = bodyType
     }

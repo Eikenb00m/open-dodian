@@ -22,7 +22,7 @@ internal fun Player.openJournalTab(tab: SideJournalTab, eventBus: EventBus) =
 
 internal fun Player.openSummaryTab(eventBus: EventBus) {
     updateSummaryTimePlayed()
-    updateSummaryCombatLevel()
+    ClientScripts.summaryCombatLevel(this, combatLevel)
     ifOpenOverlay("interface.account_summary_sidepanel",
         "component.side_journal:tab_container", eventBus)
 }
@@ -34,15 +34,6 @@ internal fun Player.updateSummaryTimePlayed() {
         "component.account_summary_sidepanel:summary_contents".asRSCM(RSCMType.COMPONENT),
         "component.account_summary_sidepanel:summary_click_layer".asRSCM(RSCMType.COMPONENT),
         minutesPlayed,
-    )
-}
-
-internal fun Player.updateSummaryCombatLevel() {
-    runClientScript(
-        3954,
-        "component.account_summary_sidepanel:summary_contents".asRSCM(RSCMType.COMPONENT),
-        "component.account_summary_sidepanel:summary_click_layer".asRSCM(RSCMType.COMPONENT),
-        combatLevel,
     )
 }
 

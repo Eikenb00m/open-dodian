@@ -8,6 +8,7 @@ import org.rsmod.api.net.central.CentralSocialResult
 import org.rsmod.api.net.central.CentralSocialService
 import org.rsmod.api.net.central.OpenRuneCentralWorldLink
 import org.rsmod.api.net.central.writeCentralSocialSnapshot
+import org.rsmod.api.server.config.ServerConfig
 import org.rsmod.api.social.writeSocialMessage
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerList
@@ -18,6 +19,7 @@ constructor(
     private val playerList: PlayerList,
     private val db: GameDbManager,
     private val social: CentralSocialService,
+    private val config: ServerConfig,
 ) : MessageHandler<IgnoreListAdd> {
     override fun handle(player: Player, message: IgnoreListAdd) {
         val uid = player.uid
@@ -59,7 +61,7 @@ constructor(
                                             onOk = { sync ->
                                                 when (sync) {
                                                     is OpenRuneCentralWorldLink.CentralSocialSnapshotResult.Ok -> {
-                                                        refreshed.writeCentralSocialSnapshot(sync.snapshot)
+                                                        refreshed.writeCentralSocialSnapshot(sync.snapshot, config)
                                                     }
 
                                                     is OpenRuneCentralWorldLink.CentralSocialSnapshotResult.Failed -> {

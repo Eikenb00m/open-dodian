@@ -27,6 +27,7 @@ import org.rsmod.api.script.onIfClose
 import org.rsmod.api.script.onIfModalButton
 import org.rsmod.api.script.onPlayerInit
 import org.rsmod.api.server.config.ServerConfig
+import org.rsmod.api.server.config.publicName
 import org.rsmod.api.script.onPlayerSoftQueueWithArgs
 import org.rsmod.content.interfaces.gameframe.Gameframe
 import org.rsmod.content.interfaces.gameframe.GameframeLoader
@@ -137,7 +138,7 @@ internal constructor(
     private fun Player.openWelcomeScreen() {
         welcomeLastLogin = lastLoginVarValue()
         ifOpenSub(WELCOME_SCREEN, WELCOME_SCREEN_TARGET, IfSubType.Modal, eventBus)
-        ifSetText(WELCOME_TITLE_TEXT, "Welcome to ${config.name}")
+        ifSetText(WELCOME_TITLE_TEXT, "Welcome to ${config.publicName}")
         ifSetHide("component.welcome_screen:membership_area", true)
         ifSetHide("component.welcome_screen:messages_area", true)
     }

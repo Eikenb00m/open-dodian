@@ -6,6 +6,7 @@ import org.rsmod.api.script.onIfOpen
 import org.rsmod.api.script.onPlayerLogin
 import org.rsmod.api.script.onPlayerLogout
 import org.rsmod.api.server.config.ServerConfig
+import org.rsmod.api.server.config.publicName
 import org.rsmod.game.entity.Player
 import org.rsmod.game.entity.PlayerList
 import org.rsmod.plugin.scripts.PluginScript
@@ -35,7 +36,7 @@ constructor(private val players: PlayerList, private val config: ServerConfig) :
     }
 
     private val title: String
-        get() = listOfNotNull(config.serverName ?: config.name, config.version).joinToString(" ")
+        get() = listOfNotNull(config.publicName, config.version).joinToString(" ")
 
     private companion object {
         private const val TEXT = "component.server_banner:text"

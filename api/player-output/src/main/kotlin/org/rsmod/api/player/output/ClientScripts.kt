@@ -302,6 +302,14 @@ public object ClientScripts {
     public fun pvpIconsComLevelRange(player: Player, combatLevel: Int): Unit =
         player.runClientScript(5224, combatLevel)
 
+    public fun summaryCombatLevel(player: Player, combatLevel: Int): Unit =
+        player.runClientScript(
+            3954,
+            "component.account_summary_sidepanel:summary_contents".asRSCM(RSCMType.COMPONENT),
+            "component.account_summary_sidepanel:summary_click_layer".asRSCM(RSCMType.COMPONENT),
+            combatLevel,
+        )
+
     public fun statGroupTooltip(
         player: Player,
         tooltip: String,
