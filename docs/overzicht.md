@@ -56,8 +56,8 @@ publieke thuisadres in.
 | Onderdeel | Branch | Commit | Staat op GitHub? |
 |---|---|---|---|
 | Gameserver | open-dodian `rev-241-websocket` | `6921d83d1` | ja |
-| Central | Ub3rOn-Central-Server `main` | `3766731` | ja |
-| Forum | dodian-forum `main` | extensie `bugtracker` uit `234bcfa`; de rest `29305b4`, plus de Play-pagina | ja |
+| Central | Ub3rOn-Central-Server `main` | `7ae8075` | ja |
+| Forum | dodian-forum `main` | extensie `bugtracker` uit `50104d4`; de rest `29305b4`, plus de Play-pagina | ja |
 | Launcher | uber-osrs-launcher `feature/uber-launcher` | laatste (wordt aan gewerkt) | ja, tot `09d36e2`; push nieuwe commits zelf |
 
 De branches zijn afgeleid uit git en de notities; de draaiende containers zijn hiervoor niet
