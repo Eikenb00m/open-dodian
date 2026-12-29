@@ -4,13 +4,18 @@ Een nginx-container die alleen `/droplist/drops.json` en `/droplist/icons/<id>.p
 gameserver en Central doen hier niets voor. Er hoeft geen poort open op de router: de Cloudflare
 Tunnel (zie `../tunnel/README.md`) brengt de twee adressen naar buiten.
 
+De forumextensie `ext/dodian/droplist` in dodian-forum toont de lijst; zet die pas aan als de
+container live is.
+
 ## Pakket maken
 
-Op de pc, na `:server:app:shadowJar` (hetzelfde script maakt ook het gamepakket):
+Op de pc:
 
 ```bash
-bash tools/scripts/package_unraid.sh
+bash tools/scripts/package_unraid.sh droplist
 ```
+
+`shadowJar` is niet nodig en het gamepakket `build/unraid/dodian-game.tar.gz` blijft zoals het is.
 
 Kopieer `build/unraid/dodian-droplist.tar.gz` naar de server.
 

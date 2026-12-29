@@ -2,6 +2,7 @@ package dev.openrune.tools.droplist
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 private val ITEMS =
@@ -12,7 +13,6 @@ private val ITEMS =
         "obj.apple" to ItemInfo(1955, "Apple"),
         "obj.zamorak" to ItemInfo(1, "Zamorak staff"),
         "obj.bones" to ItemInfo(526, "bones"),
-        "obj.konar_key" to ItemInfo(23083, "Brimstone key"),
         "obj.league_clue_box_elite" to ItemInfo(19361, "Clue box (elite)"),
     )
 
@@ -31,14 +31,9 @@ class DropListBuilderTest {
     private fun drops(body: String): List<DropLine> =
         builder.monster("guard", "id = \"Guard\"\nnpcs = [\"npc.guard_low\"]\n$body").drops
 
-    private fun line(
-        name: String,
-        rarity: Rarity,
-        count: String = "1",
-        condition: String? = null,
-    ): DropLine {
+    private fun line(name: String, rarity: Rarity, count: String = "1"): DropLine {
         val item = ITEMS.values.first { it.name == name }
-        return DropLine(item.iconItem, item.name, count, rarity, condition)
+        return DropLine(item.iconItem, item.name, count, rarity)
     }
 
     @Test
@@ -107,7 +102,7 @@ class DropListBuilderTest {
     }
 
     @Test
-    fun `different counts or conditions stay apart`() {
+    fun `different counts stay apart`() {
         val drops =
             drops(
                 """
@@ -121,27 +116,12 @@ class DropListBuilderTest {
                 denominator = 10
                 obj = "obj.coins"
                 count = 5
-                [[tertiary]]
-                numerator = 1
-                denominator = 10
-                obj = "obj.shark"
-                require_ring_of_wealth = true
-                [[tertiary]]
-                numerator = 1
-                denominator = 10
-                obj = "obj.shark"
-                exclude_ring_of_wealth = true
                 """
                     .trimIndent()
             )
 
         assertEquals(
-            listOf(
-                line("Coins", Rarity.Common),
-                line("Coins", Rarity.Common, count = "5"),
-                line("Shark", Rarity.Common, condition = "Only with a ring of wealth"),
-                line("Shark", Rarity.Common, condition = "Only without a ring of wealth"),
-            ),
+            listOf(line("Coins", Rarity.Common), line("Coins", Rarity.Common, count = "5")),
             drops,
         )
     }
@@ -307,7 +287,29 @@ class DropListBuilderTest {
     }
 
     @Test
-    fun `brimstone key flag counts below a main entry`() {
+    fun `a ring of wealth pair shows only the drop without the ring`() {
+        val drops =
+            drops(
+                """
+                [[tertiary]]
+                numerator = 1
+                denominator = 10
+                obj = "obj.shark"
+                require_ring_of_wealth = true
+                [[tertiary]]
+                numerator = 1
+                denominator = 200
+                obj = "obj.shark"
+                exclude_ring_of_wealth = true
+                """
+                    .trimIndent()
+            )
+
+        assertEquals(listOf(line("Shark", Rarity.Rare)), drops)
+    }
+
+    @Test
+    fun `a brimstone key roll gives no line`() {
         val drops =
             drops(
                 """
@@ -321,17 +323,11 @@ class DropListBuilderTest {
                     .trimIndent()
             )
 
-        assertEquals(
-            listOf(
-                line("Coins", Rarity.Common),
-                line("Brimstone key", Rarity.Uncommon, condition = "Only on a Konar task"),
-            ),
-            drops,
-        )
+        assertEquals(listOf(line("Coins", Rarity.Common)), drops)
     }
 
     @Test
-    fun `a clue shows the box of its tier with every condition`() {
+    fun `a clue shows the box of its tier`() {
         val drops =
             drops(
                 """
@@ -342,15 +338,12 @@ class DropListBuilderTest {
                 should_drop_brimstone_key = true
                 should_drop_looting_bag = true
                 require_wilderness = true
-                require_ring_of_wealth = true
                 """
                     .trimIndent()
             )
 
-        val condition =
-            "Only with a ring of wealth, Only in the Wilderness, Only on a Konar task"
         assertEquals(
-            listOf(DropLine(19361, "Clue scroll (elite)", "1", Rarity.Uncommon, condition)),
+            listOf(DropLine(19361, "Clue scroll (elite)", "1", Rarity.Uncommon)),
             drops,
         )
     }
@@ -360,7 +353,7 @@ class DropListBuilderTest {
         val drops = drops("[main]\n[[main.entries]]\nweight = 1\nshared = \"rareDrop\"")
 
         assertEquals(
-            listOf(DropLine(null, "Rare drop table", "1", Rarity.Common, null)),
+            listOf(DropLine(null, "Rare drop table", "1", Rarity.Common)),
             drops,
         )
     }

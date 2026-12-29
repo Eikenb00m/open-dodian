@@ -124,7 +124,6 @@ public object DropListExport {
                         "name" to drop.name,
                         "count" to drop.count,
                         "rarity" to drop.rarity.key,
-                        "condition" to drop.condition,
                     )
                 },
         )

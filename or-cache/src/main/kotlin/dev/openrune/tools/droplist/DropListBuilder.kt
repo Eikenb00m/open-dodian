@@ -21,7 +21,6 @@ internal data class DropLine(
     val name: String,
     val count: String,
     val rarity: Rarity,
-    val condition: String?,
 )
 
 internal data class Monster(
@@ -33,7 +32,50 @@ internal data class Monster(
 
 private const val TOLERANCE = 1e-12
 
-private const val KONAR_ONLY = "Only on a Konar task"
+private val BRIMSTONE_KEYS = setOf("brimstone_key_roll", "brimstone_key_roll_konar_bonus")
+
+private val TABLE_KEYS =
+    setOf(
+        "id",
+        "npcs",
+        "guaranteed",
+        "pre_roll",
+        "pre_roll_separate_rolls",
+        "main",
+        "tertiary",
+        "notes",
+    )
+
+private val MAIN_KEYS = setOf("total", "name", "entries", "separate_rolls")
+
+private val SEPARATE_ROLL_KEYS = setOf("numerator", "denominator", "boosted", "entries")
+
+private val ITEM_KEYS =
+    setOf(
+        "obj",
+        "clue",
+        "count",
+        "count_min",
+        "count_max",
+        "should_drop_looting_bag",
+        "should_drop_brimstone_key",
+        "quest",
+        "quest_mode",
+        "broadcast",
+    )
+
+private val WEIGHTED_ENTRY_KEYS = ITEM_KEYS + setOf("weight", "boosted", "shared", "nothing")
+
+private val CHANCE_ENTRY_KEYS =
+    ITEM_KEYS +
+        setOf(
+            "numerator",
+            "denominator",
+            "boosted",
+            "require_ring_of_wealth",
+            "exclude_ring_of_wealth",
+            "require_wilderness",
+        )
 
 private val CLUE_BOXES =
     mapOf(
@@ -58,7 +100,6 @@ private data class Roll(
     val item: Int?,
     val name: String,
     val count: String,
-    val condition: String?,
     val chance: Double?,
 )
 
@@ -70,6 +111,7 @@ internal class DropListBuilder(
 
     fun monster(key: String, toml: String): Monster {
         val table = mapper.readTree(toml)
+        checkFields(table)
         val npcs = table.path("npcs").map { npc(it.asText()) }
         check(npcs.isNotEmpty()) { "Drop table '$key' names no npc." }
         return Monster(
@@ -100,6 +142,36 @@ internal class DropListBuilder(
                 }
             }
 
+    private fun checkFields(table: JsonNode) {
+        checkKeys(table, TABLE_KEYS, "the table")
+        table.path("guaranteed").forEach { checkKeys(it, ITEM_KEYS, "guaranteed") }
+        for (section in listOf("pre_roll", "tertiary")) {
+            table.path(section).forEach { checkKeys(it, CHANCE_ENTRY_KEYS, section) }
+        }
+        checkSeparateRolls(table.path("pre_roll_separate_rolls"), "pre_roll_separate_rolls")
+
+        val main = table.path("main")
+        checkKeys(main, MAIN_KEYS, "main")
+        main.path("entries").forEach { checkKeys(it, WEIGHTED_ENTRY_KEYS, "main.entries") }
+        checkSeparateRolls(main.path("separate_rolls"), "main.separate_rolls")
+    }
+
+    private fun checkSeparateRolls(rolls: JsonNode, section: String) {
+        for (roll in rolls) {
+            checkKeys(roll, SEPARATE_ROLL_KEYS, section)
+            roll.path("entries").forEach {
+                checkKeys(it, WEIGHTED_ENTRY_KEYS, "$section.entries")
+            }
+        }
+    }
+
+    /** The Brimstone flags pass anywhere: the server hoists them from below any header. */
+    private fun checkKeys(node: JsonNode, known: Set<String>, where: String) {
+        for (field in node.fieldNames()) {
+            check(field in known || field in BRIMSTONE_KEYS) { "Unknown field '$field' in $where." }
+        }
+    }
+
     private fun rolls(table: JsonNode): List<Roll> = buildList {
         for (entry in table.path("guaranteed")) {
             addRoll(entry, chance = null)
@@ -122,11 +194,6 @@ internal class DropListBuilder(
                 addWeighted(entry, weight, chanceOf(roll))
             }
         }
-
-        if (hasBrimstoneKeyRoll(table)) {
-            val key = item("obj.konar_key")
-            add(Roll(key.iconItem, key.name, "1", KONAR_ONLY, chance = 1.0 / 100))
-        }
     }
 
     private fun MutableList<Roll>.addWeighted(entry: JsonNode, total: Int, rollChance: Double) {
@@ -137,15 +204,16 @@ internal class DropListBuilder(
     }
 
     private fun MutableList<Roll>.addRoll(entry: JsonNode, chance: Double?) {
-        if (entry.path("nothing").asBoolean()) {
+        // Ring of wealth drops come in pairs, and the list shows the one without the ring.
+        val needsRing = entry.path("require_ring_of_wealth").asBoolean()
+        if (needsRing || entry.path("nothing").asBoolean()) {
             return
         }
         check(!entry.has("quest")) { "Quest drops have no list text yet: $entry" }
-        val condition = conditionOf(entry)
         val shared = entry.path("shared")
         if (!shared.isMissingNode) {
             check(shared.asText() == "rareDrop") { "Unknown shared table '${shared.asText()}'." }
-            add(Roll(null, "Rare drop table", "1", condition, chance))
+            add(Roll(null, "Rare drop table", "1", chance))
             return
         }
 
@@ -153,13 +221,13 @@ internal class DropListBuilder(
         if (!tier.isMissingNode) {
             val box = checkNotNull(CLUE_BOXES[tier.asText()]) { "Unknown clue '${tier.asText()}'." }
             val name = "Clue scroll (${tier.asText()})"
-            add(Roll(item(box).iconItem, name, countOf(entry), condition, chance))
+            add(Roll(item(box).iconItem, name, countOf(entry), chance))
             return
         }
 
         val obj = checkNotNull(entry.get("obj")) { "Drop entry names no item: $entry" }
         val info = item(obj.asText())
-        add(Roll(info.iconItem, info.name, countOf(entry), condition, chance))
+        add(Roll(info.iconItem, info.name, countOf(entry), chance))
     }
 
     private fun chanceOf(entry: JsonNode): Double =
@@ -188,25 +256,6 @@ internal class DropListBuilder(
         return total
     }
 
-    private fun conditionOf(entry: JsonNode): String? {
-        val conditions =
-            listOfNotNull(
-                "Only with a ring of wealth".takeIf { entry.flag("require_ring_of_wealth") },
-                "Only without a ring of wealth".takeIf { entry.flag("exclude_ring_of_wealth") },
-                "Only in the Wilderness".takeIf {
-                    entry.flag("require_wilderness") || entry.flag("should_drop_looting_bag")
-                },
-                KONAR_ONLY.takeIf { entry.flag("should_drop_brimstone_key") },
-            )
-        return conditions.joinToString().ifEmpty { null }
-    }
-
-    private fun JsonNode.flag(name: String): Boolean = path(name).asBoolean()
-
-    /** The flag may sit below a `[[main.entries]]` header, which nests it inside that entry. */
-    private fun hasBrimstoneKeyRoll(node: JsonNode): Boolean =
-        node.flag("brimstone_key_roll") || node.any { hasBrimstoneKeyRoll(it) }
-
     private fun countOf(entry: JsonNode): String {
         val min = entry.get("count_min")
         if (min != null) {
@@ -226,7 +275,7 @@ internal class DropListBuilder(
 
     private fun merge(rolls: List<Roll>): List<DropLine> =
         rolls
-            .groupBy { listOf(it.item, it.name, it.count, it.condition) }
+            .groupBy { listOf(it.item, it.name, it.count) }
             .values
             .map { same ->
                 val first = same.first()
@@ -236,14 +285,13 @@ internal class DropListBuilder(
                     } else {
                         rarityOf(same.sumOf { it.chance ?: 0.0 })
                     }
-                DropLine(first.item, first.name, first.count, rarity, first.condition)
+                DropLine(first.item, first.name, first.count, rarity)
             }
             .sortedWith(
                 compareBy<DropLine> { it.rarity }
                     .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
                     .thenBy { it.count.takeWhile(Char::isDigit).toIntOrNull() }
                     .thenBy { it.count }
-                    .thenBy { it.condition }
                     .thenBy { it.item }
             )
 }
