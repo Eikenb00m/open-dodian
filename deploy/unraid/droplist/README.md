@@ -61,6 +61,7 @@ Zet de nieuwe map als `public/droplist.new` neer en wissel daarna de mappen om. 
 niet.
 
 ```bash
+rm -rf /tmp/droplist
 mkdir -p /tmp/droplist
 tar -xzf dodian-droplist.tar.gz -C /tmp/droplist
 cd /mnt/user/appdata/dodian-droplist

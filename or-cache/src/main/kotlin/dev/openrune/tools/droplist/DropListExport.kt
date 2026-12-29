@@ -1,7 +1,6 @@
 package dev.openrune.tools.droplist
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import dev.openrune.cache.tools.item.ItemSpriteFactory
 import dev.openrune.codec.osrs.ItemDecoder
 import dev.openrune.codec.osrs.NpcDecoder
 import dev.openrune.filesystem.Cache
@@ -9,12 +8,12 @@ import dev.openrune.rscm.RSCM.asRSCM
 import dev.openrune.rscm.RSCMType
 import dev.openrune.types.ItemServerType
 import dev.openrune.types.NpcServerType
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.MessageDigest
 import javax.imageio.ImageIO
 
-private const val ICON_WIDTH = 36
-private const val ICON_HEIGHT = 32
 private const val VERSION_LENGTH = 12
 private const val LIST_FILE = "drops.json"
 
@@ -29,21 +28,21 @@ public object DropListExport {
     ) {
         val monsters = monsters(serverCache, revision, tables)
         val items = monsters.flatMap { it.drops }.mapNotNull { it.item }.toSortedSet()
-        clear(output)
-
-        val icons = File(output, "icons")
-        writeIcons(liveCache, revision, items, icons)
+        val icons = drawIcons(liveCache, revision, items)
 
         val mapper = ObjectMapper()
         val json = monsters.map(::toJson)
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update(mapper.writeValueAsBytes(json))
-        for (id in items) {
-            digest.update(File(icons, "$id.png").readBytes())
-        }
+        icons.values.forEach(digest::update)
         val hash = digest.digest().joinToString("") { "%02x".format(it) }
 
         val list = linkedMapOf("version" to hash.take(VERSION_LENGTH), "monsters" to json)
+        clear(output)
+        val iconFolder = File(output, "icons").apply { mkdirs() }
+        for ((id, png) in icons) {
+            File(iconFolder, "$id.png").writeBytes(png)
+        }
         File(output, LIST_FILE).writeBytes(mapper.writeValueAsBytes(list))
         println("Wrote ${monsters.size} monsters and ${items.size} icons to ${output.absolutePath}")
     }
@@ -131,17 +130,34 @@ public object DropListExport {
         )
 }
 
-/** The library draws a square canvas anchored top-left, so only the top rows are the icon. */
-internal fun writeIcons(liveCache: Cache, revision: Int, items: Set<Int>, directory: File) {
-    val factory = ItemSpriteFactory.fromCache(liveCache, revision)
-    directory.mkdirs()
+/** The PNG of every item, or one failure that names all the items that cannot be drawn. */
+internal fun drawIcons(liveCache: Cache, revision: Int, items: Set<Int>): Map<Int, ByteArray> {
+    val renderer = ItemIconRenderer(liveCache, revision)
+    val icons = LinkedHashMap<Int, ByteArray>()
+    val failures = LinkedHashMap<Int, Exception>()
     for (id in items.sorted()) {
         try {
-            val sprite = checkNotNull(factory.item(id).create()) { "No sprite." }
-            val icon = sprite.getSubimage(0, 0, ICON_WIDTH, ICON_HEIGHT)
-            check(ImageIO.write(icon, "png", File(directory, "$id.png"))) { "No PNG writer." }
+            val icon = renderer.draw(id)
+            check(!isBlank(icon)) { "The icon is fully transparent." }
+            val png = ByteArrayOutputStream()
+            check(ImageIO.write(icon, "png", png)) { "No PNG writer." }
+            icons[id] = png.toByteArray()
         } catch (e: Exception) {
-            throw IllegalStateException("Could not draw the icon of item $id", e)
+            failures[id] = e
         }
     }
+    if (failures.isNotEmpty()) {
+        val reasons = failures.entries.joinToString { "${it.key} (${it.value.message})" }
+        val error =
+            IllegalStateException(
+                "Could not draw the icons of items: $reasons",
+                failures.values.first(),
+            )
+        failures.values.drop(1).forEach(error::addSuppressed)
+        throw error
+    }
+    return icons
 }
+
+private fun isBlank(icon: BufferedImage): Boolean =
+    icon.getRGB(0, 0, icon.width, icon.height, null, 0, icon.width).all { it ushr 24 == 0 }

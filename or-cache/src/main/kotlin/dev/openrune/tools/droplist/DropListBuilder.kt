@@ -80,12 +80,25 @@ internal class DropListBuilder(
         )
     }
 
+    /** Monsters a visitor could not tell apart, by name and level, get a variant number. */
     fun sort(monsters: List<Monster>): List<Monster> =
-        monsters.sortedWith(
-            compareBy<Monster, String>(String.CASE_INSENSITIVE_ORDER) { it.name }
-                .thenBy { it.level }
-                .thenBy { it.key }
-        )
+        monsters
+            .sortedWith(
+                compareBy<Monster, String>(String.CASE_INSENSITIVE_ORDER) { it.name }
+                    .thenBy { it.level }
+                    .thenBy { it.key }
+            )
+            .groupBy { it.name.lowercase() to it.level }
+            .values
+            .flatMap { same ->
+                if (same.size == 1) {
+                    same
+                } else {
+                    same.mapIndexed { index, monster ->
+                        monster.copy(name = "${monster.name} (variant ${index + 1})")
+                    }
+                }
+            }
 
     private fun rolls(table: JsonNode): List<Roll> = buildList {
         for (entry in table.path("guaranteed")) {

@@ -418,4 +418,20 @@ class DropListBuilderTest {
 
         assertEquals(listOf(low, high), builder.sort(listOf(high, low)))
     }
+
+    @Test
+    fun `monsters with one name and level are numbered`() {
+        val second = builder.monster("b_guard", "id = \"b\"\nnpcs = [\"npc.guard_low\"]")
+        val first = builder.monster("a_guard", "id = \"a\"\nnpcs = [\"npc.guard_low\"]")
+        val other = builder.monster("c_guard", "id = \"c\"\nnpcs = [\"npc.guard_high\"]")
+
+        assertEquals(
+            listOf(
+                first.copy(name = "Guard (variant 1)"),
+                second.copy(name = "Guard (variant 2)"),
+                other,
+            ),
+            builder.sort(listOf(other, second, first)),
+        )
+    }
 }
