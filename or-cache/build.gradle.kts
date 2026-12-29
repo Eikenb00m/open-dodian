@@ -99,6 +99,14 @@ tasks {
         args = listOf("EXPORT_SAVE_CATALOG", (project.findProperty("out") ?: "build/reports/save-catalog.json").toString())
     }
 
+    register<JavaExec>("exportDropList") {
+        group = "tools"
+        description = "Writes the forum drop list, its item icons and monster pictures to -Pout"
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("dev.openrune.CacheToolsKt")
+        args = listOf("EXPORT_DROP_LIST", (project.findProperty("out") ?: "build/droplist").toString())
+    }
+
     register<JavaExec>("dumpSeqs") {
         group = "tools"
         description = "Prints how many ticks the animations in -Pseqs run for"

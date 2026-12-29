@@ -75,6 +75,7 @@ import dev.openrune.tools.ShortestPathTransports
 import dev.openrune.tools.SlayerBossKeys
 import dev.openrune.tools.SlayerTargetMonsterLoader
 import dev.openrune.tools.VarbitVarpRangeCheck
+import dev.openrune.tools.droplist.DropListExport
 import dev.openrune.types.SlayerNpcData
 import java.io.File
 import java.nio.channels.FileChannel
@@ -124,6 +125,18 @@ fun main(args: Array<String>) {
             Cache.load(File(getServerCacheLocation()).toPath()),
             revision.first,
             File(args.getOrNull(1) ?: "build/reports/save-catalog.json"),
+        )
+        return
+    }
+
+    if (command == "EXPORT_DROP_LIST") {
+        GameValProvider.load("../")
+        DropListExport.export(
+            liveCache = Cache.load(File(getCacheLocation()).toPath()),
+            serverCache = Cache.load(File(getServerCacheLocation()).toPath()),
+            revision = revision.first,
+            tables = File("../content/drops/src/main/resources/drops/tables/overrides"),
+            output = File(args.getOrNull(1) ?: "build/droplist"),
         )
         return
     }

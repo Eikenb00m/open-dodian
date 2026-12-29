@@ -1,4 +1,5 @@
-# Cloudflare Tunnel to Central. Routes are managed in the Cloudflare dashboard, see README.md.
+# Cloudflare Tunnel to Central and the drop list. Routes are managed in the Cloudflare dashboard,
+# see README.md.
 name: dodian-tunnel
 
 services:
@@ -16,7 +17,11 @@ services:
         max-file: "3"
     networks:
       - dodian
+      - dodian-droplist
 
 networks:
   dodian:
+    external: true
+  # Created by ../droplist, which therefore has to be started first.
+  dodian-droplist:
     external: true
