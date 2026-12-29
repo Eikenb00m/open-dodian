@@ -12,7 +12,12 @@ internal enum class Rarity(val key: String) {
     VeryRare("very_rare"),
 }
 
-internal data class ItemInfo(val iconItem: Int, val name: String)
+/** [stackIcons] holds, by the amount it starts at, each icon that replaces [iconItem]. */
+internal data class ItemInfo(
+    val iconItem: Int,
+    val name: String,
+    val stackIcons: Map<Int, Int> = emptyMap(),
+)
 
 internal data class NpcInfo(val name: String, val level: Int?)
 
@@ -32,6 +37,8 @@ internal data class Monster(
 )
 
 private const val TOLERANCE = 1e-12
+
+private val NUMBER = Regex("[0-9]+")
 
 private val BRIMSTONE_KEYS = setOf("brimstone_key_roll", "brimstone_key_roll_konar_bonus")
 
@@ -245,7 +252,15 @@ internal class DropListBuilder(
 
         val obj = checkNotNull(entry.get("obj")) { "Drop entry names no item: $entry" }
         val info = item(obj.asText())
-        add(Roll(info.iconItem, info.name, countOf(entry), chance))
+        val count = countOf(entry)
+        add(Roll(iconOf(info, count), info.name, count, chance))
+    }
+
+    /** The highest amount the drop can give decides. */
+    private fun iconOf(info: ItemInfo, count: String): Int {
+        val highest = NUMBER.findAll(count).maxOf { it.value.toInt() }
+        val reached = info.stackIcons.keys.filter { it <= highest }.maxOrNull()
+        return info.stackIcons[reached] ?: info.iconItem
     }
 
     private fun chanceOf(entry: JsonNode): Double =

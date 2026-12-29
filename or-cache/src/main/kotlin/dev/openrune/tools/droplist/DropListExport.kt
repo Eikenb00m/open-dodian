@@ -16,6 +16,7 @@ import javax.imageio.ImageIO
 
 private const val VERSION_LENGTH = 12
 private const val LIST_FILE = "drops.json"
+private const val COINS = "obj.coins"
 private val MONSTER_KEY = Regex("[a-z0-9_]+")
 
 /** Writes the folder the drop list container serves: `drops.json` and the item and monster PNGs. */
@@ -93,7 +94,19 @@ public object DropListExport {
         val iconItem = if (noted) type.certlink else id
         val plain = checkNotNull(items[iconItem]) { "$symbol is a note of a missing item." }
         check(isName(plain.name)) { "$symbol has no name." }
-        return ItemInfo(iconItem, if (noted) "${plain.name} (noted)" else plain.name)
+        return ItemInfo(
+            iconItem = iconItem,
+            name = if (noted) "${plain.name} (noted)" else plain.name,
+            stackIcons = if (symbol == COINS) stackIconsOf(plain) else emptyMap(),
+        )
+    }
+
+    /** The cache fills the unused places at the end with zeroes. */
+    private fun stackIconsOf(type: ItemServerType): Map<Int, Int> {
+        val icons =
+            type.countCo.orEmpty().zip(type.countObj.orEmpty()).toMap().filterKeys { it > 0 }
+        check(icons.isNotEmpty()) { "${type.name} has no stack icons." }
+        return icons
     }
 
     private fun npcInfo(npcs: Map<Int, NpcServerType>, symbol: String): NpcInfo {

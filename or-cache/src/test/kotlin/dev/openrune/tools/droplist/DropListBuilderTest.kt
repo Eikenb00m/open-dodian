@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test
 private val ITEMS =
     mapOf(
         "obj.coins" to ItemInfo(995, "Coins"),
+        "obj.tokens" to ItemInfo(10, "Tokens", mapOf(2 to 11, 100 to 12)),
         "obj.shark" to ItemInfo(385, "Shark"),
         "obj.cert_shark" to ItemInfo(385, "Shark (noted)"),
         "obj.apple" to ItemInfo(1955, "Apple"),
@@ -284,6 +285,17 @@ class DropListBuilderTest {
             ),
             drops,
         )
+    }
+
+    @Test
+    fun `the highest amount picks the stack icon`() {
+        fun icon(count: String) =
+            drops("[[guaranteed]]\nobj = \"obj.tokens\"\ncount = \"$count\"").single().item
+
+        assertEquals(10, icon("1"))
+        assertEquals(11, icon("99"))
+        assertEquals(12, icon("100"))
+        assertEquals(12, icon("50..150"))
     }
 
     @Test
