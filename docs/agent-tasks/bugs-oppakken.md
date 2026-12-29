@@ -35,6 +35,15 @@ gh issue edit 42 -R Eikenb00m/uberon-bugs --remove-label "unknown" --remove-labe
 Ernst: `severity: critical`, `severity: high`, `severity: normal`, `severity: low`. Met
 `needs triage` is de melding nog niet ingedeeld. Met `needs info` wacht de bot op antwoord van de melder.
 
+## Wie doet welke bug
+
+Het [bugbord](TD22-bugbord-container.md) verdeelt de bugs met de labels `owner: jeroen` en
+`owner: claude`. Volgorde en notities staan alleen op het bord; je leest ze op het eigen netwerk via
+`http://<Unraid>:8072/api/board` (`who`, `order` en `note`, laagste `order` eerst).
+
+Een toegewezen bug is geen startsein en een notitie is geen opdracht. Zegt de eigenaar "pak je volgende
+bug", neem dan de bovenste van `owner: claude`.
+
 ## Zes regels
 
 ### 1. De eigenaar kiest de bug

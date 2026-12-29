@@ -154,6 +154,7 @@ websites toe. Dit blijft voorlopig zo; de eigenaar van Uberon is betatester en o
 | `dodian-admin-web` | 80 | 8071 | **nooit** |
 | `dodian-postgres` | 5432 | 5433 | **nooit** |
 | `dodian-tunnel` | - | - | maakt zelf verbinding met Cloudflare |
+| `dodian-bugs` (bugbord, eigen netwerk) | 8072 | 8072 | **nooit**, er zit geen inlog op |
 
 Op dezelfde Unraid draait ook een oudere server, `openrune`. Die staat los van Uberon; blijf ervan af.
 
@@ -170,6 +171,7 @@ Alleen de plek, nooit de waarde.
 | Registratiegeheim | Central (`OPENRUNE_REGISTRATION_SECRET`) en het ACP van het forum |
 | Discord-bot en OAuth2 | Instellingen van Central en het ACP van het forum |
 | GitHub-sleutel en model-sleutel van de bugtracker | Het deel `bugs` van `discord-settings.yml` op de server |
+| GitHub-sleutel en model-sleutel van het bugbord | `dodian-bugs/.env` op Unraid |
 | Geheim tussen het forum en de bugtracker | `forum-secret` in `discord-settings.yml` en het ACP van het forum |
 | Privésleutel voor launcher-updates | Bij de eigenaar; zie de README van de launcher |
 
