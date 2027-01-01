@@ -115,7 +115,7 @@ the module table at the bottom before reading a 0 as "nothing exists".
 
 | | Feature | Status | |
 |---|---|---|---|
-| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Duel_Arena.png/48px-Duel_Arena.png?f7f09" height="20" alt=""> [Duel Arena](content/minigames/duel-arena) | 1,503 loc | [wiki](https://oldschool.runescape.wiki/w/Duel_Arena) |
+| 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Duel_Arena.png/48px-Duel_Arena.png?f7f09" height="20" alt=""> [Duel Arena](content/minigames/duel-arena) | 1,511 loc | [wiki](https://oldschool.runescape.wiki/w/Duel_Arena) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/Giants%27_Foundry.png/48px-Giants%27_Foundry.png?70b44" height="20" alt=""> [Giants' Foundry](content/minigames/giants-foundry) | 4,464 loc | [wiki](https://oldschool.runescape.wiki/w/Giants'_Foundry) |
 | 🟢 | <img src="https://oldschool.runescape.wiki/images/thumb/The_Gauntlet.png/48px-The_Gauntlet.png?1a926" height="20" alt=""> [The Gauntlet](content/minigames/gauntlet) | 3,551 loc | [wiki](https://oldschool.runescape.wiki/w/The_Gauntlet) |
 
@@ -189,7 +189,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/city/draynor/pack` | 1 | 6 | 0 | 0 | 2026-09-23 |
 | `areas/city/edgeville` | 5 | 428 | 1 | 0 | 2026-12-28 |
 | `areas/city/edgeville/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
-| `areas/city/falador` | 9 | 1,641 | 1 | 1 | 2026-12-25 |
+| `areas/city/falador` | 9 | 1,643 | 1 | 1 | 2026-12-29 |
 | `areas/city/falador/pack` | 1 | 6 | 0 | 0 | 2026-10-22 |
 | `areas/city/karamja` | 3 | 128 | 1 | 0 | 2026-12-28 |
 | `areas/city/karamja/pack` | 1 | 6 | 0 | 0 | 2026-12-28 |
@@ -236,7 +236,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `areas/varlamore` | 1 | 12 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum` | 1 | 90 | 0 | 0 | 2026-12-18 |
 | `areas/varlamore/cam-torum/pack` | 1 | 6 | 0 | 0 | 2026-11-15 |
-| `areas/wilderness` | 23 | 1,596 | 5 | 0 | 2026-12-28 |
+| `areas/wilderness` | 23 | 1,605 | 6 | 0 | 2026-12-29 |
 | `areas/wilderness/pack` | 1 | 6 | 0 | 0 | 2026-12-22 |
 | `areas/zeah` | 4 | 202 | 0 | 0 | 2026-12-18 |
 | `bosses/amoxliatl` | 2 | 387 | 0 | 0 | 2026-12-18 |
@@ -289,7 +289,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `events/raging-echoes-league` | 2 | 50 | 0 | 0 | 2026-12-28 |
 | `events/random-events` | 20 | 2,766 | 4 | 0 | 2026-12-28 |
 | `events/random-events/pack` | 1 | 6 | 0 | 0 | 2026-12-07 |
-| `events/shooting-stars` | 9 | 1,294 | 3 | 0 | 2026-12-28 |
+| `events/shooting-stars` | 9 | 1,294 | 3 | 0 | 2026-12-29 |
 | `events/shooting-stars/pack` | 2 | 440 | 0 | 0 | 2026-12-21 |
 | `generic/generic-items` | 2 | 150 | 2 | 0 | 2026-12-25 |
 | `generic/generic-items/pack` | 2 | 140 | 0 | 0 | 2026-12-25 |
@@ -306,9 +306,9 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/emotes` | 1 | 647 | 2 | 0 | 2026-12-18 |
 | `interfaces/equipment` | 3 | 698 | 1 | 0 | 2026-12-18 |
 | `interfaces/fade-overlay` | 1 | 20 | 0 | 0 | 2026-12-18 |
-| `interfaces/gameframe` | 9 | 766 | 0 | 0 | 2026-12-28 |
+| `interfaces/gameframe` | 9 | 767 | 0 | 0 | 2026-12-29 |
 | `interfaces/gameframe/pack` | 1 | 6 | 0 | 0 | 2026-10-14 |
-| `interfaces/journal-tab` | 4 | 283 | 0 | 0 | 2026-12-18 |
+| `interfaces/journal-tab` | 4 | 274 | 1 | 0 | 2026-12-29 |
 | `interfaces/logout-tab` | 1 | 30 | 0 | 0 | 2026-12-18 |
 | `interfaces/menu` | 1 | 23 | 0 | 1 | 2026-12-18 |
 | `interfaces/omnishop` | 4 | 425 | 1 | 0 | 2026-12-28 |
@@ -320,10 +320,10 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `interfaces/worldmap` | 1 | 146 | 0 | 0 | 2026-12-21 |
 | `interfaces/worldmap/pack` | 1 | 6 | 0 | 0 | 2026-12-13 |
 | `interfaces/xp-drops` | 1 | 44 | 0 | 0 | 2026-12-18 |
-| `minigames/duel-arena` | 8 | 1,497 | 2 | 0 | 2026-12-12 |
+| `minigames/duel-arena` | 8 | 1,505 | 3 | 0 | 2026-12-29 |
 | `minigames/duel-arena/pack` | 1 | 6 | 0 | 0 | 2026-12-12 |
 | `minigames/gauntlet` | 35 | 3,551 | 4 | 0 | 2026-12-28 |
-| `minigames/giants-foundry` | 17 | 4,119 | 5 | 2 | 2026-12-28 |
+| `minigames/giants-foundry` | 17 | 4,119 | 5 | 2 | 2026-12-29 |
 | `minigames/giants-foundry/pack` | 2 | 345 | 0 | 0 | 2026-11-09 |
 | `other/boss-kills` | 1 | 95 | 1 | 0 | 2026-12-06 |
 | `other/boss-kills/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
@@ -337,7 +337,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/dizanas-quiver` | 1 | 195 | 1 | 0 | 2026-12-12 |
 | `other/dodian-keys` | 4 | 247 | 1 | 0 | 2026-12-08 |
 | `other/dodian-keys/pack` | 1 | 6 | 0 | 0 | 2026-12-08 |
-| `other/dodian-rules` | 2 | 46 | 1 | 0 | 2026-12-28 |
+| `other/dodian-rules` | 2 | 46 | 1 | 0 | 2026-12-29 |
 | `other/dwarf-multicannon` | 1 | 923 | 0 | 0 | 2026-12-18 |
 | `other/dwarf-multicannon/pack` | 2 | 161 | 0 | 0 | 2026-11-08 |
 | `other/gravestones` | 9 | 1,289 | 2 | 2 | 2026-12-27 |
@@ -345,7 +345,7 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/ironman` | 5 | 364 | 1 | 0 | 2026-12-18 |
 | `other/item-containers` | 5 | 277 | 1 | 0 | 2026-12-28 |
 | `other/item-containers/pack` | 2 | 178 | 0 | 0 | 2026-12-23 |
-| `other/login` | 1 | 187 | 0 | 0 | 2026-12-28 |
+| `other/login` | 1 | 185 | 0 | 0 | 2026-12-29 |
 | `other/login/pack` | 2 | 102 | 0 | 0 | 2026-12-03 |
 | `other/looting-bag` | 2 | 252 | 1 | 0 | 2026-12-08 |
 | `other/looting-bag/pack` | 1 | 6 | 0 | 0 | 2026-12-03 |
@@ -357,13 +357,14 @@ Found the same way `settings.gradle.kts` finds them: any dir with a `build.gradl
 | `other/pets/pack` | 7 | 1,270 | 0 | 0 | 2026-12-15 |
 | `other/plank-sack` | 4 | 179 | 0 | 0 | 2026-12-28 |
 | `other/player-commands` | 1 | 151 | 0 | 0 | 2026-12-12 |
-| `other/player-design` | 1 | 157 | 0 | 0 | 2026-12-03 |
+| `other/player-design` | 2 | 216 | 1 | 0 | 2026-12-29 |
+| `other/player-design/pack` | 1 | 6 | 0 | 0 | 2026-12-29 |
 | `other/poll-booth` | 3 | 574 | 0 | 0 | 2026-12-26 |
 | `other/poll-booth/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/sandstorm` | 2 | 387 | 2 | 0 | 2026-12-27 |
 | `other/sawmill` | 4 | 278 | 1 | 0 | 2026-12-21 |
 | `other/sawmill/pack` | 3 | 111 | 0 | 0 | 2026-10-13 |
-| `other/server-banner` | 1 | 44 | 0 | 0 | 2026-11-13 |
+| `other/server-banner` | 1 | 45 | 0 | 0 | 2026-12-29 |
 | `other/server-banner/pack` | 1 | 6 | 0 | 0 | 2026-11-13 |
 | `other/skillcapes` | 8 | 571 | 6 | 0 | 2026-12-28 |
 | `other/skillcapes/pack` | 1 | 6 | 0 | 0 | 2026-12-06 |
